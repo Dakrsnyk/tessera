@@ -152,6 +152,10 @@ final class Router {
         isProfilePresented = false
         isFoodScanPresented = false
         isAddExpensePresented = false
+        // The other sheets too: SwiftUI ignores a new sheet while one is still up.
+        isAddGuidePresented = false
+        isIconPickerPresented = false
+        photoQuoteDraft = nil
         content = nil
         switch link {
         case let .design(id):
