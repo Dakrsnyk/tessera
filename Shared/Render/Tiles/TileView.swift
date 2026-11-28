@@ -1287,6 +1287,12 @@ struct TileActionButton<Label: View>: View {
             } else {
                 label()
             }
+        case .addExpense:
+            if isEnabled {
+                Link(destination: DeepLink.addExpense.url) { label() }
+            } else {
+                label()
+            }
         }
     }
 }
@@ -2213,7 +2219,7 @@ struct TileAccessoryView: View {
     private var rectangularWithAction: some View {
         HStack(alignment: .center, spacing: 6) {
             rectangularText
-            if let button = lockAction, button.action != .scanFood {
+            if let button = lockAction, button.action != .scanFood && button.action != .addExpense {
                 TileActionButton(action: button.action, isEnabled: isLive) {
                     Image(systemName: button.symbol)
                         .font(.system(size: 15, weight: .bold))

@@ -164,6 +164,8 @@ enum WidgetLinks {
         case .tasks: return DeepLink.tasks.url
         case .habits: return DeepLink.habits.url
         case .moneyFlow: return DeepLink.money.url
+        // Small widgets can't hold a link: the whole widget opens the new-expense sheet.
+        case .quickExpense: return DeepLink.addExpense.url
         case .upNext:
             if case .needsAccess = payload.events { return DeepLink.calendarAccess.url }
         default:

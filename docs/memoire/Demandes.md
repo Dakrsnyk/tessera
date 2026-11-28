@@ -403,6 +403,7 @@ Retour : [[Memoire]]
     1. import des relevés CSV et OFX (Desjardins les fournit dans AccèsD sur le Web), en réutilisant le lecteur CSV de Mon entreprise, avec détection des doublons (Apple Pay compris) et les catégories apprises ;
     2. alertes de la banque par texto, passées à Ardane par l'automatisation Raccourcis « Message » ;
     3. scan des reçus.
+- [ ] **Widget Dépense rapide : un bouton « Ajouter une dépense » pour n'importe quelle dépense** (demandé le 2026-11-28, à faire après la refonte des pubs) : au lieu d'une seule dépense fixe (le café), un bouton qui ouvre une petite page où l'on tape le montant et l'intitulé, puis Enregistrer, sans ouvrir l'app si iOS le permet. Connexion bancaire directe écartée par l'utilisateur le même jour.
 - [ ] Premium Nutrition : « Faire mes repas » sous le compteur calorique (questionnaire de goûts, budget, magasin, liste de courses d'un seul magasin, provenance et date des prix) (§6).
 
 ## Idées pour plus tard

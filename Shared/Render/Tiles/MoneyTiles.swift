@@ -262,18 +262,11 @@ enum MoneyTiles {
 
     static func quickExpense(_ state: BudgetState, now: Date, currency: String, knowsBudget: Bool = true, isLarge: Bool = false) -> Tile {
         let today = BudgetMath.spentToday(state, at: now)
-        guard !state.quickExpenses.isEmpty else {
-            return .empty(tr("Dépense rapide"), symbol: "cart.badge.plus", message: tr("Crée tes dépenses habituelles (café, bus…) dans Ardane, espace Budget."))
-        }
         var tile = Tile(title: tr("Dépense rapide"), symbol: "cart.badge.plus")
         tile.value = TF.money(today, currency, decimals: 2)
         tile.caption = tr("dépensé aujourd'hui")
-        tile.buttons = state.quickExpenses.prefix(3).map { quick in
-            TileButton(title: quick.name, symbol: quick.symbol, action: .quickExpense(quick.id.uuidString))
-        }
-        tile.rows = state.quickExpenses.prefix(isLarge ? 8 : 4).map { quick in
-            TileRow(id: quick.id.uuidString, title: quick.name, value: TF.money(quick.amount, currency, decimals: 2), symbol: "plus.circle.fill", action: .quickExpense(quick.id.uuidString))
-        }
+        // One button for any expense (the habitual ones are no longer listed; their intent and model stay for widgets already placed).
+        tile.buttons = [TileButton(title: tr("Ajouter une dépense"), symbol: "plus", action: .addExpense, isProminent: true)]
         tile.detail = knowsBudget ? tr("Reste du mois : \(TF.money(BudgetMath.remaining(state, at: now), currency))")
             : tr("Dépensé ce mois-ci : \(TF.money(BudgetMath.spentThisMonth(state, at: now), currency))")
         return tile

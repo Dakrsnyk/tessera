@@ -98,4 +98,9 @@ final class WidgetGalleryTests: XCTestCase {
         XCTAssertEqual(DeepLink(url: DeepLink.scanFood.url), .scanFood)
         XCTAssertEqual(ArdaneScreen.foodScanner.link, .scanFood)
     }
+
+    func testTheQuickExpenseWidgetOpensTheNewExpenseSheet() {
+        XCTAssertEqual(DeepLink.addExpense.url.absoluteString, "tessera://add-expense")
+        XCTAssertEqual(DeepLink(url: DeepLink.addExpense.url), .addExpense)
+    }
 }

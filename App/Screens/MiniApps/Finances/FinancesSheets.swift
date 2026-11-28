@@ -631,3 +631,67 @@ struct FinanceOperationSheet: View {
         dismiss()
     }
 }
+
+// MARK: - « Nouvelle dépense » (lien du widget « Dépense rapide »)
+
+/// The small sheet the « Dépense rapide » widget opens: an amount, a label, nothing else. Saved like `FinanceAddSheet`
+/// saves an expense (default category, now), by `model.update`, which refreshes the widgets.
+struct QuickAddExpenseSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var amount: Double?
+    @State private var label = ""
+    /// One id for the sheet: a second tap on Enregistrer replaces the same expense instead of adding another.
+    @State private var entryID = UUID()
+    @FocusState private var amountFocused: Bool
+
+    /// The amount rounded to the cent, nil until something above zero is typed.
+    private var value: Double? {
+        guard let amount, amount.isFinite else { return nil }
+        let cents = (amount * 100).rounded() / 100
+        return cents > 0 ? cents : nil
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    HStack {
+                        TextField(tr("Montant"), value: $amount, format: .number.precision(.fractionLength(0...2)).locale(Fmt.locale))
+                            .keyboardType(.decimalPad)
+                            .focused($amountFocused)
+                            .accessibilityIdentifier("quick-expense-amount")
+                        Text(UnitText.display(model.settings.currencyCode))
+                            .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
+                    TextField(tr("Intitulé"), text: $label)
+                        .accessibilityIdentifier("quick-expense-label")
+                }
+            }
+            .navigationTitle(tr("Nouvelle dépense"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("Annuler")) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(tr("Enregistrer"), action: save)
+                        .disabled(value == nil)
+                }
+            }
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(450))
+            amountFocused = true
+        }
+    }
+
+    private func save() {
+        guard let value else { return }
+        let expense = Expense(id: entryID, amount: value, categoryID: BudgetState.fixedID(1), note: label.trimmed, date: Date())
+        model.update(\.budget) { $0.save(expense) }
+        Haptics.success()
+        dismiss()
+    }
+}

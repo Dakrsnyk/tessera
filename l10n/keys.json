@@ -1345,7 +1345,7 @@
  "%@ × %@ kg": {
   "placeholders": 2,
   "uses": [
-   "App/Core/AdExport.swift:497: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
+   "App/Core/AdExport.swift:507: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
    "App/Core/MarketingShots.swift:134: load: tr(\"\\(8) × \\(60) kg\"),"
   ]
  },
@@ -1432,7 +1432,7 @@
  "%@%@ au total": {
   "placeholders": 2,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:299: let total = tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0))\\(percent) au total\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:292: let total = tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0))\\(percent) au total\")"
   ]
  },
  "%@%@ h par rapport à ici": {
@@ -2440,7 +2440,7 @@
  "Accueil": {
   "placeholders": 0,
   "uses": [
-   "App/ArdaneApp.swift:314: .tabItem { Label(tr(\"Accueil\"), systemImage: \"square.grid.2x2\") }"
+   "App/ArdaneApp.swift:318: .tabItem { Label(tr(\"Accueil\"), systemImage: \"square.grid.2x2\") }"
   ]
  },
  "Accès au calendrier": {
@@ -2690,7 +2690,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:292: LineMark(x: .value(\"Jour\", point.index), y: .value(\"Actuel\", point.current ?? 0), series: .value(\"Série\", tr(\"Actuel\")))",
-   "Shared/Render/Tiles/TileView.swift:1629: ComparisonChart(current: value, reference: 1, currentLabel: tr(\"Actuel\"), referenceLabel: tr(\"Objectif\"), style: s, asPercent: true)"
+   "Shared/Render/Tiles/TileView.swift:1635: ComparisonChart(current: value, reference: 1, currentLabel: tr(\"Actuel\"), referenceLabel: tr(\"Objectif\"), style: s, asPercent: true)"
   ]
  },
  "Adaptateur de prise": {
@@ -3008,8 +3008,8 @@
  "Ajoute tes placements dans Ardane, espace Placements.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:294: guard !positions.isEmpty else { return .empty(tr(\"Portefeuille\"), symbol: \"chart.line.uptrend.xyaxis\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\")) }",
-   "Shared/Render/Tiles/MoneyTiles.swift:335: return .empty(tr(\"Répartition\"), symbol: \"chart.pie\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\"))"
+   "Shared/Render/Tiles/MoneyTiles.swift:287: guard !positions.isEmpty else { return .empty(tr(\"Portefeuille\"), symbol: \"chart.line.uptrend.xyaxis\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\")) }",
+   "Shared/Render/Tiles/MoneyTiles.swift:328: return .empty(tr(\"Répartition\"), symbol: \"chart.pie\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\"))"
   ]
  },
  "Ajoute tes repas en quelques secondes pour garder ton suivi juste.": {
@@ -3350,7 +3350,8 @@
   "uses": [
    "App/Screens/Content/MoneyView.swift:93: Label(isIncome ? tr(\"Ajouter un revenu\") : tr(\"Ajouter une dépense\"), systemImage: \"plus.circle.fill\")",
    "App/Screens/MiniApps/Travel/TravelPages.swift:124: MiniActionButton(title: tr(\"Ajouter une dépense\"), symbol: \"plus\", colorHex: Travel.accentHex) {",
-   "App/Screens/Profile/DataItemViews.swift:223: action(tr(\"Ajouter une dépense\"), symbol: \"plus\", prominent: true) { sheets?.open { ExpenseEditor() } }"
+   "App/Screens/Profile/DataItemViews.swift:223: action(tr(\"Ajouter une dépense\"), symbol: \"plus\", prominent: true) { sheets?.open { ExpenseEditor() } }",
+   "Shared/Render/Tiles/MoneyTiles.swift:269: tile.buttons = [TileButton(title: tr(\"Ajouter une dépense\"), symbol: \"plus\", action: .addExpense, isProminent: true)]"
   ]
  },
  "Ajouter une dépense Apple Pay": {
@@ -5421,7 +5422,7 @@
  "Auto [mode]": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Settings.swift:65: case .system: tr(\"Auto\", context: \"mode\")",
+   "Shared/Model/Settings.swift:66: case .system: tr(\"Auto\", context: \"mode\")",
    "Shared/Model/WidgetStyle.swift:12: case .auto: tr(\"Auto\", context: \"mode\")",
    "Shared/Model/WidgetStyle.swift:77: case .auto: tr(\"Auto\", context: \"mode\")"
   ]
@@ -5667,10 +5668,10 @@
    "App/Screens/Profile/AppIconPicker.swift:82: detail: tr(\"Avec Premium, choisis l'icône d'Ardane parmi \\(count) et change-la quand tu veux. L'icône par défaut reste gratuite.\"),"
   ]
  },
- "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Saphir reste gratuit.": {
+ "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Graphite reste gratuit.": {
   "placeholders": 1,
   "uses": [
-   "App/Components/StylePicker.swift:106: detail: tr(\"Avec Premium, choisis la couleur d'Ardane parmi \\(AppStyleID.allCases.count) et change-la quand tu veux. Saphir reste gratuit.\"),"
+   "App/Components/StylePicker.swift:106: detail: tr(\"Avec Premium, choisis la couleur d'Ardane parmi \\(AppStyleID.allCases.count) et change-la quand tu veux. Graphite reste gratuit.\"),"
   ]
  },
  "Avec Premium, tes achats faits avec les cartes de Cartes arrivent seuls dans tes dépenses. Rien à régler dans Raccourcis.": {
@@ -5682,7 +5683,7 @@
  "Avec une photo, la couleur de fond ne sert que si la photo n'est plus disponible.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:792: Text(tr(\"Avec une photo, la couleur de fond ne sert que si la photo n'est plus disponible.\"))"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:803: Text(tr(\"Avec une photo, la couleur de fond ne sert que si la photo n'est plus disponible.\"))"
   ]
  },
  "Avocat": {
@@ -9049,7 +9050,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/EditorView.swift:781: Text(BackgroundKind(design.background) == .photo ? tr(\"Changer de photo\") : tr(\"Choisir une photo\"))",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:839: Label(tr(\"Changer de photo\"), systemImage: \"photo.on.rectangle\")"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:850: Label(tr(\"Changer de photo\"), systemImage: \"photo.on.rectangle\")"
   ]
  },
  "Changer de widget": {
@@ -9548,7 +9549,7 @@
    "App/Screens/Editor/EditorView.swift:781: Text(BackgroundKind(design.background) == .photo ? tr(\"Changer de photo\") : tr(\"Choisir une photo\"))",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:253: .accessibilityLabel(tr(\"Choisir une photo\"))",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:257: .accessibilityLabel(tr(\"Choisir une photo\"))",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:861: Text(tr(\"Choisir une photo\"))"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:872: Text(tr(\"Choisir une photo\"))"
   ]
  },
  "Choisir une photo ou un PDF": {
@@ -9922,7 +9923,7 @@
   "placeholders": 0,
   "uses": [
    "App/Components/StylePicker.swift:223: Label(tr(\"Clair\"), systemImage: \"sun.max.fill\").font(.caption2.weight(.medium)).foregroundStyle(.secondary)",
-   "Shared/Model/Settings.swift:66: case .light: tr(\"Clair\")",
+   "Shared/Model/Settings.swift:67: case .light: tr(\"Clair\")",
    "Shared/Theme/Theme.swift:114: id: .light, name: tr(\"Clair\"), tagline: tr(\"Toujours lumineux\"), isPremium: false,"
   ]
  },
@@ -11120,7 +11121,7 @@
  "Couleurs de fond": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:774: title: tr(\"Couleurs de fond\"),"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:772: title: tr(\"Couleurs de fond\"),"
   ]
  },
  "Couleurs de l'app": {
@@ -11209,7 +11210,7 @@
  "Cours : CoinGecko": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:401: tile.footnote = tr(\"Cours : CoinGecko\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:394: tile.footnote = tr(\"Cours : CoinGecko\")"
   ]
  },
  "Cours actuel": {
@@ -11628,12 +11629,6 @@
    "Shared/Render/Tiles/FitnessTiles.swift:4: static let hint = tr(\"Crée ta première séance dans Ardane, espace Fitness.\")"
   ]
  },
- "Crée tes dépenses habituelles (café, bus…) dans Ardane, espace Budget.": {
-  "placeholders": 0,
-  "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:266: return .empty(tr(\"Dépense rapide\"), symbol: \"cart.badge.plus\", message: tr(\"Crée tes dépenses habituelles (café, bus…) dans Ardane, espace Budget.\"))"
-  ]
- },
  "Crée tes fiches de révision dans Ardane, espace Études.": {
   "placeholders": 0,
   "uses": [
@@ -11735,7 +11730,7 @@
  "Créer": {
   "placeholders": 0,
   "uses": [
-   "App/ArdaneApp.swift:318: .tabItem { Label(tr(\"Créer\"), systemImage: \"plus.square.on.square\") }",
+   "App/ArdaneApp.swift:322: .tabItem { Label(tr(\"Créer\"), systemImage: \"plus.square.on.square\") }",
    "App/Screens/Editor/EditorView.swift:127: if onChangeWidget != nil { return tr(\"Créer\") }",
    "App/Screens/Spaces/CreateFlow.swift:282: case .size: tr(\"Créer\")",
    "App/Screens/Tutorial/Tutorial.swift:57: case .create: tr(\"Créer\")"
@@ -12601,7 +12596,7 @@
  "Dernier": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/TileView.swift:1594: ComparisonChart(current: last, reference: average, currentLabel: tr(\"Dernier\"), referenceLabel: tr(\"Moyenne\"), style: s)"
+   "Shared/Render/Tiles/TileView.swift:1600: ComparisonChart(current: last, reference: average, currentLabel: tr(\"Dernier\"), referenceLabel: tr(\"Moyenne\"), style: s)"
   ]
  },
  "Dernier : %@, %@": {
@@ -13254,13 +13249,13 @@
  "Dominance BTC": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:418: TileRow(id: \"btc\", title: tr(\"Dominance BTC\"), value: Fmt.percent(global.bitcoinDominance / 100, decimals: 1), progress: global.bitcoinDominance / 100),"
+   "Shared/Render/Tiles/MoneyTiles.swift:411: TileRow(id: \"btc\", title: tr(\"Dominance BTC\"), value: Fmt.percent(global.bitcoinDominance / 100, decimals: 1), progress: global.bitcoinDominance / 100),"
   ]
  },
  "Dominance ETH": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:419: TileRow(id: \"eth\", title: tr(\"Dominance ETH\"), value: Fmt.percent(global.ethereumDominance / 100, decimals: 1), progress: global.ethereumDominance / 100),"
+   "Shared/Render/Tiles/MoneyTiles.swift:412: TileRow(id: \"eth\", title: tr(\"Dominance ETH\"), value: Fmt.percent(global.ethereumDominance / 100, decimals: 1), progress: global.ethereumDominance / 100),"
   ]
  },
  "Donjon": {
@@ -14258,8 +14253,7 @@
   "uses": [
    "App/Screens/Spaces/BudgetSpace.swift:283: SheetForm(title: tr(\"Dépense rapide\"), canSave: !quick.name.trimmed.isEmpty && quick.amount > 0, onSave: save) {",
    "Shared/Model/KindCatalog.swift:192: KindInfo(kind: .quickExpense, title: tr(\"Dépense rapide\"), summary: tr(\"Tes dépenses habituelles, notées d'une touche.\"), category: .finance, symbol: \"cart.badge.plus\", isPremium: false, families: SM,",
-   "Shared/Render/Tiles/MoneyTiles.swift:266: return .empty(tr(\"Dépense rapide\"), symbol: \"cart.badge.plus\", message: tr(\"Crée tes dépenses habituelles (café, bus…) dans Ardane, espace Budget.\"))",
-   "Shared/Render/Tiles/MoneyTiles.swift:268: var tile = Tile(title: tr(\"Dépense rapide\"), symbol: \"cart.badge.plus\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:265: var tile = Tile(title: tr(\"Dépense rapide\"), symbol: \"cart.badge.plus\")"
   ]
  },
  "Dépenses": {
@@ -14374,7 +14368,7 @@
  "Dépensé ce mois-ci : %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:278: : tr(\"Dépensé ce mois-ci : \\(TF.money(BudgetMath.spentThisMonth(state, at: now), currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:271: : tr(\"Dépensé ce mois-ci : \\(TF.money(BudgetMath.spentThisMonth(state, at: now), currency))\")"
   ]
  },
  "Dépensé à ce jour + (noté à la main ÷ jours écoulés) × jours restants + déjà noté pour la suite + dépenses fixes encore dues : %@ + (%@ ÷ %@) × %@ + %@ + %@.": {
@@ -14452,7 +14446,7 @@
  "Développé couché": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:494: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
+   "App/Core/AdExport.swift:504: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
    "App/Core/MarketingShots.swift:131: exercise: tr(\"Développé couché\"),",
    "App/Screens/Spaces/LockScreenCreator.swift:121: exercise: tr(\"Développé couché\"), setNumber: 3, sets: 4, load: tr(\"8 × 60 kg\"),",
    "Shared/Data/SampleData.swift:139: ExerciseTemplate(name: tr(\"Développé couché\"), sets: 4, reps: 8, weight: 60, restSeconds: 120),"
@@ -17279,7 +17273,7 @@
  "Glisse pour déplacer la photo, pince pour zoomer.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:964: Text(tr(\"Glisse pour déplacer la photo, pince pour zoomer.\"))"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:975: Text(tr(\"Glisse pour déplacer la photo, pince pour zoomer.\"))"
   ]
  },
  "Glisse un aliment vers la gauche pour l'ajouter aux favoris. Le widget Ajout rapide les propose d'une touche.": {
@@ -17421,6 +17415,12 @@
    "App/Screens/Explore/HomeSetups.swift:246: id: \"graphite\", name: tr(\"Graphite\"), tagline: tr(\"Noir, blanc et rien d'autre. L'heure, la journée, la semaine.\"),",
    "App/Screens/Explore/HomeSetups.swift:535: (\"planning-graphite\", tr(\"Graphite\"), .graphite, \"1C1C1E\", \"E5E5EA\", \"AEAEB2\", 2),",
    "Shared/Model/Settings.swift:24: case .slate: tr(\"Graphite\")"
+  ]
+ },
+ "Graphite est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Onboarding/OnboardingView.swift:360: Text(tr(\"Graphite est offert. Avec Premium, choisis parmi \\(AppStyleID.allCases.count) couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.\"))"
   ]
  },
  "Graphite, argent, fin liseré": {
@@ -17972,7 +17972,7 @@
  "Haut du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:484: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
+   "App/Core/AdExport.swift:494: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
    "App/Core/MarketingShots.swift:129: WorkoutActivityAttributes(routineName: tr(\"Haut du corps\")),",
    "App/Screens/Spaces/LockScreenCreator.swift:119: let attributes = WorkoutActivityAttributes(routineName: tr(\"Haut du corps\"))",
    "Shared/Data/SampleData.swift:138: let upper = Routine(name: tr(\"Haut du corps\"), exercises: ["
@@ -18948,6 +18948,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Data/SampleData.swift:234: Bill(name: tr(\"Internet\"), amount: 70, anchorDate: day(12, 0, from: now), symbol: \"wifi\"),"
+  ]
+ },
+ "Intitulé": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/MiniApps/Finances/FinancesSheets.swift:666: TextField(tr(\"Intitulé\"), text: $label)"
   ]
  },
  "Intra de biologie": {
@@ -21300,7 +21306,7 @@
  "Les cours s'affichent dès que la connexion est disponible.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:378: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:371: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
   ]
  },
  "Les dates à ne pas manquer.": {
@@ -21324,7 +21330,7 @@
  "Les données du marché s'affichent dès que la connexion est disponible.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:409: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:402: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
   ]
  },
  "Les données reçues sont illisibles.": {
@@ -21621,7 +21627,7 @@
  "Les variations apparaissent pour les placements cotés en direct.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:355: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))"
+   "Shared/Render/Tiles/MoneyTiles.swift:348: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))"
   ]
  },
  "Les ventes du jour et l'objectif du mois.": {
@@ -21929,8 +21935,8 @@
   "uses": [
    "App/Screens/Spaces/MoneySpaces.swift:81: Text(tr(\"Liste de suivi\"))",
    "Shared/Model/KindCatalog.swift:202: KindInfo(kind: .watchlist, title: tr(\"Liste de suivi\"), summary: tr(\"Plusieurs cryptos suivies en direct, en une liste.\"), category: .investing, symbol: \"list.star\", isPremium: false, families: SML, k",
-   "Shared/Render/Tiles/MoneyTiles.swift:378: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
-   "Shared/Render/Tiles/MoneyTiles.swift:380: var tile = Tile(title: tr(\"Liste de suivi\"), symbol: \"list.star\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:371: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
+   "Shared/Render/Tiles/MoneyTiles.swift:373: var tile = Tile(title: tr(\"Liste de suivi\"), symbol: \"list.star\")"
   ]
  },
  "Litecoin": {
@@ -22704,15 +22710,15 @@
  "Marché %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:426: tile.inline = tr(\"Marché \\(PriceChange.percent(global.change24h))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:419: tile.inline = tr(\"Marché \\(PriceChange.percent(global.change24h))\")"
   ]
  },
  "Marché crypto": {
   "placeholders": 0,
   "uses": [
    "Shared/Model/KindCatalog.swift:203: KindInfo(kind: .marketOverview, title: tr(\"Marché crypto\"), summary: tr(\"La capitalisation totale du marché et ses principaux actifs.\"), category: .investing, symbol: \"globe.americas\", isPremium: true",
-   "Shared/Render/Tiles/MoneyTiles.swift:409: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
-   "Shared/Render/Tiles/MoneyTiles.swift:411: var tile = Tile(title: tr(\"Marché crypto\"), symbol: \"globe.americas\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:402: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
+   "Shared/Render/Tiles/MoneyTiles.swift:404: var tile = Tile(title: tr(\"Marché crypto\"), symbol: \"globe.americas\")"
   ]
  },
  "Marché de Campo de Ourique": {
@@ -23299,7 +23305,7 @@
  "Mes widgets": {
   "placeholders": 0,
   "uses": [
-   "App/ArdaneApp.swift:326: .tabItem { Label(tr(\"Mes widgets\"), systemImage: \"rectangle.stack\") }",
+   "App/ArdaneApp.swift:330: .tabItem { Label(tr(\"Mes widgets\"), systemImage: \"rectangle.stack\") }",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:37: MiniSectionTitle(title: tr(\"Mes widgets\"),",
    "App/Screens/MyWidgets/MyWidgetsView.swift:102: .navigationTitle(isSelecting ? selectionTitle : tr(\"Mes widgets\"))",
    "App/Screens/Tutorial/Tutorial.swift:60: case .mine: tr(\"Mes widgets\")"
@@ -25666,8 +25672,8 @@
  "OK": {
   "placeholders": 0,
   "uses": [
-   "App/ArdaneApp.swift:145: Button(tr(\"OK\")) { router.isIconPickerPresented = false }",
-   "App/ArdaneApp.swift:350: Button(tr(\"OK\")) { dismiss() }",
+   "App/ArdaneApp.swift:149: Button(tr(\"OK\")) { router.isIconPickerPresented = false }",
+   "App/ArdaneApp.swift:354: Button(tr(\"OK\")) { dismiss() }",
    "App/Premium/OnboardingOffer.swift:50: Button(tr(\"OK\"), role: .cancel) {",
    "App/Premium/PaywallView.swift:55: Button(tr(\"OK\"), role: .cancel) {"
   ]
@@ -27595,7 +27601,7 @@
  "Photo de fond": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:814: Text(tr(\"Photo de fond\")).font(.subheadline.weight(.semibold))"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:825: Text(tr(\"Photo de fond\")).font(.subheadline.weight(.semibold))"
   ]
  },
  "Photo indisponible": {
@@ -28175,8 +28181,8 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/KindCatalog.swift:201: KindInfo(kind: .topMover, title: tr(\"Plus forte variation\"), summary: tr(\"Le placement qui a le plus bougé en 24 h.\"), category: .investing, symbol: \"arrow.up.arrow.down\", isPremium: true, families: S",
-   "Shared/Render/Tiles/MoneyTiles.swift:355: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))",
-   "Shared/Render/Tiles/MoneyTiles.swift:358: var tile = Tile(title: tr(\"Plus forte variation\"), symbol: trend == false ? \"arrow.down.right\" : \"arrow.up.right\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:348: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))",
+   "Shared/Render/Tiles/MoneyTiles.swift:351: var tile = Tile(title: tr(\"Plus forte variation\"), symbol: trend == false ? \"arrow.down.right\" : \"arrow.up.right\")"
   ]
  },
  "Plus grosses dépenses": {
@@ -28543,14 +28549,14 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/KindCatalog.swift:199: KindInfo(kind: .portfolio, title: tr(\"Portefeuille\"), summary: tr(\"La valeur de ton portefeuille et sa performance.\"), category: .investing, symbol: \"chart.line.uptrend.xyaxis\", isPremium: true, famil",
-   "Shared/Render/Tiles/MoneyTiles.swift:294: guard !positions.isEmpty else { return .empty(tr(\"Portefeuille\"), symbol: \"chart.line.uptrend.xyaxis\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\")) }",
-   "Shared/Render/Tiles/MoneyTiles.swift:296: var tile = Tile(title: tr(\"Portefeuille\"), symbol: \"chart.line.uptrend.xyaxis\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:287: guard !positions.isEmpty else { return .empty(tr(\"Portefeuille\"), symbol: \"chart.line.uptrend.xyaxis\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\")) }",
+   "Shared/Render/Tiles/MoneyTiles.swift:289: var tile = Tile(title: tr(\"Portefeuille\"), symbol: \"chart.line.uptrend.xyaxis\")"
   ]
  },
  "Portefeuille %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:326: tile.inline = tr(\"Portefeuille \\(TF.money(summary.value, currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:319: tile.inline = tr(\"Portefeuille \\(TF.money(summary.value, currency))\")"
   ]
  },
  "Portefeuille et variation": {
@@ -29206,7 +29212,7 @@
  "Premium ouvre toutes les couleurs de fond, comme dans le Studio.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:775: detail: tr(\"Premium ouvre toutes les couleurs de fond, comme dans le Studio.\"),"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:773: detail: tr(\"Premium ouvre toutes les couleurs de fond, comme dans le Studio.\"),"
   ]
  },
  "Prendre du muscle": {
@@ -30396,8 +30402,8 @@
   "uses": [
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:454: Button { framing = slot } label: { Label(tr(\"Recadrer\"), systemImage: \"crop\") }",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:475: photoAction(tr(\"Recadrer\"), \"crop\", id: \"photos-action-frame\") { framing = slot }",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:830: .accessibilityLabel(Text(tr(\"Recadrer\")))",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:836: Label(tr(\"Recadrer\"), systemImage: \"crop\")"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:841: .accessibilityLabel(Text(tr(\"Recadrer\")))",
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:847: Label(tr(\"Recadrer\"), systemImage: \"crop\")"
   ]
  },
  "Recevoir la barre bras tendus devant.": {
@@ -31297,7 +31303,7 @@
  "Reste du mois : %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:277: tile.detail = knowsBudget ? tr(\"Reste du mois : \\(TF.money(BudgetMath.remaining(state, at: now), currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:270: tile.detail = knowsBudget ? tr(\"Reste du mois : \\(TF.money(BudgetMath.remaining(state, at: now), currency))\")"
   ]
  },
  "Reste du mois et épargne": {
@@ -32564,7 +32570,7 @@
  "Réinitialiser": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:988: Button(tr(\"Réinitialiser\")) {"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:999: Button(tr(\"Réinitialiser\")) {"
   ]
  },
  "Répartition": {
@@ -32572,8 +32578,8 @@
   "uses": [
    "App/Screens/Editor/StudioPanels.swift:96: StudioGroup(title: tr(\"Répartition\"), detail: \"\\(segments.count)\") {",
    "Shared/Model/KindCatalog.swift:200: KindInfo(kind: .allocation, title: tr(\"Répartition\"), summary: tr(\"La part de chaque type de placement dans ton portefeuille.\"), category: .investing, symbol: \"chart.pie\", isPremium: true, families: S",
-   "Shared/Render/Tiles/MoneyTiles.swift:335: return .empty(tr(\"Répartition\"), symbol: \"chart.pie\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\"))",
-   "Shared/Render/Tiles/MoneyTiles.swift:337: var tile = Tile(title: tr(\"Répartition\"), symbol: \"chart.pie\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:328: return .empty(tr(\"Répartition\"), symbol: \"chart.pie\", message: tr(\"Ajoute tes placements dans Ardane, espace Placements.\"))",
+   "Shared/Render/Tiles/MoneyTiles.swift:330: var tile = Tile(title: tr(\"Répartition\"), symbol: \"chart.pie\")"
   ]
  },
  "Répartition des calories": {
@@ -33077,7 +33083,7 @@
  "Sans prix : compté au prix payé": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:324: tile.footnote = [tile.footnote, tr(\"Sans prix : compté au prix payé\")].compactMap { $0 }.joined(separator: \" · \")"
+   "Shared/Render/Tiles/MoneyTiles.swift:317: tile.footnote = [tile.footnote, tr(\"Sans prix : compté au prix payé\")].compactMap { $0 }.joined(separator: \" · \")"
   ]
  },
  "Sans raccourci à créer": {
@@ -33124,12 +33130,6 @@
   "uses": [
    "Shared/Model/Settings.swift:12: case .sapphire: tr(\"Saphir\")",
    "Shared/Model/StyleLibraryData.swift:836: list.append(StyleLook(id: \"prime-saphir\", name: tr(\"Saphir\"), summary: tr(\"Bleu saphir, filet lumineux fin, cartes\"), family: \"prime\", themeID: .dark, accentHex: \"6FB1FF\", background: .gradient, font:"
-  ]
- },
- "Saphir est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.": {
-  "placeholders": 1,
-  "uses": [
-   "App/Screens/Onboarding/OnboardingView.swift:360: Text(tr(\"Saphir est offert. Avec Premium, choisis parmi \\(AppStyleID.allCases.count) couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.\"))"
   ]
  },
  "Sapin, flocons et fils d'or pour tes widgets, tout le mois de décembre.": {
@@ -34008,7 +34008,7 @@
   "placeholders": 0,
   "uses": [
    "App/Components/StylePicker.swift:227: Label(tr(\"Sombre\"), systemImage: \"moon.fill\").font(.caption2.weight(.medium)).foregroundStyle(.secondary)",
-   "Shared/Model/Settings.swift:67: case .dark: tr(\"Sombre\")",
+   "Shared/Model/Settings.swift:68: case .dark: tr(\"Sombre\")",
    "Shared/Theme/Theme.swift:122: id: .dark, name: tr(\"Sombre\"), tagline: tr(\"Toujours sombre\"), isPremium: false,"
   ]
  },
@@ -34409,7 +34409,7 @@
  "Store": {
   "placeholders": 0,
   "uses": [
-   "App/ArdaneApp.swift:322: .tabItem { Label(tr(\"Store\"), systemImage: \"bag\") }",
+   "App/ArdaneApp.swift:326: .tabItem { Label(tr(\"Store\"), systemImage: \"bag\") }",
    "App/Core/MarketingShots.swift:638: MarketingHeadline(eyebrow: tr(\"Store\"), title: tr(\"\\(HomeSetupCatalog.all.count) écrans prêts\\nà installer.\"), subtitle: tr(\"Fond, widgets et icônes assortis, en un geste.\"))",
    "App/Core/MarketingShots.swift:813: MarketingShowcase(eyebrow: tr(\"Store\"), title: tr(\"Des styles\\npour tout.\"), subtitle: tr(\"Packs, collections, fonds d'écran.\")) {",
    "App/Screens/Explore/ExploreView.swift:135: .navigationTitle(tr(\"Store\"))"
@@ -34994,7 +34994,7 @@
  "Sur la photo, le texte garde ta couleur si elle est claire, sinon il passe en blanc. La couleur de fond ne sert que si la photo n'est plus disponible.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:853: Text(tr(\"Sur la photo, le texte garde ta couleur si elle est claire, sinon il passe en blanc. La couleur de fond ne sert que si la photo n'est plus disponible.\"))"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:864: Text(tr(\"Sur la photo, le texte garde ta couleur si elle est claire, sinon il passe en blanc. La couleur de fond ne sert que si la photo n'est plus disponible.\"))"
   ]
  },
  "Sur le banc à 45°, hanches sur l'appui, chevilles bloquées sous les rouleaux, corps aligné, bras croisés.": {
@@ -35630,7 +35630,7 @@
  "Ta position : %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:362: tile.detail = tr(\"Ta position : \\(TF.money(mover.value, currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:355: tile.detail = tr(\"Ta position : \\(TF.money(mover.value, currency))\")"
   ]
  },
  "Ta prochaine série, validée depuis l'écran d'accueil, avec le repos qui démarre.": {
@@ -36683,7 +36683,7 @@
    "App/Screens/Editor/KindOptionsSection.swift:153: EditorSection(title: tr(\"Texte\")) {",
    "App/Screens/Editor/StudioComponents.swift:24: case .text: tr(\"Texte\")",
    "App/Screens/Editor/StudioPanels.swift:399: StudioColorRow(title: tr(\"Texte\"), hex: $design.style.textHex, fallback: style.primary)",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:788: ColorPicker(tr(\"Texte\"), selection: colorBinding(\\.textHex), supportsOpacity: false)"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:799: ColorPicker(tr(\"Texte\"), selection: colorBinding(\\.textHex), supportsOpacity: false)"
   ]
  },
  "Texte secondaire": {
@@ -40095,7 +40095,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/EditorView.swift:791: StudioSlider(title: tr(\"Voile pour la lisibilité\"), value: Binding(",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:852: StudioSlider(title: tr(\"Voile pour la lisibilité\"), value: quoteBinding.photoVeil, range: QuoteContent.veilRange)"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:863: StudioSlider(title: tr(\"Voile pour la lisibilité\"), value: quoteBinding.photoVeil, range: QuoteContent.veilRange)"
   ]
  },
  "Voile sombre, filet blanc, minimalisme net": {
@@ -40534,7 +40534,7 @@
  "Zoom": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:968: Text(tr(\"Zoom\"))"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:979: Text(tr(\"Zoom\"))"
   ]
  },
  "Zurich": {
@@ -40835,7 +40835,7 @@
  "capitalisation · %@ sur 24 h": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:415: tile.caption = tr(\"capitalisation · \\(move) sur 24 h\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:408: tile.caption = tr(\"capitalisation · \\(move) sur 24 h\")"
   ]
  },
  "ce mois-ci": {
@@ -41237,7 +41237,7 @@
  "dépensé aujourd'hui": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:270: tile.caption = tr(\"dépensé aujourd'hui\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:267: tile.caption = tr(\"dépensé aujourd'hui\")"
   ]
  },
  "dépensés": {
@@ -41262,7 +41262,7 @@
  "en %@ · total %@": {
   "placeholders": 2,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:339: tile.caption = tr(\"en \\(largest.kind.title.lowercased()) · total \\(TF.money(total, currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:332: tile.caption = tr(\"en \\(largest.kind.title.lowercased()) · total \\(TF.money(total, currency))\")"
   ]
  },
  "en 30 jours": {
@@ -42310,7 +42310,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:389: Label(Fmt.plural(failed, tr(\"photo illisible\"), tr(\"photos illisibles\")), systemImage: \"exclamationmark.triangle\")",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:873: Label(Fmt.plural(failed, tr(\"photo illisible\"), tr(\"photos illisibles\")), systemImage: \"exclamationmark.triangle\")"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:884: Label(Fmt.plural(failed, tr(\"photo illisible\"), tr(\"photos illisibles\")), systemImage: \"exclamationmark.triangle\")"
   ]
  },
  "photos": {
@@ -42323,7 +42323,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:389: Label(Fmt.plural(failed, tr(\"photo illisible\"), tr(\"photos illisibles\")), systemImage: \"exclamationmark.triangle\")",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:873: Label(Fmt.plural(failed, tr(\"photo illisible\"), tr(\"photos illisibles\")), systemImage: \"exclamationmark.triangle\")"
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:884: Label(Fmt.plural(failed, tr(\"photo illisible\"), tr(\"photos illisibles\")), systemImage: \"exclamationmark.triangle\")"
   ]
  },
  "piment doux": {
@@ -42443,7 +42443,7 @@
  "prix à renseigner": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:318: detail: position.isEstimated ? tr(\"prix à renseigner\") : position.change24h.map { PriceChange.text($0, position.period, arrow: false) },"
+   "Shared/Render/Tiles/MoneyTiles.swift:311: detail: position.isEstimated ? tr(\"prix à renseigner\") : position.change24h.map { PriceChange.text($0, position.period, arrow: false) },"
   ]
  },
  "prochain texte à minuit": {

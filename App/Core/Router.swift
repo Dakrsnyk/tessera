@@ -60,6 +60,8 @@ final class Router {
     var isAddGuidePresented = false
     /// The food scanner, opened from a Nutrition widget.
     var isFoodScanPresented = false
+    /// The « Nouvelle dépense » sheet, opened from the « Dépense rapide » widget.
+    var isAddExpensePresented = false
     /// The profile page (with every setting), opened from the Home tab.
     var isProfilePresented = false
     /// « Icône de l'app », opened by a long press on the icon (« Changer d'icône »).
@@ -149,6 +151,7 @@ final class Router {
         isPaywallPresented = false
         isProfilePresented = false
         isFoodScanPresented = false
+        isAddExpensePresented = false
         content = nil
         switch link {
         case let .design(id):
@@ -167,6 +170,7 @@ final class Router {
         case .calendarAccess: content = .calendar
         case .explore, .store: tab = .explore
         case .scanFood: isFoodScanPresented = true
+        case .addExpense: isAddExpensePresented = true
         case let .space(id):
             if let space = Space(rawValue: id), let app = MiniApp(space: space), app.isBuilt {
                 // A widget opens its mini-app: the loop widget → iPhone → mini-app.

@@ -130,6 +130,10 @@ struct RootView: View {
                     // From a Nutrition widget: straight to the camera, with the search as the fallback.
                     FoodSearchView(startsWithScanner: true)
                 }
+                .sheet(isPresented: $router.isAddExpensePresented) {
+                    QuickAddExpenseSheet()
+                        .presentationDetents([.medium])
+                }
                 .sheet(isPresented: $router.isAddGuidePresented) {
                     AddToHomeScreenGuide(designName: router.lastSavedName, designID: router.lastSavedID)
                 }
@@ -288,7 +292,7 @@ struct RootView: View {
 
     private var isCalmForReview: Bool {
         router.editor == nil && !router.isPaywallPresented && !router.isAddGuidePresented && router.saveFlight == nil
-            && router.tutorialStep == nil && router.content == nil && !router.isFoodScanPresented
+            && router.tutorialStep == nil && router.content == nil && !router.isFoodScanPresented && !router.isAddExpensePresented
             && !showsOnboarding && !showsPersonalization && !showsStylePicker && !showsLaunch && !showsWelcomeOfferAgain
             && (model.fitness.active.map { $0.isFinished } ?? true)
     }

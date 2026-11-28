@@ -15,6 +15,8 @@ enum DeepLink: Equatable {
     case store
     /// The barcode scanner of the Nutrition space, opened from a Nutrition widget.
     case scanFood
+    /// The small « Nouvelle dépense » sheet (amount + label), opened from the « Dépense rapide » widget.
+    case addExpense
 
     static let scheme = "tessera"
 
@@ -37,6 +39,7 @@ enum DeepLink: Equatable {
             components.path = "/\(id)"
         case .store: components.host = "store"
         case .scanFood: components.host = "scan-food"
+        case .addExpense: components.host = "add-expense"
         }
         return components.url ?? URL(string: "tessera://explore")!
     }
@@ -60,6 +63,7 @@ enum DeepLink: Equatable {
             self = .space(id)
         case "store": self = .store
         case "scan-food": self = .scanFood
+        case "add-expense": self = .addExpense
         default: return nil
         }
     }

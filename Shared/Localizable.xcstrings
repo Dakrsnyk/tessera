@@ -41928,46 +41928,10 @@
     "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Graphite reste gratuit.": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit Premium wählst du die Farbe von Ardane aus %@ und änderst sie jederzeit. Graphit bleibt kostenlos."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With Premium, pick Ardane's color from %@ and change it whenever you like. Graphite stays free."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con Premium, elige el color de Ardane entre %@ y cámbialo cuando quieras. Grafito sigue siendo gratis."
-          }
-        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Graphite reste gratuit."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con Premium scegli il colore di Ardane tra %@ e lo cambi quando vuoi. Grafite resta gratuita."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premiumなら、Ardaneのカラーを%@色から選んで、いつでも変更できます。グラファイトは無料のままです。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Com o Premium, escolha a cor do Ardane entre %@ e troque quando quiser. Grafite continua grátis."
           }
         }
       }
@@ -86857,53 +86821,6 @@
         }
       }
     },
-    "Crée tes dépenses habituelles (café, bus…) dans Ardane, espace Budget.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lege deine üblichen Ausgaben (Kaffee, Bus …) in Ardane im Bereich Budget an."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create your usual expenses (coffee, bus…) in the Budget space in Ardane."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea tus gastos habituales (café, bus…) en el espacio Presupuesto de Ardane."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crée tes dépenses habituelles (café, bus…) dans Ardane, espace Budget."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea le tue spese abituali (caffè, bus…) in Ardane, nello spazio Budget."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ardaneの予算スペースでいつもの支出（コーヒー、バスなど）を作成しましょう。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crie seus gastos habituais (café, ônibus…) no Ardane, no espaço Orçamento."
-          }
-        }
-      }
-    },
     "Crée tes fiches de révision dans Ardane, espace Études.": {
       "extractionState": "manual",
       "localizations": {
@@ -130147,46 +130064,10 @@
     "Graphite est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Graphit ist kostenlos. Mit Premium wählst du aus %@ Farben, jeweils hell und dunkel. Du kannst sie jederzeit in den Einstellungen ändern."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Graphite is free. With Premium, choose from %@ colors, each in light and dark. You can change it anytime in Settings."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grafito es gratis. Con Premium, elige entre %@ colores, cada uno en claro y oscuro. Podrás cambiarlo en cualquier momento en Ajustes."
-          }
-        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Graphite est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grafite è gratuita. Con Premium scegli tra %@ colori, ciascuno in chiaro e scuro. Potrai cambiarlo in qualsiasi momento in Impostazioni."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "グラファイトは無料です。Premiumなら%@色から選べ、それぞれライトとダークに対応。設定でいつでも変更できます。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grafite é grátis. Com o Premium, escolha entre %@ cores, cada uma em claro e escuro. Você pode trocar a qualquer momento em Ajustes."
           }
         }
       }
@@ -141561,6 +141442,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Internet"
+          }
+        }
+      }
+    },
+    "Intitulé": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezeichnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concepto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intitulé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descrizione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descrição"
           }
         }
       }
