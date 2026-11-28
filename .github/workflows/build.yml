@@ -67,11 +67,14 @@ jobs:
       ADKIT: ${{ contains(github.event.head_commit.message, '[adkit]') }}
       # [adkit-en] is the same kit in English (Canada), written in report/adkit-en so the French kit is kept.
       # Not together with [adkit]: if both are there, only the English kit is made.
-      ADKIT_EN: ${{ contains(github.event.head_commit.message, '[adkit-en]') || contains(github.event.head_commit.message, '[adkit-img]') }}
+      ADKIT_EN: ${{ contains(github.event.head_commit.message, '[adkit-en]') || contains(github.event.head_commit.message, '[adkit-img]') || contains(github.event.head_commit.message, '[adkit-screens]') }}
       # [adkit-img] is the English kit reduced to the pieces the app exports itself (scripts/ad_export.txt, in
       # report/adkit-en/export): the played scenes (shots/) and the still screens (screens/) are skipped. For a
       # few new widgets or screens, with a last « only … » line in the list (see App/Core/AdExport.swift).
       ADKIT_IMG: ${{ contains(github.event.head_commit.message, '[adkit-img]') }}
+      # [adkit-screens] is the English kit reduced to the still screens (scripts/ad_screens.txt, in report/adkit-en/screens):
+      # no played scene, no export. A last « only a b c » line in the list keeps only those files (« only all »: every one).
+      ADKIT_SCR: ${{ contains(github.event.head_commit.message, '[adkit-screens]') }}
       # [ios-home] photographs the simulator's real Home Screen (Apple's own icons, dock and status bar at 9:41, full
       # bars and battery), in light then dark appearance, into report/ios-home: the « before » screen of the ads and the
       # Apple icons mixed with Ardane's widgets. No app build, no tests, no IPA.
@@ -877,13 +880,13 @@ jobs:
           LIGHT_SCENES="testAdFitnessSession testAdNutritionAdd testAdFinancesPeriods testAdStudio testAdPlanning testAdHabits testAdExerciseLibrary testAdBusiness testAdScheduleImport"
           DARK_SCENES="testAdFitnessSession testAdNutritionAdd testAdPlanning testAdHabits testAdExerciseLibrary testAdStudio"
           # [adkit-img]: no played scene at all, only the export of part 3.
-          if [ "$ADKIT_IMG" = "true" ]; then LIGHT_SCENES=""; DARK_SCENES=""; echo "adkit: images only, no played scenes"; fi
+          if [ "$ADKIT_IMG" = "true" ] || [ "$ADKIT_SCR" = "true" ]; then LIGHT_SCENES=""; DARK_SCENES=""; echo "adkit: no played scenes"; fi
           for scene in $LIGHT_SCENES; do
             run_scene "$scene"
           done
           # The main film shows the app in Dark appearance, floating in black: its scenes again, in dark
           # (shots <name>-dark), from the same demo data as the light ones.
-          [ "$ADKIT_IMG" = "true" ] || fresh_install
+          [ "$ADKIT_IMG" = "true" ] || [ "$ADKIT_SCR" = "true" ] || fresh_install
           for scene in $DARK_SCENES; do
             run_scene "$scene" dark
           done
@@ -908,7 +911,9 @@ jobs:
           # listed in scripts/ad_export.txt, written into the app's Documents/export, then done.txt.
           DATA=$(xcrun simctl get_app_container "$DEVICE" com.dakrsnyk.ardane data 2>/dev/null || true)
           echo "app data: $DATA"
-          if [ -n "$DATA" ] && [ -d "$DATA" ]; then
+          if [ "$ADKIT_SCR" = "true" ]; then
+            echo "adkit: screens only, no export"
+          elif [ -n "$DATA" ] && [ -d "$DATA" ]; then
             rm -rf "$DATA/Documents/export"
             mkdir -p "$DATA/Documents"
             cp scripts/ad_export.txt "$DATA/Documents/ad_export.txt"
@@ -928,17 +933,26 @@ jobs:
           fi
 
           # 4) Still screens and scroll slices (scripts/ad_screens.txt: <file> <screen> [launch arguments]):
-          # one launch each, then a lossless screenshot. The slices -screenshotScroll 0 … 1 are stitched
+          # one launch each, then a lossless screenshot 15 s later (6 s was too short on the CI machine: the app was
+          # still on the home screen or a blank page, run 633). The slices -screenshotScroll 0 … 1 are stitched
           # into tall pictures offline.
           screen_shot() { # file screen [extra launch arguments]
             xcrun simctl terminate "$DEVICE" com.dakrsnyk.ardane < /dev/null 2>/dev/null || true
             xcrun simctl launch "$DEVICE" com.dakrsnyk.ardane "${ARGS[@]}" -screenshotScreen "$2" "${@:3}" < /dev/null > /dev/null || true
-            sleep 6
+            sleep 15
             xcrun simctl io "$DEVICE" screenshot --type=png "$KIT/screens/$1.png" < /dev/null > /dev/null 2>&1 || true
           }
           SCREENS=()
           # [adkit-img]: no still screen either (the list stays empty).
-          [ "$ADKIT_IMG" = "true" ] || while IFS= read -r line; do SCREENS+=("$line"); done < <(grep -vE '^[[:space:]]*(#|$)' scripts/ad_screens.txt)
+          # A last « only a b c » line keeps only those files; « only all » or no such line: the whole list.
+          SCREEN_ONLY=$(grep -E "^only " scripts/ad_screens.txt | tail -1 | cut -c6- || true)
+          [ "$SCREEN_ONLY" = "all" ] && SCREEN_ONLY=""
+          [ "$ADKIT_IMG" = "true" ] || while IFS= read -r line; do
+            case "$line" in only\ *) continue ;; esac
+            if [ -n "$SCREEN_ONLY" ]; then case " $SCREEN_ONLY " in *" ${line%% *} "*) ;; *) continue ;; esac; fi
+            SCREENS+=("$line")
+          done < <(grep -vE '^[[:space:]]*(#|$)' scripts/ad_screens.txt)
+          echo "adkit: ${#SCREENS[@]} still screens to take"
           for line in ${SCREENS[@]+"${SCREENS[@]}"}; do
             read -r -a PARTS <<< "$line"
             [ "${#PARTS[@]}" -ge 2 ] && screen_shot "${PARTS[@]}"
@@ -1041,7 +1055,7 @@ jobs:
             echo "marketing: ${{ steps.marketing.outcome }}"
             echo "videos: ${{ steps.videos.outcome }}"
             ls -l videos/*.mp4 2>/dev/null || true
-            echo "adkit: ${{ steps.adkit.outcome }}$([ "$ADKIT_IMG" = "true" ] && echo ' (images only: export, no shots, no screens)')"
+            echo "adkit: ${{ steps.adkit.outcome }}$([ "$ADKIT_IMG" = "true" ] && echo ' (images only: export, no shots, no screens)')$([ "$ADKIT_SCR" = "true" ] && echo ' (screens only: no shots, no export)')"
             for KITDIR in adkit adkit-en; do
             if [ -d $KITDIR ]; then
               echo "$KITDIR: $(find $KITDIR/shots -name '*.png' 2>/dev/null | wc -l | tr -d ' ') shots ($(find $KITDIR/attachments -name '*.png' 2>/dev/null | wc -l | tr -d ' ') in-test copies), $(find $KITDIR/screens -name '*.png' 2>/dev/null | wc -l | tr -d ' ') screens, $(find $KITDIR/export -type f 2>/dev/null | wc -l | tr -d ' ') export files"
