@@ -340,3 +340,8 @@ only app-fitness-progress app-fitness-s01 app-planning-tasks app-planning-week c
 studio-style-luxury-dark studio-style -screenshotStudioParts nextSet+trainingStreak -screenshotStudioTheme luxury -screenshotAppearance dark
 studio-style-neon-dark studio-style -screenshotStudioParts nextSet+trainingStreak -screenshotStudioTheme neon -screenshotAppearance dark
 only studio-style-luxury-dark studio-style-neon-dark
+
+# Astuce n°1 v4 (PDG, 2026-11-29) : le Studio sur un widget finances moyen, en clair puis dans le style « Ballet rose » (-screenshotStudioLook).
+tip1-studio-spending-light studio-style -screenshotStudioKind spendingByCategory -screenshotStudioFormat medium -screenshotStudioTheme light
+tip1-studio-spending-ballet studio-style -screenshotStudioKind spendingByCategory -screenshotStudioFormat medium -screenshotStudioLook ballet-rose
+only tip1-studio-spending-light tip1-studio-spending-ballet

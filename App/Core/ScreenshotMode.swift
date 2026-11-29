@@ -312,6 +312,10 @@ enum ScreenshotMode {
                 if let accent = defaults.string(forKey: "screenshotStudioAccent") {
                     design.accentHex = accent
                 }
+                // Ads: the Studio on a style of the Style tab (-screenshotStudioLook ballet-rose), applied as the Studio applies it.
+                if let id = defaults.string(forKey: "screenshotStudioLook"), let look = StyleCatalog.look(id) {
+                    design = look.applied(to: design)
+                }
                 // Ads: the Studio on a combined widget (-screenshotStudioParts nextSet+trainingStreak).
                 if let spec = defaults.string(forKey: "screenshotStudioParts"), let parts = ComboPart.adParts(spec) {
                     design.kind = parts[0].kind
