@@ -1724,3 +1724,8 @@ widget k0112-spendingByCategory-m-mini-suisse kind=spendingByCategory family=med
 widget k0112-savingsGoal-s-nat-mousse kind=savingsGoal family=small scale=4 look=nat-mousse
 widget k0112-savingsGoal-s-mini-suisse kind=savingsGoal family=small scale=4 look=mini-suisse
 only k0112-timetable-m-light k0112-timetable-m-dark k0112-assignments-m-light k0112-assignments-m-dark k0112-nextClass-s-light k0112-nextClass-s-dark k0112-nextExam-s-light k0112-nextExam-s-dark k0112-personalRecords-s-light k0112-personalRecords-s-dark k0112-revenueGoal-s-light k0112-revenueGoal-s-dark k0112-businessKPIs-m-light k0112-businessKPIs-m-dark k0112-tasks-m-light k0112-tasks-m-dark k0112-spendingByCategory-m-light k0112-spendingByCategory-m-dark k0112-savingsGoal-s-light k0112-savingsGoal-s-dark k0112-spendingByCategory-m-nat-mousse k0112-spendingByCategory-m-mini-suisse k0112-savingsGoal-s-nat-mousse k0112-savingsGoal-s-mini-suisse
+# --- Astuce n°1 v4 (PDG, 2026-11-29) : accueil « Ballet rose » avec un widget finances moyen
+widget tip1-spendingByCategory-m-look-ballet-rose kind=spendingByCategory family=medium scale=3 look=ballet-rose
+widget tip1-budgetLeft-m-look-ballet-rose kind=budgetLeft family=medium scale=3 look=ballet-rose
+widget tip1-spendingByCategory-m-light kind=spendingByCategory family=medium scale=3 theme=light
+only tip1-spendingByCategory-m-look-ballet-rose tip1-budgetLeft-m-look-ballet-rose tip1-spendingByCategory-m-light
