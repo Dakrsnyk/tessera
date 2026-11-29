@@ -342,6 +342,6 @@ studio-style-neon-dark studio-style -screenshotStudioParts nextSet+trainingStrea
 only studio-style-luxury-dark studio-style-neon-dark
 
 # Astuce n°1 v4 (PDG, 2026-11-29) : le Studio sur un widget finances moyen, en clair puis dans le style « Ballet rose » (-screenshotStudioLook).
-tip1-studio-spending-light studio-style -screenshotStudioKind spendingByCategory -screenshotStudioFormat medium -screenshotStudioTheme light
-tip1-studio-spending-ballet studio-style -screenshotStudioKind spendingByCategory -screenshotStudioFormat medium -screenshotStudioLook ballet-rose
-only tip1-studio-spending-light tip1-studio-spending-ballet
+tip1-studio-budget-light studio-style -screenshotStudioKind budgetLeft -screenshotStudioFormat medium -screenshotStudioTheme light
+tip1-studio-budget-ballet studio-style -screenshotStudioKind budgetLeft -screenshotStudioFormat medium -screenshotStudioLook ballet-rose
+only tip1-studio-budget-light tip1-studio-budget-ballet
