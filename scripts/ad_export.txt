@@ -1696,3 +1696,31 @@ widget k0111-habitWeek-m-nat-nuit kind=habitWeek family=medium scale=3 look=nat-
 widget k0111-workoutMonth-m-sp-stade kind=workoutMonth family=medium scale=3 look=sp-stade
 widget k0111-workoutMonth-m-dark kind=workoutMonth family=medium scale=3 look=dark
 only k0111-habits-m-nat-desert k0111-upNext-m-nat-desert k0111-caloriesLeft-s-nat-desert k0111-habits-m-nat-zen k0111-upNext-m-nat-zen k0111-caloriesLeft-s-nat-zen k0111-habits-m-nat-terrazzo k0111-upNext-m-nat-terrazzo k0111-caloriesLeft-s-nat-terrazzo k0111-habits-m-nat-lin k0111-upNext-m-nat-lin k0111-caloriesLeft-s-nat-lin k0111-habits-m-nat-pierre k0111-upNext-m-nat-pierre k0111-caloriesLeft-s-nat-pierre k0111-habits-m-nat-ceramique k0111-upNext-m-nat-ceramique k0111-caloriesLeft-s-nat-ceramique k0111-habits-m-nat-mousse k0111-upNext-m-nat-mousse k0111-caloriesLeft-s-nat-mousse k0111-habits-m-nat-dune k0111-upNext-m-nat-dune k0111-caloriesLeft-s-nat-dune k0111-habits-m-mini-japonais k0111-upNext-m-mini-japonais k0111-caloriesLeft-s-mini-japonais k0111-habits-m-mini-scandinave k0111-upNext-m-mini-scandinave k0111-caloriesLeft-s-mini-scandinave k0111-habits-m-mini-blanc-pur k0111-upNext-m-mini-blanc-pur k0111-caloriesLeft-s-mini-blanc-pur k0111-habits-m-mini-noir-pur k0111-upNext-m-mini-noir-pur k0111-caloriesLeft-s-mini-noir-pur k0111-habits-m-mini-une-ligne k0111-upNext-m-mini-une-ligne k0111-caloriesLeft-s-mini-une-ligne k0111-habits-m-mini-typo-seule k0111-upNext-m-mini-typo-seule k0111-caloriesLeft-s-mini-typo-seule k0111-habits-m-mini-zen k0111-upNext-m-mini-zen k0111-caloriesLeft-s-mini-zen k0111-habits-m-mini-ecran-encre k0111-upNext-m-mini-ecran-encre k0111-caloriesLeft-s-mini-ecran-encre k0111-habits-m-minimal k0111-upNext-m-minimal k0111-caloriesLeft-s-minimal k0111-budgetLeft-s-minimal k0111-todaysWorkout-m-minimal k0111-habits-m-light k0111-upNext-m-light k0111-caloriesLeft-s-light k0111-budgetLeft-s-light k0111-todaysWorkout-m-light k0111-habits-m-dark k0111-upNext-m-dark k0111-caloriesLeft-s-dark k0111-budgetLeft-s-dark k0111-todaysWorkout-m-dark k0111-habits-m-monochrome k0111-upNext-m-monochrome k0111-caloriesLeft-s-monochrome k0111-budgetLeft-s-monochrome k0111-todaysWorkout-m-monochrome k0111-assignments-m-ill-carnet k0111-nextClass-s-ill-carnet k0111-timetable-m-ill-carnet k0111-assignments-m-bureau-rose k0111-nextClass-s-bureau-rose k0111-timetable-m-bureau-rose k0111-todaysWorkout-m-sp-salle k0111-trainingStreak-s-sp-salle k0111-personalRecords-s-sp-salle k0111-todaysWorkout-m-sp-chrono k0111-trainingStreak-s-sp-chrono k0111-personalRecords-s-sp-chrono k0111-businessKPIs-m-prime-titane k0111-revenueGoal-s-prime-titane k0111-tasks-m-prime-titane k0111-businessKPIs-m-mini-suisse k0111-revenueGoal-s-mini-suisse k0111-tasks-m-mini-suisse k0111-weekView-m-mini-nuit-calme k0111-tasks-m-mini-nuit-calme k0111-habitWeek-m-mini-nuit-calme k0111-weekView-m-nat-nuit k0111-tasks-m-nat-nuit k0111-habitWeek-m-nat-nuit k0111-workoutMonth-m-sp-stade k0111-workoutMonth-m-dark
+
+# --- Calendrier du 11 janv. (2026-11-29) : côté GRATUIT des accueils « Home Screen idea » (étudiant, salle, indépendant),
+# Dépenses par catégorie et Objectif d'épargne (aucun export récent), Prochain examen ; Light et Dark, plus 2 styles Premium ---
+widget k0112-timetable-m-light kind=timetable family=medium scale=3 look=light
+widget k0112-timetable-m-dark kind=timetable family=medium scale=3 look=dark
+widget k0112-assignments-m-light kind=assignments family=medium scale=3 look=light
+widget k0112-assignments-m-dark kind=assignments family=medium scale=3 look=dark
+widget k0112-nextClass-s-light kind=nextClass family=small scale=4 look=light
+widget k0112-nextClass-s-dark kind=nextClass family=small scale=4 look=dark
+widget k0112-nextExam-s-light kind=nextExam family=small scale=4 look=light
+widget k0112-nextExam-s-dark kind=nextExam family=small scale=4 look=dark
+widget k0112-personalRecords-s-light kind=personalRecords family=small scale=4 look=light
+widget k0112-personalRecords-s-dark kind=personalRecords family=small scale=4 look=dark
+widget k0112-revenueGoal-s-light kind=revenueGoal family=small scale=4 look=light
+widget k0112-revenueGoal-s-dark kind=revenueGoal family=small scale=4 look=dark
+widget k0112-businessKPIs-m-light kind=businessKPIs family=medium scale=3 look=light
+widget k0112-businessKPIs-m-dark kind=businessKPIs family=medium scale=3 look=dark
+widget k0112-tasks-m-light kind=tasks family=medium scale=3 look=light
+widget k0112-tasks-m-dark kind=tasks family=medium scale=3 look=dark
+widget k0112-spendingByCategory-m-light kind=spendingByCategory family=medium scale=3 look=light
+widget k0112-spendingByCategory-m-dark kind=spendingByCategory family=medium scale=3 look=dark
+widget k0112-savingsGoal-s-light kind=savingsGoal family=small scale=4 look=light
+widget k0112-savingsGoal-s-dark kind=savingsGoal family=small scale=4 look=dark
+widget k0112-spendingByCategory-m-nat-mousse kind=spendingByCategory family=medium scale=3 look=nat-mousse
+widget k0112-spendingByCategory-m-mini-suisse kind=spendingByCategory family=medium scale=3 look=mini-suisse
+widget k0112-savingsGoal-s-nat-mousse kind=savingsGoal family=small scale=4 look=nat-mousse
+widget k0112-savingsGoal-s-mini-suisse kind=savingsGoal family=small scale=4 look=mini-suisse
+only k0112-timetable-m-light k0112-timetable-m-dark k0112-assignments-m-light k0112-assignments-m-dark k0112-nextClass-s-light k0112-nextClass-s-dark k0112-nextExam-s-light k0112-nextExam-s-dark k0112-personalRecords-s-light k0112-personalRecords-s-dark k0112-revenueGoal-s-light k0112-revenueGoal-s-dark k0112-businessKPIs-m-light k0112-businessKPIs-m-dark k0112-tasks-m-light k0112-tasks-m-dark k0112-spendingByCategory-m-light k0112-spendingByCategory-m-dark k0112-savingsGoal-s-light k0112-savingsGoal-s-dark k0112-spendingByCategory-m-nat-mousse k0112-spendingByCategory-m-mini-suisse k0112-savingsGoal-s-nat-mousse k0112-savingsGoal-s-mini-suisse
