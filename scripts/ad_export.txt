@@ -1770,3 +1770,5 @@ widget hum1-timetable-l-luxe-joaillerie kind=timetable family=large scale=3 look
 widget hum1-nextSet-m-luxe-joaillerie kind=nextSet family=medium scale=3 look=luxe-joaillerie render=snapshot
 widget hum1-upNext-m-luxe-joaillerie kind=upNext family=medium scale=3 look=luxe-joaillerie
 only hum1-budgetLeft-s-luxe-joaillerie hum1-caloriesLeft-s-luxe-joaillerie hum1-habits-m-luxe-joaillerie hum1-timetable-l-luxe-joaillerie hum1-nextSet-m-luxe-joaillerie hum1-upNext-m-luxe-joaillerie
+# Humour n°1 v5 : retour au thème clair « Menthe douce » (PDG, 2026-11-29, nuit) : le grand planning daté de la semaine de publication
+only hum1-timetable-l-menthe-douce-1216
