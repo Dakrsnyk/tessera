@@ -1,0 +1,16 @@
+[
+ {"name": "degrade-sauge", "prompt": "soft minimal gradient, pale sage green fading into warm cream, smooth light falloff, large empty calm space, natural photographic softness"},
+ {"name": "degrade-lilas", "prompt": "soft minimal gradient, dusty lilac fading into pale peach, smooth light falloff, large empty calm space, natural photographic softness"},
+ {"name": "mousse-foret", "prompt": "macro photo of damp moss and forest floor, soft diffused morning light, shallow depth of field, muted deep greens, large blurred areas"},
+ {"name": "bibliotheque", "prompt": "warm candlelit old library, dark wood shelves with aged leather books, soft golden glow in the lower corner, deep brown shadows, shallow depth of field, calm dark upper area"},
+ {"name": "holographique", "prompt": "iridescent holographic foil surface, soft pastel pink and blue reflections, smooth gentle folds, studio lighting, clean uncluttered center, macro photograph"},
+ {"name": "verre-colore", "prompt": "smooth flowing translucent glass-like colour gradient, blue to violet to soft pink, layered soft shapes, gentle light bloom, minimal, no objects, clean empty space"},
+ {"name": "satin-rose", "prompt": "soft pink satin fabric folds with rose gold highlights, window light from the side, shallow depth of field, calm smooth upper area, macro photograph"},
+ {"name": "foret-aube", "prompt": "misty pine forest at dawn, layered fog between the trees, muted blue green palette, low contrast, soft natural light, clear calm sky in the upper third"},
+ {"name": "mer-pose-longue", "prompt": "calm sea at dusk, low horizon, soft orange and purple sky, long exposure smooth water, empty upper sky"},
+ {"name": "ville-bokeh", "prompt": "city skyline at night seen from far away, soft out-of-focus lights, deep blue sky with warm orange bokeh, shallow depth of field, dark empty sky in the upper two thirds"},
+ {"name": "nuages-doux-nb", "prompt": "black and white photograph of soft stormy clouds, smooth gradual tones, large calm dark upper area, lighter clouds in the lower third, long exposure look"},
+ {"name": "orage-lointain", "prompt": "distant purple thunderstorm over a flat horizon at twilight, deep indigo clouds, faint lightning far away, soft haze, calm dark upper sky"},
+ {"name": "cuir-or", "prompt": "close up of dark embossed leather with an even fine grain and a subtle warm gold edge light, uniform low contrast texture, no seams, macro photograph", "seed": 4411},
+ {"name": "collage-rose", "prompt": "flat lay pink paper collage with torn edges, a satin bow, two cherries, a small disco ball and dried flowers on blush paper, soft flat light, pastel rose quartz tones, no letters", "seed": 4477}
+]

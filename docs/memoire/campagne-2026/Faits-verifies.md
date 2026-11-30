@@ -81,7 +81,7 @@ Règle de mention : tout plan qui montre une fonction ou un réglage Premium por
 
 ## 8. Studio, Store, widgets (`App/Screens/Editor`, `Explore`, `MyWidgets`, `Shared/Model`)
 - Studio : contenu du widget, style (57), couleur, fond (thème/couleur/dégradé/photo/verre), police, bordure, textures ; aperçu en direct ; widget combiné ; « Ajouter à l'écran d'accueil » guidé.
-- Store (Explorer) : 23 écrans d'accueil prêts (fond + widgets + icônes assorties + écran verrouillé, un geste pour installer), 43 fonds d'écran dessinés en code, packs, combos, collections.
+- Store (Explorer) : 23 écrans d'accueil prêts (fond + widgets + icônes assorties + écran verrouillé, un geste pour installer), 70 fonds (dont 27 « photo » depuis le 2026-11-30, 21 gratuits) d'écran dessinés en code, packs, combos, collections.
 - Créer un écran verrouillé (`LockScreenCreator`), Icône de l'app (`AppIconPicker`).
 - Chiffres du v2 périmés : « 103 types de widgets » → le catalogue compte 99 lignes dont 1 retirée (Eau) ; « 18 fonds » → 43 ; « 19 icônes » → 20 ; « 16 thèmes complets / 14 palettes » : à ne plus citer, parler de « plus de 50 styles » seulement si la capture du Studio le confirme.
 

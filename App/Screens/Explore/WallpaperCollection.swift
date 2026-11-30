@@ -1,9 +1,13 @@
 import Photos
 import SwiftUI
 
-// Provenance : fonds dessinés en code pour Ardane (SwiftUI : dégradés, formes, Canvas, bruit pseudo-aléatoire à
-// graine fixe). Aucune image externe, aucune photo, aucune ressource tierce : les captures Pinterest de
+// Provenance : les fonds d'origine sont dessinés en code pour Ardane (SwiftUI : dégradés, formes, Canvas, bruit
+// pseudo-aléatoire à graine fixe), sans image externe ni ressource tierce : les captures Pinterest de
 // docs/references ne servent que d'ambiance (palettes, minimalisme), rien n'en est copié ni retracé.
+// Depuis le 2026-11-30 : s'y ajoutent 27 fonds « photo » (style `.photo`, images `wp-photo-…` et leurs vignettes `…-thumb` d'Assets.xcassets/Wallpapers),
+// générés pour Ardane avec Stable Diffusion XL (licence CreativeML Open RAIL++-M, usage commercial permis) à partir de
+// consignes écrites par nous : aucune marque, aucun logo, aucun texte, aucune personne. Liste, consignes et contrôle :
+// docs/design/2026-11-30-fonds-photo/README.md.
 
 // MARK: - Model
 
@@ -36,7 +40,9 @@ enum WallpaperCategory: String, CaseIterable, Identifiable {
 }
 
 /// The drawing behind a wallpaper; the palette and the seed make each one different.
-enum WallpaperStyle {
+enum WallpaperStyle: Hashable {
+    /// A picture of the asset catalog (the « photo » wallpapers), drawn full bleed.
+    case photo(String)
     case horizon, waves
     case aura, silk, polka
     case eclipse, rings, stripes, arches, halftone
@@ -128,6 +134,36 @@ enum WallpaperCatalog {
         add(.cosmos, .galaxy, ["020208", "0A0A22", "FFF1C9", "8FB4FF", "C77DFF"], seed: 4)
         add(.cosmos, .aurora, ["04020E", "160C2E", "B06BFF", "4FE3FF"], seed: 6)
         add(.cosmos, .nebula, ["020A0E", "06202A", "1FB89A", "2F7FE0", "B35CE0"], seed: 8)
+
+        // Fonds « photo » (2026-11-30), à la suite de chaque ambiance pour ne changer aucun identifiant existant.
+        // Palette : [teinte du haut, teinte du bas] de l'image, montrées tant qu'elle n'est pas chargée.
+        add(.sea, .photo("wp-photo-mer-pose-longue-1"), ["BE747D", "6E556A"], free: true)
+        add(.sea, .photo("wp-photo-mer-pose-longue-2"), ["8E6C8D", "6D4F60"])
+        add(.sea, .photo("wp-photo-mer-crepuscule-1"), ["4A5B6F", "46464F"])
+        add(.mono, .photo("wp-photo-nuages-doux-nb-1"), ["626261", "666565"], free: true)
+        add(.mono, .photo("wp-photo-nuages-doux-nb-2"), ["474746", "686767"])
+        add(.mono, .photo("wp-photo-nuages-nb-1"), ["2A2A29", "565655"])
+        add(.mono, .photo("wp-photo-leopard-nb-1"), ["70706F", "494949"])
+        add(.soft, .photo("wp-photo-degrade-sauge-1"), ["B0B89A", "B2B393"], free: true)
+        add(.soft, .photo("wp-photo-degrade-lilas-2"), ["E3C6BE", "9A8490"], free: true)
+        add(.soft, .photo("wp-photo-satin-rose-1"), ["A07776", "7D5756"], free: true)
+        add(.soft, .photo("wp-photo-degrade-lilas-1"), ["D1B8B8", "74586E"])
+        add(.soft, .photo("wp-photo-satin-rose-2"), ["A07976", "966A67"])
+        add(.soft, .photo("wp-photo-holographique-2"), ["AFA0B4", "CFACB9"])
+        add(.soft, .photo("wp-photo-verre-colore-1"), ["CAB1BC", "605D78"])
+        add(.soft, .photo("wp-photo-dentelle-mauve-1"), ["AD7D80", "AF7E81"])
+        add(.soft, .photo("wp-photo-noeuds-roses-1"), ["E3BAC1", "E0AFB7"])
+        add(.soft, .photo("wp-photo-collage-rose-2"), ["B09190", "AD8F8C"])
+        add(.night, .photo("wp-photo-ville-bokeh-1"), ["20272E", "3E302C"], free: true)
+        add(.night, .photo("wp-photo-ville-bokeh-2"), ["4D423C", "3B2A23"])
+        add(.night, .photo("wp-photo-orage-lointain-1"), ["2F2D44", "34323D"])
+        add(.night, .photo("wp-photo-orage-lointain-2"), ["4F4363", "3E3B40"])
+        add(.night, .photo("wp-photo-orage-violet-1"), ["574069", "4A3652"])
+        add(.forest, .photo("wp-photo-foret-aube-1"), ["5C6A6F", "576362"], free: true)
+        add(.forest, .photo("wp-photo-foret-aube-2"), ["858888", "46524F"])
+        add(.forest, .photo("wp-photo-mousse-foret-1"), ["707758", "39371F"])
+        add(.forest, .photo("wp-photo-foret-brume-1"), ["626F70", "49534D"])
+        add(.forest, .photo("wp-photo-foret-noire-or-1"), ["121F16", "1D2115"])
         return list
     }()
 
@@ -261,7 +297,7 @@ struct WallpaperPreview: View {
 
     var body: some View {
         GeometryReader { proxy in
-            WallpaperArt(wallpaper: wallpaper)
+            WallpaperArt(wallpaper: wallpaper, thumbnail: true)
                 .scaleEffect(proxy.size.width / wpW, anchor: .topLeading)
                 .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
                 .drawingGroup()
@@ -428,6 +464,9 @@ private struct WpRandom {
 /// clock, the subject sits in the middle and the lower half.
 struct WallpaperArt: View {
     let wallpaper: StoreWallpaper
+    /// The small previews of the grids: a « photo » wallpaper draws its light picture (« …-thumb », 536 px wide)
+    /// instead of decoding the full one (1206 × 2622, 12 MB in memory) for each card.
+    var thumbnail = false
 
     var body: some View {
         ZStack { art }
@@ -440,6 +479,7 @@ struct WallpaperArt: View {
         let palette = wallpaper.palette
         let seed = wallpaper.seed
         switch wallpaper.style {
+        case .photo(let name): WpPhoto(name: thumbnail ? name + "-thumb" : name, palette: palette)
         case .horizon: WpHorizon(palette: palette, seed: seed)
         case .waves: WpWaves(palette: palette, seed: seed)
         case .aura: WpAura(palette: palette, seed: seed)
@@ -460,6 +500,25 @@ struct WallpaperArt: View {
         case .moon: WpMoon(palette: palette, seed: seed)
         case .galaxy: WpGalaxy(palette: palette, seed: seed)
         }
+    }
+}
+
+/// A « photo » wallpaper: the picture of the asset catalog, full bleed, over the two tints of its palette.
+private struct WpPhoto: View {
+    let name: String
+    let palette: [String]
+
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: palette.map { Color(hex: $0) }, startPoint: .top, endPoint: .bottom)
+            Image(name)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFill()
+                .frame(width: wpW, height: wpH)
+                .clipped()
+        }
+        .frame(width: wpW, height: wpH)
     }
 }
 
