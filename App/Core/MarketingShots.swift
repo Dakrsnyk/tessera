@@ -86,7 +86,11 @@ enum MK {
     static let screen = CGSize(width: 440, height: 956)
 
     /// Every widget is drawn at 9:41, like the status bars.
-    static let now: Date = Calendar.current.date(bySettingHour: 9, minute: 41, second: 0, of: Date()) ?? Date()
+    /// Ads (2026-11-29): `date=YYYY-MM-DD` of an export job sets it for that job, so that a widget shows the week of the ad's
+    /// publication instead of the week of the capture.
+    static var nowOverride: Date?
+    private static let today: Date = Calendar.current.date(bySettingHour: 9, minute: 41, second: 0, of: Date()) ?? Date()
+    static var now: Date { nowOverride ?? today }
 
     /// Where the real app screen goes. The CI renders each scene twice, with this area white then
     /// black, and swaps in a full-resolution capture of the real screen (difference matting keeps the

@@ -203,6 +203,16 @@ enum AdExport {
     }
 
     private static func widget(_ job: AdJob) async throws -> AdOutcome {
+        // date=YYYY-MM-DD (ads, 2026-11-29): the widget as it is on that day at 9:41 (a schedule shows that week's dates).
+        if let raw = job.string("date") {
+            let parser = DateFormatter()
+            parser.calendar = Calendar.current
+            parser.locale = Locale(identifier: "en_US_POSIX")
+            parser.dateFormat = "yyyy-MM-dd"
+            guard let day = parser.date(from: raw) else { throw AdFailure("date « \(raw) » is not YYYY-MM-DD") }
+            MK.nowOverride = Calendar.current.date(bySettingHour: 9, minute: 41, second: 0, of: day) ?? day
+        }
+        defer { MK.nowOverride = nil }
         let familyText = job.string("family") ?? "small"
         guard let widgetFamily = family(familyText) else { throw AdFailure("unknown family « \(familyText) »") }
         let widgetDesign = try design(job)

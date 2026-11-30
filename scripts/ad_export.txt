@@ -1751,3 +1751,6 @@ widget hum1-timetable-l-menthe-douce kind=timetable family=large scale=3 look=me
 widget hum1-revenueGoal-s-menthe-douce kind=revenueGoal family=small scale=4 look=menthe-douce
 widget hum1-upNext-m-menthe-douce kind=upNext family=medium scale=3 look=menthe-douce
 only hum1-budgetLeft-s-menthe-douce hum1-caloriesLeft-s-menthe-douce hum1-habits-m-menthe-douce hum1-timetable-l-menthe-douce hum1-revenueGoal-s-menthe-douce hum1-upNext-m-menthe-douce
+# Le grand planning daté de la semaine de publication (date=…, nouveau paramètre) : sinon il affiche la semaine de la capture.
+widget hum1-timetable-l-menthe-douce-1216 kind=timetable family=large scale=3 look=menthe-douce date=2026-12-16
+only hum1-timetable-l-menthe-douce-1216
