@@ -1773,4 +1773,5 @@ only hum1-budgetLeft-s-luxe-joaillerie hum1-caloriesLeft-s-luxe-joaillerie hum1-
 # Humour n°1 v5 : retour au thème clair « Menthe douce » (PDG, 2026-11-29, nuit) : le grand planning daté de la semaine de publication
 # 2026-11-30 : 27 fonds « photo » ajoutés à la collection du Store (build interne 660) ; rien à exporter ici, la ligne « only » ci-dessus reste la dernière demande.
 # 2026-11-30 : la collection du Store ne garde que les 27 fonds « photo » (build interne suivant le 660).
+# 2026-11-30 : tests logiques après le retrait des anciens fonds (build interne 663).
 only hum1-timetable-l-menthe-douce-1216
