@@ -6,13 +6,14 @@ final class WallpaperCatalogTests: XCTestCase {
     func testEveryWallpaperHasItsOwnId() {
         let ids = WallpaperCatalog.all.map(\.id)
         XCTAssertEqual(Set(ids).count, ids.count)
-        XCTAssertGreaterThanOrEqual(ids.count, 36, "A large collection")
+        XCTAssertGreaterThanOrEqual(ids.count, 27, "The photo collection (to grow to 200 and more)")
     }
 
     func testEveryMoodIsFilledAndHasFreeAndPremiumWallpapers() {
-        for category in WallpaperCategory.allCases {
+        XCTAssertGreaterThanOrEqual(WallpaperCatalog.categories.count, 5)
+        for category in WallpaperCatalog.categories {
             let list = WallpaperCatalog.wallpapers(in: category)
-            XCTAssertGreaterThanOrEqual(list.count, 6, "\(category)")
+            XCTAssertGreaterThanOrEqual(list.count, 3, "\(category)")
             XCTAssertTrue(list.contains { !$0.isPremium }, "\(category) has a free wallpaper")
             XCTAssertTrue(list.contains { $0.isPremium }, "\(category) has a Premium wallpaper")
             XCTAssertEqual(list.map(\.number), Array(1...list.count), "Numbered one to n, in order")
@@ -26,24 +27,16 @@ final class WallpaperCatalogTests: XCTestCase {
         XCTAssertLessThanOrEqual(Double(free) / Double(all.count), 0.5)
     }
 
-    /// The « photo » wallpapers (2026-11-30): each one names a picture « wp-photo-… » once, and follows the drawn ones
-    /// of its mood, so that no earlier identifier changed.
-    func testPhotoWallpapersComeAfterTheDrawnOnesAndAreDistinct() {
+    /// Every wallpaper is a picture « wp-photo-… » of the asset catalog, named once (the wallpapers drawn in code were
+    /// removed the 2026-11-30).
+    func testEveryWallpaperIsADistinctPicture() {
         var names: [String] = []
-        for category in WallpaperCategory.allCases {
-            var seenPhoto = false
-            for wallpaper in WallpaperCatalog.wallpapers(in: category) {
-                if case .photo(let name) = wallpaper.style {
-                    seenPhoto = true
-                    names.append(name)
-                    XCTAssertTrue(name.hasPrefix("wp-photo-"), name)
-                } else {
-                    XCTAssertFalse(seenPhoto, "\(wallpaper.id): a drawn wallpaper after a photo one")
-                }
-            }
+        for wallpaper in WallpaperCatalog.all {
+            guard case .photo(let name) = wallpaper.style else { return XCTFail("\(wallpaper.id) is not a picture") }
+            XCTAssertTrue(name.hasPrefix("wp-photo-"), name)
+            names.append(name)
         }
         XCTAssertEqual(Set(names).count, names.count)
-        XCTAssertGreaterThanOrEqual(names.count, 27)
     }
 
     func testPalettesAreHexColors() {

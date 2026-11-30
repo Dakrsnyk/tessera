@@ -68,7 +68,7 @@ struct StoreWallpaper: Identifiable, Hashable {
 }
 
 enum WallpaperCatalog {
-    /// Free: two or three per mood, about a third. The most elaborate ones are Premium.
+    /// Free: one to three per mood, about a quarter.
     static let all: [StoreWallpaper] = {
         var list: [StoreWallpaper] = []
         func add(_ category: WallpaperCategory, _ style: WallpaperStyle, _ palette: [String], seed: UInt64 = 1, free: Bool = false) {
@@ -77,65 +77,9 @@ enum WallpaperCatalog {
                                        isPremium: !free, style: style, palette: palette, seed: seed))
         }
 
-        // Mer et vagues. Horizon: [ciel haut, ciel bas, mer à l'horizon, mer profonde, lueur, lune].
-        add(.sea, .horizon, ["070B14", "2C3E55", "1A2A3B", "04070C", "FF7A2F"], seed: 1, free: true)
-        add(.sea, .waves, ["8FD3D0", "2A8C9A", "3AA3AE", "1F7F8F", "14606F", "0C3F4D"], seed: 3, free: true)
-        add(.sea, .horizon, ["6EC6E8", "BDEBF0", "4FD1C5", "0C7C8C", "FFF2C4"], seed: 2)
-        add(.sea, .horizon, ["03060E", "0F1E33", "0B1B2C", "02050A", "6C8FB8", "EAF2FF"], seed: 0)
-        add(.sea, .waves, ["182B5C", "070F26", "1F3A78", "163066", "10254F", "0A1A3A", "060F26"], seed: 5)
-        add(.sea, .waves, ["FFC38A", "F58A5B", "F29B6A", "E46F66", "B8527A", "5E3A6E"], seed: 7)
-        add(.sea, .horizon, ["3A2A55", "F7A8A0", "6F5A8C", "1B1A3A", "FFD9A8"], seed: 3)
-
-        // Noir et blanc. Éclipse: [fond, liseré, disque, lueur].
-        add(.mono, .eclipse, ["050505", "F2F2F2", "050505", "FFFFFF"], free: true)
-        add(.mono, .rings, ["F2F2EF", "1A1A1A"], seed: 2, free: true)
-        add(.mono, .halftone, ["050505", "F4F4F4"], free: true)
-        add(.mono, .eclipse, ["EDEDEA", "111111", "111111", "FFFFFF"])
-        add(.mono, .stripes, ["080808", "EDEDED", "8A8A8A"], seed: 4)
-        add(.mono, .arches, ["0A0A0A", "F1F1EE", "5C5C5A"])
-        add(.mono, .waves, ["BDBDBB", "4A4A4A", "8E8E8C", "6A6A68", "484846", "262624", "0E0E0E"], seed: 9)
-
-        // Dégradés doux. Aura / soie: [fond, teinte 1, teinte 2, teinte 3].
-        add(.soft, .aura, ["F7DDE6", "F4A9C2", "FBC7D6", "EFA1BE"], seed: 1, free: true)
-        add(.soft, .aura, ["FFEBDD", "FFB48A", "FFCFA8", "FF9E8A"], seed: 2, free: true)
-        add(.soft, .aura, ["ECE4F7", "C3A8F0", "DCC9F7", "A98BE8"], seed: 3, free: true)
-        add(.soft, .silk, ["F6D3DA", "E88CA6", "F9E3D8", "C86B8E"], seed: 1)
-        add(.soft, .silk, ["DCE6FB", "8FA8F2", "D6C8F6", "6F7FE0"], seed: 2)
-        add(.soft, .polka, ["FADCE3", "2B1A1E", "FFF1F4"])
-        add(.soft, .aura, ["E4EBDD", "9CC0A0", "CFDDC4", "7FA98F"], seed: 4)
-        add(.soft, .silk, ["FFE4D2", "FF9E7A", "FFD2A6", "F27C88"], seed: 3)
-
-        // Nuit et orage. Orage: [fond haut, fond bas, nuage, nuage éclairé, éclair]; ville: [ciel haut, ciel bas,
-        // immeubles, fenêtres, lueur]; pluie: [ciel haut, ciel bas, traînées, lumière 1, lumière 2].
-        add(.night, .storm, ["07060D", "1A0F26", "2B1B3D", "6A3FA0", "E6B8FF"], seed: 4, free: true)
-        add(.night, .skyline, ["0A0C12", "23272F", "06070A", "FFB45A", "C9803A"], seed: 5, free: true)
-        add(.night, .skyline, ["0A0420", "3B0F57", "0A0414", "FF3DBE", "00E5FF"], seed: 9)
-        add(.night, .rain, ["06080E", "1B2433", "9FB4CC", "FFB45A", "4FB4FF"], seed: 6)
-        add(.night, .skyline, ["050A18", "1B3358", "050812", "8FC4FF", "3F7FD6"], seed: 12)
-        add(.night, .storm, ["040A0C", "0C2227", "16363D", "4FD6C8", "B8FFF4"], seed: 8)
-        add(.night, .rain, ["0A0508", "2A0F1A", "FF8FA6", "FF2E63", "FFB347"], seed: 3)
-
-        // Forêt et brume. Pins: [ciel, brume, couche 1 à 4, de la plus loin à la plus proche].
-        add(.forest, .pines, ["C9D0CD", "A9B5B1", "8E9C98", "5F7470", "3A4F4B", "1C2A28"], seed: 2, free: true)
-        add(.forest, .pines, ["3A413F", "262E2D", "2F3836", "1E2726", "131B1A", "090E0E"], seed: 5, free: true)
-        add(.forest, .pines, ["BCCBD6", "8FA5B8", "7690A6", "4F6C84", "2C4660", "132436"], seed: 7)
-        add(.forest, .pines, ["F5D5C0", "E6B59E", "B58C82", "7A5A5A", "453540", "1E1A26"], seed: 3)
-        add(.forest, .waves, ["DDE5DA", "9DB5A0", "B7CBB5", "8FAF93", "5F8A6D", "3A6450", "1E3E32"], seed: 11)
-        add(.forest, .pines, ["F2DDB8", "DDB27A", "C08A55", "8A5A3A", "4A3228", "211712"], seed: 9)
-        add(.forest, .pines, ["F4F7F9", "DDE6EC", "C5D2DB", "98AEBB", "627C8C", "2E4350"], seed: 4)
-
-        // Cosmos. Nébuleuse: [fond haut, fond bas, 3 nuages]; aurore: [fond haut, fond bas, couleur 1, couleur 2];
-        // planète: [fond haut, fond bas, clair, sombre, anneau]; lune: [fond haut, fond bas, clair, sombre, lueur];
-        // galaxie: [fond haut, fond bas, cœur, bras 1, bras 2].
-        add(.cosmos, .nebula, ["05030F", "110A2A", "7B3FE4", "E04FA3", "3F6FE0"], seed: 3, free: true)
-        add(.cosmos, .aurora, ["030712", "0A1A2E", "3FF5C4", "8A7CFF"], seed: 2, free: true)
-        add(.cosmos, .planet, ["04030A", "1A1040", "F2C9A0", "7A4A66", "D9B98C"], seed: 2)
-        add(.cosmos, .moon, ["02040C", "0B1630", "F1EEE2", "B9B4A4", "8FB4FF"], seed: 6)
-        add(.cosmos, .galaxy, ["020208", "0A0A22", "FFF1C9", "8FB4FF", "C77DFF"], seed: 4)
-        add(.cosmos, .aurora, ["04020E", "160C2E", "B06BFF", "4FE3FF"], seed: 6)
-        add(.cosmos, .nebula, ["020A0E", "06202A", "1FB89A", "2F7FE0", "B35CE0"], seed: 8)
-
-        // Fonds « photo » (2026-11-30), à la suite de chaque ambiance pour ne changer aucun identifiant existant.
+        // La collection ne contient plus que les fonds « photo » (2026-11-30). Les 43 fonds minimalistes dessinés en code
+        // ont été retirés du catalogue à la demande du PDG (leurs vues Wp… restent dans ce fichier, inutilisées, le temps
+        // de bâtir la bibliothèque d'au moins 200 fonds). Les identifiants ne sont enregistrés nulle part.
         // Palette : [teinte du haut, teinte du bas] de l'image, montrées tant qu'elle n'est pas chargée.
         add(.sea, .photo("wp-photo-mer-pose-longue-1"), ["BE747D", "6E556A"], free: true)
         add(.sea, .photo("wp-photo-mer-pose-longue-2"), ["8E6C8D", "6D4F60"])
@@ -167,6 +111,9 @@ enum WallpaperCatalog {
         return list
     }()
 
+    /// The moods shown in the Store: those that have wallpapers (« Cosmos » has none for now).
+    static let categories: [WallpaperCategory] = WallpaperCategory.allCases.filter { category in all.contains { $0.category == category } }
+
     static func wallpapers(in category: WallpaperCategory) -> [StoreWallpaper] {
         all.filter { $0.category == category }
     }
@@ -188,7 +135,7 @@ struct WallpaperStoreSection: View {
             } else {
                 // Lazy: a row draws its thumbnails only when it comes near the screen (each one is a whole wallpaper).
                 LazyVStack(alignment: .leading, spacing: 20) {
-                    ForEach(WallpaperCategory.allCases) { category in
+                    ForEach(WallpaperCatalog.categories) { category in
                         row(category)
                     }
                 }
@@ -206,7 +153,7 @@ struct WallpaperStoreSection: View {
                     withAnimation(.snappy) { selection = nil }
                 }
                 .accessibilityIdentifier("wallpaper-category-all")
-                ForEach(WallpaperCategory.allCases) { category in
+                ForEach(WallpaperCatalog.categories) { category in
                     FilterChip(title: category.title, symbol: category.symbol, isSelected: selection == category) {
                         withAnimation(.snappy) { selection = category }
                     }

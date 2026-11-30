@@ -101,7 +101,7 @@ Consigne de l'utilisateur (haut de [[Demandes]]) : réaliser les lots dans l'ord
 | 1 | Harmonisation des mini-apps (§ 2) | `MiniStyle`, `.miniCard()`, `.miniTile()`, `MiniFootnote`, doublons retirés, identifiants des UITests conservés |
 | 2 | Planning façon Calendrier Apple, widget plein (§ 3) | en-tête, bande des jours, blocs translucides, mois (`PlanningMonthGrid`), année, widget `fillsHeight` |
 | 3 | Habitudes et Productivité (§ 10, § 12) | `HabitHeatmap` (widget, écran, page Planning) ; réglage « Productivité » (Top 3 avec ajout rapide) |
-| 4 | Store : fonds d'écran (§ 4) | 70 fonds (43 dessinés en code + 27 « photo » générés pour Ardane le 2026-11-30 ; 21 gratuits, 49 Premium), enregistrement dans Photos |
+| 4 | Store : fonds d'écran (§ 4) | 27 fonds « photo » générés pour Ardane (2026-11-30 ; 7 gratuits, 20 Premium ; les 43 fonds dessinés en code ont été retirés le même jour à la demande du PDG ; objectif : bibliothèque de 200 fonds et plus), enregistrement dans Photos |
 | 5 | Nutrition : licences (§ 5) | `docs/licences-nutrition.md`, écran « À propos », attributions ; USDA et FCÉN déjà intégrées, OFF en ligne, BEDCA et ForkRecipe écartés, UniTools laissé de côté |
 | 6 | Fitness : calories (§ 7) | `CalorieModel` (calories actives, travail et repos), poids du profil requis |
 | 7 | Permissions et réactivité (§ 8, § 9) | `PermissionExplainer` ; `.pressable` sur les 221 boutons de `App/`, `TapGuard` dans `MiniActionButton` |
