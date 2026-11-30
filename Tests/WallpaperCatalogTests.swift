@@ -26,6 +26,26 @@ final class WallpaperCatalogTests: XCTestCase {
         XCTAssertLessThanOrEqual(Double(free) / Double(all.count), 0.5)
     }
 
+    /// The « photo » wallpapers (2026-11-30): each one names a picture « wp-photo-… » once, and follows the drawn ones
+    /// of its mood, so that no earlier identifier changed.
+    func testPhotoWallpapersComeAfterTheDrawnOnesAndAreDistinct() {
+        var names: [String] = []
+        for category in WallpaperCategory.allCases {
+            var seenPhoto = false
+            for wallpaper in WallpaperCatalog.wallpapers(in: category) {
+                if case .photo(let name) = wallpaper.style {
+                    seenPhoto = true
+                    names.append(name)
+                    XCTAssertTrue(name.hasPrefix("wp-photo-"), name)
+                } else {
+                    XCTAssertFalse(seenPhoto, "\(wallpaper.id): a drawn wallpaper after a photo one")
+                }
+            }
+        }
+        XCTAssertEqual(Set(names).count, names.count)
+        XCTAssertGreaterThanOrEqual(names.count, 27)
+    }
+
     func testPalettesAreHexColors() {
         for wallpaper in WallpaperCatalog.all {
             XCTAssertFalse(wallpaper.palette.isEmpty, wallpaper.id)
