@@ -235,6 +235,12 @@ enum AdExport {
             let quick = payload.domains.budget.quickExpenses[spent - 1]
             payload.domains.budget.add(Expense(amount: quick.amount, categoryID: quick.categoryID, note: quick.name, date: MK.now))
         }
+        // events=A|B|C (ads, 2026-11-29): the calendar events of the sample renamed (same hours and colours), so that a
+        // widget of a themed ad shows events of its theme (« Buy gifts|Decorate the house »). Extra names are ignored.
+        if let names = job.string("events")?.split(separator: "|").map(String.init), !names.isEmpty, case .ready(var events) = payload.events {
+            for (index, name) in names.enumerated() where events.indices.contains(index) { events[index].title = name }
+            payload.events = .ready(events)
+        }
         // meal=photo (ads, 2026-11-22): the dish of the photo scan demo (`NutritionScreenshotStage.demoRecap`) logged now,
         // as « Add to log » of the recap does: the Nutrition widgets just after the scan.
         if job.string("meal") == "photo" {

@@ -1729,3 +1729,17 @@ widget tip1-spendingByCategory-m-look-ballet-rose kind=spendingByCategory family
 widget tip1-budgetLeft-m-look-ballet-rose kind=budgetLeft family=medium scale=3 look=ballet-rose
 widget tip1-spendingByCategory-m-light kind=spendingByCategory family=medium scale=3 theme=light
 only tip1-spendingByCategory-m-look-ballet-rose tip1-budgetLeft-m-look-ballet-rose tip1-spendingByCategory-m-light
+# --- Série « Home Screens of Christmas » (PDG, 2026-11-29) : le widget À venir avec des événements de Noël (events=A|B|C renomme les événements de démo)
+widget xmasev-upNext-m-givre kind=upNext family=medium scale=3 look=givre events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-cristal kind=upNext family=medium scale=3 look=cristal events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-nat-montagne kind=upNext family=medium scale=3 look=nat-montagne events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-vint-postale kind=upNext family=medium scale=3 look=vint-postale events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-ill-carnet kind=upNext family=medium scale=3 look=ill-carnet events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-verre-fume kind=upNext family=medium scale=3 look=verre-fume events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-neon-enseigne kind=upNext family=medium scale=3 look=neon-enseigne events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-retro-disco kind=upNext family=medium scale=3 look=retro-disco events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-luxe-soleil kind=upNext family=medium scale=3 look=luxe-soleil events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-riche-velours kind=upNext family=medium scale=3 look=riche-velours events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-luxe-joaillerie kind=upNext family=medium scale=3 look=luxe-joaillerie events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+widget xmasev-upNext-m-riche-bordeaux-or kind=upNext family=medium scale=3 look=riche-bordeaux-or events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
+only xmasev-upNext-m-givre xmasev-upNext-m-cristal xmasev-upNext-m-nat-montagne xmasev-upNext-m-vint-postale xmasev-upNext-m-ill-carnet xmasev-upNext-m-verre-fume xmasev-upNext-m-neon-enseigne xmasev-upNext-m-retro-disco xmasev-upNext-m-luxe-soleil xmasev-upNext-m-riche-velours xmasev-upNext-m-luxe-joaillerie xmasev-upNext-m-riche-bordeaux-or
