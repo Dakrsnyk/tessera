@@ -1771,4 +1771,5 @@ widget hum1-nextSet-m-luxe-joaillerie kind=nextSet family=medium scale=3 look=lu
 widget hum1-upNext-m-luxe-joaillerie kind=upNext family=medium scale=3 look=luxe-joaillerie
 only hum1-budgetLeft-s-luxe-joaillerie hum1-caloriesLeft-s-luxe-joaillerie hum1-habits-m-luxe-joaillerie hum1-timetable-l-luxe-joaillerie hum1-nextSet-m-luxe-joaillerie hum1-upNext-m-luxe-joaillerie
 # Humour n°1 v5 : retour au thème clair « Menthe douce » (PDG, 2026-11-29, nuit) : le grand planning daté de la semaine de publication
+# 2026-11-30 : 27 fonds « photo » ajoutés à la collection du Store (build interne 660) ; rien à exporter ici, la ligne « only » ci-dessus reste la dernière demande.
 only hum1-timetable-l-menthe-douce-1216
