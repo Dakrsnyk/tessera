@@ -1762,3 +1762,11 @@ widget hum1-timetable-l-riche-emeraude-or kind=timetable family=large scale=3 lo
 widget hum1-revenueGoal-s-riche-emeraude-or kind=revenueGoal family=small scale=4 look=riche-emeraude-or
 widget hum1-upNext-m-riche-emeraude-or kind=upNext family=medium scale=3 look=riche-emeraude-or
 only hum1-budgetLeft-s-riche-emeraude-or hum1-caloriesLeft-s-riche-emeraude-or hum1-habits-m-riche-emeraude-or hum1-timetable-l-riche-emeraude-or hum1-revenueGoal-s-riche-emeraude-or hum1-upNext-m-riche-emeraude-or
+# --- Humour n°1 v4, capture envoyée par le PDG (2026-11-29, 21 h 50) : style « Joaillerie » (vert forêt vers le noir, éclats, fil or)
+widget hum1-budgetLeft-s-luxe-joaillerie kind=budgetLeft family=small scale=4 look=luxe-joaillerie
+widget hum1-caloriesLeft-s-luxe-joaillerie kind=caloriesLeft family=small scale=4 look=luxe-joaillerie
+widget hum1-habits-m-luxe-joaillerie kind=habits family=medium scale=3 look=luxe-joaillerie
+widget hum1-timetable-l-luxe-joaillerie kind=timetable family=large scale=3 look=luxe-joaillerie date=2026-12-16
+widget hum1-nextSet-m-luxe-joaillerie kind=nextSet family=medium scale=3 look=luxe-joaillerie render=snapshot
+widget hum1-upNext-m-luxe-joaillerie kind=upNext family=medium scale=3 look=luxe-joaillerie
+only hum1-budgetLeft-s-luxe-joaillerie hum1-caloriesLeft-s-luxe-joaillerie hum1-habits-m-luxe-joaillerie hum1-timetable-l-luxe-joaillerie hum1-nextSet-m-luxe-joaillerie hum1-upNext-m-luxe-joaillerie
