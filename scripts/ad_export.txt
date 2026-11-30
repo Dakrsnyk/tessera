@@ -1754,3 +1754,11 @@ only hum1-budgetLeft-s-menthe-douce hum1-caloriesLeft-s-menthe-douce hum1-habits
 # Le grand planning daté de la semaine de publication (date=…, nouveau paramètre) : sinon il affiche la semaine de la capture.
 widget hum1-timetable-l-menthe-douce-1216 kind=timetable family=large scale=3 look=menthe-douce date=2026-12-16
 only hum1-timetable-l-menthe-douce-1216
+# --- Humour n°1 v4, choix du PDG (2026-11-29, 21 h 40) : vert sombre, noir et bordures dorées → style « Émeraude et Or »
+widget hum1-budgetLeft-s-riche-emeraude-or kind=budgetLeft family=small scale=4 look=riche-emeraude-or
+widget hum1-caloriesLeft-s-riche-emeraude-or kind=caloriesLeft family=small scale=4 look=riche-emeraude-or
+widget hum1-habits-m-riche-emeraude-or kind=habits family=medium scale=3 look=riche-emeraude-or
+widget hum1-timetable-l-riche-emeraude-or kind=timetable family=large scale=3 look=riche-emeraude-or date=2026-12-16
+widget hum1-revenueGoal-s-riche-emeraude-or kind=revenueGoal family=small scale=4 look=riche-emeraude-or
+widget hum1-upNext-m-riche-emeraude-or kind=upNext family=medium scale=3 look=riche-emeraude-or
+only hum1-budgetLeft-s-riche-emeraude-or hum1-caloriesLeft-s-riche-emeraude-or hum1-habits-m-riche-emeraude-or hum1-timetable-l-riche-emeraude-or hum1-revenueGoal-s-riche-emeraude-or hum1-upNext-m-riche-emeraude-or
