@@ -411,7 +411,7 @@ struct SetupStillPicture: View {
                 return
             }
             // Spread the drawings out and skip those of cards already scrolled past.
-            try? await Task.sleep(for: .milliseconds(20 + abs(key.hashValue) % 8 * 12))
+            try? await Task.sleep(for: .milliseconds(20 + key.utf8.count % 8 * 12))
             guard !Task.isCancelled else { return }
             picture = SetupPictures.picture(for: setup, scheme: scheme, scale: displayScale, key: key)
         }

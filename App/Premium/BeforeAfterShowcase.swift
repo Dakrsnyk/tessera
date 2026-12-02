@@ -149,8 +149,10 @@ struct BeforeAfterShowcase: View {
             .frame(width: 44, height: screenHeight)
             .contentShape(Rectangle())
             .gesture(
-                DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                // Starts after 10 pt and only for a sideways move: a vertical swipe on the strip still scrolls the page.
+                DragGesture(minimumDistance: 10, coordinateSpace: .global)
                     .onChanged { value in
+                        guard dragStart != nil || abs(value.translation.width) > abs(value.translation.height) else { return }
                         let start = dragStart ?? split
                         dragStart = start
                         userMoved = true
