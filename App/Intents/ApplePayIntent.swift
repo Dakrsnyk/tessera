@@ -43,6 +43,10 @@ struct AddApplePayExpenseIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        // Premium since 2026-12-02 (CEO): without it, nothing is written and the automation says why.
+        guard SharedStore.shared.premium.isPremium() else {
+            return .result(dialog: "\(tr("Les dépenses Apple Pay automatiques sont dans Premium : rien n'a été ajouté"))")
+        }
         let outcome = ApplePayRecorder.record(amountText: amount, merchant: merchant ?? "", card: card)
         if case .added = outcome.result {
             WidgetCenter.shared.reloadAllTimelines()

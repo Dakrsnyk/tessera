@@ -35,10 +35,26 @@ enum ApplePayStatus {
 /// The small « Apple Pay » mark next to an expense that came from the automation.
 struct ApplePayMark: View {
     var body: some View {
-        Image(systemName: "wave.3.right.circle")
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .accessibilityLabel(Text("Apple Pay"))
+        ApplePayLogo(height: 15)
+    }
+}
+
+/// The Apple Pay logo: the Apple sign and « Pay » in white on a black rounded rectangle (the Apple sign is the
+/// U+F8FF character, drawn by the system font on Apple devices). White on black in light and dark mode alike.
+struct ApplePayLogo: View {
+    var height: CGFloat = 20
+
+    var body: some View {
+        Text(verbatim: "\u{F8FF}Pay")
+            .font(.system(size: height * 0.6, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, height * 0.28)
+            .frame(height: height)
+            .background(Color.black, in: RoundedRectangle(cornerRadius: height * 0.22, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: height * 0.22, style: .continuous).stroke(Color.white.opacity(0.25), lineWidth: 0.5))
+            .fixedSize()
+            .accessibilityElement()
+            .accessibilityLabel(Text(verbatim: "Apple Pay"))
     }
 }
 
@@ -302,6 +318,16 @@ private struct WalletImportSection: View {
 }
 
 extension PaywallContext {
+    /// The automatic Apple Pay expenses (the Shortcuts automation), in Finances: Premium since 2026-12-02.
+    static var applePayAutomatic: PaywallContext {
+        PaywallContext(
+            symbol: "wave.3.right.circle.fill",
+            title: tr("Dépenses Apple Pay automatiques"),
+            detail: tr("Chaque paiement Apple Pay arrive tout seul dans tes dépenses, avec le commerçant et sa catégorie. Rien ne quitte ton iPhone."),
+            perk: .smart
+        )
+    }
+
     /// The automatic Apple Pay expenses read in Wallet (FinanceKit), in Finances.
     static var walletImport: PaywallContext {
         PaywallContext(

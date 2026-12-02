@@ -381,6 +381,71 @@ struct SetupLockScreen: View {
 
 // MARK: - Cards
 
+/// A Home Screen of the shelves as a still picture, drawn once and kept (like `MosaicPictures` for the widgets):
+/// scrolling moves pictures, not a whole live screen per card. The sheet and the pages keep the live `SetupScreenshot`.
+struct SetupStillPicture: View {
+    let setup: HomeSetup
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.displayScale) private var displayScale
+    @State private var picture: UIImage?
+
+    private var key: String { "\(setup.id)-\(scheme == .dark ? "d" : "l")" }
+
+    var body: some View {
+        Group {
+            if let picture {
+                Image(uiImage: picture)
+                    .resizable()
+                    .interpolation(.high)
+            } else {
+                Color.primary.opacity(0.06)
+            }
+        }
+        .aspectRatio(SetupScreen.size.width / SetupScreen.size.height, contentMode: .fit)
+        .clipShape(SetupScreenShape())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(SetupPage.home.title) \(setup.name)"))
+        .task(id: key) {
+            if let known = SetupPictures.cached(key) {
+                picture = known
+                return
+            }
+            // Spread the drawings out and skip those of cards already scrolled past.
+            try? await Task.sleep(for: .milliseconds(20 + abs(key.hashValue) % 8 * 12))
+            guard !Task.isCancelled else { return }
+            picture = SetupPictures.picture(for: setup, scheme: scheme, scale: displayScale, key: key)
+        }
+    }
+}
+
+@MainActor
+enum SetupPictures {
+    private static let cache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 40
+        cache.totalCostLimit = 64 * 1024 * 1024
+        return cache
+    }()
+
+    static func cached(_ key: String) -> UIImage? {
+        cache.object(forKey: key as NSString)
+    }
+
+    static func picture(for setup: HomeSetup, scheme: ColorScheme, scale: CGFloat, key: String) -> UIImage? {
+        if let known = cached(key) { return known }
+        let width: CGFloat = 160
+        let view = SetupScreenshot(setup: setup, page: .home)
+            .frame(width: width, height: width * SetupScreen.size.height / SetupScreen.size.width)
+            .environment(\.colorScheme, scheme)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = min(scale, 3)
+        guard let image = renderer.uiImage else { return nil }
+        let cost = Int(image.size.width * image.scale * image.size.height * image.scale * 4)
+        cache.setObject(image, forKey: key as NSString, cost: cost)
+        return image
+    }
+}
+
 /// A setup in the Store: its screens (swipe between them), name, tags, Premium and favorite.
 struct SetupCard: View {
     let setup: HomeSetup
@@ -419,7 +484,8 @@ struct SetupCard: View {
                     .animation(.spring(response: 0.3), value: page)
                     .accessibilityHidden(true)
                 } else {
-                    SetupScreenshot(setup: setup, page: .home)
+                    // A still picture, drawn once: a live Home Screen per card (wallpaper, icons, widgets) made the shelf lag.
+                    SetupStillPicture(setup: setup)
                         .contentShape(Rectangle())
                         .onTapGesture(perform: onOpen)
                 }

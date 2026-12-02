@@ -232,6 +232,13 @@ struct MosaicPicture: View {
         }
         .frame(width: width, height: height)
         .task(id: key) {
+            if let known = MosaicPictures.cached(key) {
+                picture = known
+                return
+            }
+            // Spread the drawings out (a mosaic comes on screen with seven at once) and skip the tiles already scrolled past.
+            try? await Task.sleep(for: .milliseconds(15 + abs(key.hashValue) % 8 * 10))
+            guard !Task.isCancelled else { return }
             picture = MosaicPictures.picture(for: pick, width: width, scheme: scheme, scale: scale, key: key)
         }
     }
@@ -244,6 +251,10 @@ enum MosaicPictures {
         cache.countLimit = 400
         return cache
     }()
+
+    static func cached(_ key: String) -> UIImage? {
+        cache.object(forKey: key as NSString)
+    }
 
     static func picture(for pick: MiniAppMosaic.Pick, width: CGFloat, scheme: ColorScheme, scale: CGFloat, key: String) -> UIImage? {
         if let known = cache.object(forKey: key as NSString) { return known }

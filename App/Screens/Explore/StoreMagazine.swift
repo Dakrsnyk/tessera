@@ -96,7 +96,7 @@ struct WeeklySetupHero: View {
                     .padding(.top, 4)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                SetupScreenshot(setup: setup, page: .home)
+                SetupStillPicture(setup: setup)
                     .frame(width: 146)
                     .overlay { SetupScreenShape().stroke(Color.white.opacity(0.3), lineWidth: 1) }
                     .shadow(color: .black.opacity(0.35), radius: 18, y: 10)

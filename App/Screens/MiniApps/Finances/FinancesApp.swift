@@ -150,6 +150,8 @@ struct FinancesAppView: View {
     @Environment(\.appStyle) private var style
     @State private var sheet: FinanceSheet?
     @State private var day = Date()
+    /// The automatic Apple Pay expenses are Premium (CEO, 2026-12-02): without it, the row opens the paywall.
+    @State private var paywall: PaywallContext?
 
     private var currency: String { model.settings.currencyCode }
     private var accentHex: String { Finances.accentHex }
@@ -438,12 +440,16 @@ struct FinancesAppView: View {
                 .buttonStyle(.pressable)
                 .accessibilityIdentifier("finances-trends")
                 MiniDivider()
-                Button { sheet = .applePay } label: {
+                Button {
+                    if model.isPremium { sheet = .applePay } else { paywall = .applePayAutomatic }
+                } label: {
                     FinancesRow(symbol: "wave.3.right.circle", colorHex: ApplePayStatus.hex, title: tr("Dépenses Apple Pay automatiques"),
-                                detail: ApplePayStatus.subtitle(state, isPremium: model.isPremium))
+                                detail: model.isPremium ? ApplePayStatus.subtitle(state, isPremium: true) : tr("Chaque achat noté tout seul"),
+                                showsPremium: !model.isPremium, showsApplePayLogo: true)
                 }
                 .buttonStyle(.pressable)
                 .accessibilityIdentifier("finances-applepay")
+                .sheet(item: $paywall) { PaywallView(context: $0) }
             }
         }
     }
@@ -524,15 +530,22 @@ struct FinancesRow: View {
     var needsReview = false
     /// A page reserved to Premium, for an account without it: the golden « Premium » badge before the chevron.
     var showsPremium = false
+    /// The Apple Pay logo in place of the icon (the row of the automatic Apple Pay expenses).
+    var showsApplePayLogo = false
 
     var body: some View {
         let tint = CristalPalette.of(style.id).category(colorHex)
         HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(tint)
-                .frame(width: 36, height: 36)
-                .background(tint.opacity(0.14), in: Circle())
+            if showsApplePayLogo {
+                ApplePayLogo(height: 24)
+                    .frame(width: 36, height: 36)
+            } else {
+                Image(systemName: symbol)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(tint)
+                    .frame(width: 36, height: 36)
+                    .background(tint.opacity(0.14), in: Circle())
+            }
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(title)
