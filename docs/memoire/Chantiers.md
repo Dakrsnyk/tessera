@@ -6,6 +6,14 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-02 : version 1.0 soumise à Apple (en attente d'approbation)
+- Build 672 (`[testflight]`, même code que l'interne 669) soumis par le PDG ; sortie automatique dès l'approbation.
+- Fiche : 8 captures FR et EN (1206×2622, onglet « iPhone with Dynamic Island (medium display) », réutilisées pour les autres tailles), Header 3840×1646 et Search Results 3840×2560 (FR, EN), textes FR collés sur la page French, sous-titres EN « Custom widgets & mini-apps » / FR « Widgets, mini-apps, ton style ».
+- App Information : catégories Productivity + Lifestyle, EULA standard d'Apple, Content Rights « Yes » (Open Food Facts, USDA, CoinGecko, Frankfurter, SEC EDGAR).
+- Blocage levé : « Part XX of the Income Tax Act » (Business › Agreements › Compliance › Add Info, pas de services personnels).
+- Les captures se déposent par le menu « Header and Search Results ⌄ » → « App Previews and Screenshots » (nouvelle mise en page d'App Store Connect).
+- Suite : réponse d'Apple (24-48 h) ; en cas de refus, corriger puis renvoyer un `[testflight]`. Description : « achat unique » à retirer s'il n'existe pas.
+
 ## 2026-10-11 : passage à l'app Claude Desktop sur le PC Windows de l'utilisateur
 
 Les sessions se font désormais en local, dans le dossier `tessera` : les notes écrites ici sont tout de suite sur le disque, sans Pull. Faire un Pull avant de commencer si une session cloud a poussé entre-temps. Particularités Windows : voir [[Pieges-connus]].
