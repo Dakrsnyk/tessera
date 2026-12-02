@@ -64,7 +64,7 @@ struct TileView: View {
     /// 2026-11-26): a widget with buttons keeps them (a counter without « +1 » is useless), a widget of words (an AI
     /// summary, a note) is never left with its title alone, and two columns never squeeze a small widget.
     private var effectiveLayout: LayoutKind {
-        let layout = s.options.layout
+        let layout = LayoutKind.keepingLines(s.options.layout, isSmall: context.isSmall, isMedium: context.isMedium, hasRows: !tile.rows.isEmpty)
         let hasButtons = !tile.buttons.isEmpty
         switch layout {
         // One progress only: several lines (three companies) reduced to one bar read « 100 % » and meant nothing.
@@ -2334,6 +2334,20 @@ struct RowSplit: Layout {
         subviews.first?.place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: t, height: bounds.height))
         if subviews.count > 1 {
             subviews[1].place(at: CGPoint(x: bounds.maxX, y: bounds.midY), anchor: .trailing, proposal: ProposedViewSize(width: v, height: bounds.height))
+        }
+    }
+}
+
+extension LayoutKind {
+    /// A style changes the look, never the content (PDG, 2026-12-02): a layout that would drop the lines the widget
+    /// shows in its own arrangement for this size (the macros under the calories, 2026-12-02: « Focus » and « Minimal »
+    /// in a small widget kept the figure alone) gives way to the vertical one, which keeps them.
+    static func keepingLines(_ layout: LayoutKind, isSmall: Bool, isMedium: Bool, hasRows: Bool) -> LayoutKind {
+        guard hasRows else { return layout }
+        switch layout {
+        case .centered, .minimal, .horizontal, .graph: return isSmall ? .vertical : layout
+        case .progress: return isSmall || isMedium ? .vertical : layout
+        default: return layout
         }
     }
 }

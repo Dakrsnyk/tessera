@@ -104,8 +104,21 @@ enum SpaceCatalog {
         case .productivity: kinds += [.aiProductivity].filter { !kinds.contains($0) }
         default: break
         }
-        return kinds
+        // The order chosen by the CEO (2026-12-02); a widget not listed keeps its place after the listed ones.
+        guard let order = pickerOrder[space] else { return kinds }
+        return kinds.enumerated().sorted { lhs, rhs in
+            let l = order.firstIndex(of: lhs.element) ?? order.count + lhs.offset
+            let r = order.firstIndex(of: rhs.element) ?? order.count + rhs.offset
+            return l < r
+        }.map(\.element)
     }
+
+    /// The order of the widgets of a space, in Créer and on the space's page (CEO, 2026-12-02).
+    static let pickerOrder: [Space: [WidgetKind]] = [
+        .budget: [.balance, .quickExpense, .savingsGoal, .budgetLeft, .moneyFlow, .spendingByCategory, .netWorth, .billsUpcoming, .subscriptions, .aiFinance],
+        .fitness: [.todaysWorkout, .trainingStreak, .nextSet, .restTimer, .weeklyVolume, .caloriesBurned, .personalRecords, .workoutMonth],
+        .student: [.timetable, .nextClass, .semesterProgress, .nextExam, .assignments, .gradeAverage, .studyHours, .flashcard],
+    ]
 }
 
 // MARK: - Départ de Créer

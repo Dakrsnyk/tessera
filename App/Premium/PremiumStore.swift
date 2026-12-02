@@ -235,7 +235,9 @@ final class PremiumStore {
         let fullYear = monthly.price * 12
         guard fullYear > 0 else { return nil }
         let ratio = (fullYear - yearly.price) / fullYear
-        let percent = NSDecimalNumber(decimal: ratio * 100).intValue
+        // Through Double: `NSDecimalNumber.intValue` gives 0 for a quotient with many digits (44.99 against 12 × 4.99
+        // showed no badge on the iPhone, 2026-12-02).
+        let percent = Int((NSDecimalNumber(decimal: ratio).doubleValue * 100).rounded(.down))
         return percent > 0 ? percent : nil
     }
 
