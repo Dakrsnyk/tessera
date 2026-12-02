@@ -20,8 +20,8 @@ struct PaywallView: View {
                     if let context {
                         contextHeader(context)
                     } else {
-                        hero
-                        showcase
+                        BeforeAfterShowcase()
+                        header
                     }
                     perks
                     if model.isPremium {
@@ -76,33 +76,22 @@ struct PaywallView: View {
 
     // MARK: Sections
 
-    private var hero: some View {
-        VStack(spacing: 12) {
-            ArdaneMark(size: 56)
-            Text(tr("Ardane Premium"))
-                .font(.largeTitle.weight(.bold))
-            Text(tr("Tous les widgets, tous les styles, sans limite."))
-                .font(.body)
+    /// The general paywall's title under the « Avant / Après » picture (PDG 2026-12-02).
+    private var header: some View {
+        VStack(spacing: 6) {
+            Text(tr("Ton écran d'accueil, à ton image"))
+                .font(.title.weight(.heavy))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(tr("Widgets illimités · \(StyleCatalog.all.count) styles · fonds d'écran · statistiques"))
+                .font(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.top, 8)
-    }
-
-    private var showcase: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                ForEach(["focus-futuristic", "money-net", "world-futuristic", "dots-glass", "calendar-elegant"], id: \.self) { id in
-                    if let template = TemplateCatalog.template(id) {
-                        let design = template.makeDesign()
-                        WidgetPreview(design: design, family: .systemSmall, payload: SamplePayload.make(for: design), width: 130)
-                    }
-                }
-            }
-            .padding(.horizontal, 20)
-        }
-        .padding(.horizontal, -20)
-        .accessibilityHidden(true)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
     }
 
     /// What was touched: its picture (the widgets as they will look), what it needs, then the rest.

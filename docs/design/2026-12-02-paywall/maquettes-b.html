@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e7e2;font-family:-apple-system,"SF Pro Display","Segoe UI",Inter,Arial,sans-serif;padding:36px 40px 50px;width:1440px}
+h1{font-size:30px;color:#141414}
+.sub{color:#555;font-size:16px;margin:6px 0 26px;max-width:1340px}
+.row{display:flex;gap:44px;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tag{font-size:22px;font-weight:800;color:#141414;text-align:center}
+.tag small{display:block;font-size:14px;font-weight:500;color:#666;margin-top:3px}
+.ph{width:390px;height:844px;border-radius:54px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #111,0 0 0 12px #333,0 30px 60px rgba(0,0,0,.35)}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0;font-weight:600;font-size:16px;z-index:9}
+.isl{position:absolute;left:50%;top:11px;width:122px;height:35px;border-radius:20px;background:#000;transform:translateX(-50%)}
+/* écran d'accueil complet, dessiné à 390x844 puis réduit */
+.mini{position:absolute;left:85px;top:62px;width:220px;height:476px;border-radius:34px;overflow:hidden;box-shadow:0 0 0 5px #0a0a0a,0 0 0 6px #444,0 18px 40px rgba(0,0,0,.45)}
+.home{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(.5641);transform-origin:0 0}
+.half{position:absolute;top:0;height:476px;overflow:hidden}
+.w{position:absolute;border-radius:22px;overflow:hidden;padding:14px 15px}
+.w .in{position:absolute;inset:5px;border-radius:17px;border:1px solid var(--gold);pointer-events:none}
+.lab{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.ic{position:absolute;width:60px;height:60px;border-radius:14px;background-size:cover}
+.icn{position:absolute;width:76px;text-align:center;font-size:11.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.dock{position:absolute;left:12px;right:12px;bottom:14px;height:92px;border-radius:32px;background:rgba(255,255,255,.22);backdrop-filter:blur(20px)}
+.chip{position:absolute;top:544px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:10px}
+.cta{position:absolute;left:20px;right:20px;top:716px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.fine{position:absolute;left:24px;right:24px;top:782px;text-align:center;font-size:11.5px;line-height:1.4}
+.plan{flex:1;border-radius:16px;padding:12px 14px;position:relative}
+.badge{position:absolute;top:-10px;right:10px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:9px;letter-spacing:.3px}
+</style></head><body>
+<h1>Paywall B « Avant / Après » : 3 styles (2026-12-02)</h1>
+<div class="sub">Un écran d'accueil complet, coupé par le curseur : à gauche l'iPhone de base, à droite le même iPhone avec Ardane sur le fond « Noir et blanc 3 » (nuages, wp-photo-nuages-nb-1) et des widgets assortis : noir, gris, blanc, filet intérieur doré. Le curseur glisse tout seul à l'ouverture, puis au doigt. Widgets dessinés pour la maquette : dans l'app, ce seront les vrais widgets rendus avec le style choisi.</div>
+<div class="row" id="row"></div>
+<script>
+const WALL = "file:///C:/Users/Etudiant/Documents/GitHub/tessera/App/Assets.xcassets/Wallpapers/wp-photo-nuages-nb-1.imageset/wp-photo-nuages-nb-1.jpg";
+const IC = n => `file:///C:/Users/Etudiant/ardane-tools/film/public/apple-icons/${n}.png`;
+// Thèmes de widgets (après)
+const T = {
+ or:   {bg:"linear-gradient(160deg,#1c1c1c,#0b0b0b)", ink:"#f4f4f2", ink2:"#9a9a98", track:"#333", bar:"#f4f4f2", gold:"#c9a45c", acc:"#c9a45c", dotOff:"#2a2a2a"},
+ minuit:{bg:"linear-gradient(160deg,#1e293b,#0f172a)", ink:"#e2e8f0", ink2:"#94a3b8", track:"#334155", bar:"#cbd5e1", gold:"#c9a45c", acc:"#d7b46a", dotOff:"#253247"},
+ perle:{bg:"linear-gradient(160deg,#f3f3f1,#dededb)", ink:"#141414", ink2:"#6b6b69", track:"#c9c9c6", bar:"#141414", gold:"#b8913f", acc:"#9c7a33", dotOff:"#cfcfcc"},
+};
+function ring(t,p,r=34){const c=2*Math.PI*r;return `<svg width="${2*r+12}" height="${2*r+12}" style="position:absolute;right:14px;bottom:14px"><circle cx="${r+6}" cy="${r+6}" r="${r}" fill="none" stroke="${t.track}" stroke-width="8"/><circle cx="${r+6}" cy="${r+6}" r="${r}" fill="none" stroke="${t.bar}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${r+6} ${r+6})"/><text x="${r+6}" y="${r+11}" text-anchor="middle" font-size="14" font-weight="700" fill="${t.ink}">${Math.round(p*100)} %</text></svg>`}
+function habits(t){const rows=[["Méditer",11,"81 %"],["Sport",7,"54 %"],["Lecture",9,"66 %"]];return rows.map(([n,k,pc],i)=>`<div style="display:flex;align-items:center;gap:8px;margin-top:${i?7:9}px"><div style="width:15px;height:15px;border-radius:50%;border:1.5px solid ${t.acc};background:${i!=1?t.acc:"transparent"}"></div><div style="font-size:13px;font-weight:600;color:${t.ink};width:62px">${n}</div><div style="display:flex;gap:3px;flex:1">${Array.from({length:14},(_,j)=>`<div style="flex:1;height:10px;border-radius:3px;background:${j<k?t.bar:t.dotOff};opacity:${j<k?(.55+.45*j/14):1}"></div>`).join("")}</div><div style="font-size:11px;color:${t.ink2};width:30px;text-align:right">${pc}</div></div>`).join("")}
+function after(t){
+ const W=(x,y,w,h,inner)=>`<div class="w" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${t.bg};--gold:${t.gold};box-shadow:0 10px 24px rgba(0,0,0,.35)"><div class="in"></div>${inner}</div>`;
+ const icons=[["Photos",218,70],["Maps",302,70],["Health",218,160],["Wallet",302,160],["Fitness",24,600],["Reminders",108,600],["News",192,600],["Files",276,600]];
+ return `<div class="home" style="background:url('${WALL}') center/cover">
+  ${W(24,70,170,170,`<div class="lab" style="color:${t.ink2}">Calories</div><div style="font-size:30px;font-weight:700;color:${t.ink};margin-top:6px">1 122</div><div style="font-size:12px;color:${t.ink2}">kcal restantes</div>${ring(t,.49,26)}`)}
+  ${icons.slice(0,4).map(([n,x,y])=>`<div class="ic" style="left:${x+8}px;top:${y+4}px;background-image:url('${IC(n)}')"></div><div class="icn" style="left:${x}px;top:${y+68}px">${n=="Photos"?"Photos":n=="Maps"?"Plans":n=="Health"?"Santé":"Cartes"}</div>`).join("")}
+  ${W(24,262,342,158,`<div style="display:flex;justify-content:space-between"><div class="lab" style="color:${t.ink2}">Habitudes</div><div style="font-size:13px;font-weight:700;color:${t.acc}">2/3</div></div>${habits(t)}`)}
+  ${W(24,436,170,150,`<div class="lab" style="color:${t.ink2}">Budget</div><div style="font-size:28px;font-weight:700;color:${t.ink};margin-top:8px">412 $</div><div style="font-size:12px;color:${t.ink2}">restent ce mois</div><div style="position:absolute;left:15px;right:15px;bottom:18px;height:6px;border-radius:3px;background:${t.track}"><div style="width:62%;height:6px;border-radius:3px;background:${t.bar}"></div></div>`)}
+  ${W(196,436,170,150,`<div class="lab" style="color:${t.ink2}">Ensuite</div><div style="font-size:19px;font-weight:700;color:${t.ink};margin-top:8px;line-height:1.15">Séance<br>haut du corps</div><div style="font-size:12px;color:${t.ink2};margin-top:4px">18:30 · 45 min</div><div style="position:absolute;left:15px;bottom:14px;width:26px;height:2px;background:${t.acc}"></div>`)}
+  ${icons.slice(4).map(([n,x,y])=>`<div class="ic" style="left:${x+8}px;top:${y+16}px;background-image:url('${IC(n)}')"></div><div class="icn" style="left:${x}px;top:${y+80}px">${{Fitness:"Forme",Reminders:"Rappels",News:"News",Files:"Fichiers"}[n]}</div>`).join("")}
+  <div class="dock"></div>${["Safari","Messages","Photos","Settings"].map((n,i)=>`<div class="ic" style="left:${32+i*86}px;top:764px;background-image:url('${IC(n)}')"></div>`).join("")}
+  <div class="sb" style="color:#fff"><span>9:41</span><span class="isl"></span><span>●●● ▮</span></div>
+ </div>`}
+function before(){
+ const g=[["Photos",0,0],["Maps",1,0],["Health",2,0],["Wallet",3,0],["Reminders",0,1],["News",1,1],["Files",2,1],["Fitness",3,1],["Settings",0,2],["Utilities",1,2],["Contacts",2,2],["Watch",3,2]];
+ return `<div class="home" style="background:linear-gradient(165deg,#8fc6ff 0%,#3d7bff 45%,#1b3fae 100%)">
+  ${g.map(([n,c,r])=>`<div class="ic" style="left:${32+c*86}px;top:${80+r*96}px;background-image:url('${IC(n)}')"></div>`).join("")}
+  <div class="dock"></div>${["Safari","Messages"].map((n,i)=>`<div class="ic" style="left:${118+i*86}px;top:764px;background-image:url('${IC(n)}')"></div>`).join("")}
+  <div class="sb" style="color:#fff"><span>9:41</span><span class="isl"></span><span>●●● ▮</span></div>
+ </div>`}
+function slider(t, cut){
+ return `<div class="mini"><div class="half" style="left:0;width:220px">${after(t)}</div><div class="half" style="left:0;width:${cut}px">${before()}</div>
+  <div style="position:absolute;left:${cut-1.5}px;top:0;width:3px;height:476px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4)"></div>
+  <div style="position:absolute;left:${cut-15}px;top:224px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#111">‹›</div></div>`}
+const V=[
+ {k:"or", name:"B1 · « Noir et or »", why:"noir, gris, blanc, filet doré : le plus chic", bg:"radial-gradient(110% 60% at 50% 25%,#2b2b2b 0%,#0a0a0a 65%)", ink:"#f4f4f2", ink2:"#9a9a98", card:"#151515", line:"#2c2c2c", gold:"#c9a45c", ctaBg:"linear-gradient(90deg,#b8913f,#e3c47e)", ctaInk:"#0a0a0a"},
+ {k:"minuit", name:"B2 · « Minuit »", why:"le thème Minuit, bleu nuit et ardoise, filet doré", bg:"radial-gradient(110% 60% at 50% 25%,#22304f 0%,#0b1426 65%)", ink:"#e2e8f0", ink2:"#94a3b8", card:"#16213a", line:"#2a3a58", gold:"#d7b46a", ctaBg:"linear-gradient(90deg,#c9a45c,#ead3a0)", ctaInk:"#0b1426"},
+ {k:"perle", name:"B3 · « Gris perle »", why:"clair : blanc, gris, noir, filet doré", bg:"radial-gradient(110% 60% at 50% 25%,#ffffff 0%,#e7e6e3 70%)", ink:"#141414", ink2:"#6b6b69", card:"#ffffff", line:"#dcdcd8", gold:"#a8842f", ctaBg:"#141414", ctaInk:"#f4f4f2"},
+];
+document.getElementById("row").innerHTML = V.map(v=>`<div class="col"><div class="tag">${v.name}<small>${v.why}</small></div>
+<div class="ph" style="background:${v.bg};color:${v.ink}">
+ <div class="sb" style="color:${v.ink}"><span>9:41</span><span class="isl"></span><span>●●● ▮</span></div>
+ <div style="position:absolute;top:58px;right:22px;font-size:20px;color:${v.ink2};z-index:8">✕</div>
+ ${slider(T[v.k], 62)}
+ <div class="chip" style="left:62px;background:rgba(0,0,0,.45);color:#fff">Avant</div>
+ <div class="chip" style="right:62px;background:${v.gold};color:#0a0a0a">Avec Ardane ✦</div>
+ <div style="position:absolute;top:574px;left:24px;right:24px;text-align:center">
+  <div style="font-size:24px;font-weight:800;line-height:1.12">Ton écran d'accueil,<br>à ton image</div>
+  <div style="font-size:13px;color:${v.ink2};margin-top:6px">Widgets illimités · 57 styles · fonds d'écran · statistiques</div>
+ </div>
+ <div style="position:absolute;top:674px;left:20px;right:20px;display:flex;gap:10px">
+  <div class="plan" style="background:${v.card};border:1.5px solid ${v.gold};padding:9px 12px"><div class="badge" style="background:${v.gold};color:#0a0a0a">−28 %</div><b style="font-size:14px">Annuel</b><div style="font-size:17px;font-weight:800">4,99 $<span style="font-size:11px;font-weight:600;color:${v.ink2}">/mois</span></div><div style="font-size:10.5px;color:${v.ink2}">59,99 $ par an</div></div>
+  <div class="plan" style="background:${v.card};border:1px solid ${v.line};padding:9px 12px"><b style="font-size:14px">Mensuel</b><div style="font-size:17px;font-weight:800">6,99 $<span style="font-size:11px;font-weight:600;color:${v.ink2}">/mois</span></div><div style="font-size:10.5px;color:${v.ink2}">sans engagement</div></div>
+ </div>
+ <div class="cta" style="top:758px;height:46px;background:${v.ctaBg};color:${v.ctaInk}">Essayer 7 jours gratuits</div>
+ <div class="fine" style="top:810px;color:${v.ink2}">Puis 59,99 $/an · Annulable à tout moment<br>Restaurer · Conditions · Confidentialité</div>
+</div></div>`).join("");
+</script>
+</body></html>

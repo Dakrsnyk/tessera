@@ -2,16 +2,17 @@ import StoreKit
 import SwiftUI
 import WidgetKit
 
-/// The offer at the end of the first launch (« Vitrine », chosen by the PDG on 2026-11-23): real widgets of the
-/// person's interests in the looks of Créer, what Premium adds, the yearly and the monthly plan side by side, and the
-/// free week. Shown after the notifications page, never blocking: « Plus tard » enters the app. It comes back once,
-/// three days later, for someone still without Premium (`WelcomeOfferReturn`, PDG 2026-11-27).
+/// The offer at the end of the first launch, in the « Avant / Après » look chosen by the PDG on 2026-12-02 (before,
+/// the « Vitrine » of 2026-11-23): one Home Screen cut in two by a slider (`BeforeAfterShowcase`), the yearly and the
+/// monthly plan side by side, and the free week, on black and gold (dark mode) or white and gold (light mode). Shown
+/// after the notifications page, never blocking: « Plus tard » enters the app. It comes back once, three days later,
+/// for someone still without Premium (`WelcomeOfferReturn`, PDG 2026-11-27).
 struct OnboardingOffer: View {
     /// Called once: « Plus tard », a purchase, or Premium found by « Restaurer ».
     let onDone: () -> Void
-    @Environment(AppModel.self) private var model
     @Environment(PremiumStore.self) private var store
     @Environment(\.openURL) private var openURL
+    @Environment(\.colorScheme) private var scheme
     @State private var selectedID = PremiumConfiguration.yearlyID
     @State private var message: String?
     @State private var finishesAfterMessage = false
@@ -20,20 +21,33 @@ struct OnboardingOffer: View {
     private var selected: Product? { plans.first { $0.id == selectedID } }
     private var trialDays: Int? { selected.flatMap { store.trialDays(for: $0) } }
 
+    // MARK: Colors (black and gold / white and gold, from the mockup)
+
+    private var isDark: Bool { scheme == .dark }
+    private var ink: Color { Color(hex: isDark ? "F4F4F2" : "141414") }
+    private var ink2: Color { Color(hex: isDark ? "9A9A98" : "6B6B69") }
+    private var gold: Color { Color(hex: isDark ? "C9A45C" : "A8842F") }
+    private var cardFill: Color { Color(hex: isDark ? "151515" : "FFFFFF") }
+    private var cardLine: Color { Color(hex: isDark ? "2C2C2C" : "DCDCD8") }
+    /// The bottom color of the page background, also behind the purchase bar so that nothing shows through.
+    private var pageBottom: Color { Color(hex: isDark ? "0A0A0A" : "E7E6E3") }
+
+    private var pageBackground: some View {
+        RadialGradient(
+            colors: isDark ? [Color(hex: "2B2B2B"), Color(hex: "0A0A0A")] : [Color(hex: "FFFFFF"), Color(hex: "E7E6E3")],
+            center: UnitPoint(x: 0.5, y: 0.25), startRadius: 0, endRadius: 620
+        )
+        .background(pageBottom)
+        .ignoresSafeArea()
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             topBar
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    showcase
-                    VStack(alignment: .leading, spacing: 12) {
-                        title
-                        VStack(alignment: .leading, spacing: 8) {
-                            perk(tr("Widgets illimités, tous les types"))
-                            perk(tr("\(StyleCatalog.all.count) styles et \(AppStyleID.allCases.count) couleurs d'app"))
-                            perk(tr("Statistiques, exercices, scans illimités"))
-                        }
-                    }
+                VStack(spacing: 18) {
+                    BeforeAfterShowcase()
+                    header
                     planCards
                 }
                 .padding(.horizontal, 22)
@@ -42,7 +56,8 @@ struct OnboardingOffer: View {
             .screenshotScroll()
             .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
         }
-        .cristalScreen()
+        .foregroundStyle(ink)
+        .background { pageBackground }
         // `.contain` first: an identifier set on the whole screen would replace the buttons' own ones.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("onboarding-offer")
@@ -68,22 +83,20 @@ struct OnboardingOffer: View {
 
     // MARK: Parts
 
-    /// « Tout Ardane, » then « 7 jours gratuits » on its own line, as in the chosen mockup (never cut mid-phrase).
-    private var title: some View {
-        Group {
-            if let trialDays {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(tr("Tout Ardane,"))
-                    Text(Fmt.plural(trialDays, tr("jour gratuit"), tr("jours gratuits")))
-                }
-                .accessibilityElement(children: .combine)
-            } else {
-                Text(tr("Tout Ardane, sans limite"))
-            }
+    private var header: some View {
+        VStack(spacing: 6) {
+            Text(tr("Ton écran d'accueil, à ton image"))
+                .font(.title.weight(.heavy))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(tr("Widgets illimités · \(StyleCatalog.all.count) styles · fonds d'écran · statistiques"))
+                .font(.footnote)
+                .foregroundStyle(ink2)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .font(.title.weight(.bold))
-        .fixedSize(horizontal: false, vertical: true)
-        .accessibilityAddTraits(.isHeader)
+        .frame(maxWidth: .infinity)
     }
 
     private var topBar: some View {
@@ -113,77 +126,26 @@ struct OnboardingOffer: View {
             .accessibilityIdentifier("onboarding-offer-later")
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(.secondary)
+        .foregroundStyle(ink2)
         .frame(minHeight: 44)
         .padding(.horizontal, 22)
-    }
-
-    /// Three widgets of the person's interests (Nutrition, Fitness, Habitudes when none was chosen), each in the look
-    /// of its category in Créer, laid like on a table (one on the left, two on the right, barely touching), with the
-    /// number of styles Premium adds under the first. Small enough for the plans to show above the button.
-    private var showcase: some View {
-        let designs = Self.showcaseDesigns(for: model.profile.preferredSpaces)
-        let width: CGFloat = 124
-        return ZStack(alignment: .topLeading) {
-            ForEach(Array(designs.enumerated()), id: \.offset) { index, design in
-                let place = Self.places[index]
-                WidgetPreview(design: design, family: .systemSmall, payload: model.previewPayload(for: design), width: width)
-                    .shadow(color: .black.opacity(0.28), radius: 16, y: 10)
-                    .rotationEffect(.degrees(place.angle))
-                    .offset(x: place.x, y: place.y)
-            }
-            Label(tr("+ \(StyleCatalog.premiumCount) styles"), systemImage: "sparkles")
-                .font(.footnote.weight(.bold))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .rotationEffect(.degrees(2))
-                .offset(x: 24, y: 158)
-        }
-        .frame(maxWidth: .infinity, minHeight: 244, alignment: .topLeading)
-        .accessibilityHidden(true)
-    }
-
-    private static let places: [(x: CGFloat, y: CGFloat, angle: Double)] = [(6, 14, -5), (196, 0, 4), (204, 116, -3)]
-
-    /// The small widget Créer would open for each of the first three interests, in its category's look.
-    static func showcaseDesigns(for preferred: [Space]) -> [WidgetDesign] {
-        let spaces = (preferred + [.nutrition, .fitness, .habits]).reduce(into: [Space]()) { list, space in
-            if !list.contains(space) { list.append(space) }
-        }
-        return spaces.prefix(3).compactMap { space in
-            guard let kind = SpaceCatalog.preset(for: space, format: .small).first else { return nil }
-            var design = CreateCategory.space(space).design(for: kind)
-            design.format = .small
-            return design
-        }
-    }
-
-    private func perk(_ text: String) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: "checkmark")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color.accentColor)
-                .accessibilityHidden(true)
-            Text(text)
-                .font(.body.weight(.semibold))
-                .fixedSize(horizontal: false, vertical: true)
-        }
     }
 
     @ViewBuilder private var planCards: some View {
         switch store.loadState {
         case .idle, .loading:
             ProgressView(tr("Chargement des offres…"))
+                .tint(ink2)
                 .frame(maxWidth: .infinity, minHeight: 96)
         case let .failed(reason):
             VStack(spacing: 10) {
                 Text(reason)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ink2)
                     .multilineTextAlignment(.center)
                 Button(tr("Réessayer")) { Task { await store.loadProducts() } }
                     .buttonStyle(.bordered)
+                    .tint(gold)
             }
             .frame(maxWidth: .infinity)
         case .loaded:
@@ -192,14 +154,27 @@ struct OnboardingOffer: View {
                     planCard(product)
                 }
             }
-            .padding(.top, 8)
+            .padding(.top, 4)
         }
     }
 
     private func planCard(_ product: Product) -> some View {
         let isSelected = product.id == selectedID
         let yearly = product.id == PremiumConfiguration.yearlyID
-        let detail = yearly ? store.monthlyEquivalent(of: product).map { tr("\($0) par mois") } : tr("par mois")
+        // Yearly: the price per month first and « X par an » under it; without that price, the year's price alone.
+        let monthlyPrice = yearly ? store.monthlyEquivalent(of: product) : nil
+        var headline = product.displayPrice
+        var unit = tr("/mois")
+        var detail: String? = tr("sans engagement")
+        if yearly {
+            if let monthlyPrice {
+                headline = monthlyPrice
+                detail = tr("\(product.displayPrice) par an")
+            } else {
+                unit = tr("/an")
+                detail = nil
+            }
+        }
         return Button {
             Haptics.tap()
             selectedID = product.id
@@ -207,49 +182,65 @@ struct OnboardingOffer: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .center, spacing: 6) {
                     Text(yearly ? tr("Annuel") : tr("Mensuel"))
-                        .font(.subheadline.weight(.semibold))
+                        .font(.subheadline.weight(.bold))
                         .lineLimit(1)
-                    // Inside the card: drawn over its edge, the badge was cut off (2026-11-23 capture).
+                    // Inside the card: drawn over its edge, the badge was cut off (2026-11-23 capture). Computed from
+                    // the real prices of the App Store; hidden when they cannot be compared.
                     if yearly, let savings = store.yearlySavingsPercent {
                         Text(verbatim: "−\(savings) %")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(.onAccent)
+                            .font(.caption.weight(.heavy))
+                            .foregroundStyle(Color(hex: "0A0A0A"))
                             .padding(.horizontal, 7)
                             .padding(.vertical, 2)
-                            .background(Color.accentColor, in: Capsule())
+                            .background(gold, in: Capsule())
                             .fixedSize()
                     }
                     Spacer(minLength: 4)
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
-                        .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                        .foregroundStyle(isSelected ? gold : ink2)
                 }
-                Text(product.displayPrice)
-                    .font(.title2.weight(.bold))
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                HStack(alignment: .firstTextBaseline, spacing: 2) {
+                    Text(headline)
+                        .font(.title2.weight(.heavy))
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                    Text(unit)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(ink2)
+                        .lineLimit(1)
+                }
                 if let detail {
                     Text(detail)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(ink2)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
             }
-            .foregroundStyle(.primary)
+            .foregroundStyle(ink)
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .cristalPanel(radius: 20)
+            .background(cardFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 2)
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(isSelected ? gold : cardLine, lineWidth: isSelected ? 1.5 : 1)
             }
         }
         .buttonStyle(.pressable)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier("onboarding-offer-\(yearly ? "yearly" : "monthly")")
     }
+
+    /// Dark mode: a gold gradient with black letters; light mode: black with light letters.
+    private var buyFill: AnyShapeStyle {
+        isDark
+            ? AnyShapeStyle(LinearGradient(colors: [Color(hex: "B8913F"), Color(hex: "E3C47E")], startPoint: .leading, endPoint: .trailing))
+            : AnyShapeStyle(Color(hex: "141414"))
+    }
+
+    private var buyInk: Color { Color(hex: isDark ? "0A0A0A" : "F4F4F2") }
 
     private var purchaseBar: some View {
         VStack(spacing: 8) {
@@ -258,22 +249,24 @@ struct OnboardingOffer: View {
                 Task { await buy(selected) }
             } label: {
                 HStack {
-                    if store.purchasingID != nil { ProgressView().tint(AppFill.onAccent) }
+                    if store.purchasingID != nil { ProgressView().tint(buyInk) }
                     Text(trialDays.map { tr("Essayer \($0) jours gratuits") } ?? tr("Continuer"))
                         .font(.headline)
-                        .foregroundStyle(.onAccent)
+                        .foregroundStyle(buyInk)
                 }
                 .frame(maxWidth: .infinity, minHeight: 52)
+                .background(buyFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .opacity(selected == nil || store.purchasingID != nil ? 0.55 : 1)
+                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.roundedRectangle(radius: 16))
+            .buttonStyle(.pressable)
             .disabled(selected == nil || store.purchasingID != nil)
             .accessibilityIdentifier("onboarding-offer-buy")
             // What is charged and when, right under the button (App Store rule 3.1.2).
             if let selected {
                 Text(store.purchaseTerms(for: selected))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ink2)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -286,12 +279,12 @@ struct OnboardingOffer: View {
                 }
             }
             .font(.caption.weight(.medium))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(ink2)
         }
         .padding(.horizontal, 22)
         .padding(.top, 10)
         .padding(.bottom, 8)
-        .background(.screenFill)
+        .background(pageBottom)
     }
 
     private func buy(_ product: Product) async {
