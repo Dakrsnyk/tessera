@@ -348,3 +348,4 @@ only tip1-studio-budget-light tip1-studio-budget-ballet
 # Captures App Store et en-tête mis à jour (PDG, 2026-12-02) : écrans du gabarit « BigTitle » et de la bannière.
 studio-style-luxury studio-style -screenshotStudioParts nextSet+trainingStreak -screenshotStudioTheme luxury
 only home-s00 app-nutrition-s00 studio-style-luxury app-fitness-s00 app-finances-categories app-planning-week
+# Kit anglais des captures App Store (2026-12-02), mêmes listes « only » que le kit français.
