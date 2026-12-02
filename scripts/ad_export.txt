@@ -1775,3 +1775,5 @@ only hum1-budgetLeft-s-luxe-joaillerie hum1-caloriesLeft-s-luxe-joaillerie hum1-
 # 2026-11-30 : la collection du Store ne garde que les 27 fonds « photo » (build interne suivant le 660).
 # 2026-11-30 : tests logiques après le retrait des anciens fonds (build interne 663).
 only hum1-timetable-l-menthe-douce-1216
+# Captures App Store et en-tête mis à jour (PDG, 2026-12-02) : widgets et accueils du gabarit « BigTitle » et de la bannière.
+only calories-s-light budgetLeft-s-light priorities-s-light macros-m-light quickFood-s-light calories-s-luxury calories-s-neon calories-s-paper todaysWorkout-m-light spendingByCategory-m-light upNext-m-light priorities-s-paper home-hero-light home-creme demo-back-squat habits-m-aurora habits-m-light macros-m-luxury weekView-m-editorial
