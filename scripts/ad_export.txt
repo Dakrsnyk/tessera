@@ -1777,3 +1777,17 @@ only hum1-budgetLeft-s-luxe-joaillerie hum1-caloriesLeft-s-luxe-joaillerie hum1-
 only hum1-timetable-l-menthe-douce-1216
 # Captures App Store et en-tête mis à jour (PDG, 2026-12-02) : widgets et accueils du gabarit « BigTitle » et de la bannière.
 only calories-s-light budgetLeft-s-light priorities-s-light macros-m-light quickFood-s-light calories-s-luxury calories-s-neon calories-s-paper todaysWorkout-m-light spendingByCategory-m-light upNext-m-light priorities-s-paper home-hero-light home-creme demo-back-squat habits-m-aurora habits-m-light macros-m-luxury weekView-m-editorial
+
+# Images clés de décembre (PDG, 2026-12-03) : super lune du 23 déc. (phases datées) et ongles de Noël (Bordeaux et or).
+widget dec-moonPhase-s-prime-carte-noire-1209 kind=moonPhase family=small scale=4 look=prime-carte-noire date=2026-12-09
+widget dec-moonPhase-s-prime-carte-noire-1213 kind=moonPhase family=small scale=4 look=prime-carte-noire date=2026-12-13
+widget dec-moonPhase-s-prime-carte-noire-1217 kind=moonPhase family=small scale=4 look=prime-carte-noire date=2026-12-17
+widget dec-moonPhase-s-prime-carte-noire-1220 kind=moonPhase family=small scale=4 look=prime-carte-noire date=2026-12-20
+widget dec-moonPhase-s-prime-carte-noire-1223 kind=moonPhase family=small scale=4 look=prime-carte-noire date=2026-12-23
+widget dec-moonPhase-m-prime-carte-noire-1223 kind=moonPhase family=medium scale=3 look=prime-carte-noire date=2026-12-23
+widget dec-moonPhase-m-aura-halo-1223 kind=moonPhase family=medium scale=3 look=aura-halo date=2026-12-23
+widget dec-moonPhase-s-aura-halo-1223 kind=moonPhase family=small scale=4 look=aura-halo date=2026-12-23
+widget dec-habits-m-riche-bordeaux-or kind=habits family=medium scale=3 look=riche-bordeaux-or
+widget dec-caloriesLeft-s-riche-bordeaux-or kind=caloriesLeft family=small scale=4 look=riche-bordeaux-or
+widget dec-budgetLeft-s-riche-bordeaux-or kind=budgetLeft family=small scale=4 look=riche-bordeaux-or
+only dec-moonPhase-s-prime-carte-noire-1209 dec-moonPhase-s-prime-carte-noire-1213 dec-moonPhase-s-prime-carte-noire-1217 dec-moonPhase-s-prime-carte-noire-1220 dec-moonPhase-s-prime-carte-noire-1223 dec-moonPhase-m-prime-carte-noire-1223 dec-moonPhase-m-aura-halo-1223 dec-moonPhase-s-aura-halo-1223 dec-habits-m-riche-bordeaux-or dec-caloriesLeft-s-riche-bordeaux-or dec-budgetLeft-s-riche-bordeaux-or
