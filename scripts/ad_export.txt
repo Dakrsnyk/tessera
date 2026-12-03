@@ -1870,6 +1870,12 @@ widget q12-caloriesLeft-s-chrome-liquide kind=caloriesLeft family=small scale=4 
 widget q12-todaysWorkout-s-chrome-liquide kind=todaysWorkout family=small scale=4 look=chrome-liquide
 widget q12-workoutMonth-s-chrome-liquide kind=workoutMonth family=small scale=4 look=chrome-liquide
 widget q12-duo-workoutMonth-chrome-liquide kind=todaysWorkout parts=todaysWorkout+workoutMonth family=medium scale=4 look=chrome-liquide
+widget q12-todaysWorkout-s-chrome-liquide-1211 kind=todaysWorkout family=small scale=4 look=chrome-liquide date=2026-12-11
+widget q12-workoutMonth-s-chrome-liquide-1211 kind=workoutMonth family=small scale=4 look=chrome-liquide date=2026-12-11
+widget q12-duo-workoutMonth-chrome-liquide-1211 kind=todaysWorkout parts=todaysWorkout+workoutMonth family=medium scale=4 look=chrome-liquide date=2026-12-11
+widget q12-todaysWorkout-s-chrome-liquide-1228 kind=todaysWorkout family=small scale=4 look=chrome-liquide date=2026-12-28
+widget q12-workoutMonth-s-chrome-liquide-1228 kind=workoutMonth family=small scale=4 look=chrome-liquide date=2026-12-28
+widget q12-duo-workoutMonth-chrome-liquide-1228 kind=todaysWorkout parts=todaysWorkout+workoutMonth family=medium scale=4 look=chrome-liquide date=2026-12-28
 widget q12-combo-chrome-liquide kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+nutritionWeek family=large scale=3 look=chrome-liquide
 widget q12-nutritionStreak-s-chrome-liquide kind=nutritionStreak family=small scale=4 look=chrome-liquide
 widget q12-combo-neon-enseigne kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+nutritionWeek family=large scale=3 look=neon-enseigne
@@ -1880,4 +1886,4 @@ widget q12-combo-nat-foret kind=caloriesLeft parts=caloriesLeft+macros+mealsToda
 widget q12-nutritionStreak-s-nat-foret kind=nutritionStreak family=small scale=4 look=nat-foret
 widget q12-combo-aura-halo kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+nutritionWeek family=large scale=3 look=aura-halo
 widget q12-nutritionStreak-s-aura-halo kind=nutritionStreak family=small scale=4 look=aura-halo
-only q12-macros-s-chrome-liquide q12-mealsToday-s-chrome-liquide q12-nutritionWeek-s-chrome-liquide q12-caloriesLeft-s-chrome-liquide q12-todaysWorkout-s-chrome-liquide q12-workoutMonth-s-chrome-liquide q12-duo-workoutMonth-chrome-liquide q12-combo-chrome-liquide q12-nutritionStreak-s-chrome-liquide q12-combo-neon-enseigne q12-nutritionStreak-s-neon-enseigne q12-combo-riche-marbre q12-nutritionStreak-s-riche-marbre q12-combo-nat-foret q12-nutritionStreak-s-nat-foret q12-combo-aura-halo q12-nutritionStreak-s-aura-halo
+only q12-macros-s-chrome-liquide q12-mealsToday-s-chrome-liquide q12-nutritionWeek-s-chrome-liquide q12-caloriesLeft-s-chrome-liquide q12-todaysWorkout-s-chrome-liquide q12-workoutMonth-s-chrome-liquide q12-duo-workoutMonth-chrome-liquide q12-todaysWorkout-s-chrome-liquide-1211 q12-workoutMonth-s-chrome-liquide-1211 q12-duo-workoutMonth-chrome-liquide-1211 q12-todaysWorkout-s-chrome-liquide-1228 q12-workoutMonth-s-chrome-liquide-1228 q12-duo-workoutMonth-chrome-liquide-1228 q12-combo-chrome-liquide q12-nutritionStreak-s-chrome-liquide q12-combo-neon-enseigne q12-nutritionStreak-s-neon-enseigne q12-combo-riche-marbre q12-nutritionStreak-s-riche-marbre q12-combo-nat-foret q12-nutritionStreak-s-nat-foret q12-combo-aura-halo q12-nutritionStreak-s-aura-halo
