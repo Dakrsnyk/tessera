@@ -1816,3 +1816,48 @@ widget s12-budgetLeft-s-pixel-neige kind=budgetLeft family=small scale=4 look=pi
 widget s12-habits-m-pixel-neige kind=habits family=medium scale=3 look=pixel-neige
 widget s12-upNext-m-pixel-neige kind=upNext family=medium scale=3 look=pixel-neige
 only s12-caloriesLeft-m-light s12-caloriesLeft-m-light-code s12-macros-m-light s12-macros-m-light-code s12-caloriesLeft-s-light s12-caloriesLeft-s-light-code s12-caloriesLeft-s-mini-scandinave s12-budgetLeft-s-mini-scandinave s12-habits-m-mini-scandinave s12-upNext-m-mini-scandinave s12-caloriesLeft-s-nat-atelier s12-budgetLeft-s-nat-atelier s12-habits-m-nat-atelier s12-upNext-m-nat-atelier s12-caloriesLeft-s-neige-fondue s12-budgetLeft-s-neige-fondue s12-habits-m-neige-fondue s12-upNext-m-neige-fondue s12-caloriesLeft-s-pixel-neige s12-budgetLeft-s-pixel-neige s12-habits-m-pixel-neige s12-upNext-m-pixel-neige
+
+# Semaine du 14 décembre (nuit du 2026-12-03) : un widget par concept (concepts-semaine-2026-12-14-v2.md) ; samedi 12, « 4 widgets. 1 spot. »
+widget w14-gradeAverage-m-ill-craie kind=gradeAverage family=medium scale=3 look=ill-craie
+widget w14-quickFood-m-brut-jaune kind=quickFood family=medium scale=3 look=brut-jaune
+widget w14-todaysWorkout-m-nat-marbre kind=todaysWorkout family=medium scale=3 look=nat-marbre
+widget w14-budgetLeft-m-brut-ticket kind=budgetLeft family=medium scale=3 look=brut-ticket
+widget w14-caloriesLeft-s-retro-tv-crt kind=caloriesLeft family=small scale=4 look=retro-tv-crt
+widget w14-tasks-m-retro-tv-crt kind=tasks family=medium scale=3 look=retro-tv-crt
+widget w14-habitStreak-s-retro-tv-crt kind=habitStreak family=small scale=4 look=retro-tv-crt
+widget w14-focus-m-neon-enseigne kind=focus family=medium scale=3 look=neon-enseigne
+widget w14-habits-l-cyber-ville-nuit kind=habits family=large scale=3 look=cyber-ville-nuit
+widget w14-flashcard-m-jeu-score kind=flashcard family=medium scale=3 look=jeu-score
+widget w14-worldClock-m-nat-nuit kind=worldClock family=medium scale=3 look=nat-nuit
+widget w14-budgetLeft-m-neon-bar-nuit kind=budgetLeft family=medium scale=3 look=neon-bar-nuit
+widget w14-timetable-m-ill-carnet kind=timetable family=medium scale=3 look=ill-carnet
+widget w14-habits-m-riche-gala kind=habits family=medium scale=3 look=riche-gala
+widget w14-caloriesLeft-s-riche-gala kind=caloriesLeft family=small scale=4 look=riche-gala
+widget w14-trainingStreak-s-riche-gala kind=trainingStreak family=small scale=4 look=riche-gala
+widget w14-profit-m-cyber-radar kind=profit family=medium scale=3 look=cyber-radar
+widget w14-nextSet-m-sp-salle kind=nextSet family=medium scale=3 look=sp-salle
+widget w14-gradeAverage-m-ill-carnet kind=gradeAverage family=medium scale=3 look=ill-carnet
+widget w14-worldClock-m-vint-postale kind=worldClock family=medium scale=3 look=vint-postale
+widget w14-budgetLeft-s-verre-depoli kind=budgetLeft family=small scale=4 look=verre-depoli
+widget w14-caloriesLeft-s-verre-depoli kind=caloriesLeft family=small scale=4 look=verre-depoli
+widget w14-tasks-m-verre-depoli kind=tasks family=medium scale=3 look=verre-depoli
+widget w14-budgetLeft-s-nat-foret kind=budgetLeft family=small scale=4 look=nat-foret
+widget w14-caloriesLeft-s-nat-foret kind=caloriesLeft family=small scale=4 look=nat-foret
+widget w14-tasks-m-nat-foret kind=tasks family=medium scale=3 look=nat-foret
+widget w14-tasks-m-vint-tampon kind=tasks family=medium scale=3 look=vint-tampon
+widget w14-tasks-m-vint-tampon-done kind=tasks family=medium scale=3 look=vint-tampon done=1
+widget w14-habits-m-nat-mousse-0 kind=habits family=medium scale=3 look=nat-mousse todo=3
+widget w14-habits-m-nat-mousse kind=habits family=medium scale=3 look=nat-mousse
+widget w14-photos kind=photos family=medium scale=3 theme=light
+widget w14-quote kind=quote family=medium scale=3 theme=light
+widget s12-trainingStreak-s-chrome-liquide kind=trainingStreak family=small scale=4 look=chrome-liquide
+widget s12-personalRecords-s-chrome-liquide kind=personalRecords family=small scale=4 look=chrome-liquide
+widget s12-caloriesBurned-s-chrome-liquide kind=caloriesBurned family=small scale=4 look=chrome-liquide
+widget s12-weeklyVolume-s-chrome-liquide kind=weeklyVolume family=small scale=4 look=chrome-liquide
+widget s12-combo-chrome-liquide kind=trainingStreak parts=trainingStreak+personalRecords+caloriesBurned+weeklyVolume family=large scale=3 look=chrome-liquide
+widget s12-trainingStreak-s-aura-halo kind=trainingStreak family=small scale=4 look=aura-halo
+widget s12-personalRecords-s-aura-halo kind=personalRecords family=small scale=4 look=aura-halo
+widget s12-caloriesBurned-s-aura-halo kind=caloriesBurned family=small scale=4 look=aura-halo
+widget s12-weeklyVolume-s-aura-halo kind=weeklyVolume family=small scale=4 look=aura-halo
+widget s12-combo-aura-halo kind=trainingStreak parts=trainingStreak+personalRecords+caloriesBurned+weeklyVolume family=large scale=3 look=aura-halo
+only w14-gradeAverage-m-ill-craie w14-quickFood-m-brut-jaune w14-todaysWorkout-m-nat-marbre w14-budgetLeft-m-brut-ticket w14-caloriesLeft-s-retro-tv-crt w14-tasks-m-retro-tv-crt w14-habitStreak-s-retro-tv-crt w14-focus-m-neon-enseigne w14-habits-l-cyber-ville-nuit w14-flashcard-m-jeu-score w14-worldClock-m-nat-nuit w14-budgetLeft-m-neon-bar-nuit w14-timetable-m-ill-carnet w14-habits-m-riche-gala w14-caloriesLeft-s-riche-gala w14-trainingStreak-s-riche-gala w14-profit-m-cyber-radar w14-nextSet-m-sp-salle w14-gradeAverage-m-ill-carnet w14-worldClock-m-vint-postale w14-budgetLeft-s-verre-depoli w14-caloriesLeft-s-verre-depoli w14-tasks-m-verre-depoli w14-budgetLeft-s-nat-foret w14-caloriesLeft-s-nat-foret w14-tasks-m-nat-foret w14-tasks-m-vint-tampon w14-tasks-m-vint-tampon-done w14-habits-m-nat-mousse-0 w14-habits-m-nat-mousse w14-photos w14-quote s12-trainingStreak-s-chrome-liquide s12-personalRecords-s-chrome-liquide s12-caloriesBurned-s-chrome-liquide s12-weeklyVolume-s-chrome-liquide s12-combo-chrome-liquide s12-trainingStreak-s-aura-halo s12-personalRecords-s-aura-halo s12-caloriesBurned-s-aura-halo s12-weeklyVolume-s-aura-halo s12-combo-aura-halo
