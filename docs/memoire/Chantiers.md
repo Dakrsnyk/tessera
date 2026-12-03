@@ -6,6 +6,11 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-02 : logo « Ardoise » dans l'app et les pubs
+- Build public 673 : icône Ardoise principale et gratuite ; il remplace le 672 dans la soumission à Apple.
+- 18 vidéos validées (publiées du 6 au 11 déc.) : carte de fin refaite (logo Ardoise, halo gris neutre), contrôlées. Fichiers changés, donc **à revalider par le PDG au QG**. Les autres vidéos (réserve) gardent l'ancien logo : relancer `~/ardane-tools/campaign/_logo-ardoise/` si l'une est reprise.
+- La principale v7 finit par 1,3 s d'écran vide après la carte de fin (déjà là avant).
+
 ## 2026-12-02 : version 1.0 soumise à Apple (en attente d'approbation)
 - Build 672 (`[testflight]`, même code que l'interne 669) soumis par le PDG ; sortie automatique dès l'approbation.
 - Fiche : 8 captures FR et EN (1206×2622, onglet « iPhone with Dynamic Island (medium display) », réutilisées pour les autres tailles), Header 3840×1646 et Search Results 3840×2560 (FR, EN), textes FR collés sur la page French, sous-titres EN « Custom widgets & mini-apps » / FR « Widgets, mini-apps, ton style ».
