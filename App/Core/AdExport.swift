@@ -253,8 +253,9 @@ enum AdExport {
         }
         // meal=photo (ads, 2026-11-22): the dish of the photo scan demo (`NutritionScreenshotStage.demoRecap`) logged now,
         // as « Add to log » of the recap does: the Nutrition widgets just after the scan.
-        if job.string("meal") == "photo" {
-            _ = NutritionScreenshotStage.demoRecap(photo: true).commit(into: &payload.domains.nutrition, meal: MealType.current(at: MK.now), at: MK.now)
+        // meal=barcode (2026-12-03): the breakfast read from barcodes instead.
+        if let meal = job.string("meal"), meal == "photo" || meal == "barcode" {
+            _ = NutritionScreenshotStage.demoRecap(photo: meal == "photo").commit(into: &payload.domains.nutrition, meal: MealType.current(at: MK.now), at: MK.now)
         }
         // service=done (ads, 2026-11-22): the most advanced car service marked done now, as « Fait aujourd'hui » does in the Car mini-app.
         if job.string("service") == "done", let first = CarMath.serviceStatus(payload.domains.car, at: MK.now).first,

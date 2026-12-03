@@ -1791,3 +1791,28 @@ widget dec-habits-m-riche-bordeaux-or kind=habits family=medium scale=3 look=ric
 widget dec-caloriesLeft-s-riche-bordeaux-or kind=caloriesLeft family=small scale=4 look=riche-bordeaux-or
 widget dec-budgetLeft-s-riche-bordeaux-or kind=budgetLeft family=small scale=4 look=riche-bordeaux-or
 only dec-moonPhase-s-prime-carte-noire-1209 dec-moonPhase-s-prime-carte-noire-1213 dec-moonPhase-s-prime-carte-noire-1217 dec-moonPhase-s-prime-carte-noire-1220 dec-moonPhase-s-prime-carte-noire-1223 dec-moonPhase-m-prime-carte-noire-1223 dec-moonPhase-m-aura-halo-1223 dec-moonPhase-s-aura-halo-1223 dec-habits-m-riche-bordeaux-or dec-caloriesLeft-s-riche-bordeaux-or dec-budgetLeft-s-riche-bordeaux-or
+
+# Vidéos du samedi 12 décembre (2026-12-03) : scan de codes-barres (avant / après), tiroir (bois clair), boule à neige (hiver).
+widget s12-caloriesLeft-m-light kind=caloriesLeft family=medium scale=3 theme=light
+widget s12-caloriesLeft-m-light-code kind=caloriesLeft family=medium scale=3 theme=light meal=barcode
+widget s12-macros-m-light kind=macros family=medium scale=3 theme=light
+widget s12-macros-m-light-code kind=macros family=medium scale=3 theme=light meal=barcode
+widget s12-caloriesLeft-s-light kind=caloriesLeft family=small scale=4 theme=light
+widget s12-caloriesLeft-s-light-code kind=caloriesLeft family=small scale=4 theme=light meal=barcode
+widget s12-caloriesLeft-s-mini-scandinave kind=caloriesLeft family=small scale=4 look=mini-scandinave
+widget s12-budgetLeft-s-mini-scandinave kind=budgetLeft family=small scale=4 look=mini-scandinave
+widget s12-habits-m-mini-scandinave kind=habits family=medium scale=3 look=mini-scandinave
+widget s12-upNext-m-mini-scandinave kind=upNext family=medium scale=3 look=mini-scandinave
+widget s12-caloriesLeft-s-nat-atelier kind=caloriesLeft family=small scale=4 look=nat-atelier
+widget s12-budgetLeft-s-nat-atelier kind=budgetLeft family=small scale=4 look=nat-atelier
+widget s12-habits-m-nat-atelier kind=habits family=medium scale=3 look=nat-atelier
+widget s12-upNext-m-nat-atelier kind=upNext family=medium scale=3 look=nat-atelier
+widget s12-caloriesLeft-s-neige-fondue kind=caloriesLeft family=small scale=4 look=neige-fondue
+widget s12-budgetLeft-s-neige-fondue kind=budgetLeft family=small scale=4 look=neige-fondue
+widget s12-habits-m-neige-fondue kind=habits family=medium scale=3 look=neige-fondue
+widget s12-upNext-m-neige-fondue kind=upNext family=medium scale=3 look=neige-fondue
+widget s12-caloriesLeft-s-pixel-neige kind=caloriesLeft family=small scale=4 look=pixel-neige
+widget s12-budgetLeft-s-pixel-neige kind=budgetLeft family=small scale=4 look=pixel-neige
+widget s12-habits-m-pixel-neige kind=habits family=medium scale=3 look=pixel-neige
+widget s12-upNext-m-pixel-neige kind=upNext family=medium scale=3 look=pixel-neige
+only s12-caloriesLeft-m-light s12-caloriesLeft-m-light-code s12-macros-m-light s12-macros-m-light-code s12-caloriesLeft-s-light s12-caloriesLeft-s-light-code s12-caloriesLeft-s-mini-scandinave s12-budgetLeft-s-mini-scandinave s12-habits-m-mini-scandinave s12-upNext-m-mini-scandinave s12-caloriesLeft-s-nat-atelier s12-budgetLeft-s-nat-atelier s12-habits-m-nat-atelier s12-upNext-m-nat-atelier s12-caloriesLeft-s-neige-fondue s12-budgetLeft-s-neige-fondue s12-habits-m-neige-fondue s12-upNext-m-neige-fondue s12-caloriesLeft-s-pixel-neige s12-budgetLeft-s-pixel-neige s12-habits-m-pixel-neige s12-upNext-m-pixel-neige
