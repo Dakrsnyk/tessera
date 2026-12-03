@@ -1,8 +1,9 @@
 import SwiftUI
 import UIKit
 
-/// The icons Ardane can take on the Home Screen: « Turquoise » (the logo, turquoise to royal blue since 2026-11-05;
-/// « Saphir » before) by default, the others picked in
+/// The icons Ardane can take on the Home Screen: « Ardoise » (the logo since 2026-12-02: slate A on light grey,
+/// drawn by ~/ardane-tools/film/src/store/logos.tsx; « Turquoise » from 2026-11-05, now an alternate, « Saphir » before) by default,
+/// the only free one; the others picked in
 /// « Icône de l'app » (Profil, or a long press on the icon, then « Changer d'icône »), with Premium.
 /// Each one is an icon set of the asset catalog, built as an alternate icon, with its picture
 /// `IconPreview-<asset>`. They stay light in Dark Mode. They are drawn by scripts/app_icons.js
@@ -28,7 +29,8 @@ struct AppIconChoice: Identifiable, Hashable {
     static let main = "ArdaneIcon"
 
     static let all: [AppIconChoice] = [
-        AppIconChoice(asset: main, title: tr("Turquoise")),
+        AppIconChoice(asset: main, title: tr("Ardoise")),
+        AppIconChoice(asset: "ArdaneIcon-Turquoise", title: tr("Turquoise")),
         AppIconChoice(asset: "ArdaneIcon-Corail", title: tr("Corail")),
         AppIconChoice(asset: "ArdaneIcon-Classic", title: tr("Classique")),
         AppIconChoice(asset: "ArdaneIcon-GlassBlack", title: tr("Verre classique")),

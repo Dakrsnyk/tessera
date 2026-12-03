@@ -36,7 +36,7 @@ final class AppearanceAndStoreTests: XCTestCase {
 
     func testAppIconsComeWithTheirPictureAndTheLogoFirst() {
         let icons = AppIconChoice.all
-        XCTAssertEqual(icons.first?.asset, AppIconChoice.main, "The main icon (the logo, « Turquoise » since 2026-11-05) comes first")
+        XCTAssertEqual(icons.first?.asset, AppIconChoice.main, "The main icon (the logo, « Ardoise » since 2026-12-02) comes first")
         XCTAssertNil(icons.first?.alternateName)
         XCTAssertEqual(Set(icons.map(\.asset)).count, icons.count)
         for icon in icons.dropFirst() {

@@ -29,8 +29,9 @@ struct LaunchView: View {
     }
 }
 
-/// The app mark, as on the icon: an A in two halves split by a narrow gap, white and pale ice blue on the
-/// logo's gradient, turquoise 17B3D0 at the top down to royal blue 1D4E9E (since 2026-11-05; Saphir before).
+/// The app mark, as on the icon (« Ardoise » since 2026-12-02): an A in two halves split by a narrow gap, in a slate
+/// gradient (5A5F67 at the top down to 1C1E22) on a light grey ground (white down to pearl E1E0DC). « Turquoise »
+/// (17B3D0 to 1D4E9E) from 2026-11-05, « Saphir » before.
 /// With `settled` false the halves wait outside the frame, and slide in from each side when it turns true.
 /// With a `tint` (tinted Home Screens), the halves take that color, without ground.
 struct ArdaneMark: View {
@@ -38,24 +39,14 @@ struct ArdaneMark: View {
     var settled = true
     var tint: Color?
 
-    static let brandTop = Color(hex: "17B3D0")
-    static let brandBottom = Color(hex: "1D4E9E")
-    static let ice = Color(hex: "D6E9FA")
-    /// The icon's gradient (`scripts/logo_degrade_clair.py --cyan`, variant H): mixed in OKLab, so the middle
-    /// stops are given rather than left to a plain RGB mix, along the icon's axis (mostly downward, a little
-    /// to the right: the top-left corner is the start, the bottom-right corner the end).
+    static let slateTop = Color(hex: "5A5F67")
+    static let slateBottom = Color(hex: "1C1E22")
+    /// The ground, as on the icon: mostly downward, a little to the right.
     static var gradient: LinearGradient {
-        LinearGradient(
-            stops: [
-                .init(color: brandTop, location: 0),
-                .init(color: Color(hex: "189AC4"), location: 0.25),
-                .init(color: Color(hex: "1A80B8"), location: 0.5),
-                .init(color: Color(hex: "1C67AB"), location: 0.75),
-                .init(color: brandBottom, location: 1),
-            ],
-            startPoint: .topLeading,
-            endPoint: UnitPoint(x: 0.32, y: 1.18)
-        )
+        LinearGradient(colors: [Color(hex: "FFFFFF"), Color(hex: "E1E0DC")], startPoint: .top, endPoint: UnitPoint(x: 0.4, y: 1))
+    }
+    static var slate: LinearGradient {
+        LinearGradient(colors: [slateTop, slateBottom], startPoint: .top, endPoint: .bottom)
     }
 
     var body: some View {
@@ -63,8 +54,8 @@ struct ArdaneMark: View {
             if tint == nil {
                 Self.gradient
             }
-            half(.left, tint ?? .white, order: 0)
-            half(.right, tint?.opacity(0.6) ?? Self.ice, order: 1)
+            half(.left, tint.map { AnyShapeStyle($0) } ?? AnyShapeStyle(Self.slate), order: 0)
+            half(.right, tint.map { AnyShapeStyle($0.opacity(0.6)) } ?? AnyShapeStyle(Self.slate), order: 1)
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous))
@@ -74,9 +65,9 @@ struct ArdaneMark: View {
         .accessibilityHidden(true)
     }
 
-    private func half(_ side: ArdaneHalf.Side, _ color: Color, order: Int) -> some View {
+    private func half(_ side: ArdaneHalf.Side, _ style: AnyShapeStyle, order: Int) -> some View {
         ArdaneHalf(side: side)
-            .fill(color)
+            .fill(style)
             .offset(x: settled ? 0 : (side == .left ? -size * 0.6 : size * 0.6))
             .animation(.spring(response: 0.55, dampingFraction: 0.78).delay(0.12 + Double(order) * 0.1), value: settled)
     }
