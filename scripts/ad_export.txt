@@ -1887,3 +1887,34 @@ widget q12-nutritionStreak-s-nat-foret kind=nutritionStreak family=small scale=4
 widget q12-combo-aura-halo kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+nutritionWeek family=large scale=3 look=aura-halo
 widget q12-nutritionStreak-s-aura-halo kind=nutritionStreak family=small scale=4 look=aura-halo
 only q12-macros-s-chrome-liquide q12-mealsToday-s-chrome-liquide q12-nutritionWeek-s-chrome-liquide q12-caloriesLeft-s-chrome-liquide q12-todaysWorkout-s-chrome-liquide q12-workoutMonth-s-chrome-liquide q12-duo-workoutMonth-chrome-liquide q12-todaysWorkout-s-chrome-liquide-1211 q12-workoutMonth-s-chrome-liquide-1211 q12-duo-workoutMonth-chrome-liquide-1211 q12-todaysWorkout-s-chrome-liquide-1228 q12-workoutMonth-s-chrome-liquide-1228 q12-duo-workoutMonth-chrome-liquide-1228 q12-combo-chrome-liquide q12-nutritionStreak-s-chrome-liquide q12-combo-neon-enseigne q12-nutritionStreak-s-neon-enseigne q12-combo-riche-marbre q12-nutritionStreak-s-riche-marbre q12-combo-nat-foret q12-nutritionStreak-s-nat-foret q12-combo-aura-halo q12-nutritionStreak-s-aura-halo
+
+# « 4 widgets. 1 spot. » : présentations « Liste » et « Données » pour voir les macros (protéines, glucides, lipides) et les repas
+widget q13-caloriesLeft-s-chrome-liquide-list kind=caloriesLeft family=small scale=4 look=chrome-liquide layout=list
+widget q13-macros-s-chrome-liquide-list kind=macros family=small scale=4 look=chrome-liquide layout=list
+widget q13-mealsToday-s-chrome-liquide-list kind=mealsToday family=small scale=4 look=chrome-liquide layout=list
+widget q13-proteinLeft-s-chrome-liquide-list kind=proteinLeft family=small scale=4 look=chrome-liquide layout=list
+widget q13-caloriesLeft-s-chrome-liquide-data kind=caloriesLeft family=small scale=4 look=chrome-liquide layout=data
+widget q13-macros-s-chrome-liquide-data kind=macros family=small scale=4 look=chrome-liquide layout=data
+widget q13-mealsToday-s-chrome-liquide-data kind=mealsToday family=small scale=4 look=chrome-liquide layout=data
+widget q13-proteinLeft-s-chrome-liquide-data kind=proteinLeft family=small scale=4 look=chrome-liquide layout=data
+widget q13-caloriesLeft-s-chrome-liquide-progress kind=caloriesLeft family=small scale=4 look=chrome-liquide layout=progress
+widget q13-macros-s-chrome-liquide-progress kind=macros family=small scale=4 look=chrome-liquide layout=progress
+widget q13-mealsToday-s-chrome-liquide-progress kind=mealsToday family=small scale=4 look=chrome-liquide layout=progress
+widget q13-proteinLeft-s-chrome-liquide-progress kind=proteinLeft family=small scale=4 look=chrome-liquide layout=progress
+widget q13-proteinLeft-s-chrome-liquide kind=proteinLeft family=small scale=4 look=chrome-liquide
+widget q13-combo-chrome-liquide-list kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=chrome-liquide layout=list
+widget q13-combo-neon-enseigne-list kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=neon-enseigne layout=list
+widget q13-combo-riche-marbre-list kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=riche-marbre layout=list
+widget q13-combo-nat-foret-list kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=nat-foret layout=list
+widget q13-combo-aura-halo-list kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=aura-halo layout=list
+widget q13-combo-chrome-liquide-data kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=chrome-liquide layout=data
+widget q13-combo-neon-enseigne-data kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=neon-enseigne layout=data
+widget q13-combo-riche-marbre-data kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=riche-marbre layout=data
+widget q13-combo-nat-foret-data kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=nat-foret layout=data
+widget q13-combo-aura-halo-data kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=aura-halo layout=data
+widget q13-combo-chrome-liquide-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=chrome-liquide layout=progress
+widget q13-combo-neon-enseigne-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=neon-enseigne layout=progress
+widget q13-combo-riche-marbre-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=riche-marbre layout=progress
+widget q13-combo-nat-foret-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=nat-foret layout=progress
+widget q13-combo-aura-halo-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=aura-halo layout=progress
+only q13-caloriesLeft-s-chrome-liquide-list q13-macros-s-chrome-liquide-list q13-mealsToday-s-chrome-liquide-list q13-proteinLeft-s-chrome-liquide-list q13-caloriesLeft-s-chrome-liquide-data q13-macros-s-chrome-liquide-data q13-mealsToday-s-chrome-liquide-data q13-proteinLeft-s-chrome-liquide-data q13-caloriesLeft-s-chrome-liquide-progress q13-macros-s-chrome-liquide-progress q13-mealsToday-s-chrome-liquide-progress q13-proteinLeft-s-chrome-liquide-progress q13-proteinLeft-s-chrome-liquide q13-combo-chrome-liquide-list q13-combo-neon-enseigne-list q13-combo-riche-marbre-list q13-combo-nat-foret-list q13-combo-aura-halo-list q13-combo-chrome-liquide-data q13-combo-neon-enseigne-data q13-combo-riche-marbre-data q13-combo-nat-foret-data q13-combo-aura-halo-data q13-combo-chrome-liquide-progress q13-combo-neon-enseigne-progress q13-combo-riche-marbre-progress q13-combo-nat-foret-progress q13-combo-aura-halo-progress
