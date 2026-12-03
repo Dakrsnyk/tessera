@@ -364,3 +364,4 @@ mood-background studio-background -screenshotStudioKind caloriesLeft -screenshot
 mood-border studio-border -screenshotStudioKind caloriesLeft -screenshotStudioFormat medium -screenshotStudioLook retro-synthwave
 mood-colors studio-colors -screenshotStudioKind caloriesLeft -screenshotStudioFormat medium -screenshotStudioLook retro-synthwave
 only mood-size mood-content mood-palette-ocean mood-palette-sunset mood-style-chrome-liquide mood-style-brut-jaune mood-style-barbe-a-papa mood-style-retro-synthwave mood-text mood-background mood-border mood-colors
+only home-s00 app-nutrition-s00 studio-style-luxury app-fitness-s00 app-finances-categories app-planning-week
