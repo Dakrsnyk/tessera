@@ -245,6 +245,10 @@ enum AdExport {
             let quick = payload.domains.budget.quickExpenses[spent - 1]
             payload.domains.budget.add(Expense(amount: quick.amount, categoryID: quick.categoryID, note: quick.name, date: MK.now))
         }
+        // saved=N (ads, 2026-12-03): the first savings goal of the sample with N set aside, the ring at that level.
+        if let saved = job.args["saved"].flatMap(Double.init), !payload.domains.budget.goals.isEmpty {
+            payload.domains.budget.goals[0].saved = saved
+        }
         // events=A|B|C (ads, 2026-11-29): the calendar events of the sample renamed (same hours and colours), so that a
         // widget of a themed ad shows events of its theme (« Buy gifts|Decorate the house »). Extra names are ignored.
         if let names = job.string("events")?.split(separator: "|").map(String.init), !names.isEmpty, case .ready(var events) = payload.events {

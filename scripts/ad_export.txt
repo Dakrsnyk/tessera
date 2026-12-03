@@ -1951,3 +1951,27 @@ widget r13-spendingByCategory-m-nat-ocean kind=spendingByCategory family=medium 
 widget r13-spendingByCategory-m-barbe-a-papa kind=spendingByCategory family=medium scale=3 look=barbe-a-papa
 widget r13-spendingByCategory-m-aura-matcha kind=spendingByCategory family=medium scale=3 look=aura-matcha
 only r13-caloriesLeft-s-light r13-caloriesLeft-s-brut-jaune r13-caloriesLeft-s-sp-stade r13-caloriesLeft-s-nat-ocean r13-caloriesLeft-s-barbe-a-papa r13-caloriesLeft-s-aura-matcha r13-todaysWorkout-s-light r13-todaysWorkout-s-brut-jaune r13-todaysWorkout-s-sp-stade r13-todaysWorkout-s-nat-ocean r13-todaysWorkout-s-barbe-a-papa r13-todaysWorkout-s-aura-matcha r13-habits-m-light r13-habits-m-brut-jaune r13-habits-m-sp-stade r13-habits-m-nat-ocean r13-habits-m-barbe-a-papa r13-habits-m-aura-matcha r13-budgetLeft-m-light r13-budgetLeft-m-brut-jaune r13-budgetLeft-m-sp-stade r13-budgetLeft-m-nat-ocean r13-budgetLeft-m-barbe-a-papa r13-budgetLeft-m-aura-matcha r13-spendingByCategory-m-light r13-spendingByCategory-m-brut-jaune r13-spendingByCategory-m-sp-stade r13-spendingByCategory-m-nat-ocean r13-spendingByCategory-m-barbe-a-papa r13-spendingByCategory-m-aura-matcha
+
+# « Feed the pig. » (13 déc., 13 h) : l'objectif d'épargne à 21 niveaux, de 0 $ à 5 000 $ (43 % = le niveau des écrans de l'app)
+widget pig-savingsGoal-s-00 kind=savingsGoal family=small scale=4 theme=light saved=0
+widget pig-savingsGoal-s-01 kind=savingsGoal family=small scale=4 theme=light saved=215
+widget pig-savingsGoal-s-02 kind=savingsGoal family=small scale=4 theme=light saved=430
+widget pig-savingsGoal-s-03 kind=savingsGoal family=small scale=4 theme=light saved=645
+widget pig-savingsGoal-s-04 kind=savingsGoal family=small scale=4 theme=light saved=860
+widget pig-savingsGoal-s-05 kind=savingsGoal family=small scale=4 theme=light saved=1075
+widget pig-savingsGoal-s-06 kind=savingsGoal family=small scale=4 theme=light saved=1290
+widget pig-savingsGoal-s-07 kind=savingsGoal family=small scale=4 theme=light saved=1505
+widget pig-savingsGoal-s-08 kind=savingsGoal family=small scale=4 theme=light saved=1720
+widget pig-savingsGoal-s-09 kind=savingsGoal family=small scale=4 theme=light saved=1935
+widget pig-savingsGoal-s-10 kind=savingsGoal family=small scale=4 theme=light saved=2150
+widget pig-savingsGoal-s-11 kind=savingsGoal family=small scale=4 theme=light saved=2435
+widget pig-savingsGoal-s-12 kind=savingsGoal family=small scale=4 theme=light saved=2720
+widget pig-savingsGoal-s-13 kind=savingsGoal family=small scale=4 theme=light saved=3005
+widget pig-savingsGoal-s-14 kind=savingsGoal family=small scale=4 theme=light saved=3290
+widget pig-savingsGoal-s-15 kind=savingsGoal family=small scale=4 theme=light saved=3575
+widget pig-savingsGoal-s-16 kind=savingsGoal family=small scale=4 theme=light saved=3860
+widget pig-savingsGoal-s-17 kind=savingsGoal family=small scale=4 theme=light saved=4145
+widget pig-savingsGoal-s-18 kind=savingsGoal family=small scale=4 theme=light saved=4430
+widget pig-savingsGoal-s-19 kind=savingsGoal family=small scale=4 theme=light saved=4715
+widget pig-savingsGoal-s-20 kind=savingsGoal family=small scale=4 theme=light saved=5000
+only pig-savingsGoal-s-00 pig-savingsGoal-s-01 pig-savingsGoal-s-02 pig-savingsGoal-s-03 pig-savingsGoal-s-04 pig-savingsGoal-s-05 pig-savingsGoal-s-06 pig-savingsGoal-s-07 pig-savingsGoal-s-08 pig-savingsGoal-s-09 pig-savingsGoal-s-10 pig-savingsGoal-s-11 pig-savingsGoal-s-12 pig-savingsGoal-s-13 pig-savingsGoal-s-14 pig-savingsGoal-s-15 pig-savingsGoal-s-16 pig-savingsGoal-s-17 pig-savingsGoal-s-18 pig-savingsGoal-s-19 pig-savingsGoal-s-20
