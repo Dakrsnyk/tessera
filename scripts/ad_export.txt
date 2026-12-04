@@ -2001,3 +2001,4 @@ widget bed2-7 kind=tasks parts=tasks:medium+deadline+project family=large scale=
 widget bed2-8 kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=dark scheme=dark date=2026-12-13 bedtime=8
 widget bed2-9 kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=dark scheme=dark date=2026-12-13 bedtime=9
 widget bed2-light kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=light date=2026-12-13 bedtime=5
+only bed2-9

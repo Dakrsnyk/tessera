@@ -782,7 +782,7 @@ enum AdBedtime {
         tasks = names.prefix(max(0, step)).enumerated().map { pair in
             TaskItem(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil, due: today)
         }
-        if step >= 9 { tasks.append(TaskItem(title: "Lock the door", due: today)) }
+        if step >= 9 { tasks.append(TaskItem(title: "Buy flowers for my girlfriend", due: today)) }
         let due = Calendar.current.date(byAdding: .day, value: 2, to: today)?.addingTimeInterval(17 * 3_600) ?? now
         productivity.deadlines = step >= 4 ? [Deadline(title: "Pay rent", date: due)] : []
         productivity.projects = step >= 5 ? [Project(name: "My week", colorHex: "2F8F7A", tasks: names.enumerated().map { pair in
