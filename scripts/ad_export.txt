@@ -2069,4 +2069,6 @@ widget fc-ready-neon-bar-nuit kind=focus family=medium scale=3 focus=ready rende
 widget fc-ready-aura-lune kind=focus family=medium scale=3 focus=ready render=snapshot look=aura-lune
 widget fc-ready-ballet-rose kind=focus family=medium scale=3 focus=ready render=snapshot look=ballet-rose
 widget fc-ready-retro-sunset80 kind=focus family=medium scale=3 focus=ready render=snapshot look=retro-sunset80
-only fc-ready-holo fc-run-holo fc-tasks-holo fc-habits-holo fc-deep-holo fc-deadline-holo fc-ready-neon-bar-nuit fc-ready-aura-lune fc-ready-ballet-rose fc-ready-retro-sunset80
+widget fc-end-holo kind=focus family=medium scale=3 focus=running left=3 frames=4 look=aura-holo
+widget fc-done-holo kind=focus family=medium scale=3 focus=done render=snapshot look=aura-holo
+only fc-ready-holo fc-run-holo fc-tasks-holo fc-habits-holo fc-deep-holo fc-deadline-holo fc-ready-neon-bar-nuit fc-ready-aura-lune fc-ready-ballet-rose fc-ready-retro-sunset80 fc-end-holo fc-done-holo

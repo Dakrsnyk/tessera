@@ -282,11 +282,11 @@ enum AdExport {
         if let phase = job.string("trip") {
             payload.domains.travel = SampleData.travel(now: MK.now, ongoing: phase == "ongoing")
         }
-        // focus=ready|running (ads, 2026-12-04): the Focus widget before a tap, or the real countdown of a 25 min session
-        // just started, one picture a second (frames=N) : `<name>-000.png`, `<name>-001.png`…
+        // focus=ready|done|running (ads, 2026-12-04): the Focus widget before a tap, at the end of a session, or the real countdown of a 25 min session
+        // with left=N seconds to go (1500: just started), one picture a second (frames=N) : `<name>-000.png`, `<name>-001.png`…
         if let state = job.string("focus") {
-            guard state == "ready" || state == "running" else { throw AdFailure("unknown focus « \(state) » (ready, running)") }
-            payload.content.focus = FocusSession()
+            guard ["ready", "done", "running"].contains(state) else { throw AdFailure("unknown focus « \(state) » (ready, done, running)") }
+            payload.content.focus = state == "done" ? FocusSession(startDate: MK.now.addingTimeInterval(-1505), endDate: MK.now.addingTimeInterval(-5)) : FocusSession()
             if state == "running" {
                 return try await focusCountdown(job, design: widgetDesign, family: widgetFamily, payload: payload)
             }
@@ -313,7 +313,7 @@ enum AdExport {
         var renderers: Set<String> = []
         for index in 0..<frames {
             let now = Date()
-            let end = now.addingTimeInterval(Double(25 * 60 - index) + 0.4)
+            let end = now.addingTimeInterval(Double(max(job.int("left", 25 * 60) - index, 0)) + 0.4)
             var shown = payload
             shown.content.focus = FocusSession(startDate: end.addingTimeInterval(-25 * 60), endDate: end, lastDurationMinutes: 25)
             let view = WidgetPreview(design: design, family: family, payload: shown, width: size.width, date: now)
