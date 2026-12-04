@@ -395,3 +395,12 @@ gift-style-night ad-notes-style-night
 gift-style-forest ad-notes-style-forest
 gift-app app-photos -screenshotNotes 1
 only gift-import gift-daily gift-style-rose gift-style-night gift-style-forest gift-app
+
+# « A new quote every morning. » (16 déc., 9 h) : ajouter ses citations, une par jour, les couleurs et la mini-app
+qd-import ad-notes-import
+qd-daily ad-notes-daily
+qd-style-rose ad-notes-style-rose
+qd-style-forest ad-notes-style-forest
+qd-style-night ad-notes-style-night
+qd-app app-photos -screenshotNotes 1
+only qd-import qd-daily qd-style-rose qd-style-forest qd-style-night qd-app
