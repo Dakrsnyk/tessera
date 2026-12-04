@@ -1988,7 +1988,6 @@ widget bed-tasks-l-7 kind=tasks family=large scale=3 theme=dark scheme=dark task
 widget bed-tasks-l-light kind=tasks family=large scale=3 theme=light tasks=Send%20the%20invoice|Pay%20rent|Call%20the%20mechanic|Read%2020%20pages|Book%20a%20restaurant%20for%20Saturday|Sort%20vacation%20photos
 widget bed-habits-s-dark kind=habits family=small scale=4 theme=dark scheme=dark
 widget bed-habits-s-light kind=habits family=small scale=4 theme=light
-only bed-tasks-l-0 bed-tasks-l-1 bed-tasks-l-2 bed-tasks-l-3 bed-tasks-l-4 bed-tasks-l-5 bed-tasks-l-6 bed-tasks-l-7 bed-tasks-l-light bed-habits-s-dark bed-habits-s-light
 
 # « Empty your head before bed. » v2 : un grand widget qui réunit Tâches, Échéance et Projet, étape par étape (AdBedtime)
 widget bed2-0 kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=dark scheme=dark date=2026-12-13 bedtime=0
@@ -2002,4 +2001,3 @@ widget bed2-7 kind=tasks parts=tasks:medium+deadline+project family=large scale=
 widget bed2-8 kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=dark scheme=dark date=2026-12-13 bedtime=8
 widget bed2-9 kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=dark scheme=dark date=2026-12-13 bedtime=9
 widget bed2-light kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=light date=2026-12-13 bedtime=5
-only bed2-0 bed2-1 bed2-2 bed2-3 bed2-4 bed2-5 bed2-6 bed2-7 bed2-8 bed2-9 bed2-light

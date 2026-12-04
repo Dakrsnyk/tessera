@@ -371,11 +371,9 @@ bed-app-tasks app-planning-tasks -screenshotTasksDone 0 -screenshotAppearance da
 bed-app-habits app-planning-habits -screenshotAppearance dark
 bed-studio-dark studio-style -screenshotStudioKind tasks -screenshotStudioFormat large -screenshotStudioTheme dark -screenshotAppearance dark
 bed-studio-light studio-style -screenshotStudioKind tasks -screenshotStudioFormat large -screenshotStudioTheme light -screenshotAppearance dark
-only bed-app-tasks bed-app-habits bed-studio-dark bed-studio-light
 
 # « Empty your head before bed. » v2 : le projet « My week », ses tâches, et le Studio sur le widget qui réunit tout (AdBedtime)
 bed2-app-projects app-planning-projects -screenshotBedtime 5 -screenshotAppearance dark
 bed2-app-tasks app-planning-tasks -screenshotBedtime 5 -screenshotAppearance dark
 bed2-studio-dark studio-style -screenshotBedtime 5 -screenshotStudioParts tasks:medium+deadline+project -screenshotStudioTheme dark -screenshotAppearance dark
 bed2-studio-light studio-style -screenshotBedtime 5 -screenshotStudioParts tasks:medium+deadline+project -screenshotStudioTheme light -screenshotAppearance dark
-only bed2-app-projects bed2-app-tasks bed2-studio-dark bed2-studio-light
