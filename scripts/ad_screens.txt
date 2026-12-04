@@ -387,7 +387,7 @@ ch-studio-retro-memphis studio-style -screenshotStudioKind tasks -screenshotStud
 ch-app-tasks app-planning-tasks -screenshotTasksDone 0
 only ch-studio-retro-tv-crt ch-studio-retro-vhs ch-studio-retro-disco ch-studio-retro-sunset80 ch-studio-retro-memphis ch-app-tasks
 
-# « A gift that changes every morning. » (16 déc., 9 h) : importer trente petits mots, un par jour, les couleurs, la mini-app
+# « A gift that changes every morning. » (16 déc., 9 h) : importer trente petits mots, un par jour, les couleurs et la mini-app
 gift-import ad-notes-import
 gift-daily ad-notes-daily
 gift-style-rose ad-notes-style-rose
