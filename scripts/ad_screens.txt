@@ -365,3 +365,10 @@ mood-border studio-border -screenshotStudioKind caloriesLeft -screenshotStudioFo
 mood-colors studio-colors -screenshotStudioKind caloriesLeft -screenshotStudioFormat medium -screenshotStudioLook retro-synthwave
 only mood-size mood-content mood-palette-ocean mood-palette-sunset mood-style-chrome-liquide mood-style-brut-jaune mood-style-barbe-a-papa mood-style-retro-synthwave mood-text mood-background mood-border mood-colors
 only home-s00 app-nutrition-s00 studio-style-luxury app-fitness-s00 app-finances-categories app-planning-week
+
+# « Empty your head before bed. » (13 déc., 19 h 30) : Tâches et Habitudes en mode sombre, le Studio sur le grand widget Tâches
+bed-app-tasks app-planning-tasks -screenshotTasksDone 0 -screenshotAppearance dark
+bed-app-habits app-planning-habits -screenshotAppearance dark
+bed-studio-dark studio-style -screenshotStudioKind tasks -screenshotStudioFormat large -screenshotStudioTheme dark -screenshotAppearance dark
+bed-studio-light studio-style -screenshotStudioKind tasks -screenshotStudioFormat large -screenshotStudioTheme light -screenshotAppearance dark
+only bed-app-tasks bed-app-habits bed-studio-dark bed-studio-light
