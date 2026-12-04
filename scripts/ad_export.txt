@@ -2034,3 +2034,41 @@ widget gift-quote-30-rose kind=quote family=medium scale=3 quote=30 notes=rose
 widget gift-tasks-m kind=tasks family=medium scale=3 theme=light tasks=Water%20the%20plants|Yoga%20at%20six|Call%20Mom|Wrap%20the%20presents
 widget gift-habits-s kind=habits family=small scale=4 theme=light
 only gift-quote-1 gift-quote-2 gift-quote-3 gift-quote-4 gift-quote-5 gift-quote-30 gift-quote-5-rose gift-quote-1-rose gift-quote-30-rose gift-tasks-m gift-habits-s
+
+# « A gift that changes every morning. », version 2 : le mur des 30 petits mots en six couleurs, et les jours 2 à 4, 6 et 7 en rose
+widget wall-note-1 kind=quote family=medium scale=3 quote=1 notes=paper
+widget wall-note-2 kind=quote family=medium scale=3 quote=2 notes=rose
+widget wall-note-3 kind=quote family=medium scale=3 quote=3 notes=forest
+widget wall-note-4 kind=quote family=medium scale=3 quote=4 notes=coral
+widget wall-note-5 kind=quote family=medium scale=3 quote=5 notes=night
+widget wall-note-6 kind=quote family=medium scale=3 quote=6 notes=ocean
+widget wall-note-7 kind=quote family=medium scale=3 quote=7 notes=paper
+widget wall-note-8 kind=quote family=medium scale=3 quote=8 notes=rose
+widget wall-note-9 kind=quote family=medium scale=3 quote=9 notes=forest
+widget wall-note-10 kind=quote family=medium scale=3 quote=10 notes=coral
+widget wall-note-11 kind=quote family=medium scale=3 quote=11 notes=night
+widget wall-note-12 kind=quote family=medium scale=3 quote=12 notes=ocean
+widget wall-note-13 kind=quote family=medium scale=3 quote=13 notes=paper
+widget wall-note-14 kind=quote family=medium scale=3 quote=14 notes=rose
+widget wall-note-15 kind=quote family=medium scale=3 quote=15 notes=forest
+widget wall-note-16 kind=quote family=medium scale=3 quote=16 notes=coral
+widget wall-note-17 kind=quote family=medium scale=3 quote=17 notes=night
+widget wall-note-18 kind=quote family=medium scale=3 quote=18 notes=ocean
+widget wall-note-19 kind=quote family=medium scale=3 quote=19 notes=paper
+widget wall-note-20 kind=quote family=medium scale=3 quote=20 notes=rose
+widget wall-note-21 kind=quote family=medium scale=3 quote=21 notes=forest
+widget wall-note-22 kind=quote family=medium scale=3 quote=22 notes=coral
+widget wall-note-23 kind=quote family=medium scale=3 quote=23 notes=night
+widget wall-note-24 kind=quote family=medium scale=3 quote=24 notes=ocean
+widget wall-note-25 kind=quote family=medium scale=3 quote=25 notes=paper
+widget wall-note-26 kind=quote family=medium scale=3 quote=26 notes=rose
+widget wall-note-27 kind=quote family=medium scale=3 quote=27 notes=forest
+widget wall-note-28 kind=quote family=medium scale=3 quote=28 notes=coral
+widget wall-note-29 kind=quote family=medium scale=3 quote=29 notes=night
+widget wall-note-30 kind=quote family=medium scale=3 quote=30 notes=ocean
+widget gift-quote-2-rose kind=quote family=medium scale=3 quote=2 notes=rose
+widget gift-quote-3-rose kind=quote family=medium scale=3 quote=3 notes=rose
+widget gift-quote-4-rose kind=quote family=medium scale=3 quote=4 notes=rose
+widget gift-quote-6-rose kind=quote family=medium scale=3 quote=6 notes=rose
+widget gift-quote-7-rose kind=quote family=medium scale=3 quote=7 notes=rose
+only wall-note-1 wall-note-2 wall-note-3 wall-note-4 wall-note-5 wall-note-6 wall-note-7 wall-note-8 wall-note-9 wall-note-10 wall-note-11 wall-note-12 wall-note-13 wall-note-14 wall-note-15 wall-note-16 wall-note-17 wall-note-18 wall-note-19 wall-note-20 wall-note-21 wall-note-22 wall-note-23 wall-note-24 wall-note-25 wall-note-26 wall-note-27 wall-note-28 wall-note-29 wall-note-30 gift-quote-2-rose gift-quote-3-rose gift-quote-4-rose gift-quote-6-rose gift-quote-7-rose
