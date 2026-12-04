@@ -2057,3 +2057,16 @@ widget qd-habits-light kind=habits family=small scale=4 theme=light
 widget qd-tasks-dark kind=tasks family=medium scale=3 theme=dark tasks=Water%20the%20plants|Yoga%20at%20six|Call%20Mom|Book%20the%20dentist
 widget qd-habits-dark kind=habits family=small scale=4 theme=dark
 only qd-paper-1 qd-paper-2 qd-paper-3 qd-paper-4 qd-paper-5 qd-paper-6 qd-night-1 qd-night-2 qd-night-3 qd-night-4 qd-night-5 qd-night-6 qd-night-7 qd-night-8 qd-rose-1 qd-forest-1 qd-tasks-light qd-habits-light qd-tasks-dark qd-habits-dark
+
+# « Press 25. Watch the city stop. » (16 déc., 13 h) : le widget Focus en style Holo, prêt puis lancé (vrai minuteur), et l'accueil assorti
+widget fc-ready-holo kind=focus family=medium scale=3 focus=ready render=snapshot look=aura-holo
+widget fc-run-holo kind=focus family=medium scale=3 focus=running frames=14 look=aura-holo
+widget fc-tasks-holo kind=tasks family=medium scale=3 look=aura-holo tasks=Review%20chemistry%20notes|Finish%20lab%20report|Pack%20calculator|Text%20study%20group
+widget fc-habits-holo kind=habits family=small scale=4 look=aura-holo
+widget fc-deep-holo kind=deepWork family=small scale=4 look=aura-holo render=snapshot
+widget fc-deadline-holo kind=deadline family=small scale=4 look=aura-holo render=snapshot
+widget fc-ready-neon-bar-nuit kind=focus family=medium scale=3 focus=ready render=snapshot look=neon-bar-nuit
+widget fc-ready-aura-lune kind=focus family=medium scale=3 focus=ready render=snapshot look=aura-lune
+widget fc-ready-ballet-rose kind=focus family=medium scale=3 focus=ready render=snapshot look=ballet-rose
+widget fc-ready-retro-sunset80 kind=focus family=medium scale=3 focus=ready render=snapshot look=retro-sunset80
+only fc-ready-holo fc-run-holo fc-tasks-holo fc-habits-holo fc-deep-holo fc-deadline-holo fc-ready-neon-bar-nuit fc-ready-aura-lune fc-ready-ballet-rose fc-ready-retro-sunset80

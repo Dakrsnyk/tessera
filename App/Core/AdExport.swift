@@ -282,6 +282,15 @@ enum AdExport {
         if let phase = job.string("trip") {
             payload.domains.travel = SampleData.travel(now: MK.now, ongoing: phase == "ongoing")
         }
+        // focus=ready|running (ads, 2026-12-04): the Focus widget before a tap, or the real countdown of a 25 min session
+        // just started, one picture a second (frames=N) : `<name>-000.png`, `<name>-001.png`…
+        if let state = job.string("focus") {
+            guard state == "ready" || state == "running" else { throw AdFailure("unknown focus « \(state) » (ready, running)") }
+            payload.content.focus = FocusSession()
+            if state == "running" {
+                return try await focusCountdown(job, design: widgetDesign, family: widgetFamily, payload: payload)
+            }
+        }
         let view = WidgetPreview(
             design: widgetDesign, family: widgetFamily, payload: payload, width: size.width, date: MK.now,
             lockInk: ink.map { Color(hex: $0) } ?? .white, lockInkIsDark: ink.map { isDarkInk($0) } ?? false
@@ -292,6 +301,28 @@ enum AdExport {
         let (drawn, renderer) = await picture(view, width: size.width, height: size.height, scale: job.scale(defaultScale(widgetFamily)), snapshot: usesSnapshot)
         try save(drawn, "\(job.name).png")
         return AdOutcome(files: 1, note: renderer)
+    }
+
+    /// The system draws the countdown from the real clock, so each picture is built with the end it needs to show
+    /// 25:00, 24:59, 24:58… The run starts early in a minute, so that « Ends at » stays the same on every picture.
+    private static func focusCountdown(_ job: AdJob, design: WidgetDesign, family: WidgetFamily, payload: WidgetPayload) async throws -> AdOutcome {
+        let size = WidgetMetrics.size(family)
+        let second = Calendar.current.component(.second, from: Date())
+        if second > 15 { try await Task.sleep(nanoseconds: UInt64(62 - second) * 1_000_000_000) }
+        let frames = min(max(job.int("frames", 12), 1), 30)
+        var renderers: Set<String> = []
+        for index in 0..<frames {
+            let now = Date()
+            let end = now.addingTimeInterval(Double(25 * 60 - index) + 0.4)
+            var shown = payload
+            shown.content.focus = FocusSession(startDate: end.addingTimeInterval(-25 * 60), endDate: end, lastDurationMinutes: 25)
+            let view = WidgetPreview(design: design, family: family, payload: shown, width: size.width, date: now)
+                .environment(\.colorScheme, job.scheme)
+            let (drawn, renderer) = await picture(view, width: size.width, height: size.height, scale: job.scale(defaultScale(family)), snapshot: true)
+            try save(drawn, "\(job.name)-" + String(format: "%03d", index) + ".png")
+            renderers.insert(renderer)
+        }
+        return AdOutcome(files: frames, note: renderers.sorted().joined(separator: "+"))
     }
 
     // MARK: - Style board
