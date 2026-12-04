@@ -404,3 +404,12 @@ qd-style-forest ad-notes-style-forest
 qd-style-night ad-notes-style-night
 qd-app app-photos -screenshotNotes 1
 only qd-import qd-daily qd-style-rose qd-style-forest qd-style-night qd-app
+
+# « Press 25. Watch the city stop. » (16 déc., 13 h) : la page Focus de Planning et le Studio du widget Focus, en sombre
+fc-app app-planning-focus -screenshotAppearance dark
+fc-studio-aura-holo studio-style -screenshotStudioKind focus -screenshotStudioFormat medium -screenshotStudioLook aura-holo -screenshotAppearance dark
+fc-studio-neon-bar-nuit studio-style -screenshotStudioKind focus -screenshotStudioFormat medium -screenshotStudioLook neon-bar-nuit -screenshotAppearance dark
+fc-studio-aura-lune studio-style -screenshotStudioKind focus -screenshotStudioFormat medium -screenshotStudioLook aura-lune -screenshotAppearance dark
+fc-studio-ballet-rose studio-style -screenshotStudioKind focus -screenshotStudioFormat medium -screenshotStudioLook ballet-rose -screenshotAppearance dark
+fc-studio-retro-sunset80 studio-style -screenshotStudioKind focus -screenshotStudioFormat medium -screenshotStudioLook retro-sunset80 -screenshotAppearance dark
+only fc-app fc-studio-aura-holo fc-studio-neon-bar-nuit fc-studio-aura-lune fc-studio-ballet-rose fc-studio-retro-sunset80
