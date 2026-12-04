@@ -2029,8 +2029,8 @@ widget gift-quote-4 kind=quote family=medium scale=3 quote=4
 widget gift-quote-5 kind=quote family=medium scale=3 quote=5
 widget gift-quote-30 kind=quote family=medium scale=3 quote=30
 widget gift-quote-5-rose kind=quote family=medium scale=3 quote=5 notes=rose
-widget gift-quote-5-night kind=quote family=medium scale=3 quote=5 notes=night
-widget gift-quote-5-forest kind=quote family=medium scale=3 quote=5 notes=forest
+widget gift-quote-1-rose kind=quote family=medium scale=3 quote=1 notes=rose
+widget gift-quote-30-rose kind=quote family=medium scale=3 quote=30 notes=rose
 widget gift-tasks-m kind=tasks family=medium scale=3 theme=light tasks=Water%20the%20plants|Yoga%20at%20six|Call%20Mom|Wrap%20the%20presents
 widget gift-habits-s kind=habits family=small scale=4 theme=light
-only gift-quote-1 gift-quote-2 gift-quote-3 gift-quote-4 gift-quote-5 gift-quote-30 gift-quote-5-rose gift-quote-5-night gift-quote-5-forest gift-tasks-m gift-habits-s
+only gift-quote-1 gift-quote-2 gift-quote-3 gift-quote-4 gift-quote-5 gift-quote-30 gift-quote-5-rose gift-quote-1-rose gift-quote-30-rose gift-tasks-m gift-habits-s
