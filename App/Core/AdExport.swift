@@ -795,19 +795,19 @@ enum AdBedtime {
     }
 }
 
-/// Ads, « A gift that changes every morning. »: a list of thirty notes written for someone, one shown each day.
+/// Ads, « A new quote every morning. »: a list of thirty quotes, one shown each day.
 enum AdNotes {
     static let texts = [
-        "Good morning. You've got this.", "Your laugh is my favorite song.", "Call me tonight. I'm making pasta.",
-        "Look up. Same sky, same us.", "You make ordinary days good.", "Coffee first. World later.",
-        "I kept the movie ticket.", "Wear the green sweater today.", "You were right about the lamp.",
-        "Proud of you. Always was.", "Take the long way home.", "Dance in the kitchen. Nobody's looking.",
-        "I still owe you a pancake.", "Your plant says hi.", "Breathe. It's only Tuesday.",
-        "Best person I know? You.", "Remember the rain in Lisbon?", "Text me your lunch.",
-        "You smell like Sunday.", "Today can be small.", "I saved you the window seat.",
-        "Ask me about the dog.", "Nap. That's an order.", "You're my favorite hello.",
-        "Sing in the car.", "I found your other glove.", "One more week. We can do it.",
-        "The stars are free tonight.", "Thank you for yesterday.", "Turn around. I'm here.",
+        "Small steps still move.", "Rest is part of the work.", "Finish one thing today.",
+        "Less noise. More morning.", "Slow is still forward.", "Today only asks for today.",
+        "Be kind to tomorrow's you.", "Drink water. Then decide.", "Try again, but calmer.",
+        "Good things need practice.", "Leave the phone. See the sky.", "Say it simply.",
+        "Keep your word to yourself.", "Start messy. Clean up later.", "Ask the question.",
+        "One page is a start.", "Call someone you love.", "Your pace is a pace.",
+        "Open the window first.", "Nothing grows overnight.", "Be where your coffee is.",
+        "Choose the longer walk.", "You've done harder things.", "Let it be easy today.",
+        "Notice three good things.", "Make room for good news.", "Do the hard thing first.",
+        "Take the scenic route.", "Begin before the mood does.", "Look how far you came.",
     ]
 
     /// Note `number` (1 is the first) alone, in a palette of the mini-app.
@@ -820,7 +820,7 @@ enum AdNotes {
     /// The widget with the whole list, one a day from today.
     static func design(palette: String? = nil) -> WidgetDesign {
         var design = WidgetDesign(kind: .quote, format: .medium)
-        design.name = "30 little notes"
+        design.name = "Daily quotes"
         var content = quote(1, palette: palette)
         content.texts = texts
         design.options.quote = content
