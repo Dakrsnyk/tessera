@@ -143,7 +143,7 @@ enum DashboardTiles {
             if !context.isSmall { rows.append(contentsOf: [workoutRow(context), habitsRow(context)].compactMap { $0 }) }
             tile.rows = Array(rows.prefix(limit(context, small: 3, medium: 4, large: 9)))
             // The event is already a row beyond small.
-            if context.isSmall { tile.detail = eventRow(context).map { "\($0.title) à \($0.value ?? "")" } }
+            if context.isSmall { tile.detail = eventRow(context).map { tr("\($0.title) à \($0.value ?? "")") } }
             return tile
         case .day:
             var tile = Tile(title: tr("Maintenant"), symbol: "bolt.fill")
@@ -188,7 +188,7 @@ enum DashboardTiles {
             let tomorrow = DateMath.calendar.date(byAdding: .day, value: 1, to: date) ?? date
             tile.value = Fmt.format(tomorrow, template: "EEEE").capitalizedFirst
             if case let .ready(events) = context.payload.events, let first = events.first(where: { DateMath.isSameDay($0.start, tomorrow) }) {
-                tile.caption = "\(first.title) à \(TF.time(first.start, context))"
+                tile.caption = tr("\(first.title) à \(TF.time(first.start, context))")
             } else {
                 tile.caption = tr("Rien de prévu tôt demain")
             }

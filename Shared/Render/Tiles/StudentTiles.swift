@@ -97,7 +97,7 @@ enum StudentTiles {
         tile.value = days == 0 ? tr("Aujourd'hui") : Fmt.number(days)
         tile.unit = days == 0 ? nil : TF.days(days)
         tile.caption = exam.title
-        tile.detail = "\(Fmt.shortDay(exam.date)) à \(TF.time(exam.date, context))\(exam.room.isEmpty ? "" : " · \(exam.room)")"
+        tile.detail = tr("\(Fmt.shortDay(exam.date)) à \(TF.time(exam.date, context))") + (exam.room.isEmpty ? "" : " · \(exam.room)")
         let later = state.exams.filter { $0.date > exam.date }.sorted { $0.date < $1.date }
         tile.rows = later.prefix(context.isLarge ? 6 : 3).map { item in
             TileRow(id: item.id.uuidString, title: item.title, value: Fmt.shortDay(item.date), colorHex: state.course(item.courseID)?.colorHex)
