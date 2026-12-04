@@ -773,18 +773,19 @@ extension ComboPart {
 }
 
 /// Ads, « Empty your head before bed. »: the evening of the character, step by step. 0: nothing yet; 1…3: his tasks;
-/// 4: the deadline; 5: the project; 6…8: one more task and one more step of the project done; 9: a last thought.
+/// 4: the deadline; 5: the project made of these tasks; 6…8: one more task done, in both; 9: a last thought.
 enum AdBedtime {
     static func apply(_ step: Int, tasks: inout [TaskItem], productivity: inout ProductivityState, now: Date) {
         let today = DateMath.startOfDay(now)
         let done = min(3, max(0, step - 5))
-        tasks = ["Send the invoice", "Pay rent", "Call the mechanic"].prefix(max(0, step)).enumerated().map { pair in
+        let names = ["Send the invoice", "Call the mechanic", "Clean the kitchen"]
+        tasks = names.prefix(max(0, step)).enumerated().map { pair in
             TaskItem(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil, due: today)
         }
         if step >= 9 { tasks.append(TaskItem(title: "Lock the door", due: today)) }
         let due = Calendar.current.date(byAdding: .day, value: 2, to: today)?.addingTimeInterval(17 * 3_600) ?? now
-        productivity.deadlines = step >= 4 ? [Deadline(title: "Tax payment", date: due)] : []
-        productivity.projects = step >= 5 ? [Project(name: "My taxes", colorHex: "2F8F7A", tasks: ["Find the receipts", "Fill the form", "Send it"].enumerated().map { pair in
+        productivity.deadlines = step >= 4 ? [Deadline(title: "Pay rent", date: due)] : []
+        productivity.projects = step >= 5 ? [Project(name: "My week", colorHex: "2F8F7A", tasks: names.enumerated().map { pair in
             ProjectTask(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil)
         })] : []
     }
