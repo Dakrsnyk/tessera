@@ -191,8 +191,9 @@ struct PhotoQuoteEditor: View {
     @State private var importsTexts = false
     @State private var paywall: PaywallContext?
 
-    init(draft: PhotoQuoteDraft) {
+    init(draft: PhotoQuoteDraft, chapter: PhotoChapter = .content) {
         _design = State(initialValue: draft.design)
+        _chapter = State(initialValue: chapter)
         isNew = draft.isNew
     }
 

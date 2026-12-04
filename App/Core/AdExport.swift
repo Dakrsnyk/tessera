@@ -195,6 +195,10 @@ enum AdExport {
             guard let layout = LayoutKind(rawValue: raw) else { throw AdFailure("unknown layout « \(raw) »") }
             design.style.layout = layout
         }
+        // quote=N [notes=<palette>] (ads, 2026-12-04): a quote widget with note N of AdNotes.
+        if kind == .quote, let number = job.args["quote"].flatMap(Int.init) {
+            design.options.quote = AdNotes.quote(number, palette: job.string("notes"))
+        }
         if let hex = job.string("recolor") {
             guard isHex(hex) else { throw AdFailure("recolor « \(hex) » is not a 6-digit hex color") }
             design = design.recolored(to: hex.uppercased())
@@ -788,6 +792,40 @@ enum AdBedtime {
         productivity.projects = step >= 5 ? [Project(name: "My week", colorHex: "2F8F7A", tasks: names.enumerated().map { pair in
             ProjectTask(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil)
         })] : []
+    }
+}
+
+/// Ads, « A gift that changes every morning. »: a list of thirty notes written for someone, one shown each day.
+enum AdNotes {
+    static let texts = [
+        "Good morning. You've got this.", "Your laugh is my favorite song.", "Call me tonight. I'm making pasta.",
+        "Look up. Same sky, same us.", "You make ordinary days good.", "Coffee first. World later.",
+        "I kept the movie ticket.", "Wear the green sweater today.", "You were right about the lamp.",
+        "Proud of you. Always was.", "Take the long way home.", "Dance in the kitchen. Nobody's looking.",
+        "I still owe you a pancake.", "Your plant says hi.", "Breathe. It's only Tuesday.",
+        "Best person I know? You.", "Remember the rain in Lisbon?", "Text me your lunch.",
+        "You smell like Sunday.", "Today can be small.", "I saved you the window seat.",
+        "Ask me about the dog.", "Nap. That's an order.", "You're my favorite hello.",
+        "Sing in the car.", "I found your other glove.", "One more week. We can do it.",
+        "The stars are free tonight.", "Thank you for yesterday.", "Turn around. I'm here.",
+    ]
+
+    /// Note `number` (1 is the first) alone, in a palette of the mini-app.
+    static func quote(_ number: Int, palette: String?) -> QuoteContent {
+        var quote = QuoteContent(text: texts[min(texts.count, max(1, number)) - 1])
+        if let palette = QuotePalette.all.first(where: { $0.id == palette }) { quote.apply(palette) }
+        return quote
+    }
+
+    /// The widget with the whole list, one a day from today.
+    static func design(palette: String? = nil) -> WidgetDesign {
+        var design = WidgetDesign(kind: .quote, format: .medium)
+        design.name = "30 little notes"
+        var content = quote(1, palette: palette)
+        content.texts = texts
+        design.options.quote = content
+        design.options.daily = DailyRotation(startDay: Date(), seed: 1)
+        return design
     }
 }
 

@@ -266,6 +266,11 @@ struct QuoteTextsImportView: View {
     /// The texts found, worked out when the source or the split changes (not at every redraw: a file can be long).
     @State private var parsedTexts: TextImport.Result?
 
+    init(initialText: String = "", onImport: @escaping ([String], Date) -> Void) {
+        self.onImport = onImport
+        _raw = State(initialValue: initialText)
+    }
+
     private var strong: Color { style.cristal.strong(MiniApp.photos.colorHex) }
     private var startDay: Date { startsToday ? DateMath.startOfDay(Date()) : DateMath.startOfDay(chosenDay) }
 
