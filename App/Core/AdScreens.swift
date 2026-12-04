@@ -20,8 +20,7 @@ enum AdScreens {
             }
         // ATELIER:END
         case "ad-notes-import":
-            AdSheet { QuoteTextsImportView(initialText: AdNotes.texts.joined(separator: "
-")) { _, _ in } }
+            AdSheet { QuoteTextsImportView(initialText: AdNotes.texts.joined(separator: "\n")) { _, _ in } }
         case "ad-notes-daily":
             AdSheet { PhotoQuoteEditor(draft: PhotoQuoteDraft(design: AdNotes.design(), isNew: true), chapter: .layout) }
         case "ad-notes-style", "ad-notes-style-rose", "ad-notes-style-night", "ad-notes-style-forest":
