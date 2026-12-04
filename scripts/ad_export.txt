@@ -2005,18 +2005,18 @@ only bed2-9
 
 # « Change the channel. » (15 déc., 19 h 30) : le même accueil dans cinq styles rétro
 widget ch-caloriesLeft-s-retro-tv-crt kind=caloriesLeft family=small scale=4 look=retro-tv-crt
-widget ch-tasks-m-retro-tv-crt kind=tasks family=medium scale=3 look=retro-tv-crt
+widget ch-tasks-m-retro-tv-crt kind=tasks family=medium scale=3 tasks=Pay%20rent|Send%20the%20invoice|Call%20the%20mechanic|Read%2020%20pages look=retro-tv-crt
 widget ch-habits-m-retro-tv-crt kind=habits family=medium scale=3 look=retro-tv-crt
 widget ch-caloriesLeft-s-retro-vhs kind=caloriesLeft family=small scale=4 look=retro-vhs
-widget ch-tasks-m-retro-vhs kind=tasks family=medium scale=3 look=retro-vhs
+widget ch-tasks-m-retro-vhs kind=tasks family=medium scale=3 tasks=Pay%20rent|Send%20the%20invoice|Call%20the%20mechanic|Read%2020%20pages look=retro-vhs
 widget ch-habits-m-retro-vhs kind=habits family=medium scale=3 look=retro-vhs
 widget ch-caloriesLeft-s-retro-disco kind=caloriesLeft family=small scale=4 look=retro-disco
-widget ch-tasks-m-retro-disco kind=tasks family=medium scale=3 look=retro-disco
+widget ch-tasks-m-retro-disco kind=tasks family=medium scale=3 tasks=Pay%20rent|Send%20the%20invoice|Call%20the%20mechanic|Read%2020%20pages look=retro-disco
 widget ch-habits-m-retro-disco kind=habits family=medium scale=3 look=retro-disco
 widget ch-caloriesLeft-s-retro-sunset80 kind=caloriesLeft family=small scale=4 look=retro-sunset80
-widget ch-tasks-m-retro-sunset80 kind=tasks family=medium scale=3 look=retro-sunset80
+widget ch-tasks-m-retro-sunset80 kind=tasks family=medium scale=3 tasks=Pay%20rent|Send%20the%20invoice|Call%20the%20mechanic|Read%2020%20pages look=retro-sunset80
 widget ch-habits-m-retro-sunset80 kind=habits family=medium scale=3 look=retro-sunset80
 widget ch-caloriesLeft-s-retro-memphis kind=caloriesLeft family=small scale=4 look=retro-memphis
-widget ch-tasks-m-retro-memphis kind=tasks family=medium scale=3 look=retro-memphis
+widget ch-tasks-m-retro-memphis kind=tasks family=medium scale=3 tasks=Pay%20rent|Send%20the%20invoice|Call%20the%20mechanic|Read%2020%20pages look=retro-memphis
 widget ch-habits-m-retro-memphis kind=habits family=medium scale=3 look=retro-memphis
 only ch-caloriesLeft-s-retro-tv-crt ch-tasks-m-retro-tv-crt ch-habits-m-retro-tv-crt ch-caloriesLeft-s-retro-vhs ch-tasks-m-retro-vhs ch-habits-m-retro-vhs ch-caloriesLeft-s-retro-disco ch-tasks-m-retro-disco ch-habits-m-retro-disco ch-caloriesLeft-s-retro-sunset80 ch-tasks-m-retro-sunset80 ch-habits-m-retro-sunset80 ch-caloriesLeft-s-retro-memphis ch-tasks-m-retro-memphis ch-habits-m-retro-memphis
