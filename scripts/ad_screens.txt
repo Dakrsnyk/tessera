@@ -378,7 +378,7 @@ bed2-app-tasks app-planning-tasks -screenshotBedtime 5 -screenshotAppearance dar
 bed2-studio-dark studio-style -screenshotBedtime 5 -screenshotStudioParts tasks:medium+deadline+project -screenshotStudioTheme dark -screenshotAppearance dark
 bed2-studio-light studio-style -screenshotBedtime 5 -screenshotStudioParts tasks:medium+deadline+project -screenshotStudioTheme light -screenshotAppearance dark
 
-# « Change the channel. » (15 déc., 19 h 30) : le Studio sur le widget Tâches moyen, dans les styles rétro du film
+# « Change the channel. » (15 déc., 19 h 30) : le Studio sur le widget Tâches moyen, dans les styles rétro du film, et Tâches
 ch-studio-retro-tv-crt studio-style -screenshotStudioKind tasks -screenshotStudioFormat medium -screenshotStudioLook retro-tv-crt
 ch-studio-retro-vhs studio-style -screenshotStudioKind tasks -screenshotStudioFormat medium -screenshotStudioLook retro-vhs
 ch-studio-retro-disco studio-style -screenshotStudioKind tasks -screenshotStudioFormat medium -screenshotStudioLook retro-disco
