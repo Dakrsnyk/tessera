@@ -233,6 +233,10 @@ enum AdExport {
                 payload.domains.student.toggleAssignment(id)
             }
         }
+        // tasks=A|B|C (ads, 2026-12-04): these open tasks instead of the sample ones (tasks=none: an empty list).
+        if let names = job.string("tasks") {
+            payload.content.tasks = names == "none" ? [] : names.split(separator: "|").map { TaskItem(title: String($0)) }
+        }
         // todo=N (ads, 2026-11-20): the last N habits done today unchecked, the Habits widget as it is just before a tap.
         if let todo = job.args["todo"].flatMap(Int.init), todo > 0 {
             for index in payload.content.habits.indices.filter({ payload.content.habits[$0].isDone(on: MK.now) }).suffix(todo) {

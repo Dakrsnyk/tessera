@@ -1975,3 +1975,17 @@ widget pig-savingsGoal-s-18 kind=savingsGoal family=small scale=4 theme=light sa
 widget pig-savingsGoal-s-19 kind=savingsGoal family=small scale=4 theme=light saved=4715
 widget pig-savingsGoal-s-20 kind=savingsGoal family=small scale=4 theme=light saved=5000
 only pig-savingsGoal-s-00 pig-savingsGoal-s-01 pig-savingsGoal-s-02 pig-savingsGoal-s-03 pig-savingsGoal-s-04 pig-savingsGoal-s-05 pig-savingsGoal-s-06 pig-savingsGoal-s-07 pig-savingsGoal-s-08 pig-savingsGoal-s-09 pig-savingsGoal-s-10 pig-savingsGoal-s-11 pig-savingsGoal-s-12 pig-savingsGoal-s-13 pig-savingsGoal-s-14 pig-savingsGoal-s-15 pig-savingsGoal-s-16 pig-savingsGoal-s-17 pig-savingsGoal-s-18 pig-savingsGoal-s-19 pig-savingsGoal-s-20
+
+# « Empty your head before bed. » (13 déc., 19 h 30) : le grand widget Tâches qui se remplit, de 0 à 7 tâches
+widget bed-tasks-l-0 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=none
+widget bed-tasks-l-1 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=Send%20the%20invoice
+widget bed-tasks-l-2 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=Send%20the%20invoice|Pay%20rent
+widget bed-tasks-l-3 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=Send%20the%20invoice|Pay%20rent|Call%20the%20mechanic
+widget bed-tasks-l-4 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=Send%20the%20invoice|Pay%20rent|Call%20the%20mechanic|Read%2020%20pages
+widget bed-tasks-l-5 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=Send%20the%20invoice|Pay%20rent|Call%20the%20mechanic|Read%2020%20pages|Book%20a%20restaurant%20for%20Saturday
+widget bed-tasks-l-6 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=Send%20the%20invoice|Pay%20rent|Call%20the%20mechanic|Read%2020%20pages|Book%20a%20restaurant%20for%20Saturday|Sort%20vacation%20photos
+widget bed-tasks-l-7 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=Send%20the%20invoice|Pay%20rent|Call%20the%20mechanic|Read%2020%20pages|Book%20a%20restaurant%20for%20Saturday|Sort%20vacation%20photos|Lock%20the%20door
+widget bed-tasks-l-light kind=tasks family=large scale=3 theme=light tasks=Send%20the%20invoice|Pay%20rent|Call%20the%20mechanic|Read%2020%20pages|Book%20a%20restaurant%20for%20Saturday|Sort%20vacation%20photos
+widget bed-habits-s-dark kind=habits family=small scale=4 theme=dark scheme=dark
+widget bed-habits-s-light kind=habits family=small scale=4 theme=light
+only bed-tasks-l-0 bed-tasks-l-1 bed-tasks-l-2 bed-tasks-l-3 bed-tasks-l-4 bed-tasks-l-5 bed-tasks-l-6 bed-tasks-l-7 bed-tasks-l-light bed-habits-s-dark bed-habits-s-light
