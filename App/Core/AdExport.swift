@@ -230,6 +230,10 @@ enum AdExport {
         if let step = job.args["bedtime"].flatMap(Int.init) {
             AdBedtime.apply(step, tasks: &payload.content.tasks, productivity: &payload.domains.productivity, now: MK.now)
         }
+        // tasks=A|B|C (ads, 2026-12-04): these open tasks instead of the sample ones (tasks=none: an empty list).
+        if let names = job.string("tasks") {
+            payload.content.tasks = names == "none" ? [] : names.split(separator: "|").map { TaskItem(title: String($0)) }
+        }
         // done=N (ads, 2026-11-20): the first N open tasks of the sample checked, the widget as it is just after a tap.
         if let done = job.args["done"].flatMap(Int.init), done > 0 {
             for index in payload.content.tasks.indices.filter({ !payload.content.tasks[$0].isDone }).prefix(done) {
@@ -240,10 +244,6 @@ enum AdExport {
             for id in StudentMath.openAssignments(payload.domains.student).prefix(done).map(\.id) {
                 payload.domains.student.toggleAssignment(id)
             }
-        }
-        // tasks=A|B|C (ads, 2026-12-04): these open tasks instead of the sample ones (tasks=none: an empty list).
-        if let names = job.string("tasks") {
-            payload.content.tasks = names == "none" ? [] : names.split(separator: "|").map { TaskItem(title: String($0)) }
         }
         // todo=N (ads, 2026-11-20): the last N habits done today unchecked, the Habits widget as it is just before a tap.
         if let todo = job.args["todo"].flatMap(Int.init), todo > 0 {

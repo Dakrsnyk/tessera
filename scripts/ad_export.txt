@@ -2072,3 +2072,21 @@ widget fc-ready-retro-sunset80 kind=focus family=medium scale=3 focus=ready rend
 widget fc-end-holo kind=focus family=medium scale=3 focus=running left=3 frames=4 look=aura-holo
 widget fc-done-holo kind=focus family=medium scale=3 focus=done render=snapshot look=aura-holo
 only fc-ready-holo fc-run-holo fc-tasks-holo fc-habits-holo fc-deep-holo fc-deadline-holo fc-ready-neon-bar-nuit fc-ready-aura-lune fc-ready-ballet-rose fc-ready-retro-sunset80 fc-end-holo fc-done-holo
+
+# Même pub, version 2 : les widgets d'études en Holo (les tâches qui se cochent, les cours, les notes) à la place des autres mini-apps
+widget fc-tasks-holo-1 kind=tasks family=medium scale=3 look=aura-holo tasks=Review%20chemistry%20notes|Finish%20lab%20report|Pack%20calculator|Text%20study%20group done=1
+widget fc-tasks-holo-2 kind=tasks family=medium scale=3 look=aura-holo tasks=Review%20chemistry%20notes|Finish%20lab%20report|Pack%20calculator|Text%20study%20group done=2
+widget fc-tasks-holo-3 kind=tasks family=medium scale=3 look=aura-holo tasks=Review%20chemistry%20notes|Finish%20lab%20report|Pack%20calculator|Text%20study%20group done=3
+widget fc-tasks-holo-4 kind=tasks family=medium scale=3 look=aura-holo tasks=Review%20chemistry%20notes|Finish%20lab%20report|Pack%20calculator|Text%20study%20group done=4
+widget fc-flashcard-m kind=flashcard family=medium scale=3 look=aura-holo render=snapshot
+widget fc-timetable-m kind=timetable family=medium scale=3 look=aura-holo render=snapshot
+widget fc-timetable-l kind=timetable family=large scale=3 look=aura-holo render=snapshot
+widget fc-nextClass-m kind=nextClass family=medium scale=3 look=aura-holo render=snapshot
+widget fc-gradeAverage-s kind=gradeAverage family=small scale=4 look=aura-holo render=snapshot
+widget fc-studyHours-s kind=studyHours family=small scale=4 look=aura-holo render=snapshot
+widget fc-semesterProgress-s kind=semesterProgress family=small scale=4 look=aura-holo render=snapshot
+widget fc-assignments-m kind=assignments family=medium scale=3 look=aura-holo render=snapshot
+widget fc-flashcard-s kind=flashcard family=small scale=4 look=aura-holo render=snapshot
+widget fc-gradeAverage-m kind=gradeAverage family=medium scale=3 look=aura-holo render=snapshot
+widget fc-studyHours-m kind=studyHours family=medium scale=3 look=aura-holo render=snapshot
+only fc-tasks-holo-1 fc-tasks-holo-2 fc-tasks-holo-3 fc-tasks-holo-4 fc-flashcard-m fc-timetable-m fc-timetable-l fc-nextClass-m fc-gradeAverage-s fc-studyHours-s fc-semesterProgress-s fc-assignments-m fc-flashcard-s fc-gradeAverage-m fc-studyHours-m
