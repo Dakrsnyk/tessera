@@ -222,6 +222,10 @@ enum AdExport {
         let size = WidgetMetrics.size(widgetFamily)
         let ink = job.string("ink").flatMap { isHex($0) ? $0 : nil }
         var payload = MK.payload(widgetDesign)
+        // bedtime=N (ads, 2026-12-04): the evening list, the deadline and the project of « Empty your head before bed. ».
+        if let step = job.args["bedtime"].flatMap(Int.init) {
+            AdBedtime.apply(step, tasks: &payload.content.tasks, productivity: &payload.domains.productivity, now: MK.now)
+        }
         // done=N (ads, 2026-11-20): the first N open tasks of the sample checked, the widget as it is just after a tap.
         if let done = job.args["done"].flatMap(Int.init), done > 0 {
             for index in payload.content.tasks.indices.filter({ !payload.content.tasks[$0].isDone }).prefix(done) {
@@ -751,15 +755,38 @@ struct AdOutcome {
 
 extension ComboPart {
     /// Ads: the parts of a combined widget from its kinds (`nextSet+trainingStreak`), each one small, with the demo
-    /// content the Store combos use. Nil when they don't fill a medium or a large widget.
+    /// content the Store combos use (`tasks:medium+deadline+project`: the first one on a whole row). Nil when they don't
+    /// fill a medium or a large widget.
     static func adParts(_ spec: String) -> [ComboPart]? {
-        let kinds = spec.split(separator: "+").compactMap { WidgetKind(rawValue: String($0)) }
-        guard kinds.count >= 2 else { return nil }
-        let parts = kinds.map { kind in
+        let pieces = spec.split(separator: "+").map { $0.split(separator: ":").map(String.init) }
+        let parsed: [(WidgetKind, WidgetFormat)] = pieces.compactMap { piece in
+            guard let kind = piece.first.flatMap({ WidgetKind(rawValue: $0) }) else { return nil }
+            return (kind, piece.count > 1 ? WidgetFormat(rawValue: piece[1]) ?? .small : .small)
+        }
+        guard parsed.count >= 2 else { return nil }
+        let parts = parsed.map { kind, size in
             let base = TemplateCatalog.template(for: kind)?.makeDesign() ?? WidgetDesign.starter(for: kind)
-            return ComboPart(kind: kind, options: base.options, name: kind.title, size: .small)
+            return ComboPart(kind: kind, options: base.options, name: kind.title, size: size)
         }
         return ComboLayout.format(parts) == nil ? nil : parts
+    }
+}
+
+/// Ads, « Empty your head before bed. »: the evening of the character, step by step. 0: nothing yet; 1…3: his tasks;
+/// 4: the deadline; 5: the project; 6…8: one more task and one more step of the project done; 9: a last thought.
+enum AdBedtime {
+    static func apply(_ step: Int, tasks: inout [TaskItem], productivity: inout ProductivityState, now: Date) {
+        let today = DateMath.startOfDay(now)
+        let done = min(3, max(0, step - 5))
+        tasks = ["Send the invoice", "Pay rent", "Call the mechanic"].prefix(max(0, step)).enumerated().map { pair in
+            TaskItem(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil, due: today)
+        }
+        if step >= 9 { tasks.append(TaskItem(title: "Lock the door", due: today)) }
+        let due = Calendar.current.date(byAdding: .day, value: 2, to: today)?.addingTimeInterval(17 * 3_600) ?? now
+        productivity.deadlines = step >= 4 ? [Deadline(title: "Tax payment", date: due)] : []
+        productivity.projects = step >= 5 ? [Project(name: "My taxes", colorHex: "2F8F7A", tasks: ["Find the receipts", "Fill the form", "Send it"].enumerated().map { pair in
+            ProjectTask(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil)
+        })] : []
     }
 }
 

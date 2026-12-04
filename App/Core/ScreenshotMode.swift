@@ -34,6 +34,15 @@ enum ScreenshotMode {
                 for id in content.tasks.filter({ !$0.isDone }).prefix(tasksDone).map(\.id) { content.toggleTask(id) }
             }
         }
+        // Ads: `-screenshotBedtime 5`, the tasks, the deadline and the project of « Empty your head before bed. » (AdBedtime).
+        if UserDefaults.standard.object(forKey: "screenshotBedtime") != nil {
+            let step = UserDefaults.standard.integer(forKey: "screenshotBedtime")
+            var tasks = model.content.tasks
+            var productivity = model.productivity
+            AdBedtime.apply(step, tasks: &tasks, productivity: &productivity, now: Date())
+            model.updateContent { $0.tasks = tasks }
+            model.update(\.productivity) { $0 = productivity }
+        }
         // The offer is captured as a free user sees it (and Home with its gold « Premium » sign, `home-free`);
         // every other screen with Premium unlocked.
         model.setDebugPremium(screen != "paywall" && screen != "setups-free" && screen != "home-free")

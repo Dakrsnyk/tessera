@@ -56,7 +56,7 @@ enum ProductivityTiles {
         } else {
             let days = Int(seconds / 86_400)
             let hours = Int(seconds.truncatingRemainder(dividingBy: 86_400) / 3600)
-            tile.value = "\(days) j \(hours) h"
+            tile.value = tr("\(days) j") + " \(hours) h"
             tile.caption = "\(Fmt.longDay(deadline.date)) à \(TF.time(deadline.date, context))"
         }
         tile.detail = seconds < 3600 ? tr("Dernière ligne droite") : nil
