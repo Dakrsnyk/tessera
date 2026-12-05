@@ -161,20 +161,11 @@ struct OnboardingOffer: View {
     private func planCard(_ product: Product) -> some View {
         let isSelected = product.id == selectedID
         let yearly = product.id == PremiumConfiguration.yearlyID
-        // Yearly: the price per month first and « X par an » under it; without that price, the year's price alone.
-        let monthlyPrice = yearly ? store.monthlyEquivalent(of: product) : nil
-        var headline = product.displayPrice
-        var unit = tr("/mois")
-        var detail: String? = tr("sans engagement")
-        if yearly {
-            if let monthlyPrice {
-                headline = monthlyPrice
-                detail = tr("\(product.displayPrice) par an")
-            } else {
-                unit = tr("/an")
-                detail = nil
-            }
-        }
+        // The amount billed is the biggest price (App Review 3.1.2): the yearly price per month only comes under it.
+        let unit = yearly ? tr("/an") : tr("/mois")
+        let detail: String? = yearly
+            ? store.monthlyEquivalent(of: product).map { tr("\($0) par mois") }
+            : tr("sans engagement")
         return Button {
             Haptics.tap()
             selectedID = product.id
@@ -201,7 +192,7 @@ struct OnboardingOffer: View {
                         .foregroundStyle(isSelected ? gold : ink2)
                 }
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
-                    Text(headline)
+                    Text(product.displayPrice)
                         .font(.title2.weight(.heavy))
                         .monospacedDigit()
                         .lineLimit(1)
@@ -210,6 +201,7 @@ struct OnboardingOffer: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(ink2)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
                 if let detail {
                     Text(detail)

@@ -7286,53 +7286,6 @@
         }
       }
     },
-    "%@ styles et %@ couleurs d'app": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Stile und %@ App-Farben"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ styles and %@ app colors"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ estilos y %@ colores de app"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ styles et %@ couleurs d'app"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ stili e %@ colori dell'app"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@種類のスタイルと%@色のアプリカラー"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ estilos e %@ cores do app"
-          }
-        }
-      }
-    },
     "%@ suivis cette semaine, dont %@ dans ta cible. Belle constance !": {
       "extractionState": "manual",
       "localizations": {
@@ -11140,53 +11093,6 @@
         }
       }
     },
-    "+ %@ styles": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %@ Stile"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %@ styles"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %@ estilos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %@ styles"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %@ stili"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %@種類のスタイル"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %@ estilos"
-          }
-        }
-      }
-    },
     "+ %@ à faire": {
       "extractionState": "manual",
       "localizations": {
@@ -11653,6 +11559,100 @@
           "stringUnit": {
             "state": "translated",
             "value": "/%@ treinos"
+          }
+        }
+      }
+    },
+    "/an": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/Jahr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/year"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/año"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/an"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/anno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/年"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ano"
+          }
+        }
+      }
+    },
+    "/mois": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/month"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/mes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/mois"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/mese"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/月"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/mês"
           }
         }
       }
@@ -41643,6 +41643,53 @@
         }
       }
     },
+    "Avant": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorher"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビフォー"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes"
+          }
+        }
+      }
+    },
     "Avant 18 ans, privilégie la technique et des charges légères.": {
       "extractionState": "manual",
       "localizations": {
@@ -41878,6 +41925,53 @@
         }
       }
     },
+    "Avec Ardane ✦": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Ardane ✦"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Ardane ✦"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Ardane ✦"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec Ardane ✦"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Ardane ✦"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ardaneなら ✦"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o Ardane ✦"
+          }
+        }
+      }
+    },
     "Avec Premium, choisis l'icône d'Ardane parmi %@ et change-la quand tu veux. L'icône par défaut reste gratuite.": {
       "extractionState": "manual",
       "localizations": {
@@ -41928,10 +42022,46 @@
     "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Graphite reste gratuit.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Premium wählst du die Farbe von Ardane aus %@ aus und änderst sie, wann du willst. Graphit bleibt kostenlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Premium, choose Ardane's color from %@ and change it whenever you want. Graphite stays free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Premium, elige el color de Ardane entre %@ y cámbialo cuando quieras. Grafito sigue siendo gratis."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Graphite reste gratuit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con Premium, scegli il colore di Ardane tra %@ e cambialo quando vuoi. Grafite resta gratis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premiumなら、Ardaneのカラーを%@色から選んで、いつでも変更できます。グラファイトは無料のままです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o Premium, escolha a cor do Ardane entre %@ e mude quando quiser. Grafite continua grátis."
           }
         }
       }
@@ -47482,6 +47612,53 @@
         }
       }
     },
+    "Blanc cassé, chiffres noirs, filet intérieur doré": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cremeweiß, schwarze Zahlen, goldene Innenlinie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off-white, black numbers, gold inner line"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanco roto, cifras negras, línea interior dorada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanc cassé, chiffres noirs, filet intérieur doré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bianco sporco, cifre nere, filetto interno dorato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフホワイト、黒い数字、内側に金のライン"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off-white, números pretos, filete interno dourado"
+          }
+        }
+      }
+    },
     "Blanc cassé, minimal, aucun décor": {
       "extractionState": "manual",
       "localizations": {
@@ -47713,6 +47890,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clara de ovo"
+          }
+        }
+      }
+    },
+    "Blanc et or": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiß und Gold"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White and gold"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanco y oro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanc et or"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bianco e oro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホワイト＆ゴールド"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branco e dourado"
           }
         }
       }
@@ -67645,6 +67869,53 @@
         }
       }
     },
+    "Chaque achat noté tout seul": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Kauf wird automatisch notiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every purchase logged for you"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada compra se anota sola"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque achat noté tout seul"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni acquisto annotato da solo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "買い物を自動で記録"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada compra anotada sozinha"
+          }
+        }
+      }
+    },
     "Chaque année": {
       "extractionState": "manual",
       "localizations": {
@@ -67970,6 +68241,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todo mês"
+          }
+        }
+      }
+    },
+    "Chaque paiement Apple Pay arrive tout seul dans tes dépenses, avec le commerçant et sa catégorie. Rien ne quitte ton iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Apple-Pay-Zahlung erscheint von selbst in deinen Ausgaben, mit Händler und Kategorie. Nichts verlässt dein iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Apple Pay payment shows up in your expenses by itself, with the merchant and its category. Nothing leaves your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada pago con Apple Pay aparece solo en tus gastos, con el comercio y su categoría. Nada sale de tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque paiement Apple Pay arrive tout seul dans tes dépenses, avec le commerçant et sa catégorie. Rien ne quitte ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni pagamento con Apple Pay arriva da solo tra le tue spese, con il negozio e la sua categoria. Nulla lascia il tuo iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Payでの支払いは、お店とカテゴリ付きで自動的に支出に追加されます。データがiPhoneの外に出ることはありません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada pagamento com Apple Pay aparece sozinho nos seus gastos, com o estabelecimento e a categoria. Nada sai do seu iPhone."
           }
         }
       }
@@ -77276,6 +77594,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comparador"
+          }
+        }
+      }
+    },
+    "Comparer avant et après": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorher und nachher vergleichen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare before and after"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparar antes y después"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparer avant et après"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronta prima e dopo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビフォーとアフターを比べる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparar antes e depois"
           }
         }
       }
@@ -130064,10 +130429,46 @@
     "Graphite est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphit ist kostenlos. Mit Premium wählst du aus %@ Farben, jede in Hell und Dunkel. Du kannst sie jederzeit in den Einstellungen ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphite is free. With Premium, choose from %@ colors, each in light and dark. You can change it anytime in Settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafito es gratis. Con Premium, elige entre %@ colores, cada uno en claro y en oscuro. Puedes cambiarlo en cualquier momento en Ajustes."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Graphite est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafite è gratis. Con Premium, scegli tra %@ colori, ognuno in chiaro e in scuro. Puoi cambiarlo in qualsiasi momento in Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラファイトは無料です。Premiumなら%@色から選べます。どの色にもライトとダークがあります。設定でいつでも変更できます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafite é grátis. Com o Premium, escolha entre %@ cores, cada uma no claro e no escuro. Você pode mudar a qualquer momento nos Ajustes."
           }
         }
       }
@@ -159776,6 +160177,53 @@
         }
       }
     },
+    "Les dépenses Apple Pay automatiques sont dans Premium : rien n'a été ajouté": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatische Apple-Pay-Ausgaben gehören zu Premium: Es wurde nichts hinzugefügt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic Apple Pay expenses are part of Premium: nothing was added"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los gastos automáticos de Apple Pay son parte de Premium: no se agregó nada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dépenses Apple Pay automatiques sont dans Premium : rien n'a été ajouté"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le spese Apple Pay automatiche fanno parte di Premium: non è stato aggiunto nulla"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Payの支出の自動追加はPremiumの機能です。何も追加されていません"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os gastos automáticos do Apple Pay fazem parte do Premium: nada foi adicionado"
+          }
+        }
+      }
+    },
     "Les exercices que tu fais ici apparaîtront avec leurs records.": {
       "extractionState": "manual",
       "localizations": {
@@ -183934,6 +184382,53 @@
         }
       }
     },
+    "Noir et or": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwarz und Gold"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black and gold"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negro y oro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noir et or"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nero e oro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブラック＆ゴールド"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preto e dourado"
+          }
+        }
+      }
+    },
     "Noir et rouge, fonte rayée, lourd": {
       "extractionState": "manual",
       "localizations": {
@@ -184024,6 +184519,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preto e vermelho, strass, números deslumbrantes"
+          }
+        }
+      }
+    },
+    "Noir graphite, chiffres blancs, filet intérieur doré": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphitschwarz, weiße Zahlen, goldene Innenlinie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphite black, white numbers, gold inner line"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negro grafito, cifras blancas, línea interior dorada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noir graphite, chiffres blancs, filet intérieur doré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nero grafite, cifre bianche, filetto interno dorato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラファイトブラック、白い数字、内側に金のライン"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preto grafite, números brancos, filete interno dourado"
           }
         }
       }
@@ -256455,53 +256997,6 @@
         }
       }
     },
-    "Statistiques, exercices, scans illimités": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiken, Übungen, unbegrenzte Scans"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stats, exercises, unlimited scans"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estadísticas, ejercicios, escaneos ilimitados"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiques, exercices, scans illimités"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiche, esercizi, scansioni illimitate"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "統計、エクササイズ、無制限のスキャン"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estatísticas, exercícios, escaneamentos ilimitados"
-          }
-        }
-      }
-    },
     "Statut « à payer », « prévu » ou « en attente » dans le fichier.": {
       "extractionState": "manual",
       "localizations": {
@@ -279673,6 +280168,53 @@
         }
       }
     },
+    "Ton écran d'accueil, à ton image": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Home-Bildschirm, dein Stil"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Home Screen, your way"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu pantalla de inicio, a tu manera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton écran d'accueil, à ton image"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua schermata Home, a modo tuo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホーム画面を、自分らしく"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua Tela de Início, do seu jeito"
+          }
+        }
+      }
+    },
     "Top 3 du jour": {
       "extractionState": "manual",
       "localizations": {
@@ -282352,53 +282894,6 @@
         }
       }
     },
-    "Tous les widgets, tous les styles, sans limite.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle Widgets, alle Stile, ohne Limit."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every widget, every style, no limits."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos los widgets, todos los estilos, sin límites."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tous les widgets, tous les styles, sans limite."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutti i widget, tutti gli stili, senza limiti."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "すべてのウィジェットとスタイルを、制限なしで。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos os widgets, todos os estilos, sem limites."
-          }
-        }
-      }
-    },
     "Tous tes widgets enregistrés : modifie-les dans le Studio, duplique-les, ajoute-les à ton écran ou réunis-en plusieurs en un seul.": {
       "extractionState": "manual",
       "localizations": {
@@ -282536,100 +283031,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tudo"
-          }
-        }
-      }
-    },
-    "Tout Ardane,": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ganz Ardane,"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All of Ardane,"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo Ardane,"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout Ardane,"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutto Ardane,"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ardaneのすべてを"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo o Ardane,"
-          }
-        }
-      }
-    },
-    "Tout Ardane, sans limite": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ganz Ardane, ohne Grenzen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All of Ardane, no limits"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo Ardane, sin límites"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout Ardane, sans limite"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutto Ardane, senza limiti"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ardaneのすべてを制限なく"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo o Ardane, sem limites"
           }
         }
       }
@@ -301951,49 +302352,49 @@
         }
       }
     },
-    "Widgets illimités, tous les types": {
+    "Widgets illimités · %@ styles · fonds d'écran · statistiques": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unbegrenzte Widgets, alle Arten"
+            "value": "Unbegrenzte Widgets · %@ Stile · Hintergrundbilder · Statistiken"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited widgets, every type"
+            "value": "Unlimited widgets · %@ styles · wallpapers · stats"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widgets ilimitados, de todo tipo"
+            "value": "Widgets ilimitados · %@ estilos · fondos de pantalla · estadísticas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widgets illimités, tous les types"
+            "value": "Widgets illimités · %@ styles · fonds d'écran · statistiques"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widget illimitati, di ogni tipo"
+            "value": "Widget illimitati · %@ stili · sfondi · statistiche"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ウィジェット無制限、全タイプ"
+            "value": "ウィジェット無制限 · %@種類のスタイル · 壁紙 · 統計"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widgets ilimitados, de todos os tipos"
+            "value": "Widgets ilimitados · %@ estilos · papéis de parede · estatísticas"
           }
         }
       }
@@ -318256,6 +318657,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "sábado"
+          }
+        }
+      }
+    },
+    "sans engagement": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jederzeit kündbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancel anytime"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sin permanencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sans engagement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "senza vincoli"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いつでも解約可能"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sem fidelidade"
           }
         }
       }

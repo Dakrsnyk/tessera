@@ -11,6 +11,11 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 - 18 vidéos validées (publiées du 6 au 11 déc.) : carte de fin refaite (logo Ardoise, halo gris neutre), contrôlées. Fichiers changés, donc **à revalider par le PDG au QG**. Les autres vidéos (réserve) gardent l'ancien logo : relancer `~/ardane-tools/campaign/_logo-ardoise/` si l'une est reprise.
 - La principale v7 finit par 1,3 s d'écran vide après la carte de fin (déjà là avant).
 
+## 2026-12-04 : nouvelle version publique pour resoumettre avec les abonnements
+- Constat (captures du PDG) : les 2 abonnements « Finaliser avant soumission » ne sont pas partis avec la version 1.0. À faire par le PDG : `docs/lancement/a-faire-apple-2026-12-03.md`, puis retirer la version, choisir le nouveau build, joindre les 2 abonnements et resoumettre.
+- Page Premium (`OnboardingOffer`) : le montant facturé est le plus gros prix, l'équivalent par mois est dessous. 18 textes traduits dans les 6 langues (l10n sync à 0).
+- Version publique demandée par le PDG (« oui prépare la nouvelle version ») : `[unit]`, puis `[testflight]`.
+
 ## 2026-12-02 : version 1.0 soumise à Apple (en attente d'approbation)
 - Build 672 (`[testflight]`, même code que l'interne 669) soumis par le PDG ; sortie automatique dès l'approbation.
 - Fiche : 8 captures FR et EN (1206×2622, onglet « iPhone with Dynamic Island (medium display) », réutilisées pour les autres tailles), Header 3840×1646 et Search Results 3840×2560 (FR, EN), textes FR collés sur la page French, sous-titres EN « Custom widgets & mini-apps » / FR « Widgets, mini-apps, ton style ».
