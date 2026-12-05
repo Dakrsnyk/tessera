@@ -1,0 +1,79 @@
+run: 673
+commit: 48dae35e0400b09d8d99beb065ff3e62a77f4e93
+static: success
+simulator: skipped
+device: skipped
+tests: skipped
+ipa: none (the test IPA is no longer built or published)
+screenshots: skipped
+release: skipped
+testflight: success
+signing identities: 1
+profile: Ardane App Store, expires Fri Oct 15 05:24:12 UTC 2027
+profile: Ardane Widgets App Store, expires Fri Oct 15 05:24:12 UTC 2027
+binary checks: passed
+uploaded: build 673 (version 1.0)
+marketing: skipped
+videos: skipped
+adkit: skipped
+---- errors ----
+OK: 4452 memberwise calls checked, 99 widget kinds, 21 app icons, Release safety, internal Premium build and privacy manifest verified
+Not in the catalog (15):
+  Les dépenses Apple Pay automatiques sont dans Premium : rien n'a été ajouté
+  Noir et or
+  Noir graphite, chiffres blancs, filet intérieur doré
+  Blanc et or
+  Blanc cassé, chiffres noirs, filet intérieur doré
+  Comparer avant et après
+  Avant
+  Avec Ardane ✦
+  Ton écran d'accueil, à ton image
+  Widgets illimités · %@ styles · fonds d'écran · statistiques
+  /mois
+  sans engagement
+  /an
+  Chaque achat noté tout seul
+  Chaque paiement Apple Pay arrive tout seul dans tes dépenses, avec le commerçant et sa catégorie. Rien ne quitte ton iPhone.
+Untranslated (2):
+  "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Graphite reste gratuit." (en, es, de, it, pt-BR, ja)
+  'Graphite est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.' (en, es, de, it, pt-BR, ja)
+l10n sync: 7071 texts in the code, 15 not in the catalog, 2 untranslated, 7 unused in the catalog
+---- testflight export ----
+2026-12-03 00:31:24.458 xcodebuild[25304:66613] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/Ardane_2026-12-03_00-31-24.456.xcdistributionlogs".
+2026-12-03 00:31:46.705 xcodebuild[25304:66613] Starting upload
+2026-12-03 00:31:47.756 xcodebuild[25304:66629] Progress 0%: Making copy of ‘Ardane.ipa’…
+2026-12-03 00:31:47.757 xcodebuild[25304:66629] Progress 0%: Making copy of ‘Ardane.ipa’…
+2026-12-03 00:31:47.760 xcodebuild[25304:66629] Progress 0%: Preparing to upload ‘Ardane.ipa’…
+2026-12-03 00:31:48.468 xcodebuild[25304:66629] Progress 0%: Analyzing package…
+2026-12-03 00:32:00.859 xcodebuild[25304:66628] Progress 0%: Sending analysis to App Store Connect…
+2026-12-03 00:32:02.432 xcodebuild[25304:66628] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-03 00:32:30.574 xcodebuild[25304:72199] Progress 0%: Sending SPI analysis to App Store Connect…
+2026-12-03 00:32:31.546 xcodebuild[25304:72199] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-03 00:32:46.753 xcodebuild[25304:72199] Progress 0%: Requesting upload instructions from App Store Connect…
+2026-12-03 00:32:47.097 xcodebuild[25304:72199] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-03 00:32:47.113 xcodebuild[25304:72199] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-03 00:32:47.113 xcodebuild[25304:72199] Progress 0%: Uploading to App Store Connect…
+2026-12-03 00:32:47.204 xcodebuild[25304:72199] Progress 3%: Uploading to App Store Connect…
+2026-12-03 00:32:47.205 xcodebuild[25304:72199] Progress 3%: Uploading to App Store Connect…
+2026-12-03 00:32:47.805 xcodebuild[25304:72199] Progress 21%: Uploading to App Store Connect…
+2026-12-03 00:32:47.806 xcodebuild[25304:72199] Progress 21%: Uploading to App Store Connect…
+2026-12-03 00:32:48.307 xcodebuild[25304:72199] Progress 44%: Uploading to App Store Connect…
+2026-12-03 00:32:48.316 xcodebuild[25304:72199] Progress 44%: Uploading to App Store Connect…
+2026-12-03 00:32:48.812 xcodebuild[25304:72199] Progress 66%: Uploading to App Store Connect…
+2026-12-03 00:32:48.812 xcodebuild[25304:72199] Progress 66%: Uploading to App Store Connect…
+2026-12-03 00:32:49.358 xcodebuild[25304:72199] Progress 91%: Uploading to App Store Connect…
+2026-12-03 00:32:49.358 xcodebuild[25304:72199] Progress 91%: Uploading to App Store Connect…
+2026-12-03 00:32:49.880 xcodebuild[25304:72199] Progress 91%: Completing upload…
+2026-12-03 00:32:51.618 xcodebuild[25304:72199] Progress 91%: Waiting for package to begin processing…
+2026-12-03 00:32:51.888 xcodebuild[25304:72199] Progress 91%: Uploaded package is processing.
+2026-12-03 00:32:51.893 xcodebuild[25304:72199] Progress 91%: Upload succeeded.
+warning: exportArchive App Store Connect Warning. SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+
+Uploaded Ardane
+** EXPORT SUCCEEDED **
+
+---- tests ----
+privacy manifest: not checked (no simulator build in this run)
+alternate app icons in the app: 0
+---- widget extension bundle ----
+---- last lines ----

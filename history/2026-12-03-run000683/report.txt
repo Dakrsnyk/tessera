@@ -1,0 +1,252 @@
+run: 683
+commit: e2cd80b3c16b418a01d319b6b135baca868da9fd
+static: success
+simulator: success
+device: skipped
+tests: skipped
+ipa: none (the test IPA is no longer built or published)
+screenshots: skipped
+release: skipped
+testflight: skipped
+marketing: skipped
+videos: skipped
+adkit: success (images only: export, no shots, no screens)
+adkit-en: 0 shots (0 in-test copies), 0 screens, 32 export files
+---- adkit export (done.txt) ----
+widget	r13-caloriesLeft-s-light	1	image
+widget	r13-caloriesLeft-s-brut-jaune	1	image
+widget	r13-caloriesLeft-s-sp-stade	1	image
+widget	r13-caloriesLeft-s-nat-ocean	1	image
+widget	r13-caloriesLeft-s-barbe-a-papa	1	image
+widget	r13-caloriesLeft-s-aura-matcha	1	image
+widget	r13-todaysWorkout-s-light	1	image
+widget	r13-todaysWorkout-s-brut-jaune	1	image
+widget	r13-todaysWorkout-s-sp-stade	1	image
+widget	r13-todaysWorkout-s-nat-ocean	1	image
+widget	r13-todaysWorkout-s-barbe-a-papa	1	image
+widget	r13-todaysWorkout-s-aura-matcha	1	image
+widget	r13-habits-m-light	1	image
+widget	r13-habits-m-brut-jaune	1	image
+widget	r13-habits-m-sp-stade	1	image
+widget	r13-habits-m-nat-ocean	1	image
+widget	r13-habits-m-barbe-a-papa	1	image
+widget	r13-habits-m-aura-matcha	1	image
+widget	r13-budgetLeft-m-light	1	image
+widget	r13-budgetLeft-m-brut-jaune	1	image
+widget	r13-budgetLeft-m-sp-stade	1	image
+widget	r13-budgetLeft-m-nat-ocean	1	image
+widget	r13-budgetLeft-m-barbe-a-papa	1	image
+widget	r13-budgetLeft-m-aura-matcha	1	image
+widget	r13-spendingByCategory-m-light	1	image
+widget	r13-spendingByCategory-m-brut-jaune	1	image
+widget	r13-spendingByCategory-m-sp-stade	1	image
+widget	r13-spendingByCategory-m-nat-ocean	1	image
+widget	r13-spendingByCategory-m-barbe-a-papa	1	image
+widget	r13-spendingByCategory-m-aura-matcha	1	image
+---- errors ----
+OK: 4452 memberwise calls checked, 99 widget kinds, 21 app icons, Release safety, internal Premium build and privacy manifest verified
+Not in the catalog (15):
+  Les dépenses Apple Pay automatiques sont dans Premium : rien n'a été ajouté
+  Noir et or
+  Noir graphite, chiffres blancs, filet intérieur doré
+  Blanc et or
+  Blanc cassé, chiffres noirs, filet intérieur doré
+  Comparer avant et après
+  Avant
+  Avec Ardane ✦
+  Ton écran d'accueil, à ton image
+  Widgets illimités · %@ styles · fonds d'écran · statistiques
+  /mois
+  sans engagement
+  /an
+  Chaque achat noté tout seul
+  Chaque paiement Apple Pay arrive tout seul dans tes dépenses, avec le commerçant et sa catégorie. Rien ne quitte ton iPhone.
+Untranslated (2):
+  "Avec Premium, choisis la couleur d'Ardane parmi %@ et change-la quand tu veux. Graphite reste gratuit." (en, es, de, it, pt-BR, ja)
+  'Graphite est offert. Avec Premium, choisis parmi %@ couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages.' (en, es, de, it, pt-BR, ja)
+l10n sync: 7071 texts in the code, 15 not in the catalog, 2 untranslated, 7 unused in the catalog
+---- tests ----
+privacy manifest: app yes, widget yes
+alternate app icons in the app: 20
+---- widget extension bundle ----
+AbrilFatface-Regular.ttf
+AlexBrush-Regular.ttf
+Allura-Regular.ttf
+Almendra-Bold.ttf
+Almendra-Regular.ttf
+AmaticSC-Bold.ttf
+AmaticSC-Regular.ttf
+Anton-Regular.ttf
+ArchitectsDaughter-Regular.ttf
+ArchivoBlack-Regular.ttf
+ardane-ding.wav
+ArdaneWidgets
+Arizonia-Regular.ttf
+Audiowide-Regular.ttf
+Ballet-Variable.ttf
+Bangers-Regular.ttf
+BebasNeue-Regular.ttf
+BodoniModa-Variable.ttf
+BonheurRoyale-Regular.ttf
+Bungee-Regular.ttf
+Carattere-Regular.ttf
+Charm-Regular.ttf
+Chewy-Regular.ttf
+Cinzel-Variable.ttf
+CinzelDecorative-Black.ttf
+CinzelDecorative-Bold.ttf
+CinzelDecorative-Regular.ttf
+Comfortaa-Variable.ttf
+Cookie-Regular.ttf
+Corinthia-Regular.ttf
+Courgette-Regular.ttf
+CourierPrime-Bold.ttf
+CourierPrime-Regular.ttf
+CoveredByYourGrace.ttf
+DancingScript-Variable.ttf
+de.lproj
+DMSerifDisplay-Italic.ttf
+DMSerifDisplay-Regular.ttf
+en.lproj
+Engagement-Regular.ttf
+Ephesis-Regular.ttf
+es.lproj
+EuphoriaScript-Regular.ttf
+ExerciseCatalog.json
+Explora-Regular.ttf
+fr.lproj
+Fredoka-Variable.ttf
+Gloock-Regular.ttf
+GloriaHallelujah.ttf
+GrandHotel-Regular.ttf
+GreatVibes-Regular.ttf
+Gwendolyn-Regular.ttf
+Handlee-Regular.ttf
+HerrVonMuellerhoff-Regular.ttf
+HomemadeApple-Regular.ttf
+ImperialScript-Regular.ttf
+IndieFlower-Regular.ttf
+Info.plist
+Inspiration-Regular.ttf
+it.lproj
+Italiana-Regular.ttf
+Italianno-Regular.ttf
+ja.lproj
+JosefinSans-Variable.ttf
+JosefinSlab-Variable.ttf
+KaushanScript-Regular.ttf
+Kristi-Regular.ttf
+LaBelleAurore.ttf
+LeagueScript-Regular.ttf
+LibreBaskerville-Variable.ttf
+Licorice-Regular.ttf
+Limelight-Regular.ttf
+Lora-Variable.ttf
+LoveLight-Regular.ttf
+LoversQuarrel-Regular.ttf
+Marcellus-Regular.ttf
+MarckScript-Regular.ttf
+MeaCulpa-Regular.ttf
+Metadata.appintents
+Monoton-Regular.ttf
+MonsieurLaDoulaise-Regular.ttf
+MrDeHaviland-Regular.ttf
+MrsSaintDelafield-Regular.ttf
+MrsSheppards-Regular.ttf
+MsMadi-Regular.ttf
+Niconne-Regular.ttf
+Norican-Regular.ttf
+OleoScript-Regular.ttf
+OoohBaby-Regular.ttf
+Orbitron-Variable.ttf
+Oswald-Variable.ttf
+Ovo-Regular.ttf
+Pacifico-Regular.ttf
+Parisienne-Regular.ttf
+PassionsConflict-Regular.ttf
+PatrickHand-Regular.ttf
+PermanentMarker-Regular.ttf
+PetitFormalScript-Regular.ttf
+PinyonScript-Regular.ttf
+PirataOne-Regular.ttf
+Playball-Regular.ttf
+PlayfairDisplay-Variable.ttf
+PoiretOne-Regular.ttf
+Poppins-Bold.ttf
+Poppins-Regular.ttf
+PressStart2P-Regular.ttf
+PrivacyInfo.xcprivacy
+pt-BR.lproj
+Quicksand-Variable.ttf
+Qwigley-Regular.ttf
+QwitcherGrypen-Regular.ttf
+Raleway-Variable.ttf
+ReenieBeanie.ttf
+Righteous-Regular.ttf
+Rochester-Regular.ttf
+RockSalt-Regular.ttf
+RougeScript-Regular.ttf
+Sacramento-Regular.ttf
+Satisfy-Regular.ttf
+SeaweedScript-Regular.ttf
+SendFlowers-Regular.ttf
+Sevillana-Regular.ttf
+Shrikhand-Regular.ttf
+SpaceMono-Bold.ttf
+SpaceMono-Regular.ttf
+SpecialElite-Regular.ttf
+Tangerine-Bold.ttf
+Tangerine-Regular.ttf
+UnifrakturCook-Bold.ttf
+Updock-Regular.ttf
+Whisper-Regular.ttf
+WindSong-Medium.ttf
+WindSong-Regular.ttf
+Yellowtail-Regular.ttf
+extract.actionsdata
+version.json
+ExtractAppIntentsMetadata (in target 'ArdaneWidgets' from project 'Ardane')
+ExtractAppIntentsMetadata (in target 'Ardane' from project 'Ardane')
+ExtractAppIntentsMetadata (in target 'ArdaneTests' from project 'Ardane')
+ExtractAppIntentsMetadata (in target 'ArdaneUITests' from project 'Ardane')
+---- last lines ----
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-RegisterExecutionPolicyException /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest
+
+Touch /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    /usr/bin/touch -c /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

@@ -1,0 +1,236 @@
+run: 697
+commit: c588be4cd34ddb435afc6b297b528f43c4107b2d
+static: success
+simulator: failure
+device: skipped
+tests: skipped
+ipa: none (the test IPA is no longer built or published)
+screenshots: skipped
+release: skipped
+testflight: skipped
+marketing: skipped
+videos: skipped
+adkit: skipped (images only: export, no shots, no screens)
+---- errors ----
+OK: 4457 memberwise calls checked, 99 widget kinds, 21 app icons, Release safety, internal Premium build and privacy manifest verified
+Traceback (most recent call last):
+  File "/Users/runner/work/tessera/tessera/scripts/l10n_catalog.py", line 177, in <module>
+    {"extract": extract, "merge": merge, "build": build, "check": check, "sync": sync}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/runner/work/tessera/tessera/scripts/l10n_catalog.py", line 133, in sync
+    keys = code_keys()
+  File "/Users/runner/work/tessera/tessera/scripts/l10n_catalog.py", line 46, in code_keys
+    for lit in scan(source):
+               ~~~~^^^^^^^^
+  File "/Users/runner/work/tessera/tessera/scripts/l10n_scan.py", line 56, in scan
+    _scan_code(source, 0, len(source), 0, found, stop_at_paren=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/tessera/tessera/scripts/l10n_scan.py", line 88, in _scan_code
+    i = _scan_string(source, i, depth, found)
+  File "/Users/runner/work/tessera/tessera/scripts/l10n_scan.py", line 127, in _scan_string
+    raise ValueError(f"Unterminated string at {start}")
+ValueError: Unterminated string at 1038
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:23:89: error: unterminated string literal
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:23:89: error: Unterminated string literal
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:24:1: error: unterminated string literal
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:24:1: error: Unterminated string literal
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:25:9: error: 'case' label can only appear inside a 'switch' statement
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:27:9: error: enum 'case' is not allowed outside of an enum
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:27:9: error: Enum 'case' is not allowed outside of an enum
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:27:9: error: expected identifier in enum 'case' declaration
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:27:9: error: Expected identifier in enum 'case' declaration
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:34:9: error: 'default' label can only appear inside a 'switch' statement
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:57:1: error: expected '}' at end of enum
+/Users/runner/work/tessera/tessera/App/Core/AdScreens.swift:57:1: error: Expected '}' at end of enum
+/Users/runner/work/tessera/tessera/Tests/Support/ScheduleFixtures.swift:3:18: error: Unable to find module dependency: 'Ardane'
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.abi.json): No such file or directory (2) (in target 'Ardane' from project 'Ardane')
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.swiftdoc): No such file or directory (2) (in target 'Ardane' from project 'Ardane')
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.swiftmodule): No such file or directory (2) (in target 'Ardane' from project 'Ardane')
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.swiftsourceinfo): No such file or directory (2) (in target 'Ardane' from project 'Ardane')
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.abi.json): No such file or directory (2) (in target 'ArdaneTests' from project 'Ardane')
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.swiftdoc): No such file or directory (2) (in target 'ArdaneTests' from project 'Ardane')
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.swiftmodule): No such file or directory (2) (in target 'ArdaneTests' from project 'Ardane')
+error: lstat(/Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.swiftsourceinfo): No such file or directory (2) (in target 'ArdaneTests' from project 'Ardane')
+---- tests ----
+privacy manifest: app yes, widget yes
+alternate app icons in the app: 20
+---- widget extension bundle ----
+AbrilFatface-Regular.ttf
+AlexBrush-Regular.ttf
+Allura-Regular.ttf
+Almendra-Bold.ttf
+Almendra-Regular.ttf
+AmaticSC-Bold.ttf
+AmaticSC-Regular.ttf
+Anton-Regular.ttf
+ArchitectsDaughter-Regular.ttf
+ArchivoBlack-Regular.ttf
+ardane-ding.wav
+ArdaneWidgets
+Arizonia-Regular.ttf
+Audiowide-Regular.ttf
+Ballet-Variable.ttf
+Bangers-Regular.ttf
+BebasNeue-Regular.ttf
+BodoniModa-Variable.ttf
+BonheurRoyale-Regular.ttf
+Bungee-Regular.ttf
+Carattere-Regular.ttf
+Charm-Regular.ttf
+Chewy-Regular.ttf
+Cinzel-Variable.ttf
+CinzelDecorative-Black.ttf
+CinzelDecorative-Bold.ttf
+CinzelDecorative-Regular.ttf
+Comfortaa-Variable.ttf
+Cookie-Regular.ttf
+Corinthia-Regular.ttf
+Courgette-Regular.ttf
+CourierPrime-Bold.ttf
+CourierPrime-Regular.ttf
+CoveredByYourGrace.ttf
+DancingScript-Variable.ttf
+de.lproj
+DMSerifDisplay-Italic.ttf
+DMSerifDisplay-Regular.ttf
+en.lproj
+Engagement-Regular.ttf
+Ephesis-Regular.ttf
+es.lproj
+EuphoriaScript-Regular.ttf
+ExerciseCatalog.json
+Explora-Regular.ttf
+fr.lproj
+Fredoka-Variable.ttf
+Gloock-Regular.ttf
+GloriaHallelujah.ttf
+GrandHotel-Regular.ttf
+GreatVibes-Regular.ttf
+Gwendolyn-Regular.ttf
+Handlee-Regular.ttf
+HerrVonMuellerhoff-Regular.ttf
+HomemadeApple-Regular.ttf
+ImperialScript-Regular.ttf
+IndieFlower-Regular.ttf
+Info.plist
+Inspiration-Regular.ttf
+it.lproj
+Italiana-Regular.ttf
+Italianno-Regular.ttf
+ja.lproj
+JosefinSans-Variable.ttf
+JosefinSlab-Variable.ttf
+KaushanScript-Regular.ttf
+Kristi-Regular.ttf
+LaBelleAurore.ttf
+LeagueScript-Regular.ttf
+LibreBaskerville-Variable.ttf
+Licorice-Regular.ttf
+Limelight-Regular.ttf
+Lora-Variable.ttf
+LoveLight-Regular.ttf
+LoversQuarrel-Regular.ttf
+Marcellus-Regular.ttf
+MarckScript-Regular.ttf
+MeaCulpa-Regular.ttf
+Metadata.appintents
+Monoton-Regular.ttf
+MonsieurLaDoulaise-Regular.ttf
+MrDeHaviland-Regular.ttf
+MrsSaintDelafield-Regular.ttf
+MrsSheppards-Regular.ttf
+MsMadi-Regular.ttf
+Niconne-Regular.ttf
+Norican-Regular.ttf
+OleoScript-Regular.ttf
+OoohBaby-Regular.ttf
+Orbitron-Variable.ttf
+Oswald-Variable.ttf
+Ovo-Regular.ttf
+Pacifico-Regular.ttf
+Parisienne-Regular.ttf
+PassionsConflict-Regular.ttf
+PatrickHand-Regular.ttf
+PermanentMarker-Regular.ttf
+PetitFormalScript-Regular.ttf
+PinyonScript-Regular.ttf
+PirataOne-Regular.ttf
+Playball-Regular.ttf
+PlayfairDisplay-Variable.ttf
+PoiretOne-Regular.ttf
+Poppins-Bold.ttf
+Poppins-Regular.ttf
+PressStart2P-Regular.ttf
+PrivacyInfo.xcprivacy
+pt-BR.lproj
+Quicksand-Variable.ttf
+Qwigley-Regular.ttf
+QwitcherGrypen-Regular.ttf
+Raleway-Variable.ttf
+ReenieBeanie.ttf
+Righteous-Regular.ttf
+Rochester-Regular.ttf
+RockSalt-Regular.ttf
+RougeScript-Regular.ttf
+Sacramento-Regular.ttf
+Satisfy-Regular.ttf
+SeaweedScript-Regular.ttf
+SendFlowers-Regular.ttf
+Sevillana-Regular.ttf
+Shrikhand-Regular.ttf
+SpaceMono-Bold.ttf
+SpaceMono-Regular.ttf
+SpecialElite-Regular.ttf
+Tangerine-Bold.ttf
+Tangerine-Regular.ttf
+UnifrakturCook-Bold.ttf
+Updock-Regular.ttf
+Whisper-Regular.ttf
+WindSong-Medium.ttf
+WindSong-Regular.ttf
+Yellowtail-Regular.ttf
+extract.actionsdata
+version.json
+ExtractAppIntentsMetadata (in target 'ArdaneWidgets' from project 'Ardane')
+ExtractAppIntentsMetadata (in target 'ArdaneUITests' from project 'Ardane')
+---- last lines ----
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    builtin-RegisterExecutionPolicyException /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest
+
+Touch /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest (in target 'ArdaneUITests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    /usr/bin/touch -c /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneUITests-Runner.app/PlugIns/ArdaneUITests.xctest
+
+** TEST BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftDriver Ardane normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Ardane' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/Ardane.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.swiftmodule (in target 'Ardane' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/Ardane.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.swiftdoc (in target 'Ardane' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/Ardane.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.abi.json (in target 'Ardane' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/Ardane.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/Ardane.build/Objects-normal/arm64/Ardane.swiftsourceinfo (in target 'Ardane' from project 'Ardane')
+	SwiftDriver ArdaneTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ArdaneTests' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.swiftmodule (in target 'ArdaneTests' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.swiftdoc (in target 'ArdaneTests' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.abi.json (in target 'ArdaneTests' from project 'Ardane')
+	Copy /Users/runner/work/tessera/tessera/build/sim/Build/Products/Debug-iphonesimulator/ArdaneTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/tessera/tessera/build/sim/Build/Intermediates.noindex/Ardane.build/Debug-iphonesimulator/ArdaneTests.build/Objects-normal/arm64/ArdaneTests.swiftsourceinfo (in target 'ArdaneTests' from project 'Ardane')
+	Building project Ardane for testing with scheme Ardane
+(11 failures)
