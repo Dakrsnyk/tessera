@@ -2171,3 +2171,17 @@ widget g144-cal-1-s kind=caloriesLeft family=small scale=4 look=aura-thatgirl da
 widget g144-budget-0-s kind=budgetLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 render=snapshot
 widget g144-budget-1-s kind=budgetLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 spent=1 render=snapshot
 only g144-tasks-0-m g144-tasks-1-m g144-tasks-2-m g144-tasks-3-m g144-habits-3-m g144-habits-2-m g144-habits-1-m g144-habits-0-m g144-cal-0-s g144-cal-1-s g144-budget-0-s g144-budget-1-s
+
+# --- Pub « Your sneakers can't lie. » (2026-12-05) : le mois d'entraînement qui se remplit, Carbone noir et rouge ---
+widget sn-month-01-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-01 render=snapshot
+widget sn-month-05-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-05 render=snapshot
+widget sn-month-10-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-10 render=snapshot
+widget sn-month-16-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-16 render=snapshot
+widget sn-month-22-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-22 render=snapshot
+widget sn-month-31-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
+widget sn-month-16-m kind=workoutMonth family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-16 render=snapshot
+widget sn-month-31-m kind=workoutMonth family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
+widget sn-today-m kind=todaysWorkout family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
+widget sn-streak-s kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
+widget sn-records-s kind=personalRecords family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
+only sn-month-01-l sn-month-05-l sn-month-10-l sn-month-16-l sn-month-22-l sn-month-31-l sn-month-16-m sn-month-31-m sn-today-m sn-streak-s sn-records-s
