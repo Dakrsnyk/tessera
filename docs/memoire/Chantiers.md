@@ -14,7 +14,8 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 ## 2026-12-04 : nouvelle version publique pour resoumettre avec les abonnements
 - Constat (captures du PDG) : les 2 abonnements « Finaliser avant soumission » ne sont pas partis avec la version 1.0. À faire par le PDG : `docs/lancement/a-faire-apple-2026-12-03.md`, puis retirer la version, choisir le nouveau build, joindre les 2 abonnements et resoumettre.
 - Page Premium (`OnboardingOffer`) : le montant facturé est le plus gros prix, l'équivalent par mois est dessous. 18 textes traduits dans les 6 langues (l10n sync à 0).
-- Version publique demandée par le PDG (« oui prépare la nouvelle version ») : `[unit]`, puis `[testflight]`.
+- Version publique demandée par le PDG (« oui prépare la nouvelle version ») : run 712 `[unit]` (0 échec), puis run 713 `[testflight]`.
+- 2026-12-05 00 h 07 : resoumis par le PDG, 4 éléments en attente de vérification : version 1.0 (build 713), groupe Ardane Premium, Premium mensuel, Premium annuel. Catégorie d'âge mise à jour (pas d'accès Web sans restriction, bien-être : oui).
 
 ## 2026-12-02 : version 1.0 soumise à Apple (en attente d'approbation)
 - Build 672 (`[testflight]`, même code que l'interne 669) soumis par le PDG ; sortie automatique dès l'approbation.
