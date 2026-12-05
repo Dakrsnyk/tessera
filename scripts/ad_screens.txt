@@ -413,3 +413,11 @@ fc-studio-aura-lune studio-style -screenshotStudioKind focus -screenshotStudioFo
 fc-studio-ballet-rose studio-style -screenshotStudioKind focus -screenshotStudioFormat medium -screenshotStudioLook ballet-rose -screenshotAppearance dark
 fc-studio-retro-sunset80 studio-style -screenshotStudioKind focus -screenshotStudioFormat medium -screenshotStudioLook retro-sunset80 -screenshotAppearance dark
 only fc-app fc-studio-aura-holo fc-studio-neon-bar-nuit fc-studio-aura-lune fc-studio-ballet-rose fc-studio-retro-sunset80
+
+# « One light for every day you tried. » (16 déc., 19 h 30) : la page Habitudes et le Studio du grand widget Habitudes
+lt-app app-planning-habits -screenshotLights 1 -screenshotAppearance dark
+lt-studio-cyber-ville-nuit studio-style -screenshotStudioKind habits -screenshotStudioFormat large -screenshotStudioLook cyber-ville-nuit -screenshotLights 1 -screenshotAppearance dark
+lt-studio-nat-foret studio-style -screenshotStudioKind habits -screenshotStudioFormat large -screenshotStudioLook nat-foret -screenshotLights 1 -screenshotAppearance dark
+lt-studio-retro-sunset80 studio-style -screenshotStudioKind habits -screenshotStudioFormat large -screenshotStudioLook retro-sunset80 -screenshotLights 1 -screenshotAppearance dark
+lt-studio-pixel-8bit studio-style -screenshotStudioKind habits -screenshotStudioFormat large -screenshotStudioLook pixel-8bit -screenshotLights 1 -screenshotAppearance dark
+only lt-app lt-studio-cyber-ville-nuit lt-studio-nat-foret lt-studio-retro-sunset80 lt-studio-pixel-8bit
