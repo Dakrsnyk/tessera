@@ -2090,3 +2090,30 @@ widget fc-flashcard-s kind=flashcard family=small scale=4 look=aura-holo render=
 widget fc-gradeAverage-m kind=gradeAverage family=medium scale=3 look=aura-holo render=snapshot
 widget fc-studyHours-m kind=studyHours family=medium scale=3 look=aura-holo render=snapshot
 only fc-tasks-holo-1 fc-tasks-holo-2 fc-tasks-holo-3 fc-tasks-holo-4 fc-flashcard-m fc-timetable-m fc-timetable-l fc-nextClass-m fc-gradeAverage-s fc-studyHours-s fc-semesterProgress-s fc-assignments-m fc-flashcard-s fc-gradeAverage-m fc-studyHours-m
+
+# « One light for every day you tried. » (16 déc., 19 h 30) : la grille des habitudes comme façade d'immeuble, style « Ville la nuit »
+widget lt-empty kind=habits family=large scale=3 look=cyber-ville-nuit date=2026-12-13 lights=empty
+widget lt-open kind=habits family=large scale=3 look=cyber-ville-nuit date=2026-12-13 lights=full todo=1
+widget lt-full kind=habits family=large scale=3 look=cyber-ville-nuit date=2026-12-13 lights=full
+widget lt-open-m kind=habits family=medium scale=3 look=cyber-ville-nuit date=2026-12-13 lights=full todo=1
+widget lt-full-m kind=habits family=medium scale=3 look=cyber-ville-nuit date=2026-12-13 lights=full
+widget lt-full-neon-miami kind=habits family=large scale=3 look=neon-miami date=2026-12-13 lights=full
+widget lt-full-nat-foret kind=habits family=large scale=3 look=nat-foret date=2026-12-13 lights=full
+widget lt-full-ballet-rose kind=habits family=large scale=3 look=ballet-rose date=2026-12-13 lights=full
+widget lt-full-retro-sunset80 kind=habits family=large scale=3 look=retro-sunset80 date=2026-12-13 lights=full
+widget lt-full-aura-aube kind=habits family=large scale=3 look=aura-aube date=2026-12-13 lights=full
+widget lt-full-pixel-8bit kind=habits family=large scale=3 look=pixel-8bit date=2026-12-13 lights=full
+widget lt-workoutMonth-s kind=workoutMonth family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-budgetLeft-s kind=budgetLeft family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-savingsGoal-s kind=savingsGoal family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-trainingStreak-s kind=trainingStreak family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-studyHours-s kind=studyHours family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-tasks-s kind=tasks family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-proteinLeft-s kind=proteinLeft family=small scale=4 look=cyber-ville-nuit render=snapshot
+widget lt-tasks-m kind=tasks family=medium scale=3 look=cyber-ville-nuit render=snapshot
+widget lt-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=cyber-ville-nuit render=snapshot
+widget lt-budgetLeft-m kind=budgetLeft family=medium scale=3 look=cyber-ville-nuit render=snapshot
+widget lt-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=cyber-ville-nuit render=snapshot
+widget lt-tonight-m kind=tasks family=medium scale=3 look=cyber-ville-nuit tasks=Walk%20home%20instead|Return%20the%20library%20book|Call%20Grandma|Water%20the%20plants
+only lt-empty lt-open lt-full lt-open-m lt-full-m lt-full-neon-miami lt-full-nat-foret lt-full-ballet-rose lt-full-retro-sunset80 lt-full-aura-aube lt-full-pixel-8bit lt-workoutMonth-s lt-caloriesLeft-s lt-budgetLeft-s lt-savingsGoal-s lt-trainingStreak-s lt-studyHours-s lt-tasks-s lt-proteinLeft-s lt-tasks-m lt-caloriesLeft-m lt-budgetLeft-m lt-todaysWorkout-m lt-tonight-m

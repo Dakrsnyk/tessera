@@ -245,6 +245,8 @@ enum AdExport {
                 payload.domains.student.toggleAssignment(id)
             }
         }
+        // lights=full|empty (ads, 2026-12-04): the three habits of « One light for every day you tried. », half a year of days, or none yet.
+        if let lights = job.string("lights") { payload.content.habits = AdLights.habits(now: MK.now, isEmpty: lights == "empty") }
         // todo=N (ads, 2026-11-20): the last N habits done today unchecked, the Habits widget as it is just before a tap.
         if let todo = job.args["todo"].flatMap(Int.init), todo > 0 {
             for index in payload.content.habits.indices.filter({ payload.content.habits[$0].isDone(on: MK.now) }).suffix(todo) {
@@ -823,6 +825,21 @@ enum AdBedtime {
         productivity.projects = step >= 5 ? [Project(name: "My week", colorHex: "2F8F7A", tasks: names.enumerated().map { pair in
             ProjectTask(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil)
         })] : []
+    }
+}
+
+/// Ads, « One light for every day you tried. »: three habits kept for half a year, with missed days, more regular lately.
+enum AdLights {
+    static func habits(now: Date, isEmpty: Bool = false) -> [Habit] {
+        let names = [("Go for a walk", "figure.walk", "FFC46B"), ("Read ten pages", "book.fill", "FFB066"), ("Call someone", "phone.fill", "FFD98A")]
+        return names.enumerated().map { pair in
+            let days = isEmpty ? [] : (0..<224).filter { offset in
+                guard offset > 0 else { return true }
+                let hash = (offset &* 73 &+ pair.offset &* 151 &+ (offset &* offset) % 97 &* 31) % 100
+                return hash < 92 - offset * 58 / 224
+            }.map { DateMath.dayKey(DateMath.calendar.date(byAdding: .day, value: -$0, to: now) ?? now) }
+            return Habit(name: pair.element.0, symbol: pair.element.1, colorHex: pair.element.2, completedDays: days)
+        }
     }
 }
 

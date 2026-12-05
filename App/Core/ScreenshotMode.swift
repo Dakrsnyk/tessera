@@ -43,6 +43,10 @@ enum ScreenshotMode {
             model.updateContent { $0.tasks = tasks }
             model.update(\.productivity) { $0 = productivity }
         }
+        // Ads: `-screenshotLights 1`, the habits of « One light for every day you tried. » (AdLights).
+        if UserDefaults.standard.bool(forKey: "screenshotLights") {
+            model.updateContent { $0.habits = AdLights.habits(now: Date()) }
+        }
         // Ads: `-screenshotNotes 1`, the widget of « A gift that changes every morning. » in « Photos et citations » (AdNotes).
         if UserDefaults.standard.bool(forKey: "screenshotNotes"), !model.photoQuoteDesigns.contains(where: { $0.options.quote?.texts == AdNotes.texts }) {
             model.save(AdNotes.design())
