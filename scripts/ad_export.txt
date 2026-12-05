@@ -2144,3 +2144,15 @@ widget hs-ballet-habits-m kind=habits family=medium scale=3 look=ballet-rose dat
 widget hs-ballet-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=ballet-rose render=snapshot
 widget hs-ballet-tasks-m kind=tasks family=medium scale=3 look=ballet-rose tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back
 only hs-matcha-habits-m hs-matcha-caloriesLeft-s hs-matcha-tasks-m hs-ballet-habits-m hs-ballet-caloriesLeft-s hs-ballet-tasks-m
+
+# --- « Sunday reset. My phone too. » (2026-12-05) : la liste du dimanche cochée une à une pendant le rituel,
+# puis la nouvelle liste de la semaine ; les habitudes du dimanche et du lundi (la série continue) ---
+widget sr-tasks-0-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-13 tasks=Fold%20the%20laundry|Change%20the%20sheets|Meal%20prep%20for%20the%20week|Plan%20the%20week
+widget sr-tasks-1-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-13 tasks=Fold%20the%20laundry|Change%20the%20sheets|Meal%20prep%20for%20the%20week|Plan%20the%20week done=1
+widget sr-tasks-2-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-13 tasks=Fold%20the%20laundry|Change%20the%20sheets|Meal%20prep%20for%20the%20week|Plan%20the%20week done=2
+widget sr-tasks-3-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-13 tasks=Fold%20the%20laundry|Change%20the%20sheets|Meal%20prep%20for%20the%20week|Plan%20the%20week done=3
+widget sr-tasks-4-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-13 tasks=Fold%20the%20laundry|Change%20the%20sheets|Meal%20prep%20for%20the%20week|Plan%20the%20week done=4
+widget sr-tasks-new-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-14 tasks=Gym%20at%207%20AM|Pay%20the%20rent|Call%20the%20dentist|Read%20twenty%20pages
+widget sr-habits-sun-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-13 lights=full
+widget sr-habits-mon-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-14 lights=full todo=3
+only sr-tasks-0-m sr-tasks-1-m sr-tasks-2-m sr-tasks-3-m sr-tasks-4-m sr-tasks-new-m sr-habits-sun-m sr-habits-mon-m
