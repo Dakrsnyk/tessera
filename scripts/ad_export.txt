@@ -2117,3 +2117,21 @@ widget lt-budgetLeft-m kind=budgetLeft family=medium scale=3 look=cyber-ville-nu
 widget lt-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=cyber-ville-nuit render=snapshot
 widget lt-tonight-m kind=tasks family=medium scale=3 look=cyber-ville-nuit tasks=Walk%20home%20instead|Return%20the%20library%20book|Call%20Grandma|Water%20the%20plants
 only lt-empty lt-open lt-full lt-open-m lt-full-m lt-full-neon-miami lt-full-nat-foret lt-full-ballet-rose lt-full-retro-sunset80 lt-full-aura-aube lt-full-pixel-8bit lt-workoutMonth-s lt-caloriesLeft-s lt-budgetLeft-s lt-savingsGoal-s lt-trainingStreak-s lt-studyHours-s lt-tasks-s lt-proteinLeft-s lt-tasks-m lt-caloriesLeft-m lt-budgetLeft-m lt-todaysWorkout-m lt-tonight-m
+
+# « How to get this Home Screen. » (14 déc., 9 h) : un accueil complet dans le style « That Girl », et le widget Habitudes avant le style
+widget hs-habits-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-13 lights=full
+widget hs-habits-todo-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-13 lights=full todo=1
+widget hs-habits-plain-m kind=habits family=medium scale=3 theme=modern accent=2F8F7A date=2026-12-13 lights=full
+widget hs-habits-l kind=habits family=large scale=3 look=aura-thatgirl date=2026-12-13 lights=full
+widget hs-tasks-m kind=tasks family=medium scale=3 look=aura-thatgirl tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back
+widget hs-tasks-1-m kind=tasks family=medium scale=3 look=aura-thatgirl tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=1
+widget hs-tasks-s kind=tasks family=small scale=4 look=aura-thatgirl tasks=Make%20the%20bed|Stretch|Text%20Mom%20back
+widget hs-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=aura-thatgirl render=snapshot
+widget hs-proteinLeft-s kind=proteinLeft family=small scale=4 look=aura-thatgirl render=snapshot
+widget hs-savingsGoal-s kind=savingsGoal family=small scale=4 look=aura-thatgirl render=snapshot
+widget hs-budgetLeft-s kind=budgetLeft family=small scale=4 look=aura-thatgirl render=snapshot
+widget hs-todaysWorkout-s kind=todaysWorkout family=small scale=4 look=aura-thatgirl render=snapshot
+widget hs-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=aura-thatgirl render=snapshot
+widget hs-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=aura-thatgirl render=snapshot
+widget hs-macros-m kind=macros family=medium scale=3 look=aura-thatgirl render=snapshot
+only hs-habits-m hs-habits-todo-m hs-habits-plain-m hs-habits-l hs-tasks-m hs-tasks-1-m hs-tasks-s hs-caloriesLeft-s hs-proteinLeft-s hs-savingsGoal-s hs-budgetLeft-s hs-todaysWorkout-s hs-todaysWorkout-m hs-caloriesLeft-m hs-macros-m
