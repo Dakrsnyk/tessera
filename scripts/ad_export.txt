@@ -2135,3 +2135,12 @@ widget hs-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=aura-tha
 widget hs-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=aura-thatgirl render=snapshot
 widget hs-macros-m kind=macros family=medium scale=3 look=aura-thatgirl render=snapshot
 only hs-habits-m hs-habits-todo-m hs-habits-plain-m hs-habits-l hs-tasks-m hs-tasks-1-m hs-tasks-s hs-caloriesLeft-s hs-proteinLeft-s hs-savingsGoal-s hs-budgetLeft-s hs-todaysWorkout-s hs-todaysWorkout-m hs-caloriesLeft-m hs-macros-m
+
+# « How to get this Home Screen. » v2 : deux autres accueils au début (« or this one »)
+widget hs-matcha-habits-m kind=habits family=medium scale=3 look=aura-matcha date=2026-12-13 lights=full
+widget hs-matcha-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=aura-matcha render=snapshot
+widget hs-matcha-tasks-m kind=tasks family=medium scale=3 look=aura-matcha tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back
+widget hs-ballet-habits-m kind=habits family=medium scale=3 look=ballet-rose date=2026-12-13 lights=full
+widget hs-ballet-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=ballet-rose render=snapshot
+widget hs-ballet-tasks-m kind=tasks family=medium scale=3 look=ballet-rose tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back
+only hs-matcha-habits-m hs-matcha-caloriesLeft-s hs-matcha-tasks-m hs-ballet-habits-m hs-ballet-caloriesLeft-s hs-ballet-tasks-m
