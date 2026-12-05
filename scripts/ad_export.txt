@@ -2156,3 +2156,18 @@ widget sr-tasks-new-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2
 widget sr-habits-sun-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-13 lights=full
 widget sr-habits-mon-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-14 lights=full todo=3
 only sr-tasks-0-m sr-tasks-1-m sr-tasks-2-m sr-tasks-3-m sr-tasks-4-m sr-tasks-new-m sr-habits-sun-m sr-habits-mon-m
+
+# --- « You'll look at this screen 144 times today. » (2026-12-05) : le même accueil au fil des coups d'œil ; les données avancent seules ---
+widget g144-tasks-0-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-14 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=0
+widget g144-tasks-1-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-14 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=1
+widget g144-tasks-2-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-14 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=2
+widget g144-tasks-3-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-14 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=3
+widget g144-habits-3-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-14 lights=full todo=3
+widget g144-habits-2-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-14 lights=full todo=2
+widget g144-habits-1-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-14 lights=full todo=1
+widget g144-habits-0-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-14 lights=full
+widget g144-cal-0-s kind=caloriesLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 render=snapshot
+widget g144-cal-1-s kind=caloriesLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 meal=photo render=snapshot
+widget g144-budget-0-s kind=budgetLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 render=snapshot
+widget g144-budget-1-s kind=budgetLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 spent=1 render=snapshot
+only g144-tasks-0-m g144-tasks-1-m g144-tasks-2-m g144-tasks-3-m g144-habits-3-m g144-habits-2-m g144-habits-1-m g144-habits-0-m g144-cal-0-s g144-cal-1-s g144-budget-0-s g144-budget-1-s
