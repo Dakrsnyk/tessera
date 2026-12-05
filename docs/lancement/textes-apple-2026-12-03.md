@@ -96,7 +96,7 @@ HOW TO TEST
 3. Live Activities: start a workout in Fitness, or a study session in Planning · studies.
 
 IN-APP PURCHASES (Ardane Premium)
-- Monthly and yearly auto-renewable subscriptions, and a one-time lifetime purchase.
+- Monthly and yearly auto-renewable subscriptions.
 - Free version: 3 saved widgets, 3 habits and 10 dish photo analyses. Premium unlocks every widget, style and pack, unlimited habits, schedule import from a photo or PDF, detailed stats and unlimited dish analyses.
 - The Premium screen opens from any locked item (for example a Premium style in the Studio, or a fourth habit). It shows the prices, "Restore purchases", and links to the Terms of Use and Privacy Policy.
 
