@@ -421,3 +421,12 @@ lt-studio-nat-foret studio-style -screenshotStudioKind habits -screenshotStudioF
 lt-studio-retro-sunset80 studio-style -screenshotStudioKind habits -screenshotStudioFormat large -screenshotStudioLook retro-sunset80 -screenshotLights 1 -screenshotAppearance dark
 lt-studio-pixel-8bit studio-style -screenshotStudioKind habits -screenshotStudioFormat large -screenshotStudioLook pixel-8bit -screenshotLights 1 -screenshotAppearance dark
 only lt-app lt-studio-cyber-ville-nuit lt-studio-nat-foret lt-studio-retro-sunset80 lt-studio-pixel-8bit
+
+# « How to get this Home Screen. » (14 déc., 9 h) : créer, choisir le style, enregistrer (widget Habitudes moyen)
+hs-create spaces -screenshotLights 1 -screenshotAppearance light
+hs-creator creator-habits -screenshotCreatorFormat medium -screenshotCreatorKinds habits -screenshotLights 1 -screenshotAppearance light
+hs-studio-plain studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light
+hs-studio-aura-matcha studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook aura-matcha -screenshotLights 1 -screenshotAppearance light
+hs-studio-ballet-rose studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook ballet-rose -screenshotLights 1 -screenshotAppearance light
+hs-studio-aura-thatgirl studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook aura-thatgirl -screenshotLights 1 -screenshotAppearance light
+only hs-create hs-creator hs-studio-plain hs-studio-aura-matcha hs-studio-ballet-rose hs-studio-aura-thatgirl
