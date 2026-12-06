@@ -2237,3 +2237,8 @@ widget p1-qe-s-1 kind=quickExpense family=small scale=4 theme=dark scheme=dark s
 widget p1-bl-s-0 kind=budgetLeft family=small scale=4 theme=dark scheme=dark
 widget p1-bl-s-1 kind=budgetLeft family=small scale=4 theme=dark scheme=dark spent=1
 only p1-tasks-m-0 p1-tasks-m-1 p1-tasks-m-2 p1-habits-m-todo p1-habits-m-done p1-qe-s-0 p1-qe-s-1 p1-bl-s-0 p1-bl-s-1
+# Dépense rapide le 30 du mois (date=) : en début de mois l'échantillon met presque toutes ses dépenses « aujourd'hui » ($498 spent today) ;
+# le 30, rien aujourd'hui : $0.00 puis $4.50 après le café.
+widget p1-qe-s-0b kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-30
+widget p1-qe-s-1b kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-30 spent=1
+only p1-qe-s-0b p1-qe-s-1b
