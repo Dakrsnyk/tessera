@@ -2213,3 +2213,14 @@ widget feb-volume-m kind=weeklyVolume family=medium scale=3 theme=carbon accent=
 widget feb-streak2-s kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2027-01-27 render=snapshot
 widget feb-records-s kind=personalRecords family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2027-01-27 render=snapshot
 only feb-month-02-m feb-month-06-m feb-month-09-m feb-month-13-m feb-month-16-m feb-month-20-m feb-month-23-m feb-month-27-m feb-today-m feb-volume-m feb-streak2-s feb-records-s
+
+# --- Pub « Walk into your Home Screen. » (2026-12-06) : le même accueil, avant (Sombre) puis style Forêt profonde ---
+widget fo-habits-m-avant kind=habits family=medium scale=3 look=dark
+widget fo-habits-m-foret kind=habits family=medium scale=3 look=nat-foret
+widget fo-calories-s-avant kind=caloriesLeft family=small scale=4 look=dark
+widget fo-calories-s-foret kind=caloriesLeft family=small scale=4 look=nat-foret
+widget fo-streak-s-avant kind=habitStreak family=small scale=4 look=dark
+widget fo-streak-s-foret kind=habitStreak family=small scale=4 look=nat-foret
+widget fo-quote-m-avant kind=quote family=medium scale=3 look=dark
+widget fo-quote-m-foret kind=quote family=medium scale=3 look=nat-foret
+only fo-habits-m-avant fo-habits-m-foret fo-calories-s-avant fo-calories-s-foret fo-streak-s-avant fo-streak-s-foret fo-quote-m-avant fo-quote-m-foret
