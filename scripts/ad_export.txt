@@ -2185,3 +2185,16 @@ widget sn-today-m kind=todaysWorkout family=medium scale=3 theme=carbon accent=E
 widget sn-streak-s kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
 widget sn-records-s kind=personalRecords family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
 only sn-month-01-l sn-month-05-l sn-month-10-l sn-month-16-l sn-month-22-l sn-month-31-l sn-month-16-m sn-month-31-m sn-today-m sn-streak-s sn-records-s
+
+# --- Pub « See you in February? » (2026-12-05) : le mois de janvier qui se remplit, Carbone noir et rouge ---
+widget feb-month-02-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-02 render=snapshot
+widget feb-month-06-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-06 render=snapshot
+widget feb-month-09-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-09 render=snapshot
+widget feb-month-13-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-13 render=snapshot
+widget feb-month-16-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-16 render=snapshot
+widget feb-month-20-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-20 render=snapshot
+widget feb-month-23-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-23 render=snapshot
+widget feb-month-27-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-27 render=snapshot
+widget feb-month-31-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-31 render=snapshot
+widget feb-streak-s kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2027-02-03 render=snapshot
+only feb-month-02-l feb-month-06-l feb-month-09-l feb-month-13-l feb-month-16-l feb-month-20-l feb-month-23-l feb-month-27-l feb-month-31-l feb-streak-s
