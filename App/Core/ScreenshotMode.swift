@@ -235,6 +235,8 @@ enum ScreenshotMode {
                     case "finances-categories": .financesCategories
                     case "finances-bills": .financesBills
                     case "finances-savings": .financesSavings
+                    case "finances-investments": .financesInvestments
+                    case "finances-companies": .financesCompanies
                     case "finances-trends": .financesTrends
                     case "finances-month": .financesMonth
                     case "business-sales": .businessSales
