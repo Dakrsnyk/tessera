@@ -2294,3 +2294,12 @@ widget p4-tt-l-aurora kind=timetable family=large scale=3 theme=aurora scheme=da
 widget p4-tt-l-neon kind=timetable family=large scale=3 theme=neon scheme=dark date=2026-12-14
 widget p4-tt-l-blossom kind=timetable family=large scale=3 theme=blossom date=2026-12-14
 only p4-tt-l-light p4-tt-l-minimal p4-tt-l-pastel p4-tt-l-aurora p4-tt-l-neon p4-tt-l-blossom
+# --- Pub « Know your number before Saturday. » (c1218-0900-2, 2026-12-06) : Reste du mois moyen, accueil Sombre de P1-P4, le vendredi
+# 18 déc. ; puis 4 achats cadeaux de démonstration notés tour à tour (buy=, ajouté le 2026-12-06, catégorie 6 « Autre »), et Dépense rapide.
+widget p5-bl-m-0 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18
+widget p5-bl-m-1 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 buy=89.99
+widget p5-bl-m-2 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 buy=89.99|54.50
+widget p5-bl-m-3 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 buy=89.99|54.50|120
+widget p5-bl-m-4 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 buy=89.99|54.50|120|38
+widget p5-qe-s kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-18
+only p5-bl-m-0 p5-bl-m-1 p5-bl-m-2 p5-bl-m-3 p5-bl-m-4 p5-qe-s

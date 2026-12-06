@@ -262,6 +262,16 @@ enum AdExport {
             let quick = payload.domains.budget.quickExpenses[spent - 1]
             payload.domains.budget.add(Expense(amount: quick.amount, categoryID: quick.categoryID, note: quick.name, date: MK.now))
         }
+        // buy=A|B@N|… (ads, 2026-12-06): demo purchases noted now, amount A in the category N of the sample (6 « Other » by default),
+        // so that « Remaining this month » goes down purchase after purchase (« Know your number before Saturday. »).
+        if let list = job.string("buy") {
+            for item in list.split(separator: "|") {
+                let parts = item.split(separator: "@", omittingEmptySubsequences: false)
+                guard parts.count <= 2, let amount = Double(parts[0]), amount > 0 else { throw AdFailure("buy « \(item) » is not an amount") }
+                guard let category = parts.count > 1 ? Int(parts[1]) : 6, (1...6).contains(category) else { throw AdFailure("buy « \(item) »: category 1 to 6") }
+                payload.domains.budget.add(Expense(amount: amount, categoryID: BudgetState.fixedID(category), note: "", date: MK.now))
+            }
+        }
         // saved=N (ads, 2026-12-03): the first savings goal of the sample with N set aside, the ring at that level.
         if let saved = job.args["saved"].flatMap(Double.init), !payload.domains.budget.goals.isEmpty {
             payload.domains.budget.goals[0].saved = saved
