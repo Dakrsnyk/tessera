@@ -2286,3 +2286,11 @@ widget p4-tt-l kind=timetable family=large scale=3 theme=dark scheme=dark date=2
 widget p4-nc-s kind=nextClass family=small scale=4 theme=dark scheme=dark date=2026-12-14
 widget p4-asg-s kind=assignments family=small scale=4 theme=dark scheme=dark date=2026-12-14
 only p4-tt-l p4-nc-s p4-asg-s
+# P4 v2 (PDG, Telegram : « Présente d'autres styles à la fin ») : le même Horaire grand du lundi 14 déc. dans 6 autres styles.
+widget p4-tt-l-light kind=timetable family=large scale=3 theme=light date=2026-12-14
+widget p4-tt-l-minimal kind=timetable family=large scale=3 theme=minimal date=2026-12-14
+widget p4-tt-l-pastel kind=timetable family=large scale=3 theme=pastel date=2026-12-14
+widget p4-tt-l-aurora kind=timetable family=large scale=3 theme=aurora scheme=dark date=2026-12-14
+widget p4-tt-l-neon kind=timetable family=large scale=3 theme=neon scheme=dark date=2026-12-14
+widget p4-tt-l-blossom kind=timetable family=large scale=3 theme=blossom date=2026-12-14
+only p4-tt-l-light p4-tt-l-minimal p4-tt-l-pastel p4-tt-l-aurora p4-tt-l-neon p4-tt-l-blossom
