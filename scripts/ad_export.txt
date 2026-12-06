@@ -2280,3 +2280,9 @@ live p3-live-rest from=120 to=112 set=4 sets=4 done=3 total=14 restTotal=120 bg=
 # Live Activity « Temps d'étude » (type study ajouté le 2026-12-06 : StudyActivityView, Annuler / Terminer), 25 min sur un cours, semaine 4 h sur 10 h.
 study p3-study course=Chemistry color=8B5CF6 elapsed=1500 week=240 goal=600 bg=real scheme=dark scale=3
 only p3-lk-tt-rect p3-lk-nc-rect p3-lk-asg-rect p3-lk-asg-rect-1 p3-live-ready p3-live-rest p3-study
+# --- Pub « Take a photo. Get your week. » (P4, c1218-1300, 2026-12-06) : après l'import de l'horaire (15 cours de l'échantillon),
+# l'accueil Sombre de P1-P3 : Horaire grand et Prochain cours petit, un lundi (date=2026-12-14, 9 h 41 : Math en cours).
+widget p4-tt-l kind=timetable family=large scale=3 theme=dark scheme=dark date=2026-12-14
+widget p4-nc-s kind=nextClass family=small scale=4 theme=dark scheme=dark date=2026-12-14
+widget p4-asg-s kind=assignments family=small scale=4 theme=dark scheme=dark date=2026-12-14
+only p4-tt-l p4-nc-s p4-asg-s
