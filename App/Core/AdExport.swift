@@ -24,6 +24,8 @@ import WidgetKit
 ///   done= total= restTotal=] [bg=real|night|clear] [scheme=] [w=] [radius=] [scale=]`: the workout's Live
 ///   Activity (`WorkoutActivityView`, the view of the widget extension), one picture per second of rest
 ///   from `from` to `to`.
+/// - `study <name> [course= color= elapsed= week= goal=] [bg=real|night|clear] [scheme=] [w=] [radius=] [scale=]`:
+///   the study timer's Live Activity (`StudyActivityView`), still, in the style stored on the device.
 /// - `demo <name> exercise= [view=<index or name>] [fps=] [w= h=] [scale=] [bg=clear|card|fill] [scheme=] [accent=]`:
 ///   the exercise demonstration drawn by `DemoRenderer` at exact times (frame / fps), and `<name>.json`.
 /// Any job also takes `courses=forest|forestSage|ink|mono|peach|rose|indigo|steel|ocean|sand`: the demo courses in the tones of a
@@ -97,6 +99,7 @@ enum AdExport {
             return try await screen(SetupWallpaperView(wallpaper: wallpaper), job)
         case "icons": return try icons(job)
         case "live": return try await live(job)
+        case "study": return try await study(job)
         case "demo": return try await demo(job)
         default: throw AdFailure("unknown type « \(job.type) »")
         }
@@ -598,6 +601,36 @@ enum AdExport {
             try writeJSON(["fps": 1, "state": state, "background": job.string("bg") ?? "real", "frames": frames], "\(job.name).json")
         }
         return AdOutcome(files: rests.count + (rests.count > 1 ? 1 : 0), note: renderers.sorted().joined(separator: "+"))
+    }
+
+    // MARK: - Study Live Activity
+
+    /// study (ads, 2026-12-06): the study timer on the Lock Screen, still (StudyActivityView, the view the widget extension shows):
+    /// course= color=HEX elapsed=seconds week=minutes already studied goal=minutes bg=real|night|clear scheme w radius scale.
+    private static func study(_ job: AdJob) async throws -> AdOutcome {
+        let now = MK.now
+        let attributes = StudyActivityAttributes(
+            courseName: job.string("course") ?? tr("Étude"),
+            colorHex: job.string("color").flatMap { isHex($0) ? $0 : nil } ?? ScheduleKind.course.colorHex
+        )
+        let state = StudyActivityAttributes.ContentState(
+            start: now.addingTimeInterval(-max(0, job.number("elapsed", 0))),
+            weekMinutesBefore: max(0, job.int("week", 0)),
+            weeklyGoalMinutes: max(1, job.int("goal", 600))
+        )
+        let background = try liveBackground(job.string("bg") ?? "real")
+        let scheme: ColorScheme = job.args["scheme"] == "light" ? .light : .dark
+        let width = CGFloat(job.number("w", 372))
+        let radius = CGFloat(job.number("radius", 24))
+        let view = StudyActivityView(attributes: attributes, state: state, isLive: false, now: now)
+            .frame(width: width)
+            .background(background, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .environment(\.colorScheme, scheme)
+        // The week's bar is a ProgressView, which ImageRenderer can't draw: a real snapshot first, as for the workout.
+        let usesSnapshot = job.string("render").map { $0 == "snapshot" } ?? true
+        let (drawn, renderer) = await picture(view, width: width, height: nil, scale: job.scale(3), snapshot: usesSnapshot)
+        try save(drawn, "\(job.name).png")
+        return AdOutcome(files: 1, note: renderer)
     }
 
     // MARK: - Exercise demonstrations

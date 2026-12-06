@@ -6,6 +6,7 @@
 #          scheme=light|dark ink=HEX scale render=image|snapshot
 # setupwidgets / home / lock : setup [wall] [render=snapshot : vraie capture, pour la barre de repos de nextSet moyen] · wall : wall · icons : setup
 # live : state=rest|paused|ready rest | from to · paused · routine exercise set sets load done total restTotal
+# study : course color elapsed week goal bg scheme w radius scale (Live Activity « Temps d'étude », image fixe)
 #        bg=real|night|clear scheme w radius scale
 # demo : exercise view (indice ou nom : Profil, 3/4…) fps w h scale bg=clear|card|fill scheme accent
 # Style de l'app : celui de scripts/ad_style.txt (Graphite par défaut depuis le 2026-11-27, -screenshotStyle), langue : AD_LANG (fr par défaut, en avec [adkit-en]).
@@ -2268,3 +2269,14 @@ widget p3-macros-m-0 kind=macros family=medium scale=3 theme=dark scheme=dark da
 widget p3-macros-m-1 kind=macros family=medium scale=3 theme=dark scheme=dark date=2026-12-18 meal=barcode
 widget p3-streak-s kind=trainingStreak family=small scale=4 theme=dark scheme=dark date=2026-12-18
 only p3-lock p3-lk-cal-rect-0 p3-lk-cal-rect-1 p3-lk-pro-circ-0 p3-lk-pro-circ-1 p3-lk-streak-circ p3-cal-m-0 p3-cal-m-1 p3-macros-m-0 p3-macros-m-1 p3-streak-s
+# P3, demande du PDG (2026-12-06) : surtout le planning, le scan, la Live Activity d'entraînement interactive et les devoirs.
+# Écran verrouillé dessiné au montage (heure et date en Inter, comme verrou-org) ; widgets d'écran verrouillé sans bouton (devoirs en lecture).
+widget p3-lk-tt-rect kind=timetable family=rect scale=3 date=2026-12-18
+widget p3-lk-nc-rect kind=nextClass family=rect scale=3 date=2026-12-18
+widget p3-lk-asg-rect kind=assignments family=rect scale=3 date=2026-12-18
+widget p3-lk-asg-rect-1 kind=assignments family=rect scale=3 date=2026-12-18 done=1
+live p3-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3
+live p3-live-rest from=120 to=112 set=4 sets=4 done=3 total=14 restTotal=120 bg=real scheme=dark scale=3
+# Live Activity « Temps d'étude » (type study ajouté le 2026-12-06 : StudyActivityView, Annuler / Terminer), 25 min sur un cours, semaine 4 h sur 10 h.
+study p3-study course=Chemistry color=8B5CF6 elapsed=1500 week=240 goal=600 bg=real scheme=dark scale=3
+only p3-lk-tt-rect p3-lk-nc-rect p3-lk-asg-rect p3-lk-asg-rect-1 p3-live-ready p3-live-rest p3-study
