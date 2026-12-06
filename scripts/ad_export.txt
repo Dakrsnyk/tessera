@@ -2253,3 +2253,18 @@ widget p2-lt-s-on kind=localTime family=small scale=4 theme=dark scheme=dark tri
 widget p2-tp-s-on kind=tripProgress family=small scale=4 theme=dark scheme=dark trip=ongoing date=2026-12-25
 widget p2-na-m-on kind=nextActivity family=medium scale=3 theme=dark scheme=dark trip=ongoing date=2026-12-25
 only p2-cd-m-ahead p2-lt-s-ahead p2-tp-s-ahead p2-na-m-ahead p2-cd-m-on p2-lt-s-on p2-tp-s-on p2-na-m-on
+# --- Pub « Your lock screen does more than tell time. » (P3, c1217-0900-2, 2026-12-06) : écran verrouillé Graphite du vendredi 18 déc.
+# (ses widgets sont recouverts au montage), widgets d'écran verrouillé avant puis après le petit-déjeuner scanné (meal=barcode),
+# et l'accueil Sombre de P1/P2 : Calories (bouton de scan) et Macros avant / après.
+lock p3-lock setup=graphite scale=3 date=2026-12-18
+widget p3-lk-cal-rect-0 kind=caloriesLeft family=rect scale=3 date=2026-12-18
+widget p3-lk-cal-rect-1 kind=caloriesLeft family=rect scale=3 date=2026-12-18 meal=barcode
+widget p3-lk-pro-circ-0 kind=proteinLeft family=circular scale=3 date=2026-12-18
+widget p3-lk-pro-circ-1 kind=proteinLeft family=circular scale=3 date=2026-12-18 meal=barcode
+widget p3-lk-streak-circ kind=trainingStreak family=circular scale=3 date=2026-12-18
+widget p3-cal-m-0 kind=caloriesLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18
+widget p3-cal-m-1 kind=caloriesLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 meal=barcode
+widget p3-macros-m-0 kind=macros family=medium scale=3 theme=dark scheme=dark date=2026-12-18
+widget p3-macros-m-1 kind=macros family=medium scale=3 theme=dark scheme=dark date=2026-12-18 meal=barcode
+widget p3-streak-s kind=trainingStreak family=small scale=4 theme=dark scheme=dark date=2026-12-18
+only p3-lock p3-lk-cal-rect-0 p3-lk-cal-rect-1 p3-lk-pro-circ-0 p3-lk-pro-circ-1 p3-lk-streak-circ p3-cal-m-0 p3-cal-m-1 p3-macros-m-0 p3-macros-m-1 p3-streak-s
