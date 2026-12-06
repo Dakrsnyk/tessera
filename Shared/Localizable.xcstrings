@@ -21621,49 +21621,49 @@
         }
       }
     },
-    "Ajoute tes actions, ETF, cryptos et liquidités. Les cryptos se mettent à jour en direct (CoinGecko). Pour les actions et ETF, indique le dernier prix connu.": {
+    "Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGecko).": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Füge deine Aktien, ETFs, Kryptos und Bargeld hinzu. Kryptos werden live aktualisiert (CoinGecko). Gib für Aktien und ETFs den letzten bekannten Kurs an."
+            "value": "Füge deine Aktien, ETFs, Krypto und Bargeld hinzu: Tippe den Anfang des Namens, wähle aus der Liste und gib dann ein, wie viel du investiert hast. Die Kurse aktualisieren sich live (Yahoo Finance, CoinGecko)."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add your stocks, ETFs, crypto and cash. Crypto updates live (CoinGecko). For stocks and ETFs, enter the last known price."
+            "value": "Add your stocks, ETFs, crypto and cash: type the start of the name, pick from the list, then enter how much you invested. Prices update live (Yahoo Finance, CoinGecko)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agrega tus acciones, ETF, criptos y efectivo. Las criptos se actualizan en vivo (CoinGecko). Para acciones y ETF, indica el último precio conocido."
+            "value": "Añade tus acciones, ETF, criptomonedas y efectivo: escribe el principio del nombre, elige de la lista y luego indica cuánto invertiste. Los precios se actualizan en directo (Yahoo Finance, CoinGecko)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajoute tes actions, ETF, cryptos et liquidités. Les cryptos se mettent à jour en direct (CoinGecko). Pour les actions et ETF, indique le dernier prix connu."
+            "value": "Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGecko)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiungi azioni, ETF, cripto e liquidità. Le cripto si aggiornano in tempo reale (CoinGecko). Per azioni ed ETF, indica l'ultimo prezzo noto."
+            "value": "Aggiungi azioni, ETF, cripto e liquidità: scrivi l'inizio del nome, scegli dall'elenco e indica quanto hai investito. I prezzi si aggiornano in tempo reale (Yahoo Finance, CoinGecko)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "株式、ETF、暗号資産、現金を追加しましょう。暗号資産はリアルタイムで更新されます（CoinGecko）。株式とETFは最新の既知の価格を入力してください。"
+            "value": "株式、ETF、暗号資産、現金を追加します。名前の最初の部分を入力してリストから選び、投資額を入力してください。価格はリアルタイムで更新されます（Yahoo Finance、CoinGecko）。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicione suas ações, ETFs, criptos e dinheiro em caixa. As criptos atualizam ao vivo (CoinGecko). Para ações e ETFs, informe o último preço conhecido."
+            "value": "Adicione suas ações, ETFs, criptomoedas e dinheiro: digite o começo do nome, escolha na lista e informe quanto você investiu. Os preços se atualizam ao vivo (Yahoo Finance, CoinGecko)."
           }
         }
       }
@@ -23497,6 +23497,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adicionar aos favoritos"
+          }
+        }
+      }
+    },
+    "Ajouter des liquidités": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bargeld hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add cash"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir efectivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des liquidités"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi liquidità"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現金を追加"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar dinheiro"
           }
         }
       }
@@ -37597,6 +37644,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nenhum resultado"
+          }
+        }
+      }
+    },
+    "Aucun résultat. Essaie un autre nom ou saisis le placement à la main.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Ergebnisse. Versuche einen anderen Namen oder gib die Geldanlage von Hand ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results. Try another name or enter the investment by hand."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin resultados. Prueba con otro nombre o introduce la inversión a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat. Essaie un autre nom ou saisis le placement à la main."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun risultato. Prova un altro nome o inserisci l'investimento a mano."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "該当なし。別の名前を試すか、手動で入力してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum resultado. Tente outro nome ou informe o investimento manualmente."
           }
         }
       }
@@ -69843,6 +69937,100 @@
         }
       }
     },
+    "Chercher un autre titre": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderes Wertpapier suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for another security"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar otro valor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher un autre titre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca un altro titolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別の銘柄を検索"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar outro ativo"
+          }
+        }
+      }
+    },
+    "Chercher un titre": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wertpapier suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for a security"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar un valor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher un titre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca un titolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "銘柄を検索"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar um ativo"
+          }
+        }
+      }
+    },
     "Chercher une ville": {
       "extractionState": "manual",
       "localizations": {
@@ -80700,6 +80888,53 @@
         }
       }
     },
+    "Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umrechnung nicht verfügbar. Gib die Anzahl der Anteile oder den letzten bekannten Kurs ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversion unavailable. Enter the number of shares or the last known price."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversión no disponible. Indica el número de participaciones o el último precio conocido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversion indisponible. Indique le nombre de parts ou le dernier prix connu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversione non disponibile. Indica il numero di quote o l'ultimo prezzo noto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "換算できません。口数または最後に分かっている価格を入力してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversão indisponível. Informe o número de cotas ou o último preço conhecido."
+          }
+        }
+      }
+    },
     "Converti depuis %@ au taux de référence de la BCE du jour de chaque opération (%@).": {
       "extractionState": "manual",
       "localizations": {
@@ -84084,6 +84319,53 @@
         }
       }
     },
+    "Cours : Yahoo Finance, possiblement différés.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurse: Yahoo Finance, eventuell verzögert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prices: Yahoo Finance, possibly delayed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precios: Yahoo Finance, posiblemente con retraso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours : Yahoo Finance, possiblement différés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prezzi: Yahoo Finance, possibilmente in ritardo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "価格：Yahoo Finance（遅延する場合があります）。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preços: Yahoo Finance, possivelmente com atraso."
+          }
+        }
+      }
+    },
     "Cours actuel": {
       "extractionState": "manual",
       "localizations": {
@@ -84315,6 +84597,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cotação das %@"
+          }
+        }
+      }
+    },
+    "Cours des actions et ETF : Yahoo Finance, possiblement différés.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurse von Aktien und ETFs: Yahoo Finance, eventuell verzögert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock and ETF prices: Yahoo Finance, possibly delayed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precios de acciones y ETF: Yahoo Finance, posiblemente con retraso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours des actions et ETF : Yahoo Finance, possiblement différés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prezzi di azioni ed ETF: Yahoo Finance, possibilmente in ritardo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "株式とETFの価格：Yahoo Finance（遅延する場合があります）。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preços de ações e ETFs: Yahoo Finance, possivelmente com atraso."
           }
         }
       }
@@ -140813,6 +141142,53 @@
         }
       }
     },
+    "Indique aussi le nombre de parts : le prix actuel n'est pas disponible.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib auch die Anzahl der Anteile ein: Der aktuelle Kurs ist nicht verfügbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also enter the number of shares: the current price isn't available."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indica también el número de participaciones: el precio actual no está disponible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique aussi le nombre de parts : le prix actuel n'est pas disponible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indica anche il numero di quote: il prezzo attuale non è disponibile."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "口数も入力してください。現在の価格を取得できません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe também o número de cotas: o preço atual não está disponível."
+          }
+        }
+      }
+    },
     "Indique la taille du réservoir pour voir l'autonomie": {
       "extractionState": "manual",
       "localizations": {
@@ -155571,6 +155947,53 @@
         }
       }
     },
+    "Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kurs aktualisiert sich von selbst, wenn das Symbol von Yahoo Finance stammt (XEQT.TO); sonst wird der letzte bekannte Kurs für den Wert verwendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The price updates by itself when the symbol is a Yahoo Finance one (XEQT.TO); otherwise the last known price is used to work out the value."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El precio se actualiza solo cuando el símbolo es el de Yahoo Finance (XEQT.TO); si no, se usa el último precio conocido para calcular el valor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il prezzo si aggiorna da solo quando il simbolo è quello di Yahoo Finance (XEQT.TO); altrimenti per calcolare il valore si usa l'ultimo prezzo noto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シンボルがYahoo Finance形式（XEQT.TO）なら価格は自動で更新されます。そうでない場合は、最後に分かっている価格で評価額を計算します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O preço se atualiza sozinho quando o símbolo é o do Yahoo Finance (XEQT.TO); caso contrário, o último preço conhecido é usado para calcular o valor."
+          }
+        }
+      }
+    },
     "Le coût mensuel ajoute la moyenne de tes pleins des trois derniers mois.": {
       "extractionState": "manual",
       "localizations": {
@@ -157118,6 +157541,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "O número de pedidos"
+          }
+        }
+      }
+    },
+    "Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anzahl der Anteile wird mit dem aktuellen Kurs berechnet: Du kannst sie korrigieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The number of shares is worked out from the current price: you can correct it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El número de participaciones se calcula con el precio actual: puedes corregirlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nombre de parts se calcule avec le prix actuel : tu peux le corriger."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il numero di quote si calcola con il prezzo attuale: puoi correggerlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "口数は現在の価格から計算されます。修正もできます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O número de cotas é calculado com o preço atual: você pode corrigi-lo."
           }
         }
       }
@@ -175076,53 +175546,6 @@
         }
       }
     },
-    "Mets le prix à jour quand tu veux : il sert à calculer la valeur.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualisiere den Kurs, wann du willst: Er dient zur Berechnung des Werts."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Update the price whenever you want: it's used to calculate the value."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualiza el precio cuando quieras: sirve para calcular el valor."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mets le prix à jour quand tu veux : il sert à calculer la valeur."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiorna il prezzo quando vuoi: serve a calcolare il valore."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "価格はいつでも更新できます：評価額の計算に使われます。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atualize o preço quando quiser: ele serve para calcular o valor."
-          }
-        }
-      }
-    },
     "Mets-toi en position d'étirement.": {
       "extractionState": "manual",
       "localizations": {
@@ -179302,6 +179725,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valor ilegível: nada foi adicionado"
+          }
+        }
+      }
+    },
+    "Montant investi": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investierter Betrag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount invested"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe invertido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montant investi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importo investito"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投資額"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor investido"
           }
         }
       }
@@ -186732,6 +187202,53 @@
         }
       }
     },
+    "Nom ou symbole": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name oder Symbol"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name or symbol"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre o símbolo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom ou symbole"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome o simbolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前またはシンボル"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome ou símbolo"
+          }
+        }
+      }
+    },
     "Nom ou symbole (Tesla, NVDA…)": {
       "extractionState": "manual",
       "localizations": {
@@ -186775,6 +187292,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nome ou código (Tesla, NVDA…)"
+          }
+        }
+      }
+    },
+    "Nombre de parts": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzahl der Anteile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number of shares"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de participaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de parts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero di quote"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "口数"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de cotas"
           }
         }
       }
@@ -219914,6 +220478,53 @@
         }
       }
     },
+    "Prix actuel : %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktueller Kurs: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current price: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio actual: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prix actuel : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prezzo attuale: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の価格：%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preço atual: %@"
+          }
+        }
+      }
+    },
     "Prix au litre": {
       "extractionState": "manual",
       "localizations": {
@@ -219961,6 +220572,53 @@
         }
       }
     },
+    "Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurs derzeit nicht verfügbar. Gib oben den letzten bekannten Kurs ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price unavailable right now. Enter the last known price above."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio no disponible por ahora. Indica arriba el último precio conocido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prezzo non disponibile al momento. Indica sopra l'ultimo prezzo noto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、価格を取得できません。上に最後に分かっている価格を入力してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preço indisponível no momento. Informe acima o último preço conhecido."
+          }
+        }
+      }
+    },
     "Prix lumineux, rouge et blanc, DIN": {
       "extractionState": "manual",
       "localizations": {
@@ -220004,53 +220662,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Placa de preços luminosa, vermelho e branco, DIN"
-          }
-        }
-      }
-    },
-    "Prix payé au total": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gezahlter Gesamtpreis"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total price paid"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Precio total pagado"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prix payé au total"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prezzo totale pagato"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入総額"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preço total pago"
           }
         }
       }
@@ -227951,6 +228562,53 @@
         }
       }
     },
+    "Recherche du prix…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurs wird gesucht …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up the price…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando el precio…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche du prix…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca del prezzo…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "価格を検索中…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando o preço…"
+          }
+        }
+      }
+    },
     "Recherche du produit %@…": {
       "extractionState": "manual",
       "localizations": {
@@ -227994,6 +228652,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscando o produto %@…"
+          }
+        }
+      }
+    },
+    "Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche derzeit nicht verfügbar. Prüfe deine Verbindung oder gib die Geldanlage von Hand ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search unavailable right now. Check your connection or enter the investment by hand."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Búsqueda no disponible por ahora. Revisa tu conexión o introduce la inversión a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca non disponibile al momento. Controlla la connessione o inserisci l'investimento a mano."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、検索できません。接続を確認するか、手動で入力してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca indisponível no momento. Verifique sua conexão ou informe o investimento manualmente."
           }
         }
       }
@@ -228088,6 +228793,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar"
+          }
+        }
+      }
+    },
+    "Recherche…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche läuft …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索中…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando…"
           }
         }
       }
@@ -245905,6 +246657,53 @@
         }
       }
     },
+    "Saisir à la main": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von Hand eingeben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter by hand"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introducir a mano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisir à la main"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci a mano"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動で入力"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserir manualmente"
+          }
+        }
+      }
+    },
     "Saisis la charge un peu plus large que les épaules.": {
       "extractionState": "manual",
       "localizations": {
@@ -262355,49 +263154,49 @@
         }
       }
     },
-    "Symbole (XEQT, AAPL…)": {
+    "Symbole (XEQT.TO, AAPL…)": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Symbol (XEQT, AAPL …)"
+            "value": "Symbol (XEQT.TO, AAPL …)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ticker (XEQT, AAPL…)"
+            "value": "Symbol (XEQT.TO, AAPL…)"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Símbolo (XEQT, AAPL…)"
+            "value": "Símbolo (XEQT.TO, AAPL…)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Symbole (XEQT, AAPL…)"
+            "value": "Symbole (XEQT.TO, AAPL…)"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Simbolo (XEQT, AAPL…)"
+            "value": "Simbolo (XEQT.TO, AAPL…)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ティッカー（XEQT、AAPL…）"
+            "value": "シンボル（XEQT.TO、AAPL…）"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código (XEQT, AAPL…)"
+            "value": "Símbolo (XEQT.TO, AAPL…)"
           }
         }
       }
@@ -327638,6 +328437,53 @@
         }
       }
     },
+    "Écris le début du nom ou le symbole, puis choisis dans la liste.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe den Anfang des Namens oder das Symbol und wähle aus der Liste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the start of the name or the symbol, then pick from the list."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe el principio del nombre o el símbolo y elige de la lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écris le début du nom ou le symbole, puis choisis dans la liste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi l'inizio del nome o il simbolo, poi scegli dall'elenco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前の最初の部分またはシンボルを入力して、リストから選んでください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite o começo do nome ou o símbolo e escolha na lista."
+          }
+        }
+      }
+    },
     "Écris ta note dans Ardane": {
       "extractionState": "manual",
       "localizations": {
@@ -332616,6 +333462,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ovo"
+          }
+        }
+      }
+    },
+    "≈ %@ dans ta devise": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ in deiner Währung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ in your currency"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ en tu moneda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ dans ta devise"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ nella tua valuta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@（お使いの通貨）"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ na sua moeda"
           }
         }
       }

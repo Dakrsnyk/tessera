@@ -179,6 +179,11 @@ struct StockQuote: Codable, Hashable {
     /// When the market set this price (its last trade, the previous close while it is shut).
     /// Absent from caches written before it existed.
     var quotedAt: Date? = nil
+    /// The currency of the price (« CAD », « USD »). Absent from caches written before it existed and from
+    /// Finnhub's answers: those are US listings, so USD.
+    var currency: String? = nil
+    /// Where the price comes from (« Yahoo Finance »). Absent: Finnhub, the only source before.
+    var source: String? = nil
 
     /// The time to show with the price.
     var priceTime: Date { quotedAt ?? fetchedAt }
@@ -227,7 +232,8 @@ enum MarketService {
         return fetched
     }
 
-    /// Stock quotes need a Finnhub key (FINNHUB_API_KEY). Without it, stocks use their manual price.
+    /// A Finnhub key (FINNHUB_API_KEY) is optional: stock quotes come from Yahoo Finance (no key) first, and
+    /// from Finnhub when Yahoo has nothing and a key exists. Without a quote, stocks use their manual price.
     static var stockKey: String? {
         (Bundle.main.object(forInfoDictionaryKey: "FinnhubAPIKey") as? String)?.trimmed.nonEmpty
     }
@@ -240,7 +246,7 @@ enum MarketService {
                 result[symbol] = quote
                 continue
             }
-            if allowNetwork, let key = stockKey, let quote = try? await fetchStock(symbol, key: key, now: now) {
+            if allowNetwork, let quote = await freshStock(symbol, now: now) {
                 stored.stocks[symbol] = quote
                 result[symbol] = quote
             } else if let quote = stored.stocks[symbol] {
@@ -249,6 +255,13 @@ enum MarketService {
         }
         SharedStore.shared.write(stored, to: .markets)
         return result
+    }
+
+    /// A quote read now: Yahoo Finance first, then Finnhub when a key is given.
+    private static func freshStock(_ symbol: String, now: Date) async -> StockQuote? {
+        if let quote = try? await StockSearchService.quote(symbol, now: now) { return quote }
+        if let key = stockKey { return try? await fetchStock(symbol, key: key, now: now) }
+        return nil
     }
 
     /// Adds a price quoted in `currency` to the book, converted into `home` with the reference rates. Without a
@@ -263,7 +276,8 @@ enum MarketService {
     }
 
     /// The prices of the holdings in the currency of the app (`currencyCode`): crypto quotes come in
-    /// `cryptoCurrency`, stocks (Finnhub, US listings) in USD, both converted with the ECB reference rates.
+    /// `cryptoCurrency`, stocks in the currency of their listing (Yahoo Finance; USD for Finnhub and older
+    /// caches), both converted with the ECB reference rates.
     static func priceBook(for state: PortfolioState, allowNetwork: Bool, now: Date = Date()) async -> PriceBook {
         var book = PriceBook()
         var times: [Date?] = []
@@ -274,7 +288,8 @@ enum MarketService {
         let coins = await coinQuotes(coinIDs, allowNetwork: allowNetwork, now: now)
         let tickers = state.holdings.filter { $0.kind == .stock || $0.kind == .etf }.map(\.symbol)
         let stocks = await stockQuotes(tickers, allowNetwork: allowNetwork, now: now)
-        let needsRates = (!coins.isEmpty && cryptoCurrency != home) || (!stocks.isEmpty && home != "USD")
+        let stocksNeedRates = stocks.values.contains { ($0.currency ?? "USD").uppercased() != home }
+        let needsRates = (!coins.isEmpty && cryptoCurrency != home) || stocksNeedRates
         let rates = needsRates ? await FXService.rates(base: home, allowNetwork: allowNetwork, now: now) : nil
         for quote in coins {
             if add(price: quote.price, change: quote.change24h, for: quote.id, quotedIn: cryptoCurrency, to: &book, home: home, rates: rates) {
@@ -282,7 +297,7 @@ enum MarketService {
             }
         }
         for (symbol, quote) in stocks {
-            if add(price: quote.price, change: quote.changePercent, for: symbol, quotedIn: "USD", to: &book, home: home, rates: rates) {
+            if add(price: quote.price, change: quote.changePercent, for: symbol, quotedIn: quote.currency ?? "USD", to: &book, home: home, rates: rates) {
                 // The time of the price: Friday's close stays Friday's on a Sunday.
                 times.append(quote.priceTime)
             }

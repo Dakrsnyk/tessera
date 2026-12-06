@@ -133,8 +133,8 @@
  "%@ / %@ kcal": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1690: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))",
-   "App/Screens/Home/DailySection.swift:1701: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))"
+   "App/Screens/Home/DailySection.swift:1693: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))",
+   "App/Screens/Home/DailySection.swift:1704: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))"
   ]
  },
  "%@ / 100 km": {
@@ -263,7 +263,7 @@
  "%@ au total": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:94: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:95: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))",
    "App/Screens/Spaces/MoneySpaces.swift:23: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))"
   ]
  },
@@ -694,9 +694,9 @@
  "%@ kcal": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1678: Text(kcal > 0 ? (compact ? TF.int(kcal) : tr(\"\\(TF.int(kcal)) kcal\")) : \"—\")",
-   "App/Screens/Home/DailySection.swift:1690: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))",
-   "App/Screens/Home/DailySection.swift:1701: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))",
+   "App/Screens/Home/DailySection.swift:1681: Text(kcal > 0 ? (compact ? TF.int(kcal) : tr(\"\\(TF.int(kcal)) kcal\")) : \"—\")",
+   "App/Screens/Home/DailySection.swift:1693: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))",
+   "App/Screens/Home/DailySection.swift:1704: Text(nutrition.knowsKcal ? tr(\"\\(TF.int(nutrition.eaten.kcal)) / \\(TF.int(nutrition.goals.kcal)) kcal\") : tr(\"\\(TF.int(nutrition.eaten.kcal)) kcal\"))",
    "App/Screens/Home/MyInfoSection.swift:47: add(\"kcal\", \"flame\", tr(\"Calories\"), profile.knows(.kcalTarget) ? tr(\"\\(TF.int(nutrition.goals.kcal)) kcal\") : nil)"
   ]
  },
@@ -809,7 +809,7 @@
  "%@ milliards": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:435: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }"
+   "App/Screens/Spaces/MoneySpaces.swift:375: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }"
   ]
  },
  "%@ min": {
@@ -988,7 +988,7 @@
  "%@ soulevés": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:876: Text(tr(\"\\(Units.loadText(kilograms: volume, in: model.settings.unitSystem, digits: 0)) soulevés\"))"
+   "App/Screens/Home/DailySection.swift:879: Text(tr(\"\\(Units.loadText(kilograms: volume, in: model.settings.unitSystem, digits: 0)) soulevés\"))"
   ]
  },
  "%@ styles en plus": {
@@ -1091,7 +1091,7 @@
   "placeholders": 1,
   "uses": [
    "Shared/Render/Tiles/BusinessTiles.swift:238: tile.detail = tr(\"\\(Fmt.signedPercent(growth * 100)) sur un an\")",
-   "Shared/Render/Tiles/BusinessTiles.swift:338: var details = [company.revenueGrowth.map { tr(\"\\(Fmt.signedPercent($0 * 100)) sur un an\") }]"
+   "Shared/Render/Tiles/BusinessTiles.swift:339: var details = [company.revenueGrowth.map { tr(\"\\(Fmt.signedPercent($0 * 100)) sur un an\") }]"
   ]
  },
  "%@ sur un an (%@)": {
@@ -1340,7 +1340,7 @@
  "%@ × %@ kg": {
   "placeholders": 2,
   "uses": [
-   "App/Core/AdExport.swift:576: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
+   "App/Core/AdExport.swift:586: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
    "App/Core/MarketingShots.swift:138: load: tr(\"\\(8) × \\(60) kg\"),"
   ]
  },
@@ -1577,7 +1577,7 @@
  "/%@ séances": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1745: Text(tr(\"/\\(goal) séances\"))"
+   "App/Screens/Home/DailySection.swift:1748: Text(tr(\"/\\(goal) séances\"))"
   ]
  },
  "/an": {
@@ -2230,8 +2230,8 @@
  "7 jours": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:423: DailyPager(id: \"nutrition\", titles: [tr(\"Aujourd'hui\"), tr(\"Repas\"), tr(\"7 jours\")]) { page in",
-   "App/Screens/Home/DailySection.swift:437: DailyPager(id: \"steps\", titles: [tr(\"Aujourd'hui\"), tr(\"7 jours\")]) { page in",
+   "App/Screens/Home/DailySection.swift:426: DailyPager(id: \"nutrition\", titles: [tr(\"Aujourd'hui\"), tr(\"Repas\"), tr(\"7 jours\")]) { page in",
+   "App/Screens/Home/DailySection.swift:440: DailyPager(id: \"steps\", titles: [tr(\"Aujourd'hui\"), tr(\"7 jours\")]) { page in",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:485: case .week: tr(\"7 jours\")",
    "Shared/Render/Kinds/DataWidgets.swift:73: Text(tr(\"7 jours\"))"
   ]
@@ -2357,7 +2357,7 @@
  "Abonnement actif": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:518: return tr(\"Abonnement actif\")"
+   "App/Screens/Profile/ProfileView.swift:519: return tr(\"Abonnement actif\")"
   ]
  },
  "Abonnement · ": {
@@ -2385,7 +2385,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:265: MiniStat(title: tr(\"Abonnés\"), value: Fmt.number(recurring.subscribers),",
-   "App/Screens/Spaces/MoneySpaces.swift:303: IntRow(title: tr(\"Abonnés\"), value: $snapshot.subscribers)",
+   "App/Screens/Spaces/MoneySpaces.swift:243: IntRow(title: tr(\"Abonnés\"), value: $snapshot.subscribers)",
    "Shared/Domains/Business.swift:66: case .subscribers: tr(\"Abonnés\")"
   ]
  },
@@ -2416,7 +2416,7 @@
  "Absent": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:281: LabeledContent(tr(\"Module des widgets\"), value: WidgetDiagnostics.isExtensionInstalled ? tr(\"Installé\") : tr(\"Absent\"))"
+   "App/Screens/Profile/ProfileView.swift:282: LabeledContent(tr(\"Module des widgets\"), value: WidgetDiagnostics.isExtensionInstalled ? tr(\"Installé\") : tr(\"Absent\"))"
   ]
  },
  "Accepter": {
@@ -2478,7 +2478,7 @@
  "Accès à vie": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:513: case PremiumConfiguration.lifetimeID: return tr(\"Accès à vie\")"
+   "App/Screens/Profile/ProfileView.swift:514: case PremiumConfiguration.lifetimeID: return tr(\"Accès à vie\")"
   ]
  },
  "Accélère progressivement si tu veux.": {
@@ -2581,6 +2581,7 @@
  "Action": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:16: let type = kind == .stock ? tr(\"Action\") : kind.title",
    "Shared/Model/KindCatalog.swift:223: KindInfo(kind: .companyStock, title: tr(\"Action\"), summary: tr(\"Le cours de l'action d'une société et sa capitalisation.\"), category: .markets, symbol: \"chart.line.uptrend.xyaxis.circle\", isPremium: t",
    "Shared/Render/Tiles/BusinessTiles.swift:290: return .empty(tr(\"Action\"), symbol: \"chart.line.uptrend.xyaxis.circle\", message: tr(\"Suis une entreprise dans Ardane, espace Sociétés cotées.\"))"
   ]
@@ -2607,7 +2608,7 @@
  "Actions en circulation": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:435: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }",
+   "App/Screens/Spaces/MoneySpaces.swift:375: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }",
    "Shared/Render/Tiles/BusinessTiles.swift:242: rows.append(TileRow(id: \"shares\", title: tr(\"Actions en circulation\"), value: BigNumber.compact(shares), symbol: \"number\"))"
   ]
  },
@@ -2945,11 +2946,11 @@
    "Shared/Render/Tiles/MoneyTiles.swift:250: guard !subs.isEmpty else { return .empty(tr(\"Abonnements\"), symbol: \"repeat.circle\", message: tr(\"Ajoute tes abonnements dans Ardane, espace Budget.\")) }"
   ]
  },
- "Ajoute tes actions, ETF, cryptos et liquidités. Les cryptos se mettent à jour en direct (CoinGecko). Pour les actions et ETF, indique le dernier prix connu.": {
+ "Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGecko).": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:54: Text(tr(\"Ajoute tes actions, ETF, cryptos et liquidités. Les cryptos se mettent à jour en direct (CoinGecko). Pour les actions et ETF, indique le dernier prix connu.\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:17: HintRow(text: tr(\"Ajoute tes actions, ETF, cryptos et liquidités. Les cryptos se mettent à jour en direct (CoinGecko). Pour les actions et ETF, indique le dernier prix connu.\"))"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:55: Text(tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGe",
+   "App/Screens/Spaces/MoneySpaces.swift:17: HintRow(text: tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Financ"
   ]
  },
  "Ajoute tes comptes et tes dettes dans Ardane, espace Budget.": {
@@ -2968,7 +2969,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DailyBrief.swift:228: case .planning: tr(\"Ajoute tes cours : ton horaire du jour apparaîtra ici.\")",
-   "App/Screens/Home/DailySection.swift:1479: case .student: tr(\"Ajoute tes cours : ton horaire du jour apparaîtra ici.\")"
+   "App/Screens/Home/DailySection.swift:1482: case .student: tr(\"Ajoute tes cours : ton horaire du jour apparaîtra ici.\")"
   ]
  },
  "Ajoute tes cours : ton horaire, tes devoirs, tes examens et tes notes viendront s'y ranger. Ardane calcule ensuite tes moyennes et ce qu'il te reste à faire.": {
@@ -3048,7 +3049,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DailyBrief.swift:232: case .priorities: tr(\"Ajoute tes tâches ou ton top 3 du jour.\")",
-   "App/Screens/Home/DailySection.swift:1482: case .productivity: tr(\"Ajoute tes tâches ou ton top 3 du jour.\")"
+   "App/Screens/Home/DailySection.swift:1485: case .productivity: tr(\"Ajoute tes tâches ou ton top 3 du jour.\")"
   ]
  },
  "Ajoute tes tâches à ne pas oublier.": {
@@ -3115,7 +3116,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DailyBrief.swift:231: case .habits: tr(\"Ajoute une habitude à suivre chaque jour.\")",
-   "App/Screens/Home/DailySection.swift:1481: case .habits: tr(\"Ajoute une habitude à suivre chaque jour.\")"
+   "App/Screens/Home/DailySection.swift:1484: case .habits: tr(\"Ajoute une habitude à suivre chaque jour.\")"
   ]
  },
  "Ajoute une tâche ou un événement avec ces boutons.": {
@@ -3152,8 +3153,8 @@
   "placeholders": 0,
   "uses": [
    "App/Components/StylePicker.swift:172: Text(tr(\"Ajouter\"))",
-   "App/Screens/Home/DailySection.swift:1537: Text(tr(\"Ajouter\"))",
-   "App/Screens/Home/DailySection.swift:1568: Text(tr(\"Ajouter\"))",
+   "App/Screens/Home/DailySection.swift:1540: Text(tr(\"Ajouter\"))",
+   "App/Screens/Home/DailySection.swift:1571: Text(tr(\"Ajouter\"))",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:174: action: MiniFloatingAction(title: tr(\"Ajouter\"), symbol: \"plus\", colorHex: accentHex, identifier: \"finances-add\") {"
   ]
  },
@@ -3196,6 +3197,12 @@
    "App/Screens/MyWidgets/MyWidgetsView.swift:307: .accessibilityLabel(Text(design.isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))"
   ]
  },
+ "Ajouter des liquidités": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:164: Button(tr(\"Ajouter des liquidités\")) { chooseCash() }"
+  ]
+ },
  "Ajouter des photos": {
   "placeholders": 0,
   "uses": [
@@ -3230,7 +3237,7 @@
  "Ajouter mes informations": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:342: Text(tr(\"Ajouter mes informations\"))"
+   "App/Screens/Home/DailySection.swift:345: Text(tr(\"Ajouter mes informations\"))"
   ]
  },
  "Ajouter mes tâches à la main": {
@@ -3242,7 +3249,7 @@
  "Ajouter mon anniversaire": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:438: Label(tr(\"Ajouter mon anniversaire\"), systemImage: \"gift\")"
+   "App/Screens/Profile/ProfileView.swift:439: Label(tr(\"Ajouter mon anniversaire\"), systemImage: \"gift\")"
   ]
  },
  "Ajouter mon salaire et mes dépenses fixes": {
@@ -3310,7 +3317,7 @@
  "Ajouter un placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:68: Label(tr(\"Ajouter un placement\"), systemImage: \"plus.circle.fill\")",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:69: Label(tr(\"Ajouter un placement\"), systemImage: \"plus.circle.fill\")",
    "App/Screens/Spaces/MoneySpaces.swift:53: Label(tr(\"Ajouter un placement\"), systemImage: \"plus\")"
   ]
  },
@@ -3350,8 +3357,8 @@
  "Ajouter une catégorie": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1601: .accessibilityLabel(Text(tr(\"Ajouter une catégorie\")))",
-   "App/Screens/Home/DailySection.swift:1647: .navigationTitle(tr(\"Ajouter une catégorie\"))"
+   "App/Screens/Home/DailySection.swift:1604: .accessibilityLabel(Text(tr(\"Ajouter une catégorie\")))",
+   "App/Screens/Home/DailySection.swift:1650: .navigationTitle(tr(\"Ajouter une catégorie\"))"
   ]
  },
  "Ajouter une dépense": {
@@ -3372,7 +3379,7 @@
  "Ajouter une entreprise": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:365: Section(tr(\"Ajouter une entreprise\")) {"
+   "App/Screens/Spaces/MoneySpaces.swift:305: Section(tr(\"Ajouter une entreprise\")) {"
   ]
  },
  "Ajouter une habitude": {
@@ -3405,8 +3412,8 @@
  "Ajouter une tâche": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1430: TextField(tr(\"Ajouter une tâche\"), text: $draft)",
-   "App/Screens/Home/DailySection.swift:1442: .accessibilityLabel(Text(tr(\"Ajouter une tâche\")))",
+   "App/Screens/Home/DailySection.swift:1433: TextField(tr(\"Ajouter une tâche\"), text: $draft)",
+   "App/Screens/Home/DailySection.swift:1445: .accessibilityLabel(Text(tr(\"Ajouter une tâche\")))",
    "App/Screens/MiniApps/Planning/PlanningPages.swift:47: TextField(tr(\"Ajouter une tâche\"), text: $quickTitle)"
   ]
  },
@@ -3956,7 +3963,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:121: case .birthday: tr(\"Anniversaire\")",
-   "App/Screens/Profile/ProfileView.swift:429: DatePicker(tr(\"Anniversaire\"), selection: Binding(",
+   "App/Screens/Profile/ProfileView.swift:430: DatePicker(tr(\"Anniversaire\"), selection: Binding(",
    "App/Screens/Spaces/TravelCarLifeSpaces.swift:584: Text(tr(\"Anniversaire\"))",
    "Shared/Model/Templates.swift:80: WidgetTemplate(id: \"countdown-birthday\", name: tr(\"Anniversaire\"), kind: .countdown, themeID: .minimal, accentHex: \"F2588F\","
   ]
@@ -4007,7 +4014,7 @@
  "Annuler": {
   "placeholders": 0,
   "uses": [
-   "App/Core/ScreenshotMode.swift:580: Button(tr(\"Annuler\")) {}",
+   "App/Core/ScreenshotMode.swift:582: Button(tr(\"Annuler\")) {}",
    "App/Screens/Content/HabitsView.swift:252: Button(tr(\"Annuler\")) { dismiss() }",
    "App/Screens/Content/MoneyView.swift:171: ToolbarItem(placement: .cancellationAction) { Button(tr(\"Annuler\")) { dismiss() } }",
    "App/Screens/Editor/EditorView.swift:419: Button(tr(\"Annuler\")) {"
@@ -4342,7 +4349,7 @@
   "uses": [
    "App/Premium/PaywallView.swift:102: Text(tr(\"Ardane Premium\"))",
    "App/Screens/Home/HomeView.swift:183: Text(tr(\"Ardane Premium\"))",
-   "App/Screens/Profile/ProfileView.swift:392: Text(model.isPremium ? tr(\"Ardane Premium\") : tr(\"Version gratuite\"))"
+   "App/Screens/Profile/ProfileView.swift:393: Text(model.isPremium ? tr(\"Ardane Premium\") : tr(\"Version gratuite\"))"
   ]
  },
  "Ardane apprend quand tu changes une catégorie": {
@@ -5031,7 +5038,7 @@
  "Aucun placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:52: Label(tr(\"Aucun placement\"), systemImage: \"chart.pie.fill\")"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:53: Label(tr(\"Aucun placement\"), systemImage: \"chart.pie.fill\")"
   ]
  },
  "Aucun plein noté. À chaque plein, note les litres, le prix et le compteur : la consommation se calcule entre deux pleins complets.": {
@@ -5082,6 +5089,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/ExploreView.swift:625: title: tr(\"Aucun résultat\"),"
+  ]
+ },
+ "Aucun résultat. Essaie un autre nom ou saisis le placement à la main.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:176: if suggestions.isEmpty { return tr(\"Aucun résultat. Essaie un autre nom ou saisis le placement à la main.\") }"
   ]
  },
  "Aucun style de cette famille avec ce filtre.": {
@@ -5241,7 +5254,7 @@
  "Aucune société trouvée. Seules les sociétés déposant à la SEC sont disponibles.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:408: message = results.isEmpty ? tr(\"Aucune société trouvée. Seules les sociétés déposant à la SEC sont disponibles.\") : nil"
+   "App/Screens/Spaces/MoneySpaces.swift:348: message = results.isEmpty ? tr(\"Aucune société trouvée. Seules les sociétés déposant à la SEC sont disponibles.\") : nil"
   ]
  },
  "Aucune séance ce jour-là.": {
@@ -5271,7 +5284,7 @@
  "Aucune tâche": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1386: Text(tr(\"Aucune tâche\"))",
+   "App/Screens/Home/DailySection.swift:1389: Text(tr(\"Aucune tâche\"))",
    "Shared/Render/Kinds/ProductivityWidgets.swift:30: WidgetMessage(symbol: \"plus.circle\", title: tr(\"Aucune tâche\"), message: tr(\"Ajoute-les dans Ardane\"), style: s)"
   ]
  },
@@ -5285,7 +5298,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:54: Section { Text(tr(\"Aucune vente notée pour l'instant.\")).foregroundStyle(.secondary) }",
-   "App/Screens/Spaces/MoneySpaces.swift:204: HintRow(text: tr(\"Aucune vente notée pour l'instant.\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:144: HintRow(text: tr(\"Aucune vente notée pour l'instant.\"))"
   ]
  },
  "Aucune ville": {
@@ -5319,8 +5332,8 @@
   "placeholders": 0,
   "uses": [
    "App/Components/StylePicker.swift:142: Text(tr(\"Aujourd'hui\"))",
-   "App/Screens/Home/DailySection.swift:423: DailyPager(id: \"nutrition\", titles: [tr(\"Aujourd'hui\"), tr(\"Repas\"), tr(\"7 jours\")]) { page in",
-   "App/Screens/Home/DailySection.swift:437: DailyPager(id: \"steps\", titles: [tr(\"Aujourd'hui\"), tr(\"7 jours\")]) { page in",
+   "App/Screens/Home/DailySection.swift:426: DailyPager(id: \"nutrition\", titles: [tr(\"Aujourd'hui\"), tr(\"Repas\"), tr(\"7 jours\")]) { page in",
+   "App/Screens/Home/DailySection.swift:440: DailyPager(id: \"steps\", titles: [tr(\"Aujourd'hui\"), tr(\"7 jours\")]) { page in",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:345: MiniSectionTitle(title: DateMath.isSameDay(day, now) ? tr(\"Aujourd'hui\") : Fmt.longDay(day).capitalizedFirst,"
   ]
  },
@@ -5539,7 +5552,7 @@
  "Autorisée": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:526: case .authorized, .provisional, .ephemeral: notificationStatus = tr(\"Autorisée\")"
+   "App/Screens/Profile/ProfileView.swift:527: case .authorized, .provisional, .ephemeral: notificationStatus = tr(\"Autorisée\")"
   ]
  },
  "Autre": {
@@ -7617,7 +7630,7 @@
  "Bénéfice": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1279: figure(tr(\"Bénéfice\"), (profit.profit < 0 ? \"−\" : \"\") + TF.money(abs(profit.profit), currency))",
+   "App/Screens/Home/DailySection.swift:1282: figure(tr(\"Bénéfice\"), (profit.profit < 0 ? \"−\" : \"\") + TF.money(abs(profit.profit), currency))",
    "App/Screens/MiniApps/Business/BusinessPages.swift:176: .foregroundStyle(by: .value(\"Type\", tr(\"Bénéfice\")))",
    "App/Screens/MiniApps/Business/BusinessPages.swift:181: .chartForegroundStyleScale([tr(\"Chiffre d'affaires\"): CristalPalette.of(style.id).category(BusinessFormat.accentHex), tr(\"Dépenses\"): CristalPalette.of(style.id).category(\"8A8A8E\").opacity(0.5), tr(\"B",
    "App/Screens/MiniApps/Business/BusinessPages.swift:197: MiniStat(title: tr(\"Bénéfice\"), value: TF.money(revenue - costs, currency),"
@@ -7632,7 +7645,7 @@
  "Bénéfice du mois": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:170: ValueRow(title: tr(\"Bénéfice du mois\"), value: \"\\(TF.money(profit.profit, currency))\\(profit.margin.map { \" · \\(Fmt.percent($0))\" } ?? \"\")\", symbol: \"banknote\")",
+   "App/Screens/Spaces/MoneySpaces.swift:110: ValueRow(title: tr(\"Bénéfice du mois\"), value: \"\\(TF.money(profit.profit, currency))\\(profit.margin.map { \" · \\(Fmt.percent($0))\" } ?? \"\")\", symbol: \"banknote\")",
    "Shared/Render/Tiles/BusinessTiles.swift:101: var tile = Tile(title: tr(\"Bénéfice du mois\"), symbol: \"banknote.fill\")"
   ]
  },
@@ -7645,14 +7658,14 @@
  "Bénéfice net": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:427: Section(tr(\"Bénéfice net\")) {",
+   "App/Screens/Spaces/MoneySpaces.swift:367: Section(tr(\"Bénéfice net\")) {",
    "Shared/Render/Tiles/BusinessTiles.swift:231: rows.append(TileRow(id: \"income\", title: tr(\"Bénéfice net\"), value: BigNumber.compact(income.value), detail: income.label, symbol: \"banknote\"))"
   ]
  },
  "Bénéfice net %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/BusinessTiles.swift:310: tile.rows.append(TileRow(id: \"income\", title: tr(\"Bénéfice net \\(income.label)\"), value: BigNumber.compact(income.value), symbol: \"banknote\"))"
+   "Shared/Render/Tiles/BusinessTiles.swift:311: tile.rows.append(TileRow(id: \"income\", title: tr(\"Bénéfice net \\(income.label)\"), value: BigNumber.compact(income.value), symbol: \"banknote\"))"
   ]
  },
  "Béton brut": {
@@ -8073,7 +8086,7 @@
  "Calories · 7 jours": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1719: DayCard(title: tr(\"Calories · 7 jours\"), symbol: \"chart.bar.fill\", colorHex: \"F08A24\", route: .page(.nutritionHistory)) {"
+   "App/Screens/Home/DailySection.swift:1722: DayCard(title: tr(\"Calories · 7 jours\"), symbol: \"chart.bar.fill\", colorHex: \"F08A24\", route: .page(.nutritionHistory)) {"
   ]
  },
  "Calories, macros, code-barres": {
@@ -8256,7 +8269,7 @@
  "Capitalisation ≈ %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/BusinessTiles.swift:299: tile.detail = tr(\"Capitalisation ≈ \\(BigNumber.compact(quote.price * shares))\")"
+   "Shared/Render/Tiles/BusinessTiles.swift:300: tile.detail = tr(\"Capitalisation ≈ \\(BigNumber.compact(quote.price * shares))\")"
   ]
  },
  "Capsule": {
@@ -8432,7 +8445,7 @@
  "Cartes masquées et disposition automatique": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:182: .accessibilityLabel(Text(tr(\"Cartes masquées et disposition automatique\")))"
+   "App/Screens/Home/DailySection.swift:185: .accessibilityLabel(Text(tr(\"Cartes masquées et disposition automatique\")))"
   ]
  },
  "Cartes ne partage pas encore les achats sur cet iPhone. Le raccourci reste possible.": {
@@ -8536,7 +8549,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessSources.swift:196: fail(tr(\"Ce fichier est trop gros pour être lu.\"))",
-   "App/Screens/Profile/ProfileView.swift:371: backupMessage = tr(\"Ce fichier est trop gros pour être lu.\")"
+   "App/Screens/Profile/ProfileView.swift:372: backupMessage = tr(\"Ce fichier est trop gros pour être lu.\")"
   ]
  },
  "Ce fichier n'a pas pu être lu (texte simple, 2 Mo au plus).": {
@@ -8548,7 +8561,7 @@
  "Ce fichier n'est pas une sauvegarde d'Ardane, ou il est abîmé. Rien n'a été changé.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:379: backupMessage = tr(\"Ce fichier n'est pas une sauvegarde d'Ardane, ou il est abîmé. Rien n'a été changé.\")"
+   "App/Screens/Profile/ProfileView.swift:380: backupMessage = tr(\"Ce fichier n'est pas une sauvegarde d'Ardane, ou il est abîmé. Rien n'a été changé.\")"
   ]
  },
  "Ce fond fait partie de Premium.": {
@@ -8942,7 +8955,7 @@
  "Cette action ne peut pas être annulée.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:42: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:43: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:916: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:920: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Studies/StudiesPages.swift:69: message: tr(\"Cette action ne peut pas être annulée.\")) { id in"
@@ -8951,7 +8964,7 @@
  "Cette année": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:168: ValueRow(title: tr(\"Cette année\"), value: TF.money(BusinessMath.revenue(state, .year, at: now), currency), symbol: \"chart.line.uptrend.xyaxis\")",
+   "App/Screens/Spaces/MoneySpaces.swift:108: ValueRow(title: tr(\"Cette année\"), value: TF.money(BusinessMath.revenue(state, .year, at: now), currency), symbol: \"chart.line.uptrend.xyaxis\")",
    "Shared/Render/Tiles/BusinessTiles.swift:209: rows.append(TileRow(id: \"year\", title: tr(\"Cette année\"), value: TF.money(BusinessMath.revenue(state, .year, at: now), currency), symbol: \"calendar.badge.clock\"))"
   ]
  },
@@ -8982,7 +8995,7 @@
  "Cette sauvegarde vient d'une version plus récente d'Ardane. Mets l'app à jour, puis réessaie.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:377: backupMessage = tr(\"Cette sauvegarde vient d'une version plus récente d'Ardane. Mets l'app à jour, puis réessaie.\")"
+   "App/Screens/Profile/ProfileView.swift:378: backupMessage = tr(\"Cette sauvegarde vient d'une version plus récente d'Ardane. Mets l'app à jour, puis réessaie.\")"
   ]
  },
  "Cette semaine": {
@@ -8990,7 +9003,7 @@
   "uses": [
    "App/Screens/Content/HabitsApp.swift:205: MiniSectionTitle(title: tr(\"Cette semaine\"), detail: totals.total > 0 ? tr(\"\\(totals.done) sur \\(totals.total)\") : nil)",
    "App/Screens/Content/HabitsApp.swift:226: MiniSectionTitle(title: tr(\"Cette semaine\"))",
-   "App/Screens/Home/DailySection.swift:1741: DayCard(title: tr(\"Cette semaine\"), symbol: \"calendar\", colorHex: \"E5484D\", route: .space(.fitness)) {",
+   "App/Screens/Home/DailySection.swift:1744: DayCard(title: tr(\"Cette semaine\"), symbol: \"calendar\", colorHex: \"E5484D\", route: .space(.fitness)) {",
    "App/Screens/MiniApps/Planning/PlanningPages.swift:400: MiniSectionTitle(title: tr(\"Cette semaine\"), detail: \"\\(TF.decimal(hours, 1)) h / \\(TF.int(model.productivity.weeklyFocusGoalHours)) h\")"
   ]
  },
@@ -9268,7 +9281,7 @@
  "Chargement des états financiers…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:439: HintRow(text: tr(\"Chargement des états financiers…\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:379: HintRow(text: tr(\"Chargement des états financiers…\"))"
   ]
  },
  "Charger avant de maîtriser.": {
@@ -9341,7 +9354,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Profile/DataItemViews.swift:115: action(tr(\"Chercher\"), symbol: \"magnifyingglass\") { sheets?.open { FoodSearchView() } }",
-   "App/Screens/Spaces/MoneySpaces.swift:374: Button(tr(\"Chercher\")) { Task { await search() } }",
+   "App/Screens/Spaces/MoneySpaces.swift:314: Button(tr(\"Chercher\")) { Task { await search() } }",
    "App/Screens/Spaces/TravelCarLifeSpaces.swift:149: Button(tr(\"Chercher\")) { Task { results = await DestinationSearch.search(query) } }"
   ]
  },
@@ -9367,6 +9380,18 @@
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:220: plainButton(tr(\"Chercher ou créer l'aliment\")) { onFinish(.search) }",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:240: prominentButton(tr(\"Chercher ou créer l'aliment\")) { onFinish(.search) }",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:307: Label(tr(\"Chercher ou créer l'aliment\"), systemImage: \"magnifyingglass\")"
+  ]
+ },
+ "Chercher un autre titre": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:222: Button(tr(\"Chercher un autre titre\")) { startSearch() }"
+  ]
+ },
+ "Chercher un titre": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:130: Text(tr(\"Chercher un titre\"))"
   ]
  },
  "Chercher une ville": {
@@ -9450,7 +9475,7 @@
  "Chiffres officiels déposés à la SEC (EDGAR, domaine public) : revenus, bénéfice, marge, croissance. Sociétés cotées aux États-Unis.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:357: Text(tr(\"Chiffres officiels déposés à la SEC (EDGAR, domaine public) : revenus, bénéfice, marge, croissance. Sociétés cotées aux États-Unis.\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:297: Text(tr(\"Chiffres officiels déposés à la SEC (EDGAR, domaine public) : revenus, bénéfice, marge, croissance. Sociétés cotées aux États-Unis.\"))"
   ]
  },
  "Chiffres énormes, couleur pleine": {
@@ -10061,7 +10086,7 @@
  "Clôture précédente": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/BusinessTiles.swift:304: tile.rows.append(TileRow(id: \"previous\", title: tr(\"Clôture précédente\"), value: Fmt.money(previous, currency: \"USD\", decimals: 2), symbol: \"clock.arrow.circlepath\"))"
+   "Shared/Render/Tiles/BusinessTiles.swift:305: tile.rows.append(TileRow(id: \"previous\", title: tr(\"Clôture précédente\"), value: Fmt.money(previous, currency: quoteCurrency, decimals: 2), symbol: \"clock.arrow.circlepath\"))"
   ]
  },
  "Cobalt": {
@@ -10277,8 +10302,8 @@
  "Commandes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1281: figure(tr(\"Commandes\"), Fmt.number(kpis.orders))",
-   "App/Screens/Spaces/MoneySpaces.swift:229: IntRow(title: tr(\"Commandes\"), value: $sale.orders)",
+   "App/Screens/Home/DailySection.swift:1284: figure(tr(\"Commandes\"), Fmt.number(kpis.orders))",
+   "App/Screens/Spaces/MoneySpaces.swift:169: IntRow(title: tr(\"Commandes\"), value: $sale.orders)",
    "Shared/Domains/Business.swift:60: case .orders: tr(\"Commandes\")",
    "Shared/Render/Tiles/BusinessTiles.swift:125: TileRow(id: \"orders\", title: tr(\"Commandes\"), value: Fmt.number(k.orders), symbol: \"bag\"),"
   ]
@@ -10334,7 +10359,7 @@
  "Commencer": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:838: actionButton(tr(\"Commencer\"), symbol: \"play.fill\") {",
+   "App/Screens/Home/DailySection.swift:841: actionButton(tr(\"Commencer\"), symbol: \"play.fill\") {",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:183: return MiniFloatingAction(title: tr(\"Commencer\"), symbol: \"play.fill\", colorHex: accentHex, identifier: \"fitness-start\") {",
    "App/Screens/MiniApps/Photos/PhotosHybrid.swift:416: Text(tr(\"Commencer\")).font(.subheadline.weight(.semibold))",
    "App/Screens/MiniApps/Photos/PhotosHybrid.swift:417: Picker(tr(\"Commencer\"), selection: $startsToday) {"
@@ -10407,7 +10432,7 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/KindCatalog.swift:224: KindInfo(kind: .companyCompare, title: tr(\"Comparateur\"), summary: tr(\"Plusieurs sociétés comparées par revenus annuels.\"), category: .markets, symbol: \"chart.bar.doc.horizontal\", isPremium: true, fam",
-   "Shared/Render/Tiles/BusinessTiles.swift:328: return .empty(tr(\"Comparateur\"), symbol: \"chart.bar.doc.horizontal\", message: offline, emptySymbol: \"wifi.slash\")"
+   "Shared/Render/Tiles/BusinessTiles.swift:329: return .empty(tr(\"Comparateur\"), symbol: \"chart.bar.doc.horizontal\", message: offline, emptySymbol: \"wifi.slash\")"
   ]
  },
  "Comparer avant et après": {
@@ -10425,7 +10450,7 @@
  "Complète tes informations pour personnaliser ton Mon Quotidien.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:333: Label(tr(\"Complète tes informations pour personnaliser ton Mon Quotidien.\"), systemImage: \"sun.max\")"
+   "App/Screens/Home/DailySection.swift:336: Label(tr(\"Complète tes informations pour personnaliser ton Mon Quotidien.\"), systemImage: \"sun.max\")"
   ]
  },
  "Complète ton profil": {
@@ -10745,7 +10770,7 @@
  "Contient des données d'Open Food Facts, disponibles sous la licence Open Database License (ODbL). Contenu sous Database Contents License. Données saisies par la communauté : vérifie l'étiquette.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:225: text: tr(\"Contient des données d'Open Food Facts, disponibles sous la licence Open Database License (ODbL). Contenu sous Database Contents License. Données saisies par la communauté : vérifie l'étique"
+   "App/Screens/Profile/ProfileView.swift:226: text: tr(\"Contient des données d'Open Food Facts, disponibles sous la licence Open Database License (ODbL). Contenu sous Database Contents License. Données saisies par la communauté : vérifie l'étique"
   ]
  },
  "Continue jusque derrière le dos.": {
@@ -10817,6 +10842,12 @@
   "placeholders": 1,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessSources.swift:316: Text(tr(\"Conversion en \\(home)…\")).foregroundStyle(.secondary)"
+  ]
+ },
+ "Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:147: Text(tr(\"Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.\"))"
   ]
  },
  "Converti depuis %@ au taux de référence de la BCE du jour de chaque opération (%@).": {
@@ -11270,6 +11301,15 @@
    "Shared/Render/Tiles/MoneyTiles.swift:394: tile.footnote = tr(\"Cours : CoinGecko\")"
   ]
  },
+ "Cours : Yahoo Finance, possiblement différés.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:36: MiniFootnote(text: tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:167: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:246: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/Spaces/MoneySpaces.swift:59: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))"
+  ]
+ },
  "Cours actuel": {
   "placeholders": 0,
   "uses": [
@@ -11300,6 +11340,12 @@
    "Shared/Data/LivePrices.swift:129: return tr(\"Cours de \\(written)\")"
   ]
  },
+ "Cours des actions et ETF : Yahoo Finance, possiblement différés.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Profile/ProfileView.swift:218: Text(tr(\"Cours des actions et ETF : Yahoo Finance, possiblement différés.\"))"
+  ]
+ },
  "Cours et examen": {
   "placeholders": 0,
   "uses": [
@@ -11321,7 +11367,7 @@
  "Cours fournis par CoinGecko.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:83: Text(tr(\"Cours fournis par CoinGecko.\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:86: Text(tr(\"Cours fournis par CoinGecko.\"))"
   ]
  },
  "Cours indisponible": {
@@ -11333,7 +11379,7 @@
  "Cours non disponible pour le moment": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/BusinessTiles.swift:317: tile.caption = tr(\"Cours non disponible pour le moment\")"
+   "Shared/Render/Tiles/BusinessTiles.swift:318: tile.caption = tr(\"Cours non disponible pour le moment\")"
   ]
  },
  "Cours supprimé": {
@@ -11529,7 +11575,7 @@
  "Croissance des revenus": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:434: if let growth = company.revenueGrowth { ValueRow(title: tr(\"Croissance des revenus\"), value: Fmt.signedPercent(growth * 100)) }"
+   "App/Screens/Spaces/MoneySpaces.swift:374: if let growth = company.revenueGrowth { ValueRow(title: tr(\"Croissance des revenus\"), value: Fmt.signedPercent(growth * 100)) }"
   ]
  },
  "Croissant": {
@@ -11584,7 +11630,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/KindOptionsSection.swift:176: Picker(tr(\"Crypto\"), selection: $design.options.coinID) {",
-   "App/Screens/Spaces/MoneySpaces.swift:99: Picker(tr(\"Crypto\"), selection: $holding.symbol) {",
+   "App/Screens/Spaces/HoldingEditor.swift:210: Picker(tr(\"Crypto\"), selection: $holding.symbol) {",
    "Shared/Domains/Portfolio.swift:11: case .crypto: tr(\"Crypto\")",
    "Shared/Model/KindCatalog.swift:198: KindInfo(kind: .crypto, title: tr(\"Crypto\"), summary: tr(\"Le cours d'une crypto et sa courbe sur 7 jours.\"), category: .investing, symbol: \"bitcoinsign.circle\", isPremium: true, families: SM + [rect],"
   ]
@@ -11709,7 +11755,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DailyBrief.swift:227: case .workout: tr(\"Crée ton programme : ta séance du jour apparaîtra ici.\")",
-   "App/Screens/Home/DailySection.swift:1478: case .fitness: tr(\"Crée ton programme : ta séance du jour apparaîtra ici.\")"
+   "App/Screens/Home/DailySection.swift:1481: case .fitness: tr(\"Crée ton programme : ta séance du jour apparaîtra ici.\")"
   ]
  },
  "Crée ton voyage : vols, hébergements et programme.": {
@@ -12683,7 +12729,8 @@
  "Dernier prix connu": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:117: NumberRow(title: tr(\"Dernier prix connu\"), value: Binding(get: { holding.manualPrice ?? 0 }, set: { holding.manualPrice = $0 > 0 ? $0 : nil }), unit: model.settings.currencyCode)"
+   "App/Screens/Spaces/HoldingEditor.swift:139: NumberRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)",
+   "App/Screens/Spaces/HoldingEditor.swift:233: NumberRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)"
   ]
  },
  "Dernier quartier": {
@@ -12737,7 +12784,7 @@
  "Dernières ventes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:183: Section(tr(\"Dernières ventes\")) {"
+   "App/Screens/Spaces/MoneySpaces.swift:123: Section(tr(\"Dernières ventes\")) {"
   ]
  },
  "Des bras ouverts dans la ligne des épaules aux mains jointes.": {
@@ -13331,7 +13378,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DailyBrief.swift:230: case .budget: tr(\"Donne ton budget du mois pour voir ce qu'il te reste chaque jour.\")",
-   "App/Screens/Home/DailySection.swift:1480: case .budget: tr(\"Donne ton budget du mois pour voir ce qu'il te reste chaque jour.\")"
+   "App/Screens/Home/DailySection.swift:1483: case .budget: tr(\"Donne ton budget du mois pour voir ce qu'il te reste chaque jour.\")"
   ]
  },
  "Donne ton objectif calorique dans Ardane pour savoir ce qu'il te reste par repas.": {
@@ -13344,7 +13391,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DailyBrief.swift:226: case .nutrition: tr(\"Donne ton objectif calorique ou scanne un repas : tes calories du jour apparaîtront ici.\")",
-   "App/Screens/Home/DailySection.swift:1477: case .nutrition: tr(\"Donne ton objectif calorique ou scanne un repas : tes calories du jour apparaîtront ici.\")"
+   "App/Screens/Home/DailySection.swift:1480: case .nutrition: tr(\"Donne ton objectif calorique ou scanne un repas : tes calories du jour apparaîtront ici.\")"
   ]
  },
  "Donne un nom à ce cours pour pouvoir l'ajouter.": {
@@ -13754,8 +13801,8 @@
  "Débloqué en mode test": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:507: if model.isDebugPremiumOn && !model.premium.hasPurchase() { return tr(\"Débloqué en mode test\") }",
-   "App/Screens/Profile/ProfileView.swift:510: if !model.premium.hasPurchase() { return tr(\"Débloqué en mode test\") }"
+   "App/Screens/Profile/ProfileView.swift:508: if model.isDebugPremiumOn && !model.premium.hasPurchase() { return tr(\"Débloqué en mode test\") }",
+   "App/Screens/Profile/ProfileView.swift:511: if !model.premium.hasPurchase() { return tr(\"Débloqué en mode test\") }"
   ]
  },
  "Début": {
@@ -13904,7 +13951,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/PremiumLock.swift:33: Text(tr(\"Découvrir Premium\"))",
-   "App/Screens/Home/DailySection.swift:1819: .accessibilityHint(Text(tr(\"Découvrir Premium\")))",
+   "App/Screens/Home/DailySection.swift:1822: .accessibilityHint(Text(tr(\"Découvrir Premium\")))",
    "App/Screens/MiniApps/Finances/FinancesApplePay.swift:286: MiniActionButton(title: tr(\"Découvrir Premium\"), symbol: \"sparkles\", colorHex: Finances.accentHex) { paywall = .walletImport }"
   ]
  },
@@ -14412,7 +14459,7 @@
  "Dépensé aujourd'hui : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1346: Text(tr(\"Dépensé aujourd'hui : \\(TF.money(spent, currency))\"))"
+   "App/Screens/Home/DailySection.swift:1349: Text(tr(\"Dépensé aujourd'hui : \\(TF.money(spent, currency))\"))"
   ]
  },
  "Dépensé ce mois-ci": {
@@ -14492,7 +14539,7 @@
  "Développeur": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:292: Text(tr(\"Développeur\"))"
+   "App/Screens/Profile/ProfileView.swift:293: Text(tr(\"Développeur\"))"
   ]
  },
  "Développé Arnold": {
@@ -14504,7 +14551,7 @@
  "Développé couché": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:573: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
+   "App/Core/AdExport.swift:583: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
    "App/Core/MarketingShots.swift:135: exercise: tr(\"Développé couché\"),",
    "App/Screens/Spaces/LockScreenCreator.swift:121: exercise: tr(\"Développé couché\"), setNumber: 3, sets: 4, load: tr(\"8 × 60 kg\"),",
    "Shared/Data/SampleData.swift:139: ExerciseTemplate(name: tr(\"Développé couché\"), sets: 4, reps: 8, weight: 60, restSeconds: 120),"
@@ -14664,13 +14711,13 @@
  "Effacer toutes mes données": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:270: Button(tr(\"Effacer toutes mes données\"), role: .destructive) { confirmReset = true }"
+   "App/Screens/Profile/ProfileView.swift:271: Button(tr(\"Effacer toutes mes données\"), role: .destructive) { confirmReset = true }"
   ]
  },
  "Effacer toutes tes données ?": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:337: .confirmationDialog(tr(\"Effacer toutes tes données ?\"), isPresented: $confirmReset, titleVisibility: .visible) {"
+   "App/Screens/Profile/ProfileView.swift:338: .confirmationDialog(tr(\"Effacer toutes tes données ?\"), isPresented: $confirmReset, titleVisibility: .visible) {"
   ]
  },
  "Elle lit le code-barres d'un aliment, ou photographie ton plat pour en estimer le contenu.": {
@@ -14878,7 +14925,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DailyBrief.swift:544: case ..<0: return tr(\"En retard\")",
-   "App/Screens/Home/DailySection.swift:1420: .foregroundStyle(item.when == tr(\"En retard\") ? Color.red : .secondary)",
+   "App/Screens/Home/DailySection.swift:1423: .foregroundStyle(item.when == tr(\"En retard\") ? Color.red : .secondary)",
    "App/Screens/MiniApps/Planning/PlanningApp.swift:76: countTile(tr(\"En retard\"), overdue.count, overdue.isEmpty ? nil : MiniStyle.alertHex)",
    "App/Screens/MiniApps/Planning/PlanningPages.swift:55: section(tr(\"En retard\"), open.filter { $0.isOverdue(at: now) })"
   ]
@@ -14948,7 +14995,7 @@
  "Encore %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1759: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))"
+   "App/Screens/Home/DailySection.swift:1762: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))"
   ]
  },
  "Encore %@ analyses de plat gratuites": {
@@ -15170,7 +15217,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:116: case .companies: tr(\"Entreprises suivies\")",
-   "App/Screens/Spaces/MoneySpaces.swift:355: Text(tr(\"Entreprises suivies\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:295: Text(tr(\"Entreprises suivies\"))"
   ]
  },
  "Entretien": {
@@ -15238,7 +15285,7 @@
  "Espace partagé": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:282: LabeledContent(tr(\"Espace partagé\"), value: WidgetDiagnostics.sharedSpaceText)"
+   "App/Screens/Profile/ProfileView.swift:283: LabeledContent(tr(\"Espace partagé\"), value: WidgetDiagnostics.sharedSpaceText)"
   ]
  },
  "Espace profond, étoiles, anneau lumineux": {
@@ -15653,7 +15700,7 @@
  "Exporter mes données": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:245: Label(tr(\"Exporter mes données\"), systemImage: \"square.and.arrow.up\")"
+   "App/Screens/Profile/ProfileView.swift:246: Label(tr(\"Exporter mes données\"), systemImage: \"square.and.arrow.up\")"
   ]
  },
  "Exposé": {
@@ -15891,7 +15938,7 @@
  "Faite · %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:872: Label(tr(\"Faite · \\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\")))\"), systemImage: \"checkmark.circle.fill\")"
+   "App/Screens/Home/DailySection.swift:875: Label(tr(\"Faite · \\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\")))\"), systemImage: \"checkmark.circle.fill\")"
   ]
  },
  "Faites": {
@@ -16202,13 +16249,13 @@
  "Fichier canadien sur les éléments nutritifs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:231: foodSource(name: tr(\"Fichier canadien sur les éléments nutritifs\"), url: FoodSourceLinks.openGovernmentLicence,"
+   "App/Screens/Profile/ProfileView.swift:232: foodSource(name: tr(\"Fichier canadien sur les éléments nutritifs\"), url: FoodSourceLinks.openGovernmentLicence,"
   ]
  },
  "Fichier canadien sur les éléments nutritifs, Santé Canada, 2026. Contient des renseignements licenciés en vertu de la Licence du gouvernement ouvert – Canada. Ardane n'est pas une version officielle de la FCÉN, n'est pas affilié à Santé Canada ni approuvé par lui. Outil de référence, pas un avis médical.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:232: text: tr(\"Fichier canadien sur les éléments nutritifs, Santé Canada, 2026. Contient des renseignements licenciés en vertu de la Licence du gouvernement ouvert – Canada. Ardane n'est pas une version of"
+   "App/Screens/Profile/ProfileView.swift:233: text: tr(\"Fichier canadien sur les éléments nutritifs, Santé Canada, 2026. Contient des renseignements licenciés en vertu de la Licence du gouvernement ouvert – Canada. Ardane n'est pas une version of"
   ]
  },
  "Fichier importé": {
@@ -16297,7 +16344,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:835: MarketingShowcase(eyebrow: tr(\"Finances\"), title: tr(\"Ton budget,\\nsous contrôle.\"), subtitle: tr(\"Dépenses, revenus, catégories.\")) {",
-   "App/Screens/Home/DailySection.swift:1319: DayCard(title: tr(\"Finances\"), symbol: \"creditcard.fill\", colorHex: \"2F8F7A\", route: .space(.budget)) {",
+   "App/Screens/Home/DailySection.swift:1322: DayCard(title: tr(\"Finances\"), symbol: \"creditcard.fill\", colorHex: \"2F8F7A\", route: .space(.budget)) {",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:194: .navigationTitle(tr(\"Finances\"))",
    "App/Screens/MiniApps/MiniApp.swift:19: case .finances: tr(\"Finances\")"
   ]
@@ -17356,8 +17403,8 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:737: MarketingBubble(value: \"\\(TF.int(day.totals.carbs)) g\", label: tr(\"Glucides\"), colorHex: NutritionColors.carbsHex, progress: day.totals.carbs / max(1, day.goals.carbs))",
-   "App/Screens/Home/DailySection.swift:610: compactMacro(tr(\"Glucides\"), nutrition.eaten.carbs, nutrition.knowsCarbs ? nutrition.goals.carbs : nil, NutritionColors.carbsHex, incomplete: nutrition.eaten.isIncomplete)",
-   "App/Screens/Home/DailySection.swift:715: macro(tr(\"Glucides\"), nutrition.eaten.carbs, nutrition.knowsCarbs ? nutrition.goals.carbs : nil, NutritionColors.carbsHex, incomplete: nutrition.eaten.isIncomplete)",
+   "App/Screens/Home/DailySection.swift:613: compactMacro(tr(\"Glucides\"), nutrition.eaten.carbs, nutrition.knowsCarbs ? nutrition.goals.carbs : nil, NutritionColors.carbsHex, incomplete: nutrition.eaten.isIncomplete)",
+   "App/Screens/Home/DailySection.swift:718: macro(tr(\"Glucides\"), nutrition.eaten.carbs, nutrition.knowsCarbs ? nutrition.goals.carbs : nil, NutritionColors.carbsHex, incomplete: nutrition.eaten.isIncomplete)",
    "App/Screens/Home/MyInfoSection.swift:49: add(\"carbs\", \"leaf\", tr(\"Glucides\"), profile.knows(.carbsTarget) ? \"\\(TF.int(nutrition.goals.carbs)) g\" : nil)"
   ]
  },
@@ -17690,7 +17737,7 @@
  "Groupes accordés": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:284: Text(tr(\"Groupes accordés\"))"
+   "App/Screens/Profile/ProfileView.swift:285: Text(tr(\"Groupes accordés\"))"
   ]
  },
  "Gruau cuit à l'eau": {
@@ -17760,7 +17807,7 @@
  "Gérer l'abonnement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:466: Button(tr(\"Gérer l'abonnement\")) { showsManageSubscriptions = true }"
+   "App/Screens/Profile/ProfileView.swift:467: Button(tr(\"Gérer l'abonnement\")) { showsManageSubscriptions = true }"
   ]
  },
  "Gérer mes habitudes": {
@@ -18030,7 +18077,7 @@
  "Haut du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:563: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
+   "App/Core/AdExport.swift:573: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
    "App/Core/MarketingShots.swift:133: WorkoutActivityAttributes(routineName: tr(\"Haut du corps\")),",
    "App/Screens/Spaces/LockScreenCreator.swift:119: let attributes = WorkoutActivityAttributes(routineName: tr(\"Haut du corps\"))",
    "Shared/Data/SampleData.swift:138: let upper = Routine(name: tr(\"Haut du corps\"), exercises: ["
@@ -18836,7 +18883,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:245: MiniSectionTitle(title: tr(\"Indicateurs\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:432: Section(tr(\"Indicateurs\")) {",
+   "App/Screens/Spaces/MoneySpaces.swift:372: Section(tr(\"Indicateurs\")) {",
    "Shared/Model/KindCatalog.swift:212: KindInfo(kind: .businessKPIs, title: tr(\"Indicateurs\"), summary: tr(\"Commandes, panier moyen, nouveaux clients et conversion.\"), category: .business, symbol: \"square.grid.2x2\", isPremium: true, famili"
   ]
  },
@@ -18850,6 +18897,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:1103: list.append(StyleLook(id: \"prime-indice\", name: tr(\"Indice\"), summary: tr(\"Blanc et trame de points, police géométrique\"), family: \"prime\", themeID: .light, accentHex: \"E4572E\", background: .color(\"FF"
+  ]
+ },
+ "Indique aussi le nombre de parts : le prix actuel n'est pas disponible.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:155: Text(tr(\"Indique aussi le nombre de parts : le prix actuel n'est pas disponible.\"))"
   ]
  },
  "Indique la taille du réservoir pour voir l'autonomie": {
@@ -18966,7 +19019,7 @@
  "Installé": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:281: LabeledContent(tr(\"Module des widgets\"), value: WidgetDiagnostics.isExtensionInstalled ? tr(\"Installé\") : tr(\"Absent\"))"
+   "App/Screens/Profile/ProfileView.swift:282: LabeledContent(tr(\"Module des widgets\"), value: WidgetDiagnostics.isExtensionInstalled ? tr(\"Installé\") : tr(\"Absent\"))"
   ]
  },
  "Instantané": {
@@ -20025,7 +20078,7 @@
  "La SEC ne répond pas. Réessaie dans un instant.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:410: message = tr(\"La SEC ne répond pas. Réessaie dans un instant.\")"
+   "App/Screens/Spaces/MoneySpaces.swift:350: message = tr(\"La SEC ne répond pas. Réessaie dans un instant.\")"
   ]
  },
  "La barre reste près du corps.": {
@@ -20255,13 +20308,13 @@
  "La sauvegarde n'a pas pu être créée.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:361: backupMessage = tr(\"La sauvegarde n'a pas pu être créée.\")"
+   "App/Screens/Profile/ProfileView.swift:362: backupMessage = tr(\"La sauvegarde n'a pas pu être créée.\")"
   ]
  },
  "La semaine apparaîtra ici.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1776: Text(tr(\"La semaine apparaîtra ici.\"))"
+   "App/Screens/Home/DailySection.swift:1779: Text(tr(\"La semaine apparaîtra ici.\"))"
   ]
  },
  "La semaine est dans Premium": {
@@ -20799,6 +20852,12 @@
    "App/Screens/Explore/StoreCombos.swift:116: combo(\"crypto-marche\", tr(\"Bitcoin et marché\"), tr(\"Le cours du bitcoin et le marché crypto.\"), .digital, \"2F8F7A\","
   ]
  },
+ "Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:241: Text(tr(\"Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.\"))"
+  ]
+ },
  "Le coût mensuel ajoute la moyenne de tes pleins des trois derniers mois.": {
   "placeholders": 0,
   "uses": [
@@ -20999,6 +21058,12 @@
    "App/Screens/MiniApps/Business/BusinessApp.swift:662: case .orders: tr(\"Le nombre de commandes\")"
   ]
  },
+ "Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:157: Text(tr(\"Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.\"))"
+  ]
+ },
  "Le pack « %@ »": {
   "placeholders": 1,
   "uses": [
@@ -21068,7 +21133,7 @@
  "Le prix se met à jour automatiquement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:120: Text(holding.kind == .crypto ? tr(\"Le prix se met à jour automatiquement.\") : tr(\"Mets le prix à jour quand tu veux : il sert à calculer la valeur.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:239: Text(tr(\"Le prix se met à jour automatiquement.\"))"
   ]
  },
  "Le prochain cours et le prochain examen.": {
@@ -21110,7 +21175,7 @@
  "Le scanner reconnaît les aliments avec des modèles entraînés par Ardane sur le jeu de données MyFoodRepo / AIcrowd Food Recognition Benchmark 2022 (myfoodrepo.org, licence CC BY 4.0), à partir de DINOv2 (Meta, licence Apache 2.0) et de RF-DETR (Roboflow, licence Apache 2.0). Les photos restent sur ton iPhone.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:236: text: tr(\"Le scanner reconnaît les aliments avec des modèles entraînés par Ardane sur le jeu de données MyFoodRepo / AIcrowd Food Recognition Benchmark 2022 (myfoodrepo.org, licence CC BY 4.0), à part"
+   "App/Screens/Profile/ProfileView.swift:237: text: tr(\"Le scanner reconnaît les aliments avec des modèles entraînés par Ardane sur le jeu de données MyFoodRepo / AIcrowd Food Recognition Benchmark 2022 (myfoodrepo.org, licence CC BY 4.0), à part"
   ]
  },
  "Le service n'a pas répondu.": {
@@ -21382,7 +21447,7 @@
  "Les données actuelles de l'app seront remplacées par celles de la sauvegarde du %@. Ton abonnement n'est pas touché.": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:330: Text(tr(\"Les données actuelles de l'app seront remplacées par celles de la sauvegarde du \\(Fmt.longDay(pendingRestore?.date ?? Date())). Ton abonnement n'est pas touché.\"))"
+   "App/Screens/Profile/ProfileView.swift:331: Text(tr(\"Les données actuelles de l'app seront remplacées par celles de la sauvegarde du \\(Fmt.longDay(pendingRestore?.date ?? Date())). Ton abonnement n'est pas touché.\"))"
   ]
  },
  "Les données du marché s'affichent dès que la connexion est disponible.": {
@@ -21787,7 +21852,7 @@
  "Libellé (publicité, matériel…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:272: TextField(tr(\"Libellé (publicité, matériel…)\"), text: $cost.label)"
+   "App/Screens/Spaces/MoneySpaces.swift:212: TextField(tr(\"Libellé (publicité, matériel…)\"), text: $cost.label)"
   ]
  },
  "Libre": {
@@ -21920,8 +21985,8 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:739: MarketingBubble(value: \"\\(TF.int(day.totals.fat)) g\", label: tr(\"Lipides\"), colorHex: NutritionColors.fatHex, progress: day.totals.fat / max(1, day.goals.fat))",
-   "App/Screens/Home/DailySection.swift:611: compactMacro(tr(\"Lipides\"), nutrition.eaten.fat, nutrition.knowsFat ? nutrition.goals.fat : nil, NutritionColors.fatHex, incomplete: nutrition.eaten.isIncomplete)",
-   "App/Screens/Home/DailySection.swift:716: macro(tr(\"Lipides\"), nutrition.eaten.fat, nutrition.knowsFat ? nutrition.goals.fat : nil, NutritionColors.fatHex, incomplete: nutrition.eaten.isIncomplete)",
+   "App/Screens/Home/DailySection.swift:614: compactMacro(tr(\"Lipides\"), nutrition.eaten.fat, nutrition.knowsFat ? nutrition.goals.fat : nil, NutritionColors.fatHex, incomplete: nutrition.eaten.isIncomplete)",
+   "App/Screens/Home/DailySection.swift:719: macro(tr(\"Lipides\"), nutrition.eaten.fat, nutrition.knowsFat ? nutrition.goals.fat : nil, NutritionColors.fatHex, incomplete: nutrition.eaten.isIncomplete)",
    "App/Screens/Home/MyInfoSection.swift:50: add(\"fat\", \"drop\", tr(\"Lipides\"), profile.knows(.fatTarget) ? \"\\(TF.int(nutrition.goals.fat)) g\" : nil)"
   ]
  },
@@ -21940,8 +22005,10 @@
  "Liquidités": {
   "placeholders": 0,
   "uses": [
-   "Shared/Data/SampleData.swift:299: Holding(kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_500, costBasis: 1_500),",
-   "Shared/Domains/Portfolio.swift:12: case .cash: tr(\"Liquidités\")"
+   "App/Screens/Spaces/HoldingEditor.swift:271: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
+   "App/Screens/Spaces/HoldingEditor.swift:272: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
+   "App/Screens/Spaces/HoldingEditor.swift:409: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
+   "Shared/Data/SampleData.swift:299: Holding(kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_500, costBasis: 1_500),"
   ]
  },
  "Lire": {
@@ -21997,7 +22064,7 @@
  "Liste de suivi": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:81: Text(tr(\"Liste de suivi\"))",
+   "App/Screens/Spaces/MoneySpaces.swift:84: Text(tr(\"Liste de suivi\"))",
    "Shared/Model/KindCatalog.swift:202: KindInfo(kind: .watchlist, title: tr(\"Liste de suivi\"), summary: tr(\"Plusieurs cryptos suivies en direct, en une liste.\"), category: .investing, symbol: \"list.star\", isPremium: false, families: SML, k",
    "Shared/Render/Tiles/MoneyTiles.swift:371: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
    "Shared/Render/Tiles/MoneyTiles.swift:373: var tile = Tile(title: tr(\"Liste de suivi\"), symbol: \"list.star\")"
@@ -22344,7 +22411,7 @@
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:262: MiniStat(title: tr(\"MRR\"), value: TF.money(recurring.mrr, currency),",
    "App/Screens/MiniApps/Business/BusinessPages.swift:284: .accessibilityLabel(tr(\"MRR\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:302: NumberRow(title: tr(\"MRR\"), value: $snapshot.mrr, unit: model.settings.currencyCode)",
+   "App/Screens/Spaces/MoneySpaces.swift:242: NumberRow(title: tr(\"MRR\"), value: $snapshot.mrr, unit: model.settings.currencyCode)",
    "Shared/Domains/Business.swift:65: case .mrr: tr(\"MRR\")"
   ]
  },
@@ -22570,7 +22637,7 @@
  "Maintenant": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:909: isNow ? tr(\"Maintenant\") : nil",
+   "App/Screens/Home/DailySection.swift:912: isNow ? tr(\"Maintenant\") : nil",
    "Shared/Model/KindCatalog.swift:266: KindInfo(kind: .now, title: tr(\"Maintenant\"), summary: tr(\"Un widget qui change selon le moment : agenda le matin, tâches et focus la journée, bilan le soir.\"), category: .dashboards, symbol: \"wand.an",
    "Shared/Model/Templates.swift:118: WidgetTemplate(id: \"now-colorful\", name: tr(\"Maintenant\"), kind: .now, themeID: .colorful, accentHex: \"8C6CFF\", isFeatured: true),",
    "Shared/Render/Tiles/DashboardTiles.swift:149: var tile = Tile(title: tr(\"Maintenant\"), symbol: \"bolt.fill\")"
@@ -22628,7 +22695,7 @@
  "Maintiens une carte puis glisse-la pour la déplacer. + et − changent sa taille.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:124: Text(tr(\"Maintiens une carte puis glisse-la pour la déplacer. + et − changent sa taille.\"))"
+   "App/Screens/Home/DailySection.swift:127: Text(tr(\"Maintiens une carte puis glisse-la pour la déplacer. + et − changent sa taille.\"))"
   ]
  },
  "Maison": {
@@ -22811,7 +22878,7 @@
  "Marge nette": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:433: if let margin = company.netMargin { ValueRow(title: tr(\"Marge nette\"), value: Fmt.percent(margin, decimals: 1)) }",
+   "App/Screens/Spaces/MoneySpaces.swift:373: if let margin = company.netMargin { ValueRow(title: tr(\"Marge nette\"), value: Fmt.percent(margin, decimals: 1)) }",
    "Shared/Render/Tiles/BusinessTiles.swift:234: rows.append(TileRow(id: \"margin\", title: tr(\"Marge nette\"), value: Fmt.percent(margin, decimals: 1), symbol: \"percent\"))"
   ]
  },
@@ -23130,7 +23197,7 @@
  "Merci pour ton soutien": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:519: default: return tr(\"Merci pour ton soutien\")"
+   "App/Screens/Profile/ProfileView.swift:520: default: return tr(\"Merci pour ton soutien\")"
   ]
  },
  "Mercredi": {
@@ -23348,7 +23415,7 @@
  "Mes tâches": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1452: .accessibilityLabel(Text(tr(\"Mes tâches\")))",
+   "App/Screens/Home/DailySection.swift:1455: .accessibilityLabel(Text(tr(\"Mes tâches\")))",
    "App/Screens/Spaces/ProductivitySpace.swift:13: ValueRow(title: tr(\"Mes tâches\"), value: tr(\"\\(model.content.tasks.filter { !$0.isDone }.count) à faire\"), symbol: \"checklist\")"
   ]
  },
@@ -23388,12 +23455,6 @@
    "App/Screens/Explore/HomeSetups.swift:117: static let messages = SetupApp(name: tr(\"Messages\"), symbol: \"message.fill\")"
   ]
  },
- "Mets le prix à jour quand tu veux : il sert à calculer la valeur.": {
-  "placeholders": 0,
-  "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:120: Text(holding.kind == .crypto ? tr(\"Le prix se met à jour automatiquement.\") : tr(\"Mets le prix à jour quand tu veux : il sert à calculer la valeur.\"))"
-  ]
- },
  "Mets-toi en position d'étirement.": {
   "placeholders": 0,
   "uses": [
@@ -23403,7 +23464,7 @@
  "Mettre le repos en pause": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:860: label: tr(\"Mettre le repos en pause\")) { $0.pauseRest(at: Date()) }",
+   "App/Screens/Home/DailySection.swift:863: label: tr(\"Mettre le repos en pause\")) { $0.pauseRest(at: Date()) }",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:608: .accessibilityLabel(Text(tr(\"Mettre le repos en pause\")))",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:355: .accessibilityLabel(Text(tr(\"Mettre le repos en pause\")))",
    "Shared/Intents/SpaceIntents.swift:199: static var title: LocalizedStringResource = \"Mettre le repos en pause\""
@@ -23413,7 +23474,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:274: MiniActionButton(title: tr(\"Mettre à jour le MRR\"), symbol: \"arrow.triangle.2.circlepath\", colorHex: \"1E9E75\") { sheet = .recurring }",
-   "App/Screens/Spaces/MoneySpaces.swift:178: Button { sheets?.open { MRREditor() } } label: { Label(tr(\"Mettre à jour le MRR\"), systemImage: \"arrow.triangle.2.circlepath\") }"
+   "App/Screens/Spaces/MoneySpaces.swift:118: Button { sheets?.open { MRREditor() } } label: { Label(tr(\"Mettre à jour le MRR\"), systemImage: \"arrow.triangle.2.circlepath\") }"
   ]
  },
  "Mexico": {
@@ -23555,7 +23616,7 @@
  "Mis à jour": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:436: ValueRow(title: tr(\"Mis à jour\"), value: Fmt.shortDay(company.fetchedAt))"
+   "App/Screens/Spaces/MoneySpaces.swift:376: ValueRow(title: tr(\"Mis à jour\"), value: Fmt.shortDay(company.fetchedAt))"
   ]
  },
  "Mise en ligne": {
@@ -23653,7 +23714,7 @@
    "App/Screens/MiniApps/Finances/FinancesApplePay.swift:482: SheetForm(title: tr(\"Modifier la dépense\"), canSave: expense.amount > 0, onSave: save) {",
    "App/Screens/MiniApps/Travel/TravelApp.swift:417: SheetForm(title: isNew ? tr(\"Dépense de voyage\") : tr(\"Modifier la dépense\"), canSave: expense.amount > 0, onSave: save) {",
    "App/Screens/Spaces/BudgetSpace.swift:203: SheetForm(title: isNew ? tr(\"Dépense\") : tr(\"Modifier la dépense\"), canSave: expense.amount > 0, onSave: save) {",
-   "App/Screens/Spaces/MoneySpaces.swift:269: SheetForm(title: isNew ? tr(\"Dépense\") : tr(\"Modifier la dépense\"), canSave: cost.amount > 0, onSave: save) {"
+   "App/Screens/Spaces/MoneySpaces.swift:209: SheetForm(title: isNew ? tr(\"Dépense\") : tr(\"Modifier la dépense\"), canSave: cost.amount > 0, onSave: save) {"
   ]
  },
  "Modifier la série ?": {
@@ -23665,7 +23726,7 @@
  "Modifier la vente": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:225: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
+   "App/Screens/Spaces/MoneySpaces.swift:165: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
   ]
  },
  "Modifier le cours": {
@@ -23716,7 +23777,7 @@
  "Module des widgets": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:281: LabeledContent(tr(\"Module des widgets\"), value: WidgetDiagnostics.isExtensionInstalled ? tr(\"Installé\") : tr(\"Absent\"))"
+   "App/Screens/Profile/ProfileView.swift:282: LabeledContent(tr(\"Module des widgets\"), value: WidgetDiagnostics.isExtensionInstalled ? tr(\"Installé\") : tr(\"Absent\"))"
   ]
  },
  "Modérée (4–5 séances)": {
@@ -23830,7 +23891,7 @@
   "uses": [
    "App/Core/MarketingShots.swift:765: MarketingShowcase(eyebrow: tr(\"Mon Quotidien\"), title: tr(\"Ta journée,\\nen un écran.\"), subtitle: tr(\"Repas, séance, eau, pas, budget.\")) {",
    "App/Screens/Home/DailyLayoutEditor.swift:84: .navigationTitle(tr(\"Mon Quotidien\"))",
-   "App/Screens/Home/DailySection.swift:101: Text(tr(\"Mon Quotidien\").uppercased())",
+   "App/Screens/Home/DailySection.swift:104: Text(tr(\"Mon Quotidien\").uppercased())",
    "App/Screens/Tutorial/Tutorial.swift:68: case .daily: tr(\"Mon Quotidien\")"
   ]
  },
@@ -23858,7 +23919,7 @@
  "Mon portefeuille": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:198: MiniSectionTitle(title: tr(\"Mon portefeuille\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:199: MiniSectionTitle(title: tr(\"Mon portefeuille\"))",
    "App/Screens/Spaces/MoneySpaces.swift:56: Text(tr(\"Mon portefeuille\"))"
   ]
  },
@@ -23965,6 +24026,13 @@
   "placeholders": 0,
   "uses": [
    "App/Intents/ApplePayIntent.swift:81: default: return tr(\"Montant illisible : rien n'a été ajouté\")"
+  ]
+ },
+ "Montant investi": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:151: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)",
+   "App/Screens/Spaces/HoldingEditor.swift:230: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)"
   ]
  },
  "Montant nul : rien n'a été ajouté": {
@@ -24248,13 +24316,13 @@
  "Moyenne : %@ kcal par jour noté": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1721: Text(logged.isEmpty ? tr(\"Rien noté cette semaine\") : tr(\"Moyenne : \\(TF.int(logged.reduce(0, +) / Double(logged.count))) kcal par jour noté\"))"
+   "App/Screens/Home/DailySection.swift:1724: Text(logged.isEmpty ? tr(\"Rien noté cette semaine\") : tr(\"Moyenne : \\(TF.int(logged.reduce(0, +) / Double(logged.count))) kcal par jour noté\"))"
   ]
  },
  "Moyenne : %@ pas": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1781: Text(tr(\"Moyenne : \\(Fmt.number(Int(values.reduce(0, +) / Double(values.count)))) pas\"))"
+   "App/Screens/Home/DailySection.swift:1784: Text(tr(\"Moyenne : \\(Fmt.number(Int(values.reduce(0, +) / Double(values.count)))) pas\"))"
   ]
  },
  "Moyenne [priority]": {
@@ -24901,7 +24969,7 @@
  "Nom de l'entreprise": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:163: TextField(tr(\"Nom de l'entreprise\"), text: Binding(get: { state.name }, set: { name in model.setBusinessName(name) }))"
+   "App/Screens/Spaces/MoneySpaces.swift:103: TextField(tr(\"Nom de l'entreprise\"), text: Binding(get: { state.name }, set: { name in model.setBusinessName(name) }))"
   ]
  },
  "Nom de l'événement": {
@@ -24951,10 +25019,23 @@
    "App/Screens/Profile/ProfileTopics.swift:640: placeholder: tr(\"Nom ou activité\"),"
   ]
  },
+ "Nom ou symbole": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:105: TextField(tr(\"Nom ou symbole\"), text: $query)"
+  ]
+ },
  "Nom ou symbole (Tesla, NVDA…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:367: TextField(tr(\"Nom ou symbole (Tesla, NVDA…)\"), text: $query)"
+   "App/Screens/Spaces/MoneySpaces.swift:307: TextField(tr(\"Nom ou symbole (Tesla, NVDA…)\"), text: $query)"
+  ]
+ },
+ "Nombre de parts": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:152: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)",
+   "App/Screens/Spaces/HoldingEditor.swift:229: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
   ]
  },
  "Non": {
@@ -25149,7 +25230,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Spaces/BudgetSpace.swift:32: Label(tr(\"Noter une dépense\"), systemImage: \"plus.circle.fill\").font(.headline)",
-   "App/Screens/Spaces/MoneySpaces.swift:177: Button { sheets?.open { BusinessCostEditor() } } label: { Label(tr(\"Noter une dépense\"), systemImage: \"minus.circle\") }",
+   "App/Screens/Spaces/MoneySpaces.swift:117: Button { sheets?.open { BusinessCostEditor() } } label: { Label(tr(\"Noter une dépense\"), systemImage: \"minus.circle\") }",
    "Shared/Intents/SpaceIntents.swift:286: static var title: LocalizedStringResource = \"Noter une dépense\""
   ]
  },
@@ -25163,7 +25244,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Profile/DataItemViews.swift:248: action(tr(\"Noter une vente\"), symbol: \"plus\", prominent: true) { sheets?.open { SaleEditor() } }",
-   "App/Screens/Spaces/MoneySpaces.swift:176: Button { sheets?.open { SaleEditor() } } label: { Label(tr(\"Noter une vente\"), systemImage: \"plus.circle.fill\").font(.headline) }"
+   "App/Screens/Spaces/MoneySpaces.swift:116: Button { sheets?.open { SaleEditor() } } label: { Label(tr(\"Noter une vente\"), systemImage: \"plus.circle.fill\").font(.headline) }"
   ]
  },
  "Notes": {
@@ -25323,7 +25404,7 @@
  "Nouveaux clients": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:230: IntRow(title: tr(\"Nouveaux clients\"), value: $sale.newCustomers)",
+   "App/Screens/Spaces/MoneySpaces.swift:170: IntRow(title: tr(\"Nouveaux clients\"), value: $sale.newCustomers)",
    "Shared/Domains/Business.swift:62: case .newCustomers: tr(\"Nouveaux clients\")",
    "Shared/Render/Tiles/BusinessTiles.swift:127: TileRow(id: \"customers\", title: tr(\"Nouveaux clients\"), value: Fmt.number(k.newCustomers), symbol: \"person.badge.plus\"),"
   ]
@@ -25629,8 +25710,8 @@
   "uses": [
    "App/Core/MarketingShots.swift:732: MarketingShowcase(eyebrow: tr(\"Nutrition\"), title: tr(\"Scanne.\\nC'est noté.\"), subtitle: tr(\"Calories et macros calculées pour toi.\")) {",
    "App/Screens/Home/DailyLayoutEditor.swift:151: case .nutrition: (tr(\"Nutrition\"), \"fork.knife\", \"F08A24\")",
-   "App/Screens/Home/DailySection.swift:591: DayHeader(title: tr(\"Nutrition\"), symbol: \"fork.knife\", colorHex: \"F08A24\", showsChevron: true)",
-   "App/Screens/Home/DailySection.swift:679: DayHeader(title: tr(\"Nutrition\"), symbol: \"fork.knife\", colorHex: \"F08A24\", showsChevron: true)"
+   "App/Screens/Home/DailySection.swift:594: DayHeader(title: tr(\"Nutrition\"), symbol: \"fork.knife\", colorHex: \"F08A24\", showsChevron: true)",
+   "App/Screens/Home/DailySection.swift:682: DayHeader(title: tr(\"Nutrition\"), symbol: \"fork.knife\", colorHex: \"F08A24\", showsChevron: true)"
   ]
  },
  "Nutrition complète": {
@@ -25862,7 +25943,7 @@
  "Objectif de la semaine atteint": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1759: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))",
+   "App/Screens/Home/DailySection.swift:1762: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))",
    "Shared/Support/Encouragements.swift:240: return Message(kind: .weeklyWorkouts, title: tr(\"Objectif de la semaine atteint\"),"
   ]
  },
@@ -25887,7 +25968,7 @@
  "Objectif du mois": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:164: NumberRow(title: tr(\"Objectif du mois\"), value: Binding(get: { state.monthlyGoal }, set: { goal in model.setBusinessGoal(goal) }), unit: currency)",
+   "App/Screens/Spaces/MoneySpaces.swift:104: NumberRow(title: tr(\"Objectif du mois\"), value: Binding(get: { state.monthlyGoal }, set: { goal in model.setBusinessGoal(goal) }), unit: currency)",
    "Shared/Model/KindCatalog.swift:209: KindInfo(kind: .revenueGoal, title: tr(\"Objectif du mois\"), summary: tr(\"Ton chiffre d'affaires du mois face à ton objectif.\"), category: .business, symbol: \"target\", isPremium: false, families: SM + ",
    "Shared/Model/Templates.swift:121: WidgetTemplate(id: \"revenue-elegant\", name: tr(\"Objectif du mois\"), kind: .revenueGoal, themeID: .elegant, accentHex: \"F2A33A\", isFeatured: true),",
    "Shared/Render/Tiles/BusinessTiles.swift:50: var tile = Tile(title: tr(\"Objectif du mois\"), symbol: \"target\")"
@@ -25939,8 +26020,8 @@
  "Objectif à définir": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:710: Text(tr(\"Objectif à définir\"))",
-   "App/Screens/Home/DailySection.swift:1232: Text(tr(\"Objectif à définir\"))"
+   "App/Screens/Home/DailySection.swift:713: Text(tr(\"Objectif à définir\"))",
+   "App/Screens/Home/DailySection.swift:1235: Text(tr(\"Objectif à définir\"))"
   ]
  },
  "Objectif à définir dans Ardane": {
@@ -26316,7 +26397,7 @@
   "uses": [
    "App/Screens/Home/DailyEditMode.swift:211: .accessibilityAction(named: Text(tr(\"Organiser…\"))) { if !editing { handlers.organize() } }",
    "App/Screens/Home/DailyEditMode.swift:224: Label(tr(\"Organiser…\"), systemImage: \"arrow.up.arrow.down\")",
-   "App/Screens/Home/DailySection.swift:410: Label(tr(\"Organiser…\"), systemImage: \"arrow.up.arrow.down\")"
+   "App/Screens/Home/DailySection.swift:413: Label(tr(\"Organiser…\"), systemImage: \"arrow.up.arrow.down\")"
   ]
  },
  "Organite qui produit l'énergie de la cellule (ATP).": {
@@ -26999,7 +27080,7 @@
   "uses": [
    "App/Core/DailyBrief.swift:196: case .steps: return tr(\"Pas\")",
    "App/Screens/Home/DailyLayoutEditor.swift:155: case .steps: (tr(\"Pas\"), \"figure.walk\", \"12A4B5\")",
-   "App/Screens/Home/DailySection.swift:1217: DayCard(title: tr(\"Pas\"), symbol: \"figure.walk\", colorHex: \"12A4B5\", route: .page(.fitnessActivity)) {",
+   "App/Screens/Home/DailySection.swift:1220: DayCard(title: tr(\"Pas\"), symbol: \"figure.walk\", colorHex: \"12A4B5\", route: .page(.fitnessActivity)) {",
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:404: MiniStat(title: tr(\"Pas\"), value: Fmt.number(count), detail: goal.map { tr(\"objectif \\(Fmt.number($0))\") }, colorHex: tint)"
   ]
  },
@@ -27088,7 +27169,7 @@
   "uses": [
    "App/Screens/Onboarding/PermissionsSetupStep.swift:114: Text(tr(\"Pas encore demandée\"))",
    "App/Screens/Onboarding/PermissionsSetupStep.swift:272: Text(tr(\"Pas encore demandée\"))",
-   "App/Screens/Profile/ProfileView.swift:528: case .notDetermined: notificationStatus = tr(\"Pas encore demandée\")"
+   "App/Screens/Profile/ProfileView.swift:529: case .notDetermined: notificationStatus = tr(\"Pas encore demandée\")"
   ]
  },
  "Pas encore fait": {
@@ -27124,7 +27205,7 @@
  "Pas · 7 jours": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1774: DayCard(title: tr(\"Pas · 7 jours\"), symbol: \"figure.walk\", colorHex: \"12A4B5\", route: .page(.fitnessActivity)) {"
+   "App/Screens/Home/DailySection.swift:1777: DayCard(title: tr(\"Pas · 7 jours\"), symbol: \"figure.walk\", colorHex: \"12A4B5\", route: .page(.fitnessActivity)) {"
   ]
  },
  "Pas, distance et étages, depuis le capteur de ton iPhone": {
@@ -27210,7 +27291,7 @@
  "Passer à Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:478: Text(tr(\"Passer à Premium\")).font(.headline).foregroundStyle(.primary)"
+   "App/Screens/Profile/ProfileView.swift:479: Text(tr(\"Passer à Premium\")).font(.headline).foregroundStyle(.primary)"
   ]
  },
  "Passée": {
@@ -27344,7 +27425,7 @@
  "Pause · %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Home/DailySection.swift:856: restControl(Text(tr(\"Pause · \\(Duration.seconds(paused).formatted(.time(pattern: .minuteSecond)))\")), symbol: \"play.fill\","
+   "App/Screens/Home/DailySection.swift:859: restControl(Text(tr(\"Pause · \\(Duration.seconds(paused).formatted(.time(pattern: .minuteSecond)))\")), symbol: \"play.fill\","
   ]
  },
  "Payer le loyer": {
@@ -27874,7 +27955,7 @@
  "Placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:93: SheetForm(title: tr(\"Placement\"), canSave: !holding.name.trimmed.isEmpty && holding.quantity > 0, onSave: save) {"
+   "App/Screens/Spaces/HoldingEditor.swift:79: SheetForm(title: tr(\"Placement\"), canSave: canSave, onSave: save) {"
   ]
  },
  "Placements": {
@@ -27882,7 +27963,7 @@
   "uses": [
    "App/Core/DataItems.swift:115: case .holdings: tr(\"Placements\")",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:431: FinancesRow(symbol: \"chart.pie.fill\", colorHex: \"3366FF\", title: tr(\"Placements\"),",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:38: .navigationTitle(tr(\"Placements\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:39: .navigationTitle(tr(\"Placements\"))",
    "Shared/Model/KindCatalog.swift:20: case .investing: tr(\"Placements\")"
   ]
  },
@@ -27940,7 +28021,7 @@
    "App/Core/DailyBrief.swift:193: case .planning: return tr(\"Planning\")",
    "App/Core/MarketingShots.swift:825: MarketingShowcase(eyebrow: tr(\"Planning\"), title: tr(\"Ta semaine,\\nbien en main.\"), subtitle: tr(\"Horaire, tâches, habitudes, focus.\")) {",
    "App/Screens/Home/DailyLayoutEditor.swift:153: case .planning: (tr(\"Planning\"), \"calendar.day.timeline.left\", \"3366FF\")",
-   "App/Screens/Home/DailySection.swift:972: DayCard(title: tr(\"Planning\"), symbol: \"calendar.day.timeline.left\", colorHex: colorHex) {"
+   "App/Screens/Home/DailySection.swift:975: DayCard(title: tr(\"Planning\"), symbol: \"calendar.day.timeline.left\", colorHex: colorHex) {"
   ]
  },
  "Planning est déjà sur ton accueil, que tu le choisisses ou non.": {
@@ -29271,13 +29352,13 @@
  "Premium actif": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:461: Text(tr(\"Premium actif\")).font(.headline)"
+   "App/Screens/Profile/ProfileView.swift:462: Text(tr(\"Premium actif\")).font(.headline)"
   ]
  },
  "Premium débloqué (mode test)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:275: Toggle(tr(\"Premium débloqué (mode test)\"), isOn: Binding("
+   "App/Screens/Profile/ProfileView.swift:276: Toggle(tr(\"Premium débloqué (mode test)\"), isOn: Binding("
   ]
  },
  "Premium lit ton horaire à partir d'une photo ou d'un PDF, sur ton iPhone. Ajouter tes cours et tes événements à la main reste gratuit.": {
@@ -29405,6 +29486,12 @@
    "Shared/Model/StyleLibraryData.swift:3063: list.append(StyleLook(id: \"prisme\", name: tr(\"Prisme optique\"), summary: tr(\"Dispersion arc-en-ciel, bord dégradé, données\"), family: \"verre\", themeID: .dark, accentHex: \"8AF3FF\", background: .gradien"
   ]
  },
+ "Prix actuel : %@": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:189: Text(tr(\"Prix actuel : \\(Fmt.price(price.native, currency: price.currency))\"))"
+  ]
+ },
  "Prix au litre": {
   "placeholders": 0,
   "uses": [
@@ -29412,16 +29499,16 @@
    "App/Screens/MiniApps/Car/CarPages.swift:49: .accessibilityLabel(tr(\"Prix au litre\"))"
   ]
  },
+ "Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:145: Text(tr(\"Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.\"))"
+  ]
+ },
  "Prix lumineux, rouge et blanc, DIN": {
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:8546: list.append(StyleLook(id: \"neon-station-service\", name: tr(\"Station-service\"), summary: tr(\"Prix lumineux, rouge et blanc, DIN\"), family: \"neon\", themeID: .dark, accentHex: \"FF3B30\", background: .colo"
-  ]
- },
- "Prix payé au total": {
-  "placeholders": 0,
-  "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:114: NumberRow(title: tr(\"Prix payé au total\"), value: $holding.costBasis, unit: model.settings.currencyCode)"
   ]
  },
  "Prochain : %@": {
@@ -29514,7 +29601,7 @@
  "Prochain repas : %@, environ %@ kcal": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Home/DailySection.swift:750: Text(tr(\"Prochain repas : \\(meal.lowercased()), environ \\(TF.int(kcal)) kcal\"))",
+   "App/Screens/Home/DailySection.swift:753: Text(tr(\"Prochain repas : \\(meal.lowercased()), environ \\(TF.int(kcal)) kcal\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:185: title: tr(\"Prochain repas : \\(next.title.lowercased()), environ \\(TF.int(left)) kcal\"),"
   ]
  },
@@ -29610,7 +29697,7 @@
  "Profil": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:301: .navigationTitle(tr(\"Profil\"))"
+   "App/Screens/Profile/ProfileView.swift:302: .navigationTitle(tr(\"Profil\"))"
   ]
  },
  "Profil et réglages": {
@@ -29719,8 +29806,8 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:735: MarketingBubble(value: \"\\(TF.int(day.totals.protein)) g\", label: tr(\"Protéines\"), colorHex: NutritionColors.proteinHex, progress: day.totals.protein / max(1, day.goals.protein))",
-   "App/Screens/Home/DailySection.swift:609: compactMacro(tr(\"Protéines\"), nutrition.eaten.protein, nutrition.knowsProtein ? nutrition.goals.protein : nil, NutritionColors.proteinHex, incomplete: nutrition.eaten.isIncomplete)",
-   "App/Screens/Home/DailySection.swift:714: macro(tr(\"Protéines\"), nutrition.eaten.protein, nutrition.knowsProtein ? nutrition.goals.protein : nil, NutritionColors.proteinHex, incomplete: nutrition.eaten.isIncomplete)",
+   "App/Screens/Home/DailySection.swift:612: compactMacro(tr(\"Protéines\"), nutrition.eaten.protein, nutrition.knowsProtein ? nutrition.goals.protein : nil, NutritionColors.proteinHex, incomplete: nutrition.eaten.isIncomplete)",
+   "App/Screens/Home/DailySection.swift:717: macro(tr(\"Protéines\"), nutrition.eaten.protein, nutrition.knowsProtein ? nutrition.goals.protein : nil, NutritionColors.proteinHex, incomplete: nutrition.eaten.isIncomplete)",
    "App/Screens/Home/MyInfoSection.swift:48: add(\"protein\", \"bolt.heart\", tr(\"Protéines\"), profile.knows(.proteinTarget) ? \"\\(TF.int(nutrition.goals.protein)) g\" : nil)"
   ]
  },
@@ -30080,7 +30167,7 @@
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:200: NumberRow(title: tr(\"Quantité\"), value: $grams, unit: \"g\")",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:552: .accessibilityLabel(tr(\"Quantité\"))",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:555: Stepper(tr(\"Quantité\"), value: grams, in: ScanRecap.minGrams...ScanRecap.maxGrams, step: line.grams < 50 ? 5 : 10)",
-   "App/Screens/Spaces/MoneySpaces.swift:112: NumberRow(title: holding.kind == .cash ? tr(\"Montant\") : tr(\"Quantité\"), value: $holding.quantity)"
+   "App/Screens/Spaces/HoldingEditor.swift:152: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
   ]
  },
  "Quartz": {
@@ -30492,13 +30579,25 @@
  "Recharger les widgets": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:279: Button(tr(\"Recharger les widgets\")) { WidgetCenter.shared.reloadAllTimelines() }"
+   "App/Screens/Profile/ProfileView.swift:280: Button(tr(\"Recharger les widgets\")) { WidgetCenter.shared.reloadAllTimelines() }"
+  ]
+ },
+ "Recherche du prix…": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:185: Text(tr(\"Recherche du prix…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recherche du produit %@…": {
   "placeholders": 1,
   "uses": [
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:157: progress(tr(\"Recherche du produit \\(code)…\"))"
+  ]
+ },
+ "Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:175: if searchFailed { return tr(\"Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.\") }"
   ]
  },
  "Recherche sur Open Food Facts…": {
@@ -30513,6 +30612,12 @@
    "App/Screens/Explore/HomeSetupViews.swift:191: Text(tr(\"Rechercher\"))",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:153: TextField(tr(\"Rechercher\"), text: $query)",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:326: Label(tr(\"Rechercher\"), systemImage: \"magnifyingglass\")"
+  ]
+ },
+ "Recherche…": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:112: Text(tr(\"Recherche…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recommandé : %@": {
@@ -30538,7 +30643,7 @@
  "Reconnaissance des aliments": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:235: foodSource(name: tr(\"Reconnaissance des aliments\"), url: FoodSourceLinks.ccBy4,"
+   "App/Screens/Profile/ProfileView.swift:236: foodSource(name: tr(\"Reconnaissance des aliments\"), url: FoodSourceLinks.ccBy4,"
   ]
  },
  "Reconnu : %@": {
@@ -30745,7 +30850,7 @@
    "App/Screens/Onboarding/PermissionsSetupStep.swift:110: Label(tr(\"Refusée\"), systemImage: \"xmark.circle.fill\")",
    "App/Screens/Onboarding/PermissionsSetupStep.swift:268: Label(tr(\"Refusée\"), systemImage: \"xmark.circle.fill\")",
    "App/Screens/Profile/ProfileView.swift:130: if notificationStatus == tr(\"Refusée\") {",
-   "App/Screens/Profile/ProfileView.swift:527: case .denied: notificationStatus = tr(\"Refusée\")"
+   "App/Screens/Profile/ProfileView.swift:528: case .denied: notificationStatus = tr(\"Refusée\")"
   ]
  },
  "Regard droit devant.": {
@@ -30837,7 +30942,7 @@
  "Relier le calendrier Apple": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1037: Label(tr(\"Relier le calendrier Apple\"), systemImage: \"calendar.badge.plus\")"
+   "App/Screens/Home/DailySection.swift:1040: Label(tr(\"Relier le calendrier Apple\"), systemImage: \"calendar.badge.plus\")"
   ]
  },
  "Relâche doucement et change de côté.": {
@@ -30962,7 +31067,7 @@
  "Remplacer tes données par cette sauvegarde ?": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:321: .confirmationDialog(tr(\"Remplacer tes données par cette sauvegarde ?\"), isPresented: Binding(get: { pendingRestore != nil }, set: { if !$0 { pendingRestore = nil } }), titleVisibility: .visible) {"
+   "App/Screens/Profile/ProfileView.swift:322: .confirmationDialog(tr(\"Remplacer tes données par cette sauvegarde ?\"), isPresented: Binding(get: { pendingRestore != nil }, set: { if !$0 { pendingRestore = nil } }), titleVisibility: .visible) {"
   ]
  },
  "Remplissage": {
@@ -31023,7 +31128,7 @@
  "Renouvellement le %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:516: return tr(\"Renouvellement le \\(Fmt.format(date, template: \"dMMMMyyyy\"))\")"
+   "App/Screens/Profile/ProfileView.swift:517: return tr(\"Renouvellement le \\(Fmt.format(date, template: \"dMMMMyyyy\"))\")"
   ]
  },
  "Renseigné": {
@@ -31042,7 +31147,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:90: case .meals: tr(\"Repas\")",
-   "App/Screens/Home/DailySection.swift:423: DailyPager(id: \"nutrition\", titles: [tr(\"Aujourd'hui\"), tr(\"Repas\"), tr(\"7 jours\")]) { page in",
+   "App/Screens/Home/DailySection.swift:426: DailyPager(id: \"nutrition\", titles: [tr(\"Aujourd'hui\"), tr(\"Repas\"), tr(\"7 jours\")]) { page in",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:127: MiniSectionTitle(title: tr(\"Repas\"))",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:203: Picker(tr(\"Repas\"), selection: $meal) {"
   ]
@@ -31050,7 +31155,7 @@
  "Repas du jour": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1668: DayCard(title: tr(\"Repas du jour\"), symbol: \"fork.knife\", colorHex: \"F08A24\", route: .app(.nutrition)) {",
+   "App/Screens/Home/DailySection.swift:1671: DayCard(title: tr(\"Repas du jour\"), symbol: \"fork.knife\", colorHex: \"F08A24\", route: .app(.nutrition)) {",
    "Shared/Model/KindCatalog.swift:161: KindInfo(kind: .mealsToday, title: tr(\"Repas du jour\"), summary: tr(\"Ce que tu as mangé aujourd'hui, repas par repas.\"), category: .nutrition, symbol: \"list.bullet.rectangle\", isPremium: true, familie",
    "Shared/Render/Tiles/NutritionTiles.swift:202: var tile = Tile(title: tr(\"Repas du jour\"), symbol: \"list.bullet.rectangle\")"
   ]
@@ -31126,7 +31231,7 @@
  "Repos aujourd'hui": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:881: Text(tr(\"Repos aujourd'hui\"))",
+   "App/Screens/Home/DailySection.swift:884: Text(tr(\"Repos aujourd'hui\"))",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:154: MiniHero(label: tr(\"Repos aujourd'hui\"), value: tr(\"Repos\"), caption: nextSessionText(state, now: now))"
   ]
  },
@@ -31179,7 +31284,7 @@
  "Reprendre le repos": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:857: label: tr(\"Reprendre le repos\")) { $0.resumeRest(at: Date()) }",
+   "App/Screens/Home/DailySection.swift:860: label: tr(\"Reprendre le repos\")) { $0.resumeRest(at: Date()) }",
    "Shared/Intents/SpaceIntents.swift:214: static var title: LocalizedStringResource = \"Reprendre le repos\""
   ]
  },
@@ -31291,7 +31396,7 @@
  "Restauration": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:316: .alert(tr(\"Restauration\"), isPresented: Binding(get: { restoreMessage != nil }, set: { if !$0 { restoreMessage = nil } })) {"
+   "App/Screens/Profile/ProfileView.swift:317: .alert(tr(\"Restauration\"), isPresented: Binding(get: { restoreMessage != nil }, set: { if !$0 { restoreMessage = nil } })) {"
   ]
  },
  "Restauration…": {
@@ -31305,13 +31410,13 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:111: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer\"))",
-   "App/Screens/Profile/ProfileView.swift:322: Button(tr(\"Restaurer\"), role: .destructive) {"
+   "App/Screens/Profile/ProfileView.swift:323: Button(tr(\"Restaurer\"), role: .destructive) {"
   ]
  },
  "Restaurer les achats": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:491: Text(tr(\"Restaurer les achats\"))"
+   "App/Screens/Profile/ProfileView.swift:492: Text(tr(\"Restaurer les achats\"))"
   ]
  },
  "Restaurer mes achats": {
@@ -31323,7 +31428,7 @@
  "Restaurer une sauvegarde": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:256: Label(tr(\"Restaurer une sauvegarde\"), systemImage: \"arrow.counterclockwise\")"
+   "App/Screens/Profile/ProfileView.swift:257: Label(tr(\"Restaurer une sauvegarde\"), systemImage: \"arrow.counterclockwise\")"
   ]
  },
  "Reste": {
@@ -31490,7 +31595,7 @@
   "uses": [
    "App/Screens/Home/DailyEditMode.swift:127: .accessibilityAction(named: Text(tr(\"Retirer de Mon Quotidien\"))) { handlers.remove() }",
    "App/Screens/Home/DailyEditMode.swift:227: Label(tr(\"Retirer de Mon Quotidien\"), systemImage: \"minus.circle\")",
-   "App/Screens/Home/DailySection.swift:407: Label(tr(\"Retirer de Mon Quotidien\"), systemImage: \"minus.circle\")"
+   "App/Screens/Home/DailySection.swift:410: Label(tr(\"Retirer de Mon Quotidien\"), systemImage: \"minus.circle\")"
   ]
  },
  "Retirer de ce repas": {
@@ -31644,7 +31749,7 @@
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:347: BusinessRow(symbol: \"arrow.triangle.2.circlepath\", colorHex: MiniStyle.goodHex, title: tr(\"Revenu récurrent\"),",
    "App/Screens/MiniApps/Business/BusinessPages.swift:310: .navigationTitle(tr(\"Revenu récurrent\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:300: SheetForm(title: tr(\"Revenu récurrent\"), canSave: snapshot.mrr > 0, onSave: save) {",
+   "App/Screens/Spaces/MoneySpaces.swift:240: SheetForm(title: tr(\"Revenu récurrent\"), canSave: snapshot.mrr > 0, onSave: save) {",
    "Shared/Render/Tiles/BusinessTiles.swift:143: var tile = Tile(title: tr(\"Revenu récurrent\"), symbol: \"arrow.triangle.2.circlepath\")"
   ]
  },
@@ -31666,13 +31771,13 @@
  "Revenus %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/BusinessTiles.swift:307: tile.rows.append(TileRow(id: \"revenue\", title: tr(\"Revenus \\(revenue.label)\"), value: BigNumber.compact(revenue.value), symbol: \"chart.bar\"))"
+   "Shared/Render/Tiles/BusinessTiles.swift:308: tile.rows.append(TileRow(id: \"revenue\", title: tr(\"Revenus \\(revenue.label)\"), value: BigNumber.compact(revenue.value), symbol: \"chart.bar\"))"
   ]
  },
  "Revenus %@ : %@": {
   "placeholders": 2,
   "uses": [
-   "Shared/Render/Tiles/BusinessTiles.swift:318: tile.detail = company.latestRevenue.map { tr(\"Revenus \\($0.label) : \\(BigNumber.compact($0.value))\") }"
+   "Shared/Render/Tiles/BusinessTiles.swift:319: tile.detail = company.latestRevenue.map { tr(\"Revenus \\($0.label) : \\(BigNumber.compact($0.value))\") }"
   ]
  },
  "Revenus %@ · Dépenses %@": {
@@ -31684,8 +31789,8 @@
  "Revenus annuels": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:422: Section(tr(\"Revenus annuels\")) {",
-   "Shared/Render/Tiles/BusinessTiles.swift:331: var tile = Tile(title: tr(\"Revenus annuels\"), symbol: \"chart.bar.doc.horizontal\")"
+   "App/Screens/Spaces/MoneySpaces.swift:362: Section(tr(\"Revenus annuels\")) {",
+   "Shared/Render/Tiles/BusinessTiles.swift:332: var tile = Tile(title: tr(\"Revenus annuels\"), symbol: \"chart.bar.doc.horizontal\")"
   ]
  },
  "Revenus et dépenses": {
@@ -32016,9 +32121,9 @@
  "Rien de prévu cette semaine.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:978: .accessibilityValue(Text(isEmpty ? tr(\"Rien de prévu cette semaine.\") : \"\"))",
-   "App/Screens/Home/DailySection.swift:989: .accessibilityValue(Text(isEmpty ? tr(\"Rien de prévu cette semaine.\") : \"\"))",
-   "App/Screens/Home/DailySection.swift:1048: Text(tr(\"Rien de prévu cette semaine.\"))"
+   "App/Screens/Home/DailySection.swift:981: .accessibilityValue(Text(isEmpty ? tr(\"Rien de prévu cette semaine.\") : \"\"))",
+   "App/Screens/Home/DailySection.swift:992: .accessibilityValue(Text(isEmpty ? tr(\"Rien de prévu cette semaine.\") : \"\"))",
+   "App/Screens/Home/DailySection.swift:1051: Text(tr(\"Rien de prévu cette semaine.\"))"
   ]
  },
  "Rien de prévu tôt demain": {
@@ -32048,7 +32153,7 @@
  "Rien noté": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:762: nutrition.foods == 0 ? tr(\"Rien noté\") : Fmt.plural(nutrition.meals, tr(\"repas\", context: \"one\"), tr(\"repas\"))",
+   "App/Screens/Home/DailySection.swift:765: nutrition.foods == 0 ? tr(\"Rien noté\") : Fmt.plural(nutrition.meals, tr(\"repas\", context: \"one\"), tr(\"repas\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:136: detail: items.isEmpty ? tr(\"Rien noté\") : Fmt.plural(items.count, tr(\"aliment\"), tr(\"aliments\")),"
   ]
  },
@@ -32067,13 +32172,13 @@
  "Rien noté cette semaine": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1721: Text(logged.isEmpty ? tr(\"Rien noté cette semaine\") : tr(\"Moyenne : \\(TF.int(logged.reduce(0, +) / Double(logged.count))) kcal par jour noté\"))"
+   "App/Screens/Home/DailySection.swift:1724: Text(logged.isEmpty ? tr(\"Rien noté cette semaine\") : tr(\"Moyenne : \\(TF.int(logged.reduce(0, +) / Double(logged.count))) kcal par jour noté\"))"
   ]
  },
  "Rien pour l'instant : touche pour ajouter tes données.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:449: Text(caption ?? tr(\"Rien pour l'instant : touche pour ajouter tes données.\"))"
+   "App/Screens/Home/DailySection.swift:452: Text(caption ?? tr(\"Rien pour l'instant : touche pour ajouter tes données.\"))"
   ]
  },
  "Rien à payer dans les 14 prochains jours": {
@@ -32535,7 +32640,7 @@
  "Récapitulatif": {
   "placeholders": 0,
   "uses": [
-   "App/Core/ScreenshotMode.swift:576: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
+   "App/Core/ScreenshotMode.swift:578: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:140: if case .recap = stage { return tr(\"Récapitulatif\") }"
   ]
  },
@@ -32654,8 +32759,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/StudioPanels.swift:96: StudioGroup(title: tr(\"Répartition\"), detail: \"\\(segments.count)\") {",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:131: MiniSectionTitle(title: tr(\"Répartition\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:138: .accessibilityLabel(tr(\"Répartition\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:132: MiniSectionTitle(title: tr(\"Répartition\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:139: .accessibilityLabel(tr(\"Répartition\"))",
    "Shared/Model/KindCatalog.swift:200: KindInfo(kind: .allocation, title: tr(\"Répartition\"), summary: tr(\"La part de chaque type de placement dans ton portefeuille.\"), category: .investing, symbol: \"chart.pie\", isPremium: true, families: S"
   ]
  },
@@ -32932,7 +33037,13 @@
  "Saisie manuelle : pour un export Shopify, Stripe ou autre, note le total du jour.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:180: Text(tr(\"Saisie manuelle : pour un export Shopify, Stripe ou autre, note le total du jour.\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:120: Text(tr(\"Saisie manuelle : pour un export Shopify, Stripe ou autre, note le total du jour.\"))"
+  ]
+ },
+ "Saisir à la main": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:163: Button(tr(\"Saisir à la main\")) { useSearch = false }"
   ]
  },
  "Saisis la charge un peu plus large que les épaules.": {
@@ -33332,14 +33443,14 @@
  "Sauvegarde": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:264: Text(tr(\"Sauvegarde\"))",
-   "App/Screens/Profile/ProfileView.swift:332: .alert(tr(\"Sauvegarde\"), isPresented: Binding(get: { backupMessage != nil }, set: { if !$0 { backupMessage = nil } })) {"
+   "App/Screens/Profile/ProfileView.swift:265: Text(tr(\"Sauvegarde\"))",
+   "App/Screens/Profile/ProfileView.swift:333: .alert(tr(\"Sauvegarde\"), isPresented: Binding(get: { backupMessage != nil }, set: { if !$0 { backupMessage = nil } })) {"
   ]
  },
  "Sauvegarde enregistrée. Garde-la dans Fichiers ou iCloud Drive.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:250: if case .success = result { backupMessage = tr(\"Sauvegarde enregistrée. Garde-la dans Fichiers ou iCloud Drive.\") }"
+   "App/Screens/Profile/ProfileView.swift:251: if case .success = result { backupMessage = tr(\"Sauvegarde enregistrée. Garde-la dans Fichiers ou iCloud Drive.\") }"
   ]
  },
  "Savane": {
@@ -33381,8 +33492,8 @@
  "Scanner": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:629: .accessibilityLabel(Text(tr(\"Scanner\")))",
-   "App/Screens/Home/DailySection.swift:727: Label(tr(\"Scanner\"), systemImage: \"barcode.viewfinder\")",
+   "App/Screens/Home/DailySection.swift:632: .accessibilityLabel(Text(tr(\"Scanner\")))",
+   "App/Screens/Home/DailySection.swift:730: Label(tr(\"Scanner\"), systemImage: \"barcode.viewfinder\")",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:313: Label(tr(\"Scanner\"), systemImage: \"barcode.viewfinder\")",
    "App/Screens/Profile/DataItemViews.swift:114: action(tr(\"Scanner\"), symbol: \"barcode.viewfinder\", prominent: true) { sheets?.open { FoodSearchView(startsWithScanner: true) } }"
   ]
@@ -33516,7 +33627,7 @@
  "Semaine": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:431: DailyPager(id: \"workout\", titles: [tr(\"Séance\"), tr(\"Semaine\")]) { page in",
+   "App/Screens/Home/DailySection.swift:434: DailyPager(id: \"workout\", titles: [tr(\"Séance\"), tr(\"Semaine\")]) { page in",
    "App/Screens/MiniApps/Business/BusinessApp.swift:44: case .week: tr(\"Semaine\")",
    "App/Screens/MiniApps/Planning/PlanningCalendar.swift:11: case .week: tr(\"Semaine\")",
    "App/Screens/MiniApps/Planning/PlanningPages.swift:202: .navigationTitle(tr(\"Semaine\"))"
@@ -34013,7 +34124,7 @@
  "Solde": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1326: Text(tr(\"Solde\"))",
+   "App/Screens/Home/DailySection.swift:1329: Text(tr(\"Solde\"))",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:206: Text(tr(\"Solde\").uppercased())",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:737: Text(state.openingBalance == nil ? tr(\"Solde\") : tr(\"Solde du compte\"))",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:807: .accessibilityLabel(tr(\"Solde\"))"
@@ -34205,7 +34316,7 @@
  "Source : SEC EDGAR (données XBRL des dépôts 10-K et 10-Q). À titre informatif, pas un conseil d'investissement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:442: HintRow(text: tr(\"Source : SEC EDGAR (données XBRL des dépôts 10-K et 10-Q). À titre informatif, pas un conseil d'investissement.\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:382: HintRow(text: tr(\"Source : SEC EDGAR (données XBRL des dépôts 10-K et 10-Q). À titre informatif, pas un conseil d'investissement.\"))"
   ]
  },
  "Source : états financiers déposés à la SEC (EDGAR)": {
@@ -34217,7 +34328,7 @@
  "Sources des données alimentaires": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:238: Text(tr(\"Sources des données alimentaires\"))"
+   "App/Screens/Profile/ProfileView.swift:239: Text(tr(\"Sources des données alimentaires\"))"
   ]
  },
  "Sous l'heure, sans déverrouiller": {
@@ -34308,7 +34419,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:750: MarketingShowcase(eyebrow: tr(\"Sport\"), title: tr(\"Chaque série\\ncompte.\"), subtitle: tr(\"Séances, repos, records et progrès.\")) {",
-   "App/Screens/Home/DailySection.swift:916: case .rest: tr(\"Sport\")",
+   "App/Screens/Home/DailySection.swift:919: case .rest: tr(\"Sport\")",
    "Shared/Data/PayloadLoader.swift:143: Habit(name: tr(\"Sport\"), symbol: \"figure.run\", colorHex: \"FF6B57\", completedDays: days[1]),",
    "Shared/Data/SampleData.swift:44: Habit(name: tr(\"Sport\"), symbol: \"figure.run\", colorHex: \"FF6B57\", completedDays: keys([1, 2, 4, 6, 8, 9, 11, 13, 15, 16, 18, 20, 23, 25, 27])),"
   ]
@@ -34607,7 +34718,7 @@
  "Suis une autre entreprise pour comparer.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/BusinessTiles.swift:344: if !compared { tile.detail = tr(\"Suis une autre entreprise pour comparer.\") }"
+   "Shared/Render/Tiles/BusinessTiles.swift:345: if !compared { tile.detail = tr(\"Suis une autre entreprise pour comparer.\") }"
   ]
  },
  "Suis une entreprise dans Ardane, espace Sociétés cotées.": {
@@ -34741,7 +34852,7 @@
  "Supprimer ce placement ?": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:41: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:42: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
  },
  "Supprimer ce relevé ?": {
@@ -34890,7 +35001,7 @@
  "Supprimer la séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:795: Label(tr(\"Supprimer la séance\"), systemImage: \"trash\")",
+   "App/Screens/Home/DailySection.swift:798: Label(tr(\"Supprimer la séance\"), systemImage: \"trash\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:247: Label(tr(\"Supprimer la séance\"), systemImage: \"trash\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:264: Label(tr(\"Supprimer la séance\"), systemImage: \"trash\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:295: Label(tr(\"Supprimer la séance\"), systemImage: \"trash\")"
@@ -34905,7 +35016,7 @@
  "Supprimer la vente": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:236: Button(tr(\"Supprimer la vente\"), role: .destructive) {"
+   "App/Screens/Spaces/MoneySpaces.swift:176: Button(tr(\"Supprimer la vente\"), role: .destructive) {"
   ]
  },
  "Supprimer le compte": {
@@ -34927,7 +35038,7 @@
  "Supprimer le placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:41: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:42: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
  },
  "Supprimer le plein": {
@@ -35172,10 +35283,10 @@
    "Shared/Model/WorldCities.swift:49: WorldCity(id: \"Australia/Sydney\", name: tr(\"Sydney\"), country: tr(\"Australie\")),"
   ]
  },
- "Symbole (XEQT, AAPL…)": {
+ "Symbole (XEQT.TO, AAPL…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:106: TextField(tr(\"Symbole (XEQT, AAPL…)\"), text: $holding.symbol)"
+   "App/Screens/Spaces/HoldingEditor.swift:216: TextField(tr(\"Symbole (XEQT.TO, AAPL…)\"), text: $holding.symbol)"
   ]
  },
  "Synchronisation partielle : %@ opérations lues, les plus anciennes de la période n'ont pas pu l'être. Le chiffre d'affaires peut être sous-estimé.": {
@@ -35237,8 +35348,8 @@
  "Séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:431: DailyPager(id: \"workout\", titles: [tr(\"Séance\"), tr(\"Semaine\")]) { page in",
-   "App/Screens/Home/DailySection.swift:914: case .inProgress, .planned: tr(\"Séance\")",
+   "App/Screens/Home/DailySection.swift:434: DailyPager(id: \"workout\", titles: [tr(\"Séance\"), tr(\"Semaine\")]) { page in",
+   "App/Screens/Home/DailySection.swift:917: case .inProgress, .planned: tr(\"Séance\")",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:624: Picker(tr(\"Séance\"), selection: $routineID) {",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:645: Label(tr(\"Séance\"), systemImage: \"arrow.right\")"
   ]
@@ -35253,8 +35364,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Home/DailyLayoutEditor.swift:152: case .workout: (tr(\"Séance du jour\"), \"figure.strengthtraining.traditional\", \"E5484D\")",
-   "App/Screens/Home/DailySection.swift:826: Text(tr(\"Séance du jour\"))",
-   "App/Screens/Home/DailySection.swift:915: case .done: tr(\"Séance du jour\")",
+   "App/Screens/Home/DailySection.swift:829: Text(tr(\"Séance du jour\"))",
+   "App/Screens/Home/DailySection.swift:918: case .done: tr(\"Séance du jour\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:152: MiniHero(label: tr(\"Séance du jour\"), value: routine.name, caption: routineCaption(routine))"
   ]
  },
@@ -35267,7 +35378,7 @@
  "Séance en cours": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:844: Text(tr(\"Séance en cours\"))",
+   "App/Screens/Home/DailySection.swift:847: Text(tr(\"Séance en cours\"))",
    "App/Screens/Home/MiniAppsRow.swift:71: if model.fitness.active.map({ !$0.isFinished }) == true { return tr(\"Séance en cours\") }",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:126: MiniHero(label: active.isCatchUp ? tr(\"Rattrapage en cours\") : tr(\"Séance en cours\"),"
   ]
@@ -35479,7 +35590,7 @@
  "Série %@/%@ · %@ × %@": {
   "placeholders": 4,
   "uses": [
-   "App/Screens/Home/DailySection.swift:851: Text(tr(\"Série \\(set)/\\(sets) · \\(reps) × \\(weight > 0 ? Units.loadText(kilograms: weight, in: model.settings.unitSystem) : tr(\"poids du corps\"))\"))"
+   "App/Screens/Home/DailySection.swift:854: Text(tr(\"Série \\(set)/\\(sets) · \\(reps) × \\(weight > 0 ? Units.loadText(kilograms: weight, in: model.settings.unitSystem) : tr(\"poids du corps\"))\"))"
   ]
  },
  "Série : %@": {
@@ -35522,7 +35633,7 @@
  "Série faite": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:863: actionButton(tr(\"Série faite\"), symbol: \"checkmark\") {",
+   "App/Screens/Home/DailySection.swift:866: actionButton(tr(\"Série faite\"), symbol: \"checkmark\") {",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:560: Label(tr(\"Série faite\"), systemImage: \"checkmark.circle.fill\")",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:229: MiniActionButton(title: tr(\"Série faite\"), symbol: \"checkmark.circle.fill\", colorHex: accentHex) {",
    "App/Screens/Spaces/FitnessSpace.swift:38: Label(tr(\"Série faite\"), systemImage: \"checkmark.circle.fill\").font(.headline)"
@@ -36397,13 +36508,13 @@
  "Tes données restent sur ton iPhone. Aucun compte, aucun suivi publicitaire.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:218: Text(tr(\"Tes données restent sur ton iPhone. Aucun compte, aucun suivi publicitaire.\"))"
+   "App/Screens/Profile/ProfileView.swift:219: Text(tr(\"Tes données restent sur ton iPhone. Aucun compte, aucun suivi publicitaire.\"))"
   ]
  },
  "Tes données sont de retour.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:325: backupMessage = tr(\"Tes données sont de retour.\")"
+   "App/Screens/Profile/ProfileView.swift:326: backupMessage = tr(\"Tes données sont de retour.\")"
   ]
  },
  "Tes dépenses comparées à la semaine dernière.": {
@@ -36619,7 +36730,7 @@
  "Tes repas, ta séance, tes cours, tes habitudes… Renseigne ce qui te concerne : Ardane réunit chaque jour ce qui compte.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:336: Text(tr(\"Tes repas, ta séance, tes cours, tes habitudes… Renseigne ce qui te concerne : Ardane réunit chaque jour ce qui compte.\"))"
+   "App/Screens/Home/DailySection.swift:339: Text(tr(\"Tes repas, ta séance, tes cours, tes habitudes… Renseigne ce qui te concerne : Ardane réunit chaque jour ce qui compte.\"))"
   ]
  },
  "Tes revenus récurrents et les ventes du jour.": {
@@ -36733,7 +36844,7 @@
  "Tes widgets, tâches, habitudes et montants seront supprimés. Ton abonnement n'est pas touché.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:340: Text(tr(\"Tes widgets, tâches, habitudes et montants seront supprimés. Ton abonnement n'est pas touché.\"))"
+   "App/Screens/Profile/ProfileView.swift:341: Text(tr(\"Tes widgets, tâches, habitudes et montants seront supprimés. Ton abonnement n'est pas touché.\"))"
   ]
  },
  "Tes échéances, ta consommation et ton kilométrage.": {
@@ -37364,7 +37475,7 @@
  "Ton objectif de poids": {
   "placeholders": 0,
   "uses": [
-   "App/Core/ScreenshotMode.swift:576: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
+   "App/Core/ScreenshotMode.swift:578: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
    "App/Screens/MiniApps/Nutrition/WeightPlanSummaryView.swift:83: Label(tr(\"Ton objectif de poids\"), systemImage: \"scalemass\")",
    "App/Screens/Profile/NutritionTargetsCard.swift:114: .navigationTitle(tr(\"Ton objectif de poids\"))"
   ]
@@ -37462,7 +37573,7 @@
  "Ton profil": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:388: Text(name.isEmpty ? tr(\"Ton profil\") : name)"
+   "App/Screens/Profile/ProfileView.swift:389: Text(name.isEmpty ? tr(\"Ton profil\") : name)"
   ]
  },
  "Ton profil est complet": {
@@ -37606,8 +37717,8 @@
  "Total": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1689: Text(tr(\"Total\")).font(.caption.weight(.bold))",
-   "App/Screens/Home/DailySection.swift:1699: Text(tr(\"Total\")).font(.subheadline.weight(.bold))",
+   "App/Screens/Home/DailySection.swift:1692: Text(tr(\"Total\")).font(.caption.weight(.bold))",
+   "App/Screens/Home/DailySection.swift:1702: Text(tr(\"Total\")).font(.subheadline.weight(.bold))",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:137: Text(tr(\"Total\"))"
   ]
  },
@@ -37927,7 +38038,7 @@
  "Tous les widgets et tous les styles": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:479: Text(tr(\"Tous les widgets et tous les styles\")).font(.caption).foregroundStyle(.secondary)"
+   "App/Screens/Profile/ProfileView.swift:480: Text(tr(\"Tous les widgets et tous les styles\")).font(.caption).foregroundStyle(.secondary)"
   ]
  },
  "Tous tes widgets enregistrés : modifie-les dans le Studio, duplique-les, ajoute-les à ton écran ou réunis-en plusieurs en un seul.": {
@@ -37996,7 +38107,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Content/TasksView.swift:54: Button(tr(\"Tout effacer\")) {",
-   "App/Screens/Profile/ProfileView.swift:338: Button(tr(\"Tout effacer\"), role: .destructive) { model.resetAllData() }"
+   "App/Screens/Profile/ProfileView.swift:339: Button(tr(\"Tout effacer\"), role: .destructive) { model.resetAllData() }"
   ]
  },
  "Tout est facultatif : laisse vide ce que tu préfères ne pas dire.": {
@@ -38128,7 +38239,7 @@
  "Toute la semaine": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1055: Text(tr(\"Toute la semaine\"))"
+   "App/Screens/Home/DailySection.swift:1058: Text(tr(\"Toute la semaine\"))"
   ]
  },
  "Toute la série": {
@@ -38689,7 +38800,7 @@
  "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (avril 2018), et USDA Table of Cooking Yields for Meat and Poultry, Release 2 (domaine public, CC0). Une partie des valeurs de la table d'aliments intégrée et les aliments que le Fichier canadien n'a pas viennent de l'USDA ; ses valeurs ne sont jamais mélangées à celles du Fichier canadien. fdc.nal.usda.gov": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:234: text: tr(\"U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (avril 2018), et USDA Table of Cooking Yields for Meat and Poultry, Release 2 (domaine public, CC0)"
+   "App/Screens/Profile/ProfileView.swift:235: text: tr(\"U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (avril 2018), et USDA Table of Cooking Yields for Meat and Poultry, Release 2 (domaine public, CC0)"
   ]
  },
  "Un bit": {
@@ -38755,7 +38866,7 @@
  "Un fichier avec tes widgets, les données de tes mini-apps et tes réglages, à garder dans Fichiers ou iCloud Drive. Il remet tout en place sur cet iPhone ou un autre.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:266: Text(tr(\"Un fichier avec tes widgets, les données de tes mini-apps et tes réglages, à garder dans Fichiers ou iCloud Drive. Il remet tout en place sur cet iPhone ou un autre.\"))"
+   "App/Screens/Profile/ProfileView.swift:267: Text(tr(\"Un fichier avec tes widgets, les données de tes mini-apps et tes réglages, à garder dans Fichiers ou iCloud Drive. Il remet tout en place sur cet iPhone ou un autre.\"))"
   ]
  },
  "Un grand chiffre, comme une une": {
@@ -38976,7 +39087,7 @@
  "Une carte vide s'affiche tant que tu n'as rien rempli : aucune donnée n'est inventée.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1643: Text(tr(\"Une carte vide s'affiche tant que tu n'as rien rempli : aucune donnée n'est inventée.\"))"
+   "App/Screens/Home/DailySection.swift:1646: Text(tr(\"Une carte vide s'affiche tant que tu n'as rien rempli : aucune donnée n'est inventée.\"))"
   ]
  },
  "Une de magazine": {
@@ -39260,7 +39371,7 @@
  "Valeur du portefeuille": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:84: Text(tr(\"Valeur du portefeuille\").uppercased())"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:85: Text(tr(\"Valeur du portefeuille\").uppercased())"
   ]
  },
  "Valeur nette": {
@@ -39282,8 +39393,8 @@
  "Valeur par placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:170: MiniSectionTitle(title: tr(\"Valeur par placement\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:176: .accessibilityLabel(tr(\"Valeur par placement\"))"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:171: MiniSectionTitle(title: tr(\"Valeur par placement\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:177: .accessibilityLabel(tr(\"Valeur par placement\"))"
   ]
  },
  "Valeur principale": {
@@ -39444,7 +39555,7 @@
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:182: MiniActionButton(title: tr(\"Vente\"), symbol: \"plus\", colorHex: accentHex) { sheet = .sale(nil) }",
    "App/Screens/MiniApps/Business/BusinessApp.swift:458: Label(tr(\"Vente\"), systemImage: \"plus\")",
-   "App/Screens/Spaces/MoneySpaces.swift:225: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
+   "App/Screens/Spaces/MoneySpaces.swift:165: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
   ]
  },
  "Ventes": {
@@ -39759,13 +39870,13 @@
  "Version": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:280: LabeledContent(tr(\"Version\"), value: WidgetDiagnostics.appVersion)"
+   "App/Screens/Profile/ProfileView.swift:281: LabeledContent(tr(\"Version\"), value: WidgetDiagnostics.appVersion)"
   ]
  },
  "Version gratuite": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:392: Text(model.isPremium ? tr(\"Ardane Premium\") : tr(\"Version gratuite\"))"
+   "App/Screens/Profile/ProfileView.swift:393: Text(model.isPremium ? tr(\"Ardane Premium\") : tr(\"Version gratuite\"))"
   ]
  },
  "Vert acide pétillant, bulles, dos noir": {
@@ -40095,13 +40206,13 @@
  "Visible uniquement dans les versions de test : tout est débloqué par défaut pour essayer chaque widget. Cet interrupteur n'existe pas dans la version App Store, où seul un achat débloque Premium.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:294: Text(tr(\"Visible uniquement dans les versions de test : tout est débloqué par défaut pour essayer chaque widget. Cet interrupteur n'existe pas dans la version App Store, où seul un achat débloque Prem"
+   "App/Screens/Profile/ProfileView.swift:295: Text(tr(\"Visible uniquement dans les versions de test : tout est débloqué par défaut pour essayer chaque widget. Cet interrupteur n'existe pas dans la version App Store, où seul un achat débloque Prem"
   ]
  },
  "Visiteurs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:231: IntRow(title: tr(\"Visiteurs\"), value: $sale.visitors)",
+   "App/Screens/Spaces/MoneySpaces.swift:171: IntRow(title: tr(\"Visiteurs\"), value: $sale.visitors)",
    "Shared/Domains/Business.swift:63: case .visitors: tr(\"Visiteurs\")"
   ]
  },
@@ -40212,7 +40323,7 @@
  "Voir l'offre de bienvenue": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:499: Button(tr(\"Voir l'offre de bienvenue\")) { showsWelcomeOffer = true }"
+   "App/Screens/Profile/ProfileView.swift:500: Button(tr(\"Voir l'offre de bienvenue\")) { showsWelcomeOffer = true }"
   ]
  },
  "Voir la fiche Open Food Facts": {
@@ -40543,7 +40654,7 @@
  "Widgets lancés par iOS": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:290: LabeledContent(tr(\"Widgets lancés par iOS\"), value: WidgetDiagnostics.lastLaunchText)"
+   "App/Screens/Profile/ProfileView.swift:291: LabeledContent(tr(\"Widgets lancés par iOS\"), value: WidgetDiagnostics.lastLaunchText)"
   ]
  },
  "Widgets moyens": {
@@ -41023,14 +41134,14 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:122: var parts = [Fmt.plural(sale.orders, tr(\"commande\"), tr(\"commandes\"))]",
-   "App/Screens/Spaces/MoneySpaces.swift:188: Text(\"\\(Fmt.plural(sale.orders, tr(\"commande\"), tr(\"commandes\")))\\(sale.note.isEmpty ? \"\" : \" · \\(sale.note)\")\")"
+   "App/Screens/Spaces/MoneySpaces.swift:128: Text(\"\\(Fmt.plural(sale.orders, tr(\"commande\"), tr(\"commandes\")))\\(sale.note.isEmpty ? \"\" : \" · \\(sale.note)\")\")"
   ]
  },
  "commandes": {
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:122: var parts = [Fmt.plural(sale.orders, tr(\"commande\"), tr(\"commandes\"))]",
-   "App/Screens/Spaces/MoneySpaces.swift:188: Text(\"\\(Fmt.plural(sale.orders, tr(\"commande\"), tr(\"commandes\")))\\(sale.note.isEmpty ? \"\" : \" · \\(sale.note)\")\")",
+   "App/Screens/Spaces/MoneySpaces.swift:128: Text(\"\\(Fmt.plural(sale.orders, tr(\"commande\"), tr(\"commandes\")))\\(sale.note.isEmpty ? \"\" : \" · \\(sale.note)\")\")",
    "Shared/Render/Tiles/BusinessTiles.swift:122: tile.unit = tr(\"commandes\")"
   ]
  },
@@ -41409,7 +41520,7 @@
  "espaces actifs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Profile/ProfileView.swift:403: stat(Space.offered.filter { model.hasData(in: $0) }.count, tr(\"espaces actifs\"))"
+   "App/Screens/Profile/ProfileView.swift:404: stat(Space.offered.filter { model.hasData(in: $0) }.count, tr(\"espaces actifs\"))"
   ]
  },
  "estimées aujourd'hui": {
@@ -41445,7 +41556,7 @@
  "exercice": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:834: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
+   "App/Screens/Home/DailySection.swift:837: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:115: detail: Fmt.plural(groupCounts[group] ?? 0, tr(\"exercice\"), tr(\"exercices\")))",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:132: Text(Fmt.plural(results.count, tr(\"exercice\"), tr(\"exercices\")))",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:351: tr(\"\\(Fmt.plural(routine.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(routine.exercises.reduce(0) { $0 + $1.sets }, tr(\"série\"), tr(\"séries\"))) · environ \\(FitnessPlan.minutes(rou"
@@ -41454,7 +41565,7 @@
  "exercices": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:834: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
+   "App/Screens/Home/DailySection.swift:837: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:115: detail: Fmt.plural(groupCounts[group] ?? 0, tr(\"exercice\"), tr(\"exercices\")))",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:132: Text(Fmt.plural(results.count, tr(\"exercice\"), tr(\"exercices\")))",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:351: tr(\"\\(Fmt.plural(routine.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(routine.exercises.reduce(0) { $0 + $1.sets }, tr(\"série\"), tr(\"séries\"))) · environ \\(FitnessPlan.minutes(rou"
@@ -41503,7 +41614,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Content/HabitsApp.swift:173: label: isToday ? tr(\"faites aujourd'hui\") : tr(\"faites ce jour-là\"),",
-   "App/Screens/Home/DailySection.swift:1100: Text(tr(\"faites aujourd'hui\"))"
+   "App/Screens/Home/DailySection.swift:1103: Text(tr(\"faites aujourd'hui\"))"
   ]
  },
  "faites ce jour-là": {
@@ -41614,7 +41725,7 @@
   "uses": [
    "App/Core/DataItems.swift:403: case .habits: return Fmt.plural(content.habits.count, tr(\"habitude\"), tr(\"habitudes\"))",
    "App/Screens/Content/HabitsApp.swift:255: MiniRow(symbol: \"repeat\", colorHex: accentHex, title: tr(\"Gérer mes habitudes\"), detail: Fmt.plural(habits.count, tr(\"habitude\"), tr(\"habitudes\")))",
-   "App/Screens/Profile/ProfileView.swift:402: stat(model.content.habits.count, model.content.habits.count > 1 ? tr(\"habitudes\") : tr(\"habitude\"))",
+   "App/Screens/Profile/ProfileView.swift:403: stat(model.content.habits.count, model.content.habits.count > 1 ? tr(\"habitudes\") : tr(\"habitude\"))",
    "Shared/Support/NotificationEngine.swift:482: body: tr(\"Il te reste \\(Fmt.plural(left.count, tr(\"habitude\"), tr(\"habitudes\"))) aujourd'hui. Un petit effort et ta journée est complète !\"),"
   ]
  },
@@ -41629,7 +41740,7 @@
   "uses": [
    "App/Core/DataItems.swift:403: case .habits: return Fmt.plural(content.habits.count, tr(\"habitude\"), tr(\"habitudes\"))",
    "App/Screens/Content/HabitsApp.swift:255: MiniRow(symbol: \"repeat\", colorHex: accentHex, title: tr(\"Gérer mes habitudes\"), detail: Fmt.plural(habits.count, tr(\"habitude\"), tr(\"habitudes\")))",
-   "App/Screens/Profile/ProfileView.swift:402: stat(model.content.habits.count, model.content.habits.count > 1 ? tr(\"habitudes\") : tr(\"habitude\"))",
+   "App/Screens/Profile/ProfileView.swift:403: stat(model.content.habits.count, model.content.habits.count > 1 ? tr(\"habitudes\") : tr(\"habitude\"))",
    "Shared/Support/NotificationEngine.swift:482: body: tr(\"Il te reste \\(Fmt.plural(left.count, tr(\"habitude\"), tr(\"habitudes\"))) aujourd'hui. Un petit effort et ta journée est complète !\"),"
   ]
  },
@@ -41833,16 +41944,16 @@
  "kcal en trop": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:601: Text(nutrition.kcalLeft.map { $0 >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\") } ?? tr(\"kcal mangées\"))",
-   "App/Screens/Home/DailySection.swift:691: Text(left >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\"))",
+   "App/Screens/Home/DailySection.swift:604: Text(nutrition.kcalLeft.map { $0 >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\") } ?? tr(\"kcal mangées\"))",
+   "App/Screens/Home/DailySection.swift:694: Text(left >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:378: Text(known.kcal ? (left >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\")) : tr(\"kcal mangées\"))"
   ]
  },
  "kcal mangées": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:601: Text(nutrition.kcalLeft.map { $0 >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\") } ?? tr(\"kcal mangées\"))",
-   "App/Screens/Home/DailySection.swift:698: Text(tr(\"kcal mangées\"))",
+   "App/Screens/Home/DailySection.swift:604: Text(nutrition.kcalLeft.map { $0 >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\") } ?? tr(\"kcal mangées\"))",
+   "App/Screens/Home/DailySection.swift:701: Text(tr(\"kcal mangées\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:378: Text(known.kcal ? (left >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\")) : tr(\"kcal mangées\"))",
    "App/Screens/Spaces/NutritionSpace.swift:21: Text(known.kcal ? tr(\"kcal restantes\") : tr(\"kcal mangées\")).foregroundStyle(Color.secondary)"
   ]
@@ -41851,8 +41962,8 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:733: MarketingBubble(value: TF.int(left), label: tr(\"kcal restantes\"), colorHex: NutritionColors.caloriesHex, progress: day.totals.kcal / max(1, day.goals.kcal), size: 118)",
-   "App/Screens/Home/DailySection.swift:601: Text(nutrition.kcalLeft.map { $0 >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\") } ?? tr(\"kcal mangées\"))",
-   "App/Screens/Home/DailySection.swift:691: Text(left >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\"))",
+   "App/Screens/Home/DailySection.swift:604: Text(nutrition.kcalLeft.map { $0 >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\") } ?? tr(\"kcal mangées\"))",
+   "App/Screens/Home/DailySection.swift:694: Text(left >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:378: Text(known.kcal ? (left >= 0 ? tr(\"kcal restantes\") : tr(\"kcal en trop\")) : tr(\"kcal mangées\"))"
   ]
  },
@@ -42010,7 +42121,7 @@
    "App/Screens/MiniApps/Business/BusinessPages.swift:198: detail: revenue > 0 ? tr(\"marge \\(Fmt.percent((revenue - costs) / revenue))\") : nil,",
    "Shared/Render/Tiles/BusinessTiles.swift:104: tile.caption = result.margin.map { tr(\"marge \\(Fmt.percent($0))\") } ?? tr(\"pas encore de ventes ce mois-ci\")",
    "Shared/Render/Tiles/BusinessTiles.swift:202: TileRow(id: \"profit\", title: tr(\"Bénéfice\"), value: TF.money(result.profit, currency), detail: result.margin.map { tr(\"marge \\(Fmt.percent($0))\") }, symbol: \"banknote\"),",
-   "Shared/Render/Tiles/BusinessTiles.swift:339: if isLarge { details.append(company.netMargin.map { tr(\"marge \\(Fmt.percent($0, decimals: 1))\") }) }"
+   "Shared/Render/Tiles/BusinessTiles.swift:340: if isLarge { details.append(company.netMargin.map { tr(\"marge \\(Fmt.percent($0, decimals: 1))\") }) }"
   ]
  },
  "mercredis [each]": {
@@ -42445,14 +42556,14 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:429: case .holdings: return Fmt.plural(portfolio.holdings.count, tr(\"placement\"), tr(\"placements\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:112: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:113: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
   ]
  },
  "placements": {
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:429: case .holdings: return Fmt.plural(portfolio.holdings.count, tr(\"placement\"), tr(\"placements\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:112: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:113: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
   ]
  },
  "places libres : tu peux encore ajouter des widgets.": {
@@ -42476,7 +42587,7 @@
  "poids du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:851: Text(tr(\"Série \\(set)/\\(sets) · \\(reps) × \\(weight > 0 ? Units.loadText(kilograms: weight, in: model.settings.unitSystem) : tr(\"poids du corps\"))\"))"
+   "App/Screens/Home/DailySection.swift:854: Text(tr(\"Série \\(set)/\\(sets) · \\(reps) × \\(weight > 0 ? Units.loadText(kilograms: weight, in: model.settings.unitSystem) : tr(\"poids du corps\"))\"))"
   ]
  },
  "pois chiche": {
@@ -42548,8 +42659,8 @@
  "prix à renseigner": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:112: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:259: Text(tr(\"prix à renseigner\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:113: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:260: Text(tr(\"prix à renseigner\"))",
    "Shared/Render/Tiles/MoneyTiles.swift:311: detail: position.isEstimated ? tr(\"prix à renseigner\") : position.change24h.map { PriceChange.text($0, position.period, arrow: false) },"
   ]
  },
@@ -42598,14 +42709,14 @@
  "repas": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:762: nutrition.foods == 0 ? tr(\"Rien noté\") : Fmt.plural(nutrition.meals, tr(\"repas\", context: \"one\"), tr(\"repas\"))",
+   "App/Screens/Home/DailySection.swift:765: nutrition.foods == 0 ? tr(\"Rien noté\") : Fmt.plural(nutrition.meals, tr(\"repas\", context: \"one\"), tr(\"repas\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:260: let savedText = Fmt.plural(state.savedMeals.count, tr(\"repas\", context: \"one\"), tr(\"repas\"))"
   ]
  },
  "repas [one]": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:762: nutrition.foods == 0 ? tr(\"Rien noté\") : Fmt.plural(nutrition.meals, tr(\"repas\", context: \"one\"), tr(\"repas\"))",
+   "App/Screens/Home/DailySection.swift:765: nutrition.foods == 0 ? tr(\"Rien noté\") : Fmt.plural(nutrition.meals, tr(\"repas\", context: \"one\"), tr(\"repas\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:260: let savedText = Fmt.plural(state.savedMeals.count, tr(\"repas\", context: \"one\"), tr(\"repas\"))"
   ]
  },
@@ -42891,7 +43002,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:399: case .routines: return Fmt.plural(fitness.routines.count, tr(\"séance\"), tr(\"séances\"))",
-   "App/Screens/Home/DailySection.swift:1759: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))",
+   "App/Screens/Home/DailySection.swift:1762: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))",
    "App/Screens/Home/MiniAppsRow.swift:73: return model.fitness.routines.isEmpty && days == 0 ? nil : tr(\"\\(Fmt.plural(days, tr(\"séance\"), tr(\"séances\"))) cette semaine\")",
    "App/Screens/MiniApps/Fitness/FitnessProgressCategories.swift:211: detail = Fmt.plural(exercise.sessionCount, tr(\"séance\"), tr(\"séances\"))"
   ]
@@ -42913,7 +43024,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:399: case .routines: return Fmt.plural(fitness.routines.count, tr(\"séance\"), tr(\"séances\"))",
-   "App/Screens/Home/DailySection.swift:1759: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))",
+   "App/Screens/Home/DailySection.swift:1762: Text(done.count >= goal ? tr(\"Objectif de la semaine atteint\") : tr(\"Encore \\(Fmt.plural(goal - done.count, tr(\"séance\"), tr(\"séances\")))\"))",
    "App/Screens/Home/MiniAppsRow.swift:73: return model.fitness.routines.isEmpty && days == 0 ? nil : tr(\"\\(Fmt.plural(days, tr(\"séance\"), tr(\"séances\"))) cette semaine\")",
    "App/Screens/MiniApps/Fitness/FitnessProgressCategories.swift:211: detail = Fmt.plural(exercise.sessionCount, tr(\"séance\"), tr(\"séances\"))"
   ]
@@ -42957,8 +43068,8 @@
  "série": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:834: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
-   "App/Screens/Home/DailySection.swift:872: Label(tr(\"Faite · \\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\")))\"), systemImage: \"checkmark.circle.fill\")",
+   "App/Screens/Home/DailySection.swift:837: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
+   "App/Screens/Home/DailySection.swift:875: Label(tr(\"Faite · \\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\")))\"), systemImage: \"checkmark.circle.fill\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:346: return tr(\"\\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\"))) · \\(TF.int(minutes)) min · \\(Units.loadText(kilograms: volume, in: model.settings.unitSystem, digits: 0)) soulevés\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:351: tr(\"\\(Fmt.plural(routine.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(routine.exercises.reduce(0) { $0 + $1.sets }, tr(\"série\"), tr(\"séries\"))) · environ \\(FitnessPlan.minutes(rou"
   ]
@@ -42966,8 +43077,8 @@
  "séries": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:834: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
-   "App/Screens/Home/DailySection.swift:872: Label(tr(\"Faite · \\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\")))\"), systemImage: \"checkmark.circle.fill\")",
+   "App/Screens/Home/DailySection.swift:837: Text(\"\\(Fmt.plural(workout.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(workout.totalSets, tr(\"série\"), tr(\"séries\")))\")",
+   "App/Screens/Home/DailySection.swift:875: Label(tr(\"Faite · \\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\")))\"), systemImage: \"checkmark.circle.fill\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:346: return tr(\"\\(Fmt.plural(sets, tr(\"série\"), tr(\"séries\"))) · \\(TF.int(minutes)) min · \\(Units.loadText(kilograms: volume, in: model.settings.unitSystem, digits: 0)) soulevés\")",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:351: tr(\"\\(Fmt.plural(routine.exercises.count, tr(\"exercice\"), tr(\"exercices\"))) · \\(Fmt.plural(routine.exercises.reduce(0) { $0 + $1.sets }, tr(\"série\"), tr(\"séries\"))) · environ \\(FitnessPlan.minutes(rou"
   ]
@@ -43403,7 +43514,7 @@
    "App/Components/AccessibilityHelpers.swift:76: .accessibilityValue(isDone ? tr(\"Fait\") : tr(\"À faire\"))",
    "App/Screens/Content/HabitsApp.swift:139: if !groups.todo.isEmpty { group(title: tr(\"À faire\"), habits: groups.todo) }",
    "App/Screens/Content/TasksView.swift:31: Section(tr(\"À faire\")) {",
-   "App/Screens/Home/DailySection.swift:1400: .accessibilityValue(tr(\"À faire\"))"
+   "App/Screens/Home/DailySection.swift:1403: .accessibilityValue(tr(\"À faire\"))"
   ]
  },
  "À faire aujourd'hui": {
@@ -43492,7 +43603,7 @@
   "uses": [
    "App/Core/DailyBrief.swift:195: case .reminders: return tr(\"À ne pas oublier\")",
    "App/Screens/Home/DailyLayoutEditor.swift:157: case .reminders: (tr(\"À ne pas oublier\"), \"checklist\", \"6B7280\")",
-   "App/Screens/Home/DailySection.swift:1383: DayCard(title: tr(\"À ne pas oublier\"), symbol: \"checklist\", colorHex: \"6B7280\", route: nil) {",
+   "App/Screens/Home/DailySection.swift:1386: DayCard(title: tr(\"À ne pas oublier\"), symbol: \"checklist\", colorHex: \"6B7280\", route: nil) {",
    "App/Screens/MiniApps/Travel/TravelApp.swift:265: MiniStat(title: tr(\"À ne pas oublier\"), value: items.isEmpty ? \"–\" : \"\\(done)\","
   ]
  },
@@ -43621,8 +43732,10 @@
  "À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:36: MiniFootnote(text: tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:58: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:37: MiniFootnote(text: tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:168: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:248: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/Spaces/MoneySpaces.swift:60: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))"
   ]
  },
  "À titre informatif, pas un conseil financier.": {
@@ -43916,6 +44029,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/ExploreView.swift:145: .searchable(text: $query, isPresented: $isSearchPresented, prompt: tr(\"Écrans, packs, lune, bitcoin…\"))"
+  ]
+ },
+ "Écris le début du nom ou le symbole, puis choisis dans la liste.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:132: Text(tr(\"Écris le début du nom ou le symbole, puis choisis dans la liste.\"))"
   ]
  },
  "Écris ta note dans Ardane": {
@@ -44353,7 +44472,7 @@
  "Étude": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:613: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
+   "App/Core/AdExport.swift:623: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:222: MiniStat(title: tr(\"Étude\"), value: Fmt.minutes(studied), detail: tr(\"sur \\(Fmt.hours(state.weeklyStudyGoalHours))\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:578: Label(state.course(state.timerCourseID)?.name ?? tr(\"Étude\"), systemImage: \"timer\")",
    "App/Screens/MiniApps/Studies/StudiesDeadlines.swift:298: Text(state.course(session.courseID)?.name ?? tr(\"Étude\"))"
@@ -44458,7 +44577,7 @@
  "à dépenser par jour d'ici la fin du mois": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Home/DailySection.swift:1342: Text(tr(\"à dépenser par jour d'ici la fin du mois\"))"
+   "App/Screens/Home/DailySection.swift:1345: Text(tr(\"à dépenser par jour d'ici la fin du mois\"))"
   ]
  },
  "à faire": {
@@ -44591,6 +44710,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Domains/FoodDatabase.swift:145: f(\"egg\", tr(\"Œuf\"), 143, 13, 0.7, 9.5, 0, 50, tr(\"1 gros œuf\"), s: 0.4, sf: 3.1, na: 142, chol: 372),"
+  ]
+ },
+ "≈ %@ dans ta devise": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:192: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))"
   ]
  },
  "≈ %@ km": {

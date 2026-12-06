@@ -215,6 +215,7 @@ struct ProfileView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(tr("Ardane \(appVersion)"))
                         Text(tr("Cours crypto : CoinGecko."))
+                        Text(tr("Cours des actions et ETF : Yahoo Finance, possiblement différés."))
                         Text(tr("Tes données restent sur ton iPhone. Aucun compte, aucun suivi publicitaire."))
                     }
                     .padding(.top, 6)

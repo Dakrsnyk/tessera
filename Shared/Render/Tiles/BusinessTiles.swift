@@ -291,7 +291,8 @@ enum BusinessTiles {
         }
         var tile = Tile(title: company.ref.name, symbol: "chart.line.uptrend.xyaxis.circle")
         if let quote = data.stocks[company.ref.ticker] {
-            tile.value = Fmt.money(quote.price, currency: "USD", decimals: 2)
+            let quoteCurrency = quote.currency ?? "USD"
+            tile.value = Fmt.money(quote.price, currency: quoteCurrency, decimals: 2)
             // Since the previous close, which is the last session's move while the market is shut.
             tile.caption = "\(company.ref.ticker) · \(PriceChange.text(quote.changePercent, .session))"
             tile.trend = PriceChange.trend(quote.changePercent)
@@ -301,7 +302,7 @@ enum BusinessTiles {
             if isLarge {
                 if quote.changePercent > -100 {
                     let previous = quote.price / (1 + quote.changePercent / 100)
-                    tile.rows.append(TileRow(id: "previous", title: tr("Clôture précédente"), value: Fmt.money(previous, currency: "USD", decimals: 2), symbol: "clock.arrow.circlepath"))
+                    tile.rows.append(TileRow(id: "previous", title: tr("Clôture précédente"), value: Fmt.money(previous, currency: quoteCurrency, decimals: 2), symbol: "clock.arrow.circlepath"))
                 }
                 if let revenue = company.latestRevenue {
                     tile.rows.append(TileRow(id: "revenue", title: tr("Revenus \(revenue.label)"), value: BigNumber.compact(revenue.value), symbol: "chart.bar"))
@@ -310,7 +311,7 @@ enum BusinessTiles {
                     tile.rows.append(TileRow(id: "income", title: tr("Bénéfice net \(income.label)"), value: BigNumber.compact(income.value), symbol: "banknote"))
                 }
             }
-            tile.footnote = MoneyTiles.priceNote(quote.priceTime, source: "Finnhub", clock: clock, isLarge: isLarge)
+            tile.footnote = MoneyTiles.priceNote(quote.priceTime, source: quote.source ?? "Finnhub", clock: clock, isLarge: isLarge)
             tile.inline = "\(company.ref.ticker) \(tile.value) \(PriceChange.percent(quote.changePercent))"
         } else {
             tile.value = company.ref.ticker

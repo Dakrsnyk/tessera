@@ -14,7 +14,7 @@ struct PortfolioSpaceSections: View {
         let summary = PortfolioMath.summary(positions)
         Section {
             if positions.isEmpty {
-                HintRow(text: tr("Ajoute tes actions, ETF, cryptos et liquidités. Les cryptos se mettent à jour en direct (CoinGecko). Pour les actions et ETF, indique le dernier prix connu."))
+                HintRow(text: tr("Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGecko)."))
             } else {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(TF.money(summary.value, currency))
@@ -55,7 +55,10 @@ struct PortfolioSpaceSections: View {
         } header: {
             Text(tr("Mon portefeuille"))
         } footer: {
-            Text(tr("À titre informatif seulement : Ardane ne donne aucun conseil d'investissement."))
+            VStack(alignment: .leading, spacing: 4) {
+                Text(tr("Cours : Yahoo Finance, possiblement différés."))
+                Text(tr("À titre informatif seulement : Ardane ne donne aucun conseil d'investissement."))
+            }
         }
         .task { await model.refreshMarkets() }
 
@@ -82,69 +85,6 @@ struct PortfolioSpaceSections: View {
         } footer: {
             Text(tr("Cours fournis par CoinGecko."))
         }
-    }
-}
-
-struct HoldingEditor: View {
-    @Environment(AppModel.self) private var model
-    @State var holding: Holding
-
-    var body: some View {
-        SheetForm(title: tr("Placement"), canSave: !holding.name.trimmed.isEmpty && holding.quantity > 0, onSave: save) {
-            Section {
-                Picker(tr("Type"), selection: $holding.kind) {
-                    ForEach(AssetKind.allCases) { Text($0.title).tag($0) }
-                }
-                if holding.kind == .crypto {
-                    Picker(tr("Crypto"), selection: $holding.symbol) {
-                        ForEach(CryptoService.coins) { Text("\($0.name) (\($0.symbol))").tag($0.id) }
-                    }
-                    .onChange(of: holding.symbol) { _, id in holding.name = CryptoService.info(id).name }
-                } else {
-                    TextField(tr("Nom"), text: $holding.name)
-                    if holding.kind != .cash {
-                        TextField(tr("Symbole (XEQT, AAPL…)"), text: $holding.symbol)
-                            .textInputAutocapitalization(.characters)
-                    }
-                }
-            }
-            Section {
-                NumberRow(title: holding.kind == .cash ? tr("Montant") : tr("Quantité"), value: $holding.quantity)
-                if holding.kind != .cash {
-                    NumberRow(title: tr("Prix payé au total"), value: $holding.costBasis, unit: model.settings.currencyCode)
-                }
-                if holding.kind == .stock || holding.kind == .etf {
-                    NumberRow(title: tr("Dernier prix connu"), value: Binding(get: { holding.manualPrice ?? 0 }, set: { holding.manualPrice = $0 > 0 ? $0 : nil }), unit: model.settings.currencyCode)
-                }
-            } footer: {
-                Text(holding.kind == .crypto ? tr("Le prix se met à jour automatiquement.") : tr("Mets le prix à jour quand tu veux : il sert à calculer la valeur."))
-            }
-        }
-        .onAppear {
-            if holding.kind == .crypto && holding.symbol.isEmpty { holding.symbol = "bitcoin" }
-        }
-    }
-
-    private func save() {
-        var saved = holding
-        if saved.kind == .crypto {
-            if saved.symbol.isEmpty { saved.symbol = "bitcoin" }
-            saved.name = CryptoService.info(saved.symbol).name
-        }
-        if saved.kind == .cash {
-            saved.costBasis = saved.quantity
-            saved.symbol = model.settings.currencyCode
-        }
-        saved.name = saved.name.trimmed
-        saved.symbol = saved.symbol.trimmed
-        model.update(\.portfolio) { state in
-            if let index = state.holdings.firstIndex(where: { $0.id == saved.id }) {
-                state.holdings[index] = saved
-            } else {
-                state.holdings.append(saved)
-            }
-        }
-        Task { await model.refreshMarkets() }
     }
 }
 

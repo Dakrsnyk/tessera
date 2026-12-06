@@ -3,8 +3,8 @@ import SwiftUI
 
 /// « Placements », the page under « Opérations et relevé » in Finances (PDG, 2026-12-06): the value of what the
 /// person holds, the gain, the day's move, the split by type, the value of each placement and the list to change
-/// them. Everything comes from the placements the person entered (stocks and ETFs at the last price given, crypto
-/// live); Ardane gives no investment advice.
+/// them. Everything comes from the placements the person entered (stocks and ETFs and crypto at their live price,
+/// the last price given when none is found); Ardane gives no investment advice.
 struct FinancesInvestmentsPage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.appStyle) private var style
@@ -33,6 +33,7 @@ struct FinancesInvestmentsPage: View {
                 valueCard(positions: positions)
                 holdingsList(positions: positions)
             }
+            MiniFootnote(text: tr("Cours : Yahoo Finance, possiblement différés."))
             MiniFootnote(text: tr("À titre informatif seulement : Ardane ne donne aucun conseil d'investissement."))
         }
         .navigationTitle(tr("Placements"))
@@ -51,7 +52,7 @@ struct FinancesInvestmentsPage: View {
         VStack(alignment: .leading, spacing: 12) {
             Label(tr("Aucun placement"), systemImage: "chart.pie.fill")
                 .font(.headline)
-            Text(tr("Ajoute tes actions, ETF, cryptos et liquidités. Les cryptos se mettent à jour en direct (CoinGecko). Pour les actions et ETF, indique le dernier prix connu."))
+            Text(tr("Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGecko)."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

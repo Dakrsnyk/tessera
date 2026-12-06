@@ -46,7 +46,8 @@ Quand tu utilises certaines fonctions, l'app interroge directement un service ex
 - **Frankfurter (taux de change)** — Reçoit les devises demandées. Site : frankfurter.dev
 - **SEC EDGAR (données publiques d'entreprises américaines)** — Reçoit l'identifiant de l'entreprise consultée. Service du gouvernement des États-Unis : sec.gov
 - **Stripe (facultatif, Business)** — Seulement si tu connectes ton compte avec une clé restreinte en lecture seule que tu crées toi-même : l'app lit directement chez Stripe tes ventes, remboursements et frais. La clé reste dans le trousseau de ton iPhone ; rien ne passe par Ardane. Un fichier de ventes que tu importes est lu sur ton iPhone. Politique : stripe.com/privacy
-- **Finnhub (cours des actions)** — Reçoit le symbole de l'action demandée. Politique : finnhub.io
+- **Yahoo Finance (recherche et cours des actions et ETF)** — Reçoit le texte que tu tapes pour chercher un titre et le symbole du titre dont le cours est demandé, sans aucune donnée personnelle. Les cours peuvent être différés. Politique : legal.yahoo.com
+- **Finnhub (cours des actions, facultatif)** — Reçoit le symbole de l'action demandée, seulement si une clé est configurée. Politique : finnhub.io
 
 Ces services peuvent être situés hors du Québec et du Canada, notamment dans l'Union européenne et aux États-Unis. Les données qu'ils reçoivent ne permettent pas, à elles seules, de t'identifier.
 

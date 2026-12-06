@@ -59,7 +59,7 @@ Les résumés rédigés par Apple Intelligence utilisent `FoundationModels` (iOS
 | Adresse de support | `App/Premium/PremiumConfiguration.swift` (`supportEmail`) | Avant la soumission |
 | Politique de confidentialité | Page « Confidentialité Ardane » (lien déjà dans l'app) : la rendre publique via son menu Partager | Avant la soumission |
 | Clé CoinGecko (facultative) | Réglage `COINGECKO_API_KEY` | Si la limite gratuite est atteinte |
-| Clé **Finnhub** (facultative) | Réglage `FINNHUB_API_KEY` (compte gratuit sur finnhub.io) | Pour le cours en direct des actions ; sans clé, le prix saisi à la main est utilisé |
+| Clé **Finnhub** (facultative) | Réglage `FINNHUB_API_KEY` (compte gratuit sur finnhub.io) | Facultative : les cours des actions et ETF viennent de Yahoo Finance (sans clé) ; Finnhub ne sert que de repli |
 | Contact SEC EDGAR | `Shared/Domains/Companies.swift` (`supportEmail`) | Avant la soumission : la SEC exige une adresse de contact réelle dans l'en-tête des requêtes |
 | Licences des données | Page « À propos » / fiche App Store | Mentionner Open Food Facts (ODbL), CoinGecko, SEC EDGAR, Frankfurter (BCE) |
 | Captures d'écran App Store | App Store Connect | Avant la soumission |
@@ -132,7 +132,7 @@ Les identifiants d'abonnement sont centralisés dans `App/Premium/PremiumConfigu
 
 **Résumés intelligents** : calculés sur l'iPhone à partir des données de l'utilisateur. Avec Apple Intelligence (iOS 26), le texte est reformulé ; chaque nombre de la reformulation est vérifié par rapport aux données, sinon le texte calculé est gardé. Aucune donnée n'est inventée.
 
-**Sources de données** : Open Food Facts (ODbL) et une base intégrée d'aliments courants, CoinGecko, SEC EDGAR (chiffres officiels, domaine public), Frankfurter (taux de la BCE), Finnhub (cours des actions, clé facultative). Les écrans de placements sont informatifs et ne donnent aucun conseil financier ; les valeurs nutritionnelles sont indicatives.
+**Sources de données** : Open Food Facts (ODbL) et une base intégrée d'aliments courants, CoinGecko, SEC EDGAR (chiffres officiels, domaine public), Frankfurter (taux de la BCE), Yahoo Finance (recherche et cours des actions et ETF, sans clé, possiblement différés), Finnhub (repli, clé facultative). Les écrans de placements sont informatifs et ne donnent aucun conseil financier ; les valeurs nutritionnelles sont indicatives.
 
 **Widget Studio** : l'éditeur de widget, avec l'aperçu toujours visible en haut qui change à chaque réglage, deux flèches (retour en arrière, retour en avant) qui annulent ou rétablissent chaque modification, et 8 sections :
 - **Contenu** : nom, données du widget, options (pour un widget réuni : chaque widget à l'intérieur, son nom et ses options), et chaque élément affiché ou masqué (titre, icône, valeur, légende, graphique, boutons, chaque ligne, chaque part d'une répartition), avec la couleur de chaque ligne.
