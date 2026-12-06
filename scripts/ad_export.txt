@@ -2302,4 +2302,5 @@ widget p5-bl-m-2 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark da
 widget p5-bl-m-3 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 buy=89.99|54.50|120
 widget p5-bl-m-4 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 buy=89.99|54.50|120|38
 widget p5-qe-s kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-18
+# (pièces p5-* rendues par l'[adkit-img] suivant : le commit 011cd734 est parti sous un [interne], sans rendu)
 only p5-bl-m-0 p5-bl-m-1 p5-bl-m-2 p5-bl-m-3 p5-bl-m-4 p5-qe-s
