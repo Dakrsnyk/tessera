@@ -2224,3 +2224,16 @@ widget fo-streak-s-foret kind=habitStreak family=small scale=4 look=nat-foret
 widget fo-quote-m-avant kind=quote family=medium scale=3 look=dark
 widget fo-quote-m-foret kind=quote family=medium scale=3 look=nat-foret
 only fo-habits-m-avant fo-habits-m-foret fo-calories-s-avant fo-calories-s-foret fo-streak-s-avant fo-streak-s-foret fo-quote-m-avant fo-quote-m-foret
+
+# --- « Stop opening apps to check one thing. » (2026-12-06, remplace la forêt) : un seul accueil Sombre, chaque widget
+# interactif juste avant puis juste après le toucher (tâches en anglais, done=N ; habitude todo=1 ; café spent=1) ---
+widget p1-tasks-m-0 kind=tasks family=medium scale=3 theme=dark scheme=dark tasks=Call%20mom|Book%20the%20dentist|Pay%20rent|Gym%20at%206
+widget p1-tasks-m-1 kind=tasks family=medium scale=3 theme=dark scheme=dark tasks=Call%20mom|Book%20the%20dentist|Pay%20rent|Gym%20at%206 done=1
+widget p1-tasks-m-2 kind=tasks family=medium scale=3 theme=dark scheme=dark tasks=Call%20mom|Book%20the%20dentist|Pay%20rent|Gym%20at%206 done=2
+widget p1-habits-m-todo kind=habits family=medium scale=3 theme=dark scheme=dark todo=1
+widget p1-habits-m-done kind=habits family=medium scale=3 theme=dark scheme=dark
+widget p1-qe-s-0 kind=quickExpense family=small scale=4 theme=dark scheme=dark
+widget p1-qe-s-1 kind=quickExpense family=small scale=4 theme=dark scheme=dark spent=1
+widget p1-bl-s-0 kind=budgetLeft family=small scale=4 theme=dark scheme=dark
+widget p1-bl-s-1 kind=budgetLeft family=small scale=4 theme=dark scheme=dark spent=1
+only p1-tasks-m-0 p1-tasks-m-1 p1-tasks-m-2 p1-habits-m-todo p1-habits-m-done p1-qe-s-0 p1-qe-s-1 p1-bl-s-0 p1-bl-s-1
