@@ -2242,3 +2242,14 @@ only p1-tasks-m-0 p1-tasks-m-1 p1-tasks-m-2 p1-habits-m-todo p1-habits-m-done p1
 widget p1-qe-s-0b kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-30
 widget p1-qe-s-1b kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-30 spent=1
 only p1-qe-s-0b p1-qe-s-1b
+# --- Pub « Flying home for the holidays? » (P2, 2026-12-06) : accueil Sombre gardé (comme P1), voyage avant le départ (date=12-04 : départ le 22 déc.)
+# puis le même voyage en cours (date=12-25 : jour 4 sur 10). Ni vol ni hôtel (marques réelles), ni devise (taux par le réseau).
+widget p2-cd-m-ahead kind=tripCountdown family=medium scale=3 theme=dark scheme=dark trip=ahead date=2026-12-04
+widget p2-lt-s-ahead kind=localTime family=small scale=4 theme=dark scheme=dark trip=ahead date=2026-12-04
+widget p2-tp-s-ahead kind=tripProgress family=small scale=4 theme=dark scheme=dark trip=ahead date=2026-12-04
+widget p2-na-m-ahead kind=nextActivity family=medium scale=3 theme=dark scheme=dark trip=ahead date=2026-12-04
+widget p2-cd-m-on kind=tripCountdown family=medium scale=3 theme=dark scheme=dark trip=ongoing date=2026-12-25
+widget p2-lt-s-on kind=localTime family=small scale=4 theme=dark scheme=dark trip=ongoing date=2026-12-25
+widget p2-tp-s-on kind=tripProgress family=small scale=4 theme=dark scheme=dark trip=ongoing date=2026-12-25
+widget p2-na-m-on kind=nextActivity family=medium scale=3 theme=dark scheme=dark trip=ongoing date=2026-12-25
+only p2-cd-m-ahead p2-lt-s-ahead p2-tp-s-ahead p2-na-m-ahead p2-cd-m-on p2-lt-s-on p2-tp-s-on p2-na-m-on
