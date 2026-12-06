@@ -124,6 +124,10 @@ enum MiniAppPage: Hashable {
     case financesCategories
     case financesBills
     case financesSavings
+    /// « Placements »: the portfolio with its charts (PDG, 2026-12-06).
+    case financesInvestments
+    /// « Sociétés cotées »: the followed companies, under Placements.
+    case financesCompanies
     case financesTrends
     /// « Revenus et dépenses » of a month: where the balance comes from, spending by category, incomes.
     case financesMonth
@@ -231,6 +235,8 @@ struct MiniAppPageView: View {
         case .financesCategories: FinancesCategoriesPage()
         case .financesBills: FinancesBillsPage()
         case .financesSavings: FinancesSavingsPage()
+        case .financesInvestments: FinancesInvestmentsPage()
+        case .financesCompanies: SpaceView(space: .markets, isEmbedded: true)
         case .financesTrends: FinancesTrendsPage()
         case .financesMonth: FinancesMonthPage()
         case .businessSales: BusinessSalesPage()

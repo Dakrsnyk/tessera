@@ -21,6 +21,8 @@ enum FinanceSheet: Identifiable {
     /// The card of an expense or an income noted, read before it is changed (« Modifier » opens its editor).
     case detailExpense(Expense)
     case detailIncome(IncomeEntry)
+    /// A placement of the portfolio (« Placements »), new or changed.
+    case holding(Holding)
 
     var id: String {
         switch self {
@@ -37,6 +39,7 @@ enum FinanceSheet: Identifiable {
         case let .add(isIncome): "add-\(isIncome)"
         case let .detailExpense(expense): "detail-e-\(expense.id.uuidString)"
         case let .detailIncome(income): "detail-i-\(income.id.uuidString)"
+        case let .holding(holding): "holding-\(holding.id.uuidString)"
         }
     }
 
@@ -62,6 +65,7 @@ enum FinanceSheet: Identifiable {
         case let .add(isIncome): FinanceAddSheet(isIncome: isIncome)
         case let .detailExpense(expense): FinanceOperationSheet(expense: expense)
         case let .detailIncome(income): FinanceOperationSheet(income: income)
+        case let .holding(holding): HoldingEditor(holding: holding)
         }
     }
 
@@ -406,9 +410,13 @@ struct FinancesAppView: View {
 
     // MARK: Every page
 
-    /// Every page of Finances, always the same five lines in the same order, whatever is noted.
+    /// Every page of Finances, always the same seven lines in the same order, whatever is noted
+    /// (Placements and Sociétés cotées come right under the statement, PDG 2026-12-06).
     private func pages(state: BudgetState) -> some View {
         let recurring = BudgetMath.billsMonthly(state) + BudgetMath.fixedExpensesMonthly(state)
+        let positions = PortfolioMath.positions(model.portfolio, prices: model.prices)
+        let summary = PortfolioMath.summary(positions)
+        let followedCount = model.following.followed.count
         return VStack(alignment: .leading, spacing: 10) {
             MiniSectionTitle(title: tr("Tout Finance"))
             MiniRowsCard {
@@ -418,6 +426,22 @@ struct FinancesAppView: View {
                 }
                 .buttonStyle(.pressable)
                 .accessibilityIdentifier("finances-transactions")
+                MiniDivider()
+                NavigationLink(value: HomeRoute.page(.financesInvestments)) {
+                    FinancesRow(symbol: "chart.pie.fill", colorHex: "3366FF", title: tr("Placements"),
+                                detail: positions.isEmpty ? tr("Actions, ETF, cryptos")
+                                    : "\(TF.money(summary.value, currency)) · \(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0))")
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("finances-investments")
+                MiniDivider()
+                NavigationLink(value: HomeRoute.page(.financesCompanies)) {
+                    FinancesRow(symbol: "building.2.fill", colorHex: "1E9E75", title: tr("Sociétés cotées"),
+                                detail: followedCount == 0 ? tr("Suivre des entreprises")
+                                    : Fmt.plural(followedCount, tr("entreprise suivie"), tr("entreprises suivies")))
+                }
+                .buttonStyle(.pressable)
+                .accessibilityIdentifier("finances-markets")
                 MiniDivider()
                 NavigationLink(value: HomeRoute.page(.financesBills)) {
                     FinancesRow(symbol: "repeat", colorHex: "D6409F", title: tr("Budget et récurrents"),

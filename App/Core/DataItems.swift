@@ -6,6 +6,10 @@ enum InfoArea: String, CaseIterable, Identifiable {
     case nutrition, fitness, habits, productivity, student, budget, business, investing, markets, travel, car, life, general
 
     var id: String { rawValue }
+
+    /// The areas shown to the person: Auto is gone from the interface (PDG, 2026-12-06), its data stays readable.
+    static var offered: [InfoArea] { allCases.filter { $0 != .car } }
+
     var space: Space? { Space(rawValue: rawValue) }
     var title: String { space?.title ?? tr("Général") }
     var symbol: String { space?.symbol ?? "gearshape.fill" }
@@ -18,7 +22,7 @@ enum InfoArea: String, CaseIterable, Identifiable {
     static func ordered(preferring spaces: [Space]) -> [InfoArea] {
         let preferred = spaces.compactMap { InfoArea(rawValue: $0.rawValue) }
         var seen = Set<InfoArea>()
-        return (preferred + allCases).filter { seen.insert($0).inserted }
+        return (preferred + offered).filter { $0 != .car && seen.insert($0).inserted }
     }
 }
 
@@ -240,9 +244,9 @@ extension AppModel {
     var followedAreas: [InfoArea] {
         let preferred = profile.preferredSpaces.compactMap { InfoArea(rawValue: $0.rawValue) }
         // The followed companies come filled by default: that area joins only through an interest.
-        let withData = InfoArea.allCases.filter { area in area != .general && area != .markets && area.items.contains(where: isFilled) && !preferred.contains(area) }
+        let withData = InfoArea.offered.filter { area in area != .general && area != .markets && area.items.contains(where: isFilled) && !preferred.contains(area) }
         var seen = Set<InfoArea>()
-        return (preferred + withData).filter { seen.insert($0).inserted }
+        return (preferred + withData).filter { $0 != .car && seen.insert($0).inserted }
     }
 
     /// Key items given, over the key items of the followed areas and the general ones.

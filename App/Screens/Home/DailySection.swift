@@ -32,6 +32,9 @@ extension InfoArea {
     /// Where a tap on this area leads: its mini-app, else the data of its space, else « Mes informations »
     /// (the general settings: city, calendar).
     var homeRoute: HomeRoute {
+        // Placements and listed companies live in Finances (PDG, 2026-12-06).
+        if self == .investing { return .page(.financesInvestments) }
+        if self == .markets { return .page(.financesCompanies) }
         if let miniApp { return .app(miniApp) }
         if let space { return .space(space) }
         return .info

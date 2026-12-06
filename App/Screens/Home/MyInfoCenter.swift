@@ -154,7 +154,7 @@ struct MyInfoView: View {
 
     var body: some View {
         let followed = model.followedAreas
-        let others = InfoArea.allCases.filter { !followed.contains($0) && $0 != .general }
+        let others = InfoArea.offered.filter { !followed.contains($0) && $0 != .general }
         let completion = model.completion
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
