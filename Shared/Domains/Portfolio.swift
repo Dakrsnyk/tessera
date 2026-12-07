@@ -34,6 +34,9 @@ struct Holding: Codable, Hashable, Identifiable {
     var costBasis: Double
     /// Used when no live price is available (stocks without a data key, or cash).
     var manualPrice: Double?
+    /// The day the position was bought (start of the day), to show the gain since then; nil when not given
+    /// (saved before this field existed: the synthesized decoding reads an absent optional as nil).
+    var purchaseDate: Date? = nil
 }
 
 struct PortfolioState: Codable, Hashable {

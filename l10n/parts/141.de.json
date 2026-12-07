@@ -1,0 +1,10 @@
+{
+ "Date d'achat": "Kaufdatum",
+ "Recherche du prix à cette date…": "Kurs an diesem Datum wird gesucht…",
+ "Prix le %@ : %@": "Kurs am %@: %@",
+ "Conversion indisponible à cette date : les parts se calculent avec le prix actuel.": "Umrechnung für dieses Datum nicht verfügbar: Die Anteile werden mit dem aktuellen Kurs berechnet.",
+ "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger.": "Kurs am %@ nicht gefunden: Die Anteile werden mit dem aktuellen Kurs berechnet, du kannst sie korrigieren.",
+ "Gain depuis l'achat : %@ (%@)": "Gewinn seit dem Kauf: %@ (%@)",
+ "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.": "Die Anzahl der Anteile wird mit dem Kurs am Kaufdatum berechnet: Du kannst sie korrigieren.",
+ "depuis le %@": "seit %@"
+}

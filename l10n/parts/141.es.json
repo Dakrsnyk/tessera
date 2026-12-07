@@ -1,0 +1,10 @@
+{
+ "Date d'achat": "Fecha de compra",
+ "Recherche du prix à cette date…": "Buscando el precio en esa fecha…",
+ "Prix le %@ : %@": "Precio el %@: %@",
+ "Conversion indisponible à cette date : les parts se calculent avec le prix actuel.": "Conversión no disponible para esa fecha: las participaciones se calculan con el precio actual.",
+ "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger.": "Precio no encontrado el %@: las participaciones se calculan con el precio actual, puedes corregirlas.",
+ "Gain depuis l'achat : %@ (%@)": "Ganancia desde la compra: %@ (%@)",
+ "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.": "El número de participaciones se calcula con el precio de la fecha de compra: puedes corregirlo.",
+ "depuis le %@": "desde el %@"
+}

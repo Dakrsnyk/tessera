@@ -232,7 +232,7 @@ struct FinancesInvestmentsPage: View {
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                Text("\(TF.quantity(holding.quantity)) · \(holding.kind.title)")
+                Text(detail(holding))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -250,6 +250,15 @@ struct FinancesInvestmentsPage: View {
         .padding(.vertical, 8)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+    }
+
+    /// « 12,5 · Action », followed by « depuis le 3 mars 2025 » when the purchase day is known.
+    private func detail(_ holding: Holding) -> String {
+        var text = "\(TF.quantity(holding.quantity)) · \(holding.kind.title)"
+        if holding.kind != .cash, let date = holding.purchaseDate {
+            text += " · " + tr("depuis le \(Fmt.format(date, template: "dMMMyyyy"))")
+        }
+        return text
     }
 
     /// The gain of a placement; « prix à renseigner » when its price is unknown (the gain would measure nothing);

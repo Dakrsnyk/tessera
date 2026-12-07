@@ -1,0 +1,10 @@
+{
+ "Date d'achat": "購入日",
+ "Recherche du prix à cette date…": "その日の価格を検索中…",
+ "Prix le %@ : %@": "%@の価格：%@",
+ "Conversion indisponible à cette date : les parts se calculent avec le prix actuel.": "この日付では換算できません。口数は現在の価格で計算されます。",
+ "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger.": "%@の価格が見つかりません。口数は現在の価格で計算されます。修正もできます。",
+ "Gain depuis l'achat : %@ (%@)": "購入後の損益：%@（%@）",
+ "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.": "口数は購入日の価格で計算されます。修正もできます。",
+ "depuis le %@": "%@から"
+}

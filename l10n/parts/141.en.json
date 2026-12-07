@@ -1,0 +1,10 @@
+{
+ "Date d'achat": "Purchase date",
+ "Recherche du prix à cette date…": "Looking up the price on that date…",
+ "Prix le %@ : %@": "Price on %@: %@",
+ "Conversion indisponible à cette date : les parts se calculent avec le prix actuel.": "Conversion unavailable for that date: the parts are calculated with the current price.",
+ "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger.": "Price not found for %@: the parts are calculated with the current price, you can correct them.",
+ "Gain depuis l'achat : %@ (%@)": "Gain since purchase: %@ (%@)",
+ "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.": "The number of parts is calculated with the price on the purchase date: you can correct it.",
+ "depuis le %@": "since %@"
+}

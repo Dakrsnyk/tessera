@@ -80888,6 +80888,53 @@
         }
       }
     },
+    "Conversion indisponible à cette date : les parts se calculent avec le prix actuel.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umrechnung für dieses Datum nicht verfügbar: Die Anteile werden mit dem aktuellen Kurs berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversion unavailable for that date: the parts are calculated with the current price."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversión no disponible para esa fecha: las participaciones se calculan con el precio actual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversion indisponible à cette date : les parts se calculent avec le prix actuel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversione non disponibile per quella data: le quote sono calcolate con il prezzo attuale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この日付では換算できません。口数は現在の価格で計算されます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversão indisponível para essa data: as cotas são calculadas com o preço atual."
+          }
+        }
+      }
+    },
     "Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.": {
       "extractionState": "manual",
       "localizations": {
@@ -91224,6 +91271,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Data-alvo"
+          }
+        }
+      }
+    },
+    "Date d'achat": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaufdatum"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase date"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de compra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date d'achat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data di acquisto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入日"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data da compra"
           }
         }
       }
@@ -126243,6 +126337,53 @@
         }
       }
     },
+    "Gain depuis l'achat : %@ (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewinn seit dem Kauf: %@ (%@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gain since purchase: %@ (%@)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganancia desde la compra: %@ (%@)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gain depuis l'achat : %@ (%@)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guadagno dall'acquisto: %@ (%@)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入後の損益：%@（%@）"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganho desde a compra: %@ (%@)"
+          }
+        }
+      }
+    },
     "Gaine le ventre et serre les fessiers.": {
       "extractionState": "manual",
       "localizations": {
@@ -157588,6 +157729,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "O número de cotas é calculado com o preço atual: você pode corrigi-lo."
+          }
+        }
+      }
+    },
+    "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anzahl der Anteile wird mit dem Kurs am Kaufdatum berechnet: Du kannst sie korrigieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The number of parts is calculated with the price on the purchase date: you can correct it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El número de participaciones se calcula con el precio de la fecha de compra: puedes corregirlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il numero di quote è calcolato con il prezzo alla data di acquisto: puoi correggerlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "口数は購入日の価格で計算されます。修正もできます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O número de cotas é calculado com o preço da data da compra: você pode corrigi-lo."
           }
         }
       }
@@ -220619,6 +220807,100 @@
         }
       }
     },
+    "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurs am %@ nicht gefunden: Die Anteile werden mit dem aktuellen Kurs berechnet, du kannst sie korrigieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price not found for %@: the parts are calculated with the current price, you can correct them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio no encontrado el %@: las participaciones se calculan con el precio actual, puedes corregirlas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prezzo non trovato il %@: le quote sono calcolate con il prezzo attuale, puoi correggerle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の価格が見つかりません。口数は現在の価格で計算されます。修正もできます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preço não encontrado em %@: as cotas são calculadas com o preço atual, você pode corrigi-las."
+          }
+        }
+      }
+    },
+    "Prix le %@ : %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurs am %@: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price on %@: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio el %@: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prix le %@ : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prezzo il %@: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の価格：%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preço em %@: %@"
+          }
+        }
+      }
+    },
     "Prix lumineux, rouge et blanc, DIN": {
       "extractionState": "manual",
       "localizations": {
@@ -228558,6 +228840,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recarregar widgets"
+          }
+        }
+      }
+    },
+    "Recherche du prix à cette date…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurs an diesem Datum wird gesucht…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up the price on that date…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando el precio en esa fecha…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche du prix à cette date…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca del prezzo in quella data…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その日の価格を検索中…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando o preço nessa data…"
           }
         }
       }
@@ -308505,6 +308834,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "amanhã"
+          }
+        }
+      }
+    },
+    "depuis le %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seit %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "since %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desde el %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "depuis le %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dal %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@から"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desde %@"
           }
         }
       }

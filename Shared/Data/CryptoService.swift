@@ -106,6 +106,47 @@ enum CryptoService {
         )
     }
 
+    /// The price of a coin on a past day, in a currency (CoinGecko /coins/{id}/history, one price per UTC day).
+    /// The free public API refuses days more than 365 days back (HTTP 401/10012): that throws, like any failure.
+    /// Nil when CoinGecko has no price that day (before the coin existed).
+    static func historicalPrice(coinID: String, on date: Date, currency: String) async throws -> Double? {
+        let parts = DateMath.calendar.dateComponents([.year, .month, .day], from: date)
+        guard let year = parts.year, let month = parts.month, let day = parts.day,
+              let id = coinID.addingPercentEncoding(withAllowedCharacters: CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))),
+              !id.isEmpty,
+              var components = URLComponents(string: "https://api.coingecko.com/api/v3/coins/\(id)/history") else {
+            throw ServiceError.badResponse
+        }
+        components.queryItems = [
+            URLQueryItem(name: "date", value: String(format: "%02d-%02d-%04d", day, month, year)),
+            URLQueryItem(name: "localization", value: "false"),
+        ]
+        guard let url = components.url else { throw ServiceError.badResponse }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 12
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let key = (Bundle.main.object(forInfoDictionaryKey: "CoinGeckoAPIKey") as? String)?.trimmed.nonEmpty {
+            request.setValue(key, forHTTPHeaderField: "x-cg-demo-api-key")
+        }
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw ServiceError.badResponse
+        }
+        return historicalPrice(from: data, currency: currency)
+    }
+
+    /// The price of a /history answer in a currency (« cad » or « CAD »); nil without market data or price.
+    static func historicalPrice(from data: Data, currency: String) -> Double? {
+        guard let history = try? JSONDecoder().decode(History.self, from: data),
+              let price = history.market_data?.current_price?[currency.lowercased()], price > 0 else { return nil }
+        return price
+    }
+
+    private struct History: Decodable {
+        struct MarketData: Decodable { let current_price: [String: Double]? }
+        let market_data: MarketData?
+    }
+
     static func downsample(_ values: [Double], to count: Int) -> [Double] {
         guard values.count > count, count > 1 else { return values }
         let step = Double(values.count - 1) / Double(count - 1)

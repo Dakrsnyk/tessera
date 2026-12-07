@@ -78,6 +78,78 @@ final class StockSearchTests: XCTestCase {
         XCTAssertEqual(quote.price, 8.5, accuracy: 0.0001)
     }
 
+    // MARK: Closing price on a past day
+
+    /// Thursday 6, Friday 7 and Monday 10 March 2025, 14:30 UTC (9:30 in Toronto).
+    private let dailyChart = #"""
+    {"chart":{"result":[{"meta":{"currency":"CAD","symbol":"XEQT.TO","exchangeTimezoneName":"America/Toronto"},
+    "timestamp":[1741271400,1741357800,1741617000],
+    "indicators":{"quote":[{"close":[38.1,38.4,39.0]}]}}],"error":null}}
+    """#
+
+    func testCloseOnAWeekendIsFridays() throws {
+        let close = try XCTUnwrap(chart(dailyChart).close(onOrBefore: "2025-03-08"))
+        XCTAssertEqual(close.price, 38.4, accuracy: 0.0001)
+        XCTAssertEqual(close.day, "2025-03-07")
+        XCTAssertEqual(close.currency, "CAD")
+        // The day itself counts; a later day takes the last known close.
+        XCTAssertEqual(try XCTUnwrap(chart(dailyChart).close(onOrBefore: "2025-03-06")).price, 38.1, accuracy: 0.0001)
+        XCTAssertEqual(try XCTUnwrap(chart(dailyChart).close(onOrBefore: "2025-03-10")).price, 39.0, accuracy: 0.0001)
+    }
+
+    func testCloseSkipsNullCloses() throws {
+        let json = #"{"chart":{"result":[{"meta":{"currency":"USD"},"timestamp":[1741271400,1741357800],"indicators":{"quote":[{"close":[38.1,null]}]}}]}}"#
+        let close = try XCTUnwrap(chart(json).close(onOrBefore: "2025-03-08"))
+        XCTAssertEqual(close.price, 38.1, accuracy: 0.0001)
+        XCTAssertEqual(close.day, "2025-03-06")
+    }
+
+    func testCloseBeforeTheFirstCandleIsNil() throws {
+        XCTAssertNil(try chart(dailyChart).close(onOrBefore: "2025-03-05"))
+        XCTAssertNil(try chart(#"{"chart":{"result":[{"meta":{"currency":"USD"}}]}}"#).close(onOrBefore: "2025-03-05"))
+        XCTAssertNil(try chart(#"{"chart":{"result":null}}"#).close(onOrBefore: "2025-03-05"))
+    }
+
+    func testCloseReadsTheDayInTheMarketsTimeZone() throws {
+        // 23:00 UTC on the 6th is already the 7th in Sydney.
+        let json = #"{"chart":{"result":[{"meta":{"currency":"AUD","exchangeTimezoneName":"Australia/Sydney"},"timestamp":[1741302000],"indicators":{"quote":[{"close":[10.5]}]}}]}}"#
+        XCTAssertNil(try chart(json).close(onOrBefore: "2025-03-06"))
+        XCTAssertEqual(try XCTUnwrap(chart(json).close(onOrBefore: "2025-03-07")).day, "2025-03-07")
+    }
+
+    func testCloseInPenceIsGivenInPounds() throws {
+        let json = #"{"chart":{"result":[{"meta":{"currency":"GBp"},"timestamp":[1741271400],"indicators":{"quote":[{"close":[850]}]}}]}}"#
+        let close = try XCTUnwrap(chart(json).close(onOrBefore: "2025-03-06"))
+        XCTAssertEqual(close.currency, "GBP")
+        XCTAssertEqual(close.price, 8.5, accuracy: 0.0001)
+    }
+
+    func testCoinGeckoHistoryGivesThePriceInTheCurrency() {
+        let json = #"{"id":"bitcoin","market_data":{"current_price":{"cad":120000.5,"usd":85000}}}"#
+        XCTAssertEqual(CryptoService.historicalPrice(from: Data(json.utf8), currency: "CAD") ?? 0, 120000.5, accuracy: 0.001)
+        XCTAssertNil(CryptoService.historicalPrice(from: Data(json.utf8), currency: "EUR"))
+        XCTAssertNil(CryptoService.historicalPrice(from: Data(#"{"id":"bitcoin"}"#.utf8), currency: "CAD"))
+        XCTAssertNil(CryptoService.historicalPrice(from: Data(#"{"error":{"status":{"error_code":10012}}}"#.utf8), currency: "CAD"))
+    }
+
+    // MARK: Holding purchase date
+
+    func testHoldingSavedWithoutPurchaseDateStillReads() throws {
+        let old = #"{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","kind":"etf","name":"XEQT","symbol":"XEQT.TO","quantity":10,"costBasis":300}"#
+        let holding = try JSONDecoder().decode(Holding.self, from: Data(old.utf8))
+        XCTAssertNil(holding.purchaseDate)
+        XCTAssertNil(holding.manualPrice)
+        XCTAssertEqual(holding.quantity, 10)
+    }
+
+    func testHoldingKeepsItsPurchaseDate() throws {
+        let day = Date(timeIntervalSince1970: 1_741_230_000)
+        let holding = Holding(kind: .stock, name: "A", symbol: "A", quantity: 1, costBasis: 10, purchaseDate: day)
+        let back = try JSONDecoder().decode(Holding.self, from: JSONEncoder().encode(holding))
+        XCTAssertEqual(back.purchaseDate, day)
+        XCTAssertEqual(back, holding)
+    }
+
     // MARK: Caches
 
     func testOldStockCacheWithoutCurrencyStillReads() throws {

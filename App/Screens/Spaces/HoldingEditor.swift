@@ -25,6 +25,13 @@ private struct HoldingPrice: Equatable {
     let home: Double?
 }
 
+/// The price of the chosen security on the purchase day: as quoted, and in the currency of the person when a rate exists.
+private struct HoldingPastPrice: Equatable {
+    let native: Double
+    let currency: String
+    let home: Double?
+}
+
 /// A number of parts: up to six decimals (a small crypto amount must not be rounded to three).
 private struct PartsRow: View {
     let title: String
@@ -65,10 +72,17 @@ struct HoldingEditor: View {
     @State private var pickToken = 0
     /// Once the person has typed the number of parts, Ardane stops computing it.
     @State private var quantityEdited: Bool
+    /// The price on the purchase day (only when it is before today), its search and its failure.
+    @State private var pastPrice: HoldingPastPrice?
+    @State private var pastLoading = false
+    @State private var pastFailed = false
 
     init(holding: Holding) {
-        _holding = State(initialValue: holding)
+        var start = holding
         let isNew = holding.name.trimmed.isEmpty && holding.symbol.trimmed.isEmpty && holding.quantity == 0
+        // A new placement starts bought today; one saved without a date keeps none until the person sets it.
+        if isNew && start.purchaseDate == nil { start.purchaseDate = DateMath.startOfDay(Date()) }
+        _holding = State(initialValue: start)
         _useSearch = State(initialValue: isNew)
         _quantityEdited = State(initialValue: !isNew)
     }
@@ -87,8 +101,10 @@ struct HoldingEditor: View {
         }
         .task(id: query) { await runSearch() }
         .task(id: pickToken) { await loadPrice() }
+        .task(id: pastKey) { await loadPastPrice() }
         .onChange(of: holding.costBasis) { _, _ in autoQuantity() }
         .onChange(of: holding.manualPrice) { _, _ in autoQuantity() }
+        .onChange(of: holding.purchaseDate) { _, _ in autoQuantity() }
         .onChange(of: holding.symbol) { _, id in
             if !useSearch && holding.kind == .crypto { holding.name = CryptoService.info(id).name }
         }
@@ -150,11 +166,16 @@ struct HoldingEditor: View {
                 }
             }
             Section {
+                purchaseDateRow
+                pastPriceRow
                 NumberRow(title: tr("Montant investi"), value: $holding.costBasis, unit: home)
                 PartsRow(title: holding.kind == .crypto ? tr("Quantité") : tr("Nombre de parts"), value: quantityBinding)
+                gainPreview
             } footer: {
-                if holding.quantity <= 0 && holding.costBasis > 0 && !priceLoading && holding.manualPrice == nil {
+                if holding.quantity <= 0 && holding.costBasis > 0 && !priceLoading && !pastLoading && holding.manualPrice == nil {
                     Text(tr("Indique aussi le nombre de parts : le prix actuel n'est pas disponible."))
+                } else if pastPrice?.home != nil {
+                    Text(tr("Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger."))
                 } else {
                     Text(tr("Le nombre de parts se calcule avec le prix actuel : tu peux le corriger."))
                 }
@@ -200,6 +221,63 @@ struct HoldingEditor: View {
         }
     }
 
+    // MARK: Purchase date
+
+    private var purchaseDateRow: some View {
+        DatePicker(tr("Date d'achat"), selection: purchaseDateBinding, in: ...Date(), displayedComponents: .date)
+            .environment(\.locale, Fmt.locale)
+            .accessibilityIdentifier("holding-purchase-date")
+    }
+
+    /// True when the purchase day is before today: only then is the price of that day looked up.
+    private func isPast(_ date: Date?) -> Bool {
+        guard let date else { return false }
+        return DateMath.startOfDay(date) < DateMath.startOfDay(Date())
+    }
+
+    @ViewBuilder
+    private var pastPriceRow: some View {
+        if let date = holding.purchaseDate, isPast(date), picked != nil {
+            let day = Fmt.format(date, template: "dMMMMyyyy")
+            if pastLoading {
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text(tr("Recherche du prix à cette date…")).foregroundStyle(Color.secondary)
+                }
+            } else if let pastPrice {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(tr("Prix le \(day) : \(Fmt.price(pastPrice.native, currency: pastPrice.currency))"))
+                        .monospacedDigit()
+                    if pastPrice.home == nil {
+                        Text(tr("Conversion indisponible à cette date : les parts se calculent avec le prix actuel."))
+                            .font(.footnote)
+                            .foregroundStyle(Color.secondary)
+                    } else if let converted = pastPrice.home, pastPrice.currency.uppercased() != home.uppercased() {
+                        Text(tr("≈ \(Fmt.price(converted, currency: home)) dans ta devise"))
+                            .font(.footnote)
+                            .foregroundStyle(Color.secondary)
+                            .monospacedDigit()
+                    }
+                }
+            } else if pastFailed {
+                Text(tr("Prix introuvable le \(day) : les parts se calculent avec le prix actuel, tu peux les corriger."))
+                    .font(.footnote)
+                    .foregroundStyle(Color.secondary)
+            }
+        }
+    }
+
+    /// The gain since the purchase: the parts at today's price, minus the amount invested.
+    @ViewBuilder
+    private var gainPreview: some View {
+        if isPast(holding.purchaseDate), !pastLoading, holding.quantity > 0, holding.costBasis > 0,
+           let unit = holding.manualPrice, unit > 0, pastPrice?.home != nil || quantityEdited {
+            let gain = holding.quantity * unit - holding.costBasis
+            Text(tr("Gain depuis l'achat : \(Fmt.signedMoney(gain, currency: home)) (\(Fmt.signedPercent(gain / holding.costBasis * 100)))"))
+                .monospacedDigit()
+        }
+    }
+
     // MARK: Manual form
 
     @ViewBuilder
@@ -230,6 +308,7 @@ struct HoldingEditor: View {
             } else {
                 PartsRow(title: holding.kind == .crypto ? tr("Quantité") : tr("Nombre de parts"), value: quantityBinding)
                 NumberRow(title: tr("Montant investi"), value: $holding.costBasis, unit: home)
+                purchaseDateRow
             }
             if holding.kind == .stock || holding.kind == .etf {
                 NumberRow(title: tr("Dernier prix connu"), value: manualPriceBinding, unit: home)
@@ -288,6 +367,14 @@ struct HoldingEditor: View {
                     holding.quantity = value
                 }
             }
+        )
+    }
+
+    /// Shows today for a placement without a date, and only writes a date once the person picks one.
+    private var purchaseDateBinding: Binding<Date> {
+        Binding(
+            get: { holding.purchaseDate ?? DateMath.startOfDay(Date()) },
+            set: { holding.purchaseDate = DateMath.startOfDay($0) }
         )
     }
 
@@ -353,6 +440,9 @@ struct HoldingEditor: View {
         price = nil
         priceFailed = false
         priceLoading = true
+        pastPrice = nil
+        pastFailed = false
+        pastLoading = isPast(holding.purchaseDate)
         pickToken += 1
     }
 
@@ -392,9 +482,66 @@ struct HoldingEditor: View {
         }
     }
 
-    /// The number of parts from the amount invested and the current price, until the person types their own.
+    /// Changes when the security or the purchase day changes: the price of the day is looked up again.
+    private var pastKey: String {
+        "\(pickToken)|\(holding.purchaseDate.map { DateMath.dayKey($0) } ?? "")|\(useSearch)"
+    }
+
+    /// The price on the purchase day (before today), converted into the currency of the person: the closing price
+    /// of Yahoo Finance (last trading day on or before it) or CoinGecko's price of the day, converted at the ECB
+    /// rate of that day (Frankfurter) and, if that day has no rate, at today's rate. Waits a moment so that
+    /// turning the date picker doesn't send one request per day passed; a change of date cancels the previous run.
+    private func loadPastPrice() async {
+        pastPrice = nil
+        pastFailed = false
+        guard useSearch, let target = picked, let date = holding.purchaseDate, isPast(date) else {
+            pastLoading = false
+            autoQuantity()
+            return
+        }
+        pastLoading = true
+        try? await Task.sleep(for: .milliseconds(400))
+        guard !Task.isCancelled else { return }
+        var native: Double?
+        var currency = ""
+        if target.kind == .crypto {
+            currency = model.settings.cryptoCurrency.uppercased()
+            native = try? await CryptoService.historicalPrice(coinID: target.symbol, on: date, currency: currency)
+        } else if let close = try? await StockSearchService.close(target.symbol, on: date) {
+            native = close.price
+            currency = (close.currency ?? price?.currency ?? "USD").uppercased()
+        }
+        guard !Task.isCancelled else { return }
+        guard let amount = native, amount > 0, !currency.isEmpty else {
+            pastFailed = true
+            pastLoading = false
+            autoQuantity()
+            return
+        }
+        let homeCode = home.uppercased()
+        var converted: Double? = currency == homeCode ? amount : nil
+        if converted == nil {
+            let table = await FXService.history(of: [currency], in: homeCode, from: date, to: date)
+            guard !Task.isCancelled else { return }
+            if let rate = table.rate(currency, on: DateMath.dayKey(date)) {
+                converted = amount * rate.value
+            } else {
+                let rates = await FXService.rates(base: homeCode, allowNetwork: true)
+                guard !Task.isCancelled else { return }
+                converted = TravelMath.convert(amount, from: currency, to: homeCode, rates: rates)
+            }
+        }
+        pastPrice = HoldingPastPrice(native: amount, currency: currency, home: converted)
+        pastLoading = false
+        autoQuantity()
+    }
+
+    /// The number of parts from the amount invested and the price (of the purchase day when it is known, else the
+    /// current one), until the person types their own. Nothing while the price of the day is being fetched.
     private func autoQuantity() {
-        guard !quantityEdited, holding.kind != .cash, let unit = holding.manualPrice, unit > 0 else { return }
+        guard !quantityEdited, holding.kind != .cash, !pastLoading else { return }
+        let unit = pastPrice?.home ?? holding.manualPrice
+        guard let unit, unit > 0 else { return }
         holding.quantity = holding.costBasis > 0 ? holding.costBasis / unit : 0
     }
 
@@ -404,6 +551,9 @@ struct HoldingEditor: View {
         price = nil
         priceFailed = false
         priceLoading = false
+        pastPrice = nil
+        pastFailed = false
+        pastLoading = false
         holding.kind = .cash
         holding.symbol = ""
         holding.manualPrice = nil
@@ -423,6 +573,9 @@ struct HoldingEditor: View {
         priceFailed = false
         priceLoading = false
         searchFailed = false
+        pastPrice = nil
+        pastFailed = false
+        pastLoading = false
         useSearch = true
     }
 
@@ -436,6 +589,7 @@ struct HoldingEditor: View {
             saved.costBasis = saved.quantity
             saved.symbol = model.settings.currencyCode
             saved.manualPrice = nil
+            saved.purchaseDate = nil
         }
         saved.name = saved.name.trimmed
         saved.symbol = saved.symbol.trimmed
