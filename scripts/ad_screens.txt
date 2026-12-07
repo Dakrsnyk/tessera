@@ -430,3 +430,13 @@ hs-studio-aura-matcha studio-style -screenshotStudioKind habits -screenshotStudi
 hs-studio-ballet-rose studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook ballet-rose -screenshotLights 1 -screenshotAppearance light
 hs-studio-aura-thatgirl studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook aura-thatgirl -screenshotLights 1 -screenshotAppearance light
 only hs-create hs-creator hs-studio-plain hs-studio-aura-matcha hs-studio-ballet-rose hs-studio-aura-thatgirl
+
+# « Last shopping weekend » (c1218-0900-2, 2026-12-07) : « New expense », la fenêtre qu'ouvre le widget Dépense rapide, par-dessus
+# l'accueil (add-expense) : vide, puis pendant la saisie du dernier achat ($38). -screenshotExpenseAmount pré-remplit le montant
+# (captures seulement, QuickAddExpenseSheet.demoAmount) ; le clavier numérique est celui du simulateur s'il s'affiche.
+p5-expense-empty add-expense -screenshotAppearance dark
+p5-expense-3 add-expense -screenshotExpenseAmount 3 -screenshotAppearance dark
+p5-expense-38 add-expense -screenshotExpenseAmount 38 -screenshotAppearance dark
+p5-expense-empty-light add-expense -screenshotAppearance light
+p5-expense-38-light add-expense -screenshotExpenseAmount 38 -screenshotAppearance light
+only p5-expense-empty p5-expense-3 p5-expense-38 p5-expense-empty-light p5-expense-38-light

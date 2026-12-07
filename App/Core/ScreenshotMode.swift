@@ -177,6 +177,15 @@ enum ScreenshotMode {
             // Steps of the first launch (the flow picks the step itself, see `OnboardingView`).
             if screen.hasPrefix("onboarding-") { return .onboarding }
             if screen == "scan-food" { router.handle(.scanFood, model: model) }
+            // Ads (« Last shopping weekend », 2026-12-07): « Nouvelle dépense » over Home, as the « Dépense rapide » widget
+            // opens it, with `-screenshotExpenseAmount 38` typed in (QuickAddExpenseSheet.demoAmount).
+            if screen == "add-expense" {
+                router.tab = .home
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(700))
+                    router.handle(.addExpense, model: model)
+                }
+            }
             // `tutorial-store`: the tutorial open on one of its steps (it shows its tab itself).
             if screen.hasPrefix("tutorial-"), let step = TutorialStep(rawValue: String(screen.dropFirst(9))) {
                 router.tutorialStep = step

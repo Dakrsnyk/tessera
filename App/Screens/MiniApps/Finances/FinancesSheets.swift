@@ -639,8 +639,8 @@ struct FinanceOperationSheet: View {
 struct QuickAddExpenseSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State private var amount: Double?
-    @State private var label = ""
+    @State private var amount: Double? = Self.demoAmount
+    @State private var label = Self.demoLabel
     /// One id for the sheet: a second tap on Enregistrer replaces the same expense instead of adding another.
     @State private var entryID = UUID()
     @FocusState private var amountFocused: Bool
@@ -686,6 +686,23 @@ struct QuickAddExpenseSheet: View {
             amountFocused = true
         }
     }
+
+    #if DEBUG
+    /// Ads (`-screenshotScreen add-expense -screenshotExpenseAmount 38 [-screenshotExpenseLabel Gift]`, scripts/ad_screens.txt):
+    /// the sheet as it is while the amount is typed. Captures only: nil and empty everywhere else.
+    private static var demoAmount: Double? {
+        guard ScreenshotMode.isActive else { return nil }
+        return UserDefaults.standard.string(forKey: "screenshotExpenseAmount").flatMap(Double.init)
+    }
+
+    private static var demoLabel: String {
+        guard ScreenshotMode.isActive else { return "" }
+        return UserDefaults.standard.string(forKey: "screenshotExpenseLabel") ?? ""
+    }
+    #else
+    private static let demoAmount: Double? = nil
+    private static let demoLabel = ""
+    #endif
 
     private func save() {
         guard let value else { return }
