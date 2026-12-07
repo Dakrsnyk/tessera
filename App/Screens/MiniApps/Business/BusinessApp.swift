@@ -167,6 +167,19 @@ struct BusinessAppView: View {
         .navigationTitle(tr("Business"))
         .miniAppTour(.business)
         .sheet(item: $sheet) { $0.editor }
+        .onAppear(perform: showsDemoSale)
+    }
+
+    /// Ads (`-screenshotScreen add-sale [-screenshotSaleAmount 48]`, scripts/ad_screens.txt): « Vente » open, as the
+    /// floating button opens it. Nothing in Release.
+    private func showsDemoSale() {
+        #if DEBUG
+        guard ScreenshotMode.screen == "add-sale", sheet == nil else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(600))
+            sheet = .sale(nil)
+        }
+        #endif
     }
 
     private var start: some View {

@@ -156,10 +156,21 @@ struct SaleEditor: View {
 
     /// A new sale, or an existing one to change or delete.
     init(sale: SalesEntry? = nil) {
-        _sale = State(initialValue: sale ?? SalesEntry(amount: 0))
+        _sale = State(initialValue: sale ?? SalesEntry(amount: Self.demoAmount))
         isNew = sale == nil
         initialAmount = sale?.amount ?? 0
     }
+
+    #if DEBUG
+    /// Ads (`-screenshotScreen add-sale -screenshotSaleAmount 48`, scripts/ad_screens.txt): a new sale with this amount
+    /// already typed in, in the screenshots only.
+    private static var demoAmount: Double {
+        guard ScreenshotMode.isActive else { return 0 }
+        return UserDefaults.standard.string(forKey: "screenshotSaleAmount").flatMap(Double.init) ?? 0
+    }
+    #else
+    private static let demoAmount: Double = 0
+    #endif
 
     var body: some View {
         SheetForm(title: isNew ? tr("Vente") : tr("Modifier la vente"), canSave: sale.amount > 0, onSave: save) {

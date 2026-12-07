@@ -272,6 +272,14 @@ enum AdExport {
                 payload.domains.budget.add(Expense(amount: amount, categoryID: BudgetState.fixedID(category), note: "", date: MK.now))
             }
         }
+        // sale=A|B|… (ads, 2026-12-07): demo sales noted now, amount A, one order each, as « Vente » of the Business mini-app
+        // saves a sale typed by hand, so that Sales today, the month's goal and the indicators move after it (« Run a small shop? »).
+        if let list = job.string("sale") {
+            for item in list.split(separator: "|") {
+                guard let amount = Double(item), amount > 0 else { throw AdFailure("sale « \(item) » is not an amount") }
+                payload.domains.business.save(SalesEntry(date: MK.now, amount: amount))
+            }
+        }
         // saved=N (ads, 2026-12-03): the first savings goal of the sample with N set aside, the ring at that level.
         if let saved = job.args["saved"].flatMap(Double.init), !payload.domains.budget.goals.isEmpty {
             payload.domains.budget.goals[0].saved = saved

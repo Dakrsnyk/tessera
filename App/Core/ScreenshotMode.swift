@@ -186,6 +186,15 @@ enum ScreenshotMode {
                     router.handle(.addExpense, model: model)
                 }
             }
+            // Ads (« Run a small shop? », 2026-12-07): the Business mini-app with « Vente » open (BusinessAppView.showsDemoSale),
+            // `-screenshotSaleAmount 48` typed in (SaleEditor.demoAmount).
+            if screen == "add-sale" {
+                router.tab = .home
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(700))
+                    router.openApp(.business)
+                }
+            }
             // `tutorial-store`: the tutorial open on one of its steps (it shows its tab itself).
             if screen.hasPrefix("tutorial-"), let step = TutorialStep(rawValue: String(screen.dropFirst(9))) {
                 router.tutorialStep = step

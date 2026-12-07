@@ -2304,3 +2304,31 @@ widget p5-bl-m-4 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark da
 widget p5-qe-s kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-18
 # (pièces p5-* rendues par l'[adkit-img] suivant : le commit 011cd734 est parti sous un [interne], sans rendu)
 only p5-bl-m-0 p5-bl-m-1 p5-bl-m-2 p5-bl-m-3 p5-bl-m-4 p5-qe-s
+# --- Pub « Run a small shop? Your sales, right here. » (c1220-1930-3, Mon entreprise, 2026-12-07) : Ventes du jour moyen, Objectif du mois
+# petit et Indicateurs moyen, thème Light, le dimanche 20 déc. à 9 h 41 ; -0 avant, -1 après une vente de 48 $ saisie à la main
+# (sale=, ajouté le 2026-12-07 : une commande, notée maintenant) ; puis les trois widgets en état -1 dans 6 styles.
+widget p6-rt-m-0 kind=revenueToday family=medium scale=3 theme=light date=2026-12-20
+widget p6-rt-m-1 kind=revenueToday family=medium scale=3 theme=light date=2026-12-20 sale=48
+widget p6-rg-s-0 kind=revenueGoal family=small scale=4 theme=light date=2026-12-20
+widget p6-rg-s-1 kind=revenueGoal family=small scale=4 theme=light date=2026-12-20 sale=48
+widget p6-kpi-m-0 kind=businessKPIs family=medium scale=3 theme=light date=2026-12-20
+widget p6-kpi-m-1 kind=businessKPIs family=medium scale=3 theme=light date=2026-12-20 sale=48
+widget p6-rt-m-1-joaillerie kind=revenueToday family=medium scale=3 look=luxe-joaillerie date=2026-12-20 sale=48
+widget p6-rt-m-1-graphite kind=revenueToday family=medium scale=3 look=prime-graphite date=2026-12-20 sale=48
+widget p6-rt-m-1-perle kind=revenueToday family=medium scale=3 look=luxe-perle date=2026-12-20 sale=48
+widget p6-rt-m-1-light kind=revenueToday family=medium scale=3 theme=light date=2026-12-20 sale=48
+widget p6-rt-m-1-dark kind=revenueToday family=medium scale=3 theme=dark scheme=dark date=2026-12-20 sale=48
+widget p6-rt-m-1-minimal kind=revenueToday family=medium scale=3 theme=minimal date=2026-12-20 sale=48
+widget p6-rg-s-1-joaillerie kind=revenueGoal family=small scale=4 look=luxe-joaillerie date=2026-12-20 sale=48
+widget p6-rg-s-1-graphite kind=revenueGoal family=small scale=4 look=prime-graphite date=2026-12-20 sale=48
+widget p6-rg-s-1-perle kind=revenueGoal family=small scale=4 look=luxe-perle date=2026-12-20 sale=48
+widget p6-rg-s-1-light kind=revenueGoal family=small scale=4 theme=light date=2026-12-20 sale=48
+widget p6-rg-s-1-dark kind=revenueGoal family=small scale=4 theme=dark scheme=dark date=2026-12-20 sale=48
+widget p6-rg-s-1-minimal kind=revenueGoal family=small scale=4 theme=minimal date=2026-12-20 sale=48
+widget p6-kpi-m-1-joaillerie kind=businessKPIs family=medium scale=3 look=luxe-joaillerie date=2026-12-20 sale=48
+widget p6-kpi-m-1-graphite kind=businessKPIs family=medium scale=3 look=prime-graphite date=2026-12-20 sale=48
+widget p6-kpi-m-1-perle kind=businessKPIs family=medium scale=3 look=luxe-perle date=2026-12-20 sale=48
+widget p6-kpi-m-1-light kind=businessKPIs family=medium scale=3 theme=light date=2026-12-20 sale=48
+widget p6-kpi-m-1-dark kind=businessKPIs family=medium scale=3 theme=dark scheme=dark date=2026-12-20 sale=48
+widget p6-kpi-m-1-minimal kind=businessKPIs family=medium scale=3 theme=minimal date=2026-12-20 sale=48
+only p6-rt-m-0 p6-rt-m-1 p6-rg-s-0 p6-rg-s-1 p6-kpi-m-0 p6-kpi-m-1 p6-rt-m-1-joaillerie p6-rt-m-1-graphite p6-rt-m-1-perle p6-rt-m-1-light p6-rt-m-1-dark p6-rt-m-1-minimal p6-rg-s-1-joaillerie p6-rg-s-1-graphite p6-rg-s-1-perle p6-rg-s-1-light p6-rg-s-1-dark p6-rg-s-1-minimal p6-kpi-m-1-joaillerie p6-kpi-m-1-graphite p6-kpi-m-1-perle p6-kpi-m-1-light p6-kpi-m-1-dark p6-kpi-m-1-minimal
