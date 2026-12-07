@@ -509,7 +509,7 @@ struct HoldingEditor: View {
             native = try? await CryptoService.historicalPrice(coinID: target.symbol, on: date, currency: currency)
         } else if let close = try? await StockSearchService.close(target.symbol, on: date) {
             native = close.price
-            currency = (close.currency ?? price?.currency ?? "USD").uppercased()
+            currency = (close.currency ?? price?.currency ?? "").uppercased()
         }
         guard !Task.isCancelled else { return }
         guard let amount = native, amount > 0, !currency.isEmpty else {
