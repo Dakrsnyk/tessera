@@ -32,7 +32,19 @@ private struct HoldingPastPrice: Equatable {
     let home: Double?
 }
 
-/// A number of parts: up to six decimals (a small crypto amount must not be rounded to three).
+/// What a computed number shows: parts with four decimals at most (six under 1, a small crypto amount must not be
+/// rounded away), prices with two (four under 1). The stored value keeps its precision; only its display is cut.
+private enum HoldingDigits {
+    static func parts(_ value: Double) -> Int { abs(value) >= 1 ? 4 : 6 }
+    static func price(_ value: Double) -> Int { abs(value) >= 1 ? 2 : 4 }
+
+    /// True when `new` is only the shown (rounded) text of `old` read back: that is not an edit.
+    static func isSameShown(_ new: Double, _ old: Double, digits: Int) -> Bool {
+        abs(new - old) <= 0.5 / pow(10, Double(digits)) + 1e-9
+    }
+}
+
+/// A number of parts, shown with at most four decimals (six under 1); typing more precision is kept.
 private struct PartsRow: View {
     let title: String
     @Binding var value: Double
@@ -41,10 +53,29 @@ private struct PartsRow: View {
         HStack {
             Text(title)
             Spacer()
-            TextField("0", value: $value, format: .number.precision(.fractionLength(0...6)).locale(Fmt.locale))
+            TextField("0", value: $value, format: .number.precision(.fractionLength(0...HoldingDigits.parts(value))).locale(Fmt.locale))
                 .keyboardType(.decimalPad)
                 .multilineTextAlignment(.trailing)
                 .frame(maxWidth: 120)
+        }
+    }
+}
+
+/// A price per part, shown with two decimals (four under 1); typing more precision is kept.
+private struct PriceRow: View {
+    let title: String
+    @Binding var value: Double
+    let unit: String
+
+    var body: some View {
+        HStack {
+            Text(title)
+            Spacer()
+            TextField("0", value: $value, format: .number.precision(.fractionLength(0...HoldingDigits.price(value))).locale(Fmt.locale))
+                .keyboardType(.decimalPad)
+                .multilineTextAlignment(.trailing)
+                .frame(maxWidth: 120)
+            Text(UnitText.display(unit)).foregroundStyle(Color.secondary)
         }
     }
 }
@@ -55,6 +86,7 @@ private struct PartsRow: View {
 /// one tap away, and is what an existing placement opens.
 struct HoldingEditor: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
     @State private var holding: Holding
     /// True: the search form; false: the manual form.
     @State private var useSearch: Bool
@@ -72,6 +104,11 @@ struct HoldingEditor: View {
     @State private var pickToken = 0
     /// Once the person has typed the number of parts, Ardane stops computing it.
     @State private var quantityEdited: Bool
+    /// The person typed the number of parts during this session: the new purchase day never replaces it.
+    @State private var quantityTyped = false
+    /// The person changed the purchase day during this session (an existing placement is not looked up when opened).
+    @State private var dateTouched = false
+    @State private var pendingDelete: UUID?
     /// The price on the purchase day (only when it is before today), its search and its failure.
     @State private var pastPrice: HoldingPastPrice?
     @State private var pastLoading = false
@@ -89,6 +126,17 @@ struct HoldingEditor: View {
 
     private var home: String { model.settings.currencyCode }
 
+    /// A placement already saved: it can be deleted.
+    private var isExisting: Bool { model.portfolio.holdings.contains { $0.id == holding.id } }
+
+    /// The security whose price on the purchase day is looked up: the one picked in the search, or (manual form) the
+    /// symbol of the placement once the person has changed the day.
+    private var pastTarget: (symbol: String, kind: AssetKind)? {
+        if useSearch { return picked.map { (symbol: $0.symbol, kind: $0.kind) } }
+        guard dateTouched, holding.kind != .cash, !holding.symbol.trimmed.isEmpty else { return nil }
+        return (symbol: holding.symbol.trimmed, kind: holding.kind)
+    }
+
     private var canSave: Bool { !holding.name.trimmed.isEmpty && holding.quantity > 0 }
 
     var body: some View {
@@ -98,6 +146,21 @@ struct HoldingEditor: View {
             } else {
                 manualSections
             }
+            if isExisting {
+                Section {
+                    Button(role: .destructive) {
+                        pendingDelete = holding.id
+                    } label: {
+                        Text(tr("Supprimer le placement")).frame(maxWidth: .infinity)
+                    }
+                    .accessibilityIdentifier("holding-delete")
+                }
+            }
+        }
+        .confirmDelete($pendingDelete, title: tr("Supprimer ce placement ?"), button: tr("Supprimer le placement"),
+                       message: tr("Cette action ne peut pas être annulée.")) { id in
+            model.update(\.portfolio) { $0.holdings.removeAll { $0.id == id } }
+            dismiss()
         }
         .task(id: query) { await runSearch() }
         .task(id: pickToken) { await loadPrice() }
@@ -154,7 +217,7 @@ struct HoldingEditor: View {
             Section {
                 priceRow
                 if priceFailed || (price != nil && price?.home == nil) {
-                    NumberRow(title: tr("Dernier prix connu"), value: manualPriceBinding, unit: home)
+                    PriceRow(title: tr("Dernier prix connu"), value: manualPriceBinding, unit: home)
                 }
             } header: {
                 Text(picked.name)
@@ -237,7 +300,7 @@ struct HoldingEditor: View {
 
     @ViewBuilder
     private var pastPriceRow: some View {
-        if let date = holding.purchaseDate, isPast(date), picked != nil {
+        if let date = holding.purchaseDate, isPast(date), pastTarget != nil {
             let day = Fmt.format(date, template: "dMMMMyyyy")
             if pastLoading {
                 HStack(spacing: 8) {
@@ -249,7 +312,8 @@ struct HoldingEditor: View {
                     Text(tr("Prix le \(day) : \(Fmt.price(pastPrice.native, currency: pastPrice.currency))"))
                         .monospacedDigit()
                     if pastPrice.home == nil {
-                        Text(tr("Conversion indisponible à cette date : les parts se calculent avec le prix actuel."))
+                        Text(useSearch ? tr("Conversion indisponible à cette date : les parts se calculent avec le prix actuel.")
+                                       : tr("Conversion indisponible à cette date : les parts restent inchangées."))
                             .font(.footnote)
                             .foregroundStyle(Color.secondary)
                     } else if let converted = pastPrice.home, pastPrice.currency.uppercased() != home.uppercased() {
@@ -260,7 +324,8 @@ struct HoldingEditor: View {
                     }
                 }
             } else if pastFailed {
-                Text(tr("Prix introuvable le \(day) : les parts se calculent avec le prix actuel, tu peux les corriger."))
+                Text(useSearch ? tr("Prix introuvable le \(day) : les parts se calculent avec le prix actuel, tu peux les corriger.")
+                               : tr("Prix introuvable le \(day) : les parts restent inchangées."))
                     .font(.footnote)
                     .foregroundStyle(Color.secondary)
             }
@@ -271,11 +336,17 @@ struct HoldingEditor: View {
     @ViewBuilder
     private var gainPreview: some View {
         if isPast(holding.purchaseDate), !pastLoading, holding.quantity > 0, holding.costBasis > 0,
-           let unit = holding.manualPrice, unit > 0, pastPrice?.home != nil || quantityEdited {
+           let unit = currentUnit, unit > 0, pastPrice?.home != nil || quantityEdited {
             let gain = holding.quantity * unit - holding.costBasis
             Text(tr("Gain depuis l'achat : \(Fmt.signedMoney(gain, currency: home)) (\(Fmt.signedPercent(gain / holding.costBasis * 100)))"))
                 .monospacedDigit()
         }
+    }
+
+    /// The price of one part today: the live one when known, else the one entered.
+    private var currentUnit: Double? {
+        if let live = model.prices.prices[holding.symbol], live > 0, holding.kind != .cash { return live }
+        return holding.manualPrice
     }
 
     // MARK: Manual form
@@ -309,9 +380,11 @@ struct HoldingEditor: View {
                 PartsRow(title: holding.kind == .crypto ? tr("Quantité") : tr("Nombre de parts"), value: quantityBinding)
                 NumberRow(title: tr("Montant investi"), value: $holding.costBasis, unit: home)
                 purchaseDateRow
+                pastPriceRow
+                gainPreview
             }
             if holding.kind == .stock || holding.kind == .etf {
-                NumberRow(title: tr("Dernier prix connu"), value: manualPriceBinding, unit: home)
+                PriceRow(title: tr("Dernier prix connu"), value: manualPriceBinding, unit: home)
             }
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
@@ -362,8 +435,9 @@ struct HoldingEditor: View {
             get: { holding.quantity },
             set: { value in
                 // Re-reading the shown text gives back the same number: that is not an edit.
-                if abs(value - holding.quantity) > 1e-6 {
+                if !HoldingDigits.isSameShown(value, holding.quantity, digits: HoldingDigits.parts(holding.quantity)) {
                     quantityEdited = true
+                    quantityTyped = true
                     holding.quantity = value
                 }
             }
@@ -374,12 +448,22 @@ struct HoldingEditor: View {
     private var purchaseDateBinding: Binding<Date> {
         Binding(
             get: { holding.purchaseDate ?? DateMath.startOfDay(Date()) },
-            set: { holding.purchaseDate = DateMath.startOfDay($0) }
+            set: {
+                dateTouched = true
+                holding.purchaseDate = DateMath.startOfDay($0)
+            }
         )
     }
 
     private var manualPriceBinding: Binding<Double> {
-        Binding(get: { holding.manualPrice ?? 0 }, set: { holding.manualPrice = $0 > 0 ? $0 : nil })
+        Binding(
+            get: { holding.manualPrice ?? 0 },
+            set: { value in
+                // Re-reading the shown (rounded) price gives back the same number: that is not an edit.
+                if let current = holding.manualPrice, HoldingDigits.isSameShown(value, current, digits: HoldingDigits.price(current)) { return }
+                holding.manualPrice = value > 0 ? value : nil
+            }
+        )
     }
 
     // MARK: Search and price
@@ -484,7 +568,7 @@ struct HoldingEditor: View {
 
     /// Changes when the security or the purchase day changes: the price of the day is looked up again.
     private var pastKey: String {
-        "\(pickToken)|\(holding.purchaseDate.map { DateMath.dayKey($0) } ?? "")|\(useSearch)"
+        "\(pickToken)|\(holding.purchaseDate.map { DateMath.dayKey($0) } ?? "")|\(useSearch)|\(dateTouched)"
     }
 
     /// The price on the purchase day (before today), converted into the currency of the person: the closing price
@@ -494,7 +578,7 @@ struct HoldingEditor: View {
     private func loadPastPrice() async {
         pastPrice = nil
         pastFailed = false
-        guard useSearch, let target = picked, let date = holding.purchaseDate, isPast(date) else {
+        guard let target = pastTarget, let date = holding.purchaseDate, isPast(date) else {
             pastLoading = false
             autoQuantity()
             return
@@ -509,7 +593,10 @@ struct HoldingEditor: View {
             native = try? await CryptoService.historicalPrice(coinID: target.symbol, on: date, currency: currency)
         } else if let close = try? await StockSearchService.close(target.symbol, on: date) {
             native = close.price
-            currency = (close.currency ?? price?.currency ?? "").uppercased()
+            var code = close.currency ?? price?.currency
+            // The manual form has no current price loaded: Yahoo's quote gives the currency of the listing.
+            if code == nil { code = (try? await StockSearchService.quote(target.symbol))?.currency }
+            currency = (code ?? "").uppercased()
         }
         guard !Task.isCancelled else { return }
         guard let amount = native, amount > 0, !currency.isEmpty else {
@@ -539,7 +626,15 @@ struct HoldingEditor: View {
     /// The number of parts from the amount invested and the price (of the purchase day when it is known, else the
     /// current one), until the person types their own. Nothing while the price of the day is being fetched.
     private func autoQuantity() {
-        guard !quantityEdited, holding.kind != .cash, !pastLoading else { return }
+        guard holding.kind != .cash, !pastLoading else { return }
+        if !useSearch && quantityEdited {
+            // An existing placement (parts already set): only the price of a purchase day the person has just chosen recomputes the
+            // parts, and never over parts typed in this session or without an amount invested.
+            guard dateTouched, !quantityTyped, holding.costBasis > 0, let past = pastPrice?.home, past > 0 else { return }
+            holding.quantity = holding.costBasis / past
+            return
+        }
+        guard !quantityEdited else { return }
         let unit = pastPrice?.home ?? holding.manualPrice
         guard let unit, unit > 0 else { return }
         holding.quantity = holding.costBasis > 0 ? holding.costBasis / unit : 0

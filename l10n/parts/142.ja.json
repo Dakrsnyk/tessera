@@ -1,0 +1,6 @@
+{
+ "%@ part": "%@口",
+ "%@ parts": "%@口",
+ "Prix introuvable le %@ : les parts restent inchangées.": "%@の価格が見つかりません。口数は変更されません。",
+ "Conversion indisponible à cette date : les parts restent inchangées.": "この日付では換算できません。口数は変更されません。"
+}

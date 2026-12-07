@@ -263,7 +263,7 @@
  "%@ au total": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:95: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:109: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))",
    "App/Screens/Spaces/MoneySpaces.swift:23: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))"
   ]
  },
@@ -915,6 +915,18 @@
    "App/Core/DataItems.swift:411: case .focusGoal: return tr(\"\\(Fmt.hours(productivity.weeklyFocusGoalHours)) par semaine\")",
    "App/Premium/PremiumStore.swift:278: case (.week, 1): tr(\"\\(price) par semaine\")",
    "App/Screens/Home/MyInfoSection.swift:39: add(\"workouts\", \"calendar\", tr(\"Séances\"), profile.knows(.weeklyWorkouts) ? tr(\"\\(fitness.weeklyGoal) par semaine\") : nil)"
+  ]
+ },
+ "%@ part": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:336: amount = one ? tr(\"\\(quantity) part\") : tr(\"\\(quantity) parts\")"
+  ]
+ },
+ "%@ parts": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:336: amount = one ? tr(\"\\(quantity) part\") : tr(\"\\(quantity) parts\")"
   ]
  },
  "%@ pas": {
@@ -2949,7 +2961,7 @@
  "Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGecko).": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:55: Text(tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGe",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:69: Text(tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGe",
    "App/Screens/Spaces/MoneySpaces.swift:17: HintRow(text: tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Financ"
   ]
  },
@@ -3200,7 +3212,7 @@
  "Ajouter des liquidités": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:187: Button(tr(\"Ajouter des liquidités\")) { chooseCash() }"
+   "App/Screens/Spaces/HoldingEditor.swift:250: Button(tr(\"Ajouter des liquidités\")) { chooseCash() }"
   ]
  },
  "Ajouter des photos": {
@@ -3317,7 +3329,7 @@
  "Ajouter un placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:69: Label(tr(\"Ajouter un placement\"), systemImage: \"plus.circle.fill\")",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:83: Label(tr(\"Ajouter un placement\"), systemImage: \"plus.circle.fill\")",
    "App/Screens/Spaces/MoneySpaces.swift:53: Label(tr(\"Ajouter un placement\"), systemImage: \"plus\")"
   ]
  },
@@ -5038,7 +5050,7 @@
  "Aucun placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:53: Label(tr(\"Aucun placement\"), systemImage: \"chart.pie.fill\")"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:67: Label(tr(\"Aucun placement\"), systemImage: \"chart.pie.fill\")"
   ]
  },
  "Aucun plein noté. À chaque plein, note les litres, le prix et le compteur : la consommation se calcule entre deux pleins complets.": {
@@ -5094,7 +5106,7 @@
  "Aucun résultat. Essaie un autre nom ou saisis le placement à la main.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:199: if suggestions.isEmpty { return tr(\"Aucun résultat. Essaie un autre nom ou saisis le placement à la main.\") }"
+   "App/Screens/Spaces/HoldingEditor.swift:262: if suggestions.isEmpty { return tr(\"Aucun résultat. Essaie un autre nom ou saisis le placement à la main.\") }"
   ]
  },
  "Aucun style de cette famille avec ce filtre.": {
@@ -5586,6 +5598,7 @@
  "Autres": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:150: if rest > 0 { slices.append(Slice(id: \"others\", name: tr(\"Autres\"), value: rest, hex: Self.othersHex)) }",
    "App/Screens/MiniApps/Fitness/FitnessProgressCategories.swift:23: case .other: tr(\"Autres\")"
   ]
  },
@@ -8955,7 +8968,7 @@
  "Cette action ne peut pas être annulée.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:43: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:57: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:916: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:920: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Studies/StudiesPages.swift:69: message: tr(\"Cette action ne peut pas être annulée.\")) { id in"
@@ -9385,13 +9398,13 @@
  "Chercher un autre titre": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:302: Button(tr(\"Chercher un autre titre\")) { startSearch() }"
+   "App/Screens/Spaces/HoldingEditor.swift:373: Button(tr(\"Chercher un autre titre\")) { startSearch() }"
   ]
  },
  "Chercher un titre": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:148: Text(tr(\"Chercher un titre\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:211: Text(tr(\"Chercher un titre\"))"
   ]
  },
  "Chercher une ville": {
@@ -10844,16 +10857,22 @@
    "App/Screens/MiniApps/Business/BusinessSources.swift:316: Text(tr(\"Conversion en \\(home)…\")).foregroundStyle(.secondary)"
   ]
  },
+ "Conversion indisponible à cette date : les parts restent inchangées.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:316: : tr(\"Conversion indisponible à cette date : les parts restent inchangées.\"))"
+  ]
+ },
  "Conversion indisponible à cette date : les parts se calculent avec le prix actuel.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:252: Text(tr(\"Conversion indisponible à cette date : les parts se calculent avec le prix actuel.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:315: Text(useSearch ? tr(\"Conversion indisponible à cette date : les parts se calculent avec le prix actuel.\")"
   ]
  },
  "Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:165: Text(tr(\"Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:228: Text(tr(\"Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.\"))"
   ]
  },
  "Converti depuis %@ au taux de référence de la BCE du jour de chaque opération (%@).": {
@@ -11310,9 +11329,9 @@
  "Cours : Yahoo Finance, possiblement différés.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:36: MiniFootnote(text: tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:190: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:327: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:50: MiniFootnote(text: tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:253: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:400: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
    "App/Screens/Spaces/MoneySpaces.swift:59: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))"
   ]
  },
@@ -11636,7 +11655,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/KindOptionsSection.swift:176: Picker(tr(\"Crypto\"), selection: $design.options.coinID) {",
-   "App/Screens/Spaces/HoldingEditor.swift:290: Picker(tr(\"Crypto\"), selection: $holding.symbol) {",
+   "App/Screens/Spaces/HoldingEditor.swift:361: Picker(tr(\"Crypto\"), selection: $holding.symbol) {",
    "Shared/Domains/Portfolio.swift:11: case .crypto: tr(\"Crypto\")",
    "Shared/Model/KindCatalog.swift:198: KindInfo(kind: .crypto, title: tr(\"Crypto\"), summary: tr(\"Le cours d'une crypto et sa courbe sur 7 jours.\"), category: .investing, symbol: \"bitcoinsign.circle\", isPremium: true, families: SM + [rect],"
   ]
@@ -12221,7 +12240,7 @@
  "Date d'achat": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:227: DatePicker(tr(\"Date d'achat\"), selection: purchaseDateBinding, in: ...Date(), displayedComponents: .date)"
+   "App/Screens/Spaces/HoldingEditor.swift:290: DatePicker(tr(\"Date d'achat\"), selection: purchaseDateBinding, in: ...Date(), displayedComponents: .date)"
   ]
  },
  "Date d'un paiement": {
@@ -12741,8 +12760,8 @@
  "Dernier prix connu": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:157: NumberRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)",
-   "App/Screens/Spaces/HoldingEditor.swift:314: NumberRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)"
+   "App/Screens/Spaces/HoldingEditor.swift:220: PriceRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)",
+   "App/Screens/Spaces/HoldingEditor.swift:387: PriceRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)"
   ]
  },
  "Dernier quartier": {
@@ -16935,7 +16954,7 @@
  "Gain depuis l'achat : %@ (%@)": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:276: Text(tr(\"Gain depuis l'achat : \\(Fmt.signedMoney(gain, currency: home)) (\\(Fmt.signedPercent(gain / holding.costBasis * 100)))\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:341: Text(tr(\"Gain depuis l'achat : \\(Fmt.signedMoney(gain, currency: home)) (\\(Fmt.signedPercent(gain / holding.costBasis * 100)))\"))"
   ]
  },
  "Gaine le ventre et serre les fessiers.": {
@@ -18920,7 +18939,7 @@
  "Indique aussi le nombre de parts : le prix actuel n'est pas disponible.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:176: Text(tr(\"Indique aussi le nombre de parts : le prix actuel n'est pas disponible.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:239: Text(tr(\"Indique aussi le nombre de parts : le prix actuel n'est pas disponible.\"))"
   ]
  },
  "Indique la taille du réservoir pour voir l'autonomie": {
@@ -20873,7 +20892,7 @@
  "Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:322: Text(tr(\"Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:395: Text(tr(\"Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.\"))"
   ]
  },
  "Le coût mensuel ajoute la moyenne de tes pleins des trois derniers mois.": {
@@ -21079,13 +21098,13 @@
  "Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:180: Text(tr(\"Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:243: Text(tr(\"Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.\"))"
   ]
  },
  "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:178: Text(tr(\"Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:241: Text(tr(\"Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.\"))"
   ]
  },
  "Le pack « %@ »": {
@@ -21157,7 +21176,7 @@
  "Le prix se met à jour automatiquement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:320: Text(tr(\"Le prix se met à jour automatiquement.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:393: Text(tr(\"Le prix se met à jour automatiquement.\"))"
   ]
  },
  "Le prochain cours et le prochain examen.": {
@@ -22029,9 +22048,9 @@
  "Liquidités": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:352: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
-   "App/Screens/Spaces/HoldingEditor.swift:353: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
-   "App/Screens/Spaces/HoldingEditor.swift:562: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
+   "App/Screens/Spaces/HoldingEditor.swift:425: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
+   "App/Screens/Spaces/HoldingEditor.swift:426: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
+   "App/Screens/Spaces/HoldingEditor.swift:657: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
    "Shared/Data/SampleData.swift:299: Holding(kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_500, costBasis: 1_500),"
   ]
  },
@@ -23943,7 +23962,7 @@
  "Mon portefeuille": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:199: MiniSectionTitle(title: tr(\"Mon portefeuille\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:246: MiniSectionTitle(title: tr(\"Mon portefeuille\"))",
    "App/Screens/Spaces/MoneySpaces.swift:56: Text(tr(\"Mon portefeuille\"))"
   ]
  },
@@ -24055,8 +24074,8 @@
  "Montant investi": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:171: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)",
-   "App/Screens/Spaces/HoldingEditor.swift:310: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)"
+   "App/Screens/Spaces/HoldingEditor.swift:234: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)",
+   "App/Screens/Spaces/HoldingEditor.swift:381: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)"
   ]
  },
  "Montant nul : rien n'a été ajouté": {
@@ -25046,7 +25065,7 @@
  "Nom ou symbole": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:123: TextField(tr(\"Nom ou symbole\"), text: $query)"
+   "App/Screens/Spaces/HoldingEditor.swift:186: TextField(tr(\"Nom ou symbole\"), text: $query)"
   ]
  },
  "Nom ou symbole (Tesla, NVDA…)": {
@@ -25058,8 +25077,8 @@
  "Nombre de parts": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:172: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)",
-   "App/Screens/Spaces/HoldingEditor.swift:309: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
+   "App/Screens/Spaces/HoldingEditor.swift:235: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)",
+   "App/Screens/Spaces/HoldingEditor.swift:380: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
   ]
  },
  "Non": {
@@ -27979,7 +27998,7 @@
  "Placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:95: SheetForm(title: tr(\"Placement\"), canSave: canSave, onSave: save) {"
+   "App/Screens/Spaces/HoldingEditor.swift:143: SheetForm(title: tr(\"Placement\"), canSave: canSave, onSave: save) {"
   ]
  },
  "Placements": {
@@ -27987,7 +28006,7 @@
   "uses": [
    "App/Core/DataItems.swift:115: case .holdings: tr(\"Placements\")",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:457: FinancesRow(symbol: \"chart.pie.fill\", colorHex: \"3366FF\", title: tr(\"Placements\"),",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:39: .navigationTitle(tr(\"Placements\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:53: .navigationTitle(tr(\"Placements\"))",
    "Shared/Model/KindCatalog.swift:20: case .investing: tr(\"Placements\")"
   ]
  },
@@ -29513,7 +29532,7 @@
  "Prix actuel : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:212: Text(tr(\"Prix actuel : \\(Fmt.price(price.native, currency: price.currency))\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:275: Text(tr(\"Prix actuel : \\(Fmt.price(price.native, currency: price.currency))\"))"
   ]
  },
  "Prix au litre": {
@@ -29526,19 +29545,25 @@
  "Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:163: Text(tr(\"Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:226: Text(tr(\"Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.\"))"
+  ]
+ },
+ "Prix introuvable le %@ : les parts restent inchangées.": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Spaces/HoldingEditor.swift:328: : tr(\"Prix introuvable le \\(day) : les parts restent inchangées.\"))"
   ]
  },
  "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger.": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:263: Text(tr(\"Prix introuvable le \\(day) : les parts se calculent avec le prix actuel, tu peux les corriger.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:327: Text(useSearch ? tr(\"Prix introuvable le \\(day) : les parts se calculent avec le prix actuel, tu peux les corriger.\")"
   ]
  },
  "Prix le %@ : %@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:249: Text(tr(\"Prix le \\(day) : \\(Fmt.price(pastPrice.native, currency: pastPrice.currency))\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:312: Text(tr(\"Prix le \\(day) : \\(Fmt.price(pastPrice.native, currency: pastPrice.currency))\"))"
   ]
  },
  "Prix lumineux, rouge et blanc, DIN": {
@@ -30203,7 +30228,7 @@
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:200: NumberRow(title: tr(\"Quantité\"), value: $grams, unit: \"g\")",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:552: .accessibilityLabel(tr(\"Quantité\"))",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:555: Stepper(tr(\"Quantité\"), value: grams, in: ScanRecap.minGrams...ScanRecap.maxGrams, step: line.grams < 50 ? 5 : 10)",
-   "App/Screens/Spaces/HoldingEditor.swift:172: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
+   "App/Screens/Spaces/HoldingEditor.swift:235: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
   ]
  },
  "Quartz": {
@@ -30621,13 +30646,13 @@
  "Recherche du prix à cette date…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:245: Text(tr(\"Recherche du prix à cette date…\")).foregroundStyle(Color.secondary)"
+   "App/Screens/Spaces/HoldingEditor.swift:308: Text(tr(\"Recherche du prix à cette date…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recherche du prix…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:208: Text(tr(\"Recherche du prix…\")).foregroundStyle(Color.secondary)"
+   "App/Screens/Spaces/HoldingEditor.swift:271: Text(tr(\"Recherche du prix…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recherche du produit %@…": {
@@ -30639,7 +30664,7 @@
  "Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:198: if searchFailed { return tr(\"Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.\") }"
+   "App/Screens/Spaces/HoldingEditor.swift:261: if searchFailed { return tr(\"Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.\") }"
   ]
  },
  "Recherche sur Open Food Facts…": {
@@ -30659,7 +30684,7 @@
  "Recherche…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:130: Text(tr(\"Recherche…\")).foregroundStyle(Color.secondary)"
+   "App/Screens/Spaces/HoldingEditor.swift:193: Text(tr(\"Recherche…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recommandé : %@": {
@@ -32801,8 +32826,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/StudioPanels.swift:96: StudioGroup(title: tr(\"Répartition\"), detail: \"\\(segments.count)\") {",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:132: MiniSectionTitle(title: tr(\"Répartition\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:139: .accessibilityLabel(tr(\"Répartition\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:155: MiniSectionTitle(title: tr(\"Répartition\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:162: .accessibilityLabel(tr(\"Répartition\"))",
    "Shared/Model/KindCatalog.swift:200: KindInfo(kind: .allocation, title: tr(\"Répartition\"), summary: tr(\"La part de chaque type de placement dans ton portefeuille.\"), category: .investing, symbol: \"chart.pie\", isPremium: true, families: S"
   ]
  },
@@ -33085,7 +33110,7 @@
  "Saisir à la main": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:186: Button(tr(\"Saisir à la main\")) { useSearch = false }"
+   "App/Screens/Spaces/HoldingEditor.swift:249: Button(tr(\"Saisir à la main\")) { useSearch = false }"
   ]
  },
  "Saisis la charge un peu plus large que les épaules.": {
@@ -34894,7 +34919,8 @@
  "Supprimer ce placement ?": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:42: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:56: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
+   "App/Screens/Spaces/HoldingEditor.swift:160: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
  },
  "Supprimer ce relevé ?": {
@@ -35080,7 +35106,9 @@
  "Supprimer le placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:42: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:56: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
+   "App/Screens/Spaces/HoldingEditor.swift:154: Text(tr(\"Supprimer le placement\")).frame(maxWidth: .infinity)",
+   "App/Screens/Spaces/HoldingEditor.swift:160: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
  },
  "Supprimer le plein": {
@@ -35328,7 +35356,7 @@
  "Symbole (XEQT.TO, AAPL…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:296: TextField(tr(\"Symbole (XEQT.TO, AAPL…)\"), text: $holding.symbol)"
+   "App/Screens/Spaces/HoldingEditor.swift:367: TextField(tr(\"Symbole (XEQT.TO, AAPL…)\"), text: $holding.symbol)"
   ]
  },
  "Synchronisation partielle : %@ opérations lues, les plus anciennes de la période n'ont pas pu l'être. Le chiffre d'affaires peut être sous-estimé.": {
@@ -39419,7 +39447,7 @@
  "Valeur du portefeuille": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:85: Text(tr(\"Valeur du portefeuille\").uppercased())"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:99: Text(tr(\"Valeur du portefeuille\").uppercased())"
   ]
  },
  "Valeur nette": {
@@ -39441,8 +39469,8 @@
  "Valeur par placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:171: MiniSectionTitle(title: tr(\"Valeur par placement\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:177: .accessibilityLabel(tr(\"Valeur par placement\"))"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:209: MiniSectionTitle(title: tr(\"Valeur par placement\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:215: .accessibilityLabel(tr(\"Valeur par placement\"))"
   ]
  },
  "Valeur principale": {
@@ -41354,7 +41382,7 @@
  "depuis le %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:259: text += \" · \" + tr(\"depuis le \\(Fmt.format(date, template: \"dMMMyyyy\"))\")"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:344: return tr(\"depuis le \\(Fmt.format(date, template: \"dMMMyyyy\"))\")"
   ]
  },
  "dernier %@": {
@@ -42610,14 +42638,14 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:429: case .holdings: return Fmt.plural(portfolio.holdings.count, tr(\"placement\"), tr(\"placements\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:113: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:127: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
   ]
  },
  "placements": {
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:429: case .holdings: return Fmt.plural(portfolio.holdings.count, tr(\"placement\"), tr(\"placements\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:113: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:127: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
   ]
  },
  "places libres : tu peux encore ajouter des widgets.": {
@@ -42713,8 +42741,8 @@
  "prix à renseigner": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:113: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:269: Text(tr(\"prix à renseigner\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:127: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:352: Text(tr(\"prix à renseigner\"))",
    "Shared/Render/Tiles/MoneyTiles.swift:311: detail: position.isEstimated ? tr(\"prix à renseigner\") : position.change24h.map { PriceChange.text($0, position.period, arrow: false) },"
   ]
  },
@@ -43786,9 +43814,9 @@
  "À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:37: MiniFootnote(text: tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:191: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:329: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:51: MiniFootnote(text: tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:254: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:402: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
    "App/Screens/Spaces/MoneySpaces.swift:60: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))"
   ]
  },
@@ -44088,7 +44116,7 @@
  "Écris le début du nom ou le symbole, puis choisis dans la liste.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:150: Text(tr(\"Écris le début du nom ou le symbole, puis choisis dans la liste.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:213: Text(tr(\"Écris le début du nom ou le symbole, puis choisis dans la liste.\"))"
   ]
  },
  "Écris ta note dans Ardane": {
@@ -44769,8 +44797,8 @@
  "≈ %@ dans ta devise": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:215: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:256: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:278: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:320: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))"
   ]
  },
  "≈ %@ km": {

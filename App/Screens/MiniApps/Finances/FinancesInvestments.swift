@@ -11,11 +11,25 @@ struct FinancesInvestmentsPage: View {
     @State private var sheet: FinanceSheet?
     @State private var pendingHolding: UUID?
 
-    /// One type of placement and what it is worth (a slice of the ring).
+    /// One placement (or the « Autres » group) and what it is worth: a slice of the ring.
     private struct Slice: Identifiable {
-        let kind: AssetKind
+        let id: String
+        let name: String
         let value: Double
-        var id: AssetKind { kind }
+        let hex: String
+    }
+
+    /// One colour per placement, distinct from the next and readable in light and dark (CristalPalette adapts each).
+    private static let placementHexes = ["3366FF", "E5484D", "F08A24", "2F8F7A", "8E5BD9", "E0559E", "12A4B5", "C9A227", "7FA33A"]
+    private static let othersHex = "8A94A6"
+    /// The ring shows this many placements, then groups the rest in « Autres ».
+    private static let ringLimit = 7
+
+    /// The colour of a placement follows its place in the portfolio (the order they were added): it doesn't change
+    /// when values move.
+    private func hex(of holding: Holding) -> String {
+        let index = model.portfolio.holdings.firstIndex { $0.id == holding.id } ?? 0
+        return Self.placementHexes[index % Self.placementHexes.count]
     }
 
     private var currency: String { model.settings.currencyCode }
@@ -125,36 +139,58 @@ struct FinancesInvestmentsPage: View {
 
     // MARK: Charts
 
-    /// The split of the value by type (actions, ETF, crypto, cash): a ring and its legend.
+    /// The split of the value by placement (the seven biggest, then « Autres »): a ring and its legend, and the
+    /// split by type in one line.
     private func allocationCard(positions: [PortfolioMath.Position], total: Double) -> some View {
-        let slices = PortfolioMath.allocation(positions).map { Slice(kind: $0.kind, value: $0.value) }
+        let valued = positions.filter { $0.value > 0 }
+        var slices = valued.prefix(Self.ringLimit).map {
+            Slice(id: $0.holding.id.uuidString, name: $0.holding.name, value: $0.value, hex: hex(of: $0.holding))
+        }
+        let rest = valued.dropFirst(Self.ringLimit).reduce(0) { $0 + $1.value }
+        if rest > 0 { slices.append(Slice(id: "others", name: tr("Autres"), value: rest, hex: Self.othersHex)) }
+        let byType = PortfolioMath.allocation(positions)
+            .map { "\($0.kind.title) \(Fmt.percent(total > 0 ? $0.value / total : 0))" }
+            .joined(separator: " · ")
         return VStack(alignment: .leading, spacing: 10) {
             MiniSectionTitle(title: tr("Répartition"))
             VStack(alignment: .leading, spacing: 14) {
                 Chart(slices) { slice in
                     SectorMark(angle: .value("Valeur", slice.value), innerRadius: .ratio(0.62), angularInset: 1.5)
                         .cornerRadius(4)
-                        .foregroundStyle(palette.category(slice.kind.colorHex))
+                        .foregroundStyle(palette.category(slice.hex))
                 }
                 .accessibilityLabel(tr("Répartition"))
                 .frame(height: 170)
                 VStack(spacing: 8) {
                     ForEach(slices) { slice in
                         HStack(spacing: 8) {
-                            Circle().fill(palette.category(slice.kind.colorHex)).frame(width: 10, height: 10)
-                            Text(slice.kind.title).font(.subheadline)
+                            Circle().fill(palette.category(slice.hex)).frame(width: 10, height: 10)
+                            Text(slice.name)
+                                .font(.subheadline)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                             Spacer(minLength: 8)
                             Text(TF.money(slice.value, currency))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .monospacedDigit()
+                                .lineLimit(1)
+                                .layoutPriority(1)
                             Text(Fmt.percent(total > 0 ? slice.value / total : 0))
                                 .font(.subheadline.weight(.semibold))
                                 .monospacedDigit()
+                                .lineLimit(1)
+                                .layoutPriority(1)
                                 .frame(minWidth: 44, alignment: .trailing)
                         }
                         .accessibilityElement(children: .combine)
                     }
+                }
+                if !byType.isEmpty {
+                    Text(byType)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(16)
@@ -167,14 +203,25 @@ struct FinancesInvestmentsPage: View {
     /// The value of each placement as a horizontal bar, the biggest first (the eight biggest).
     private func valueCard(positions: [PortfolioMath.Position]) -> some View {
         let shown = Array(positions.filter { $0.value > 0 }.prefix(8))
+        // The axis is keyed by the unique id of the placement, so two placements with one name stay two bars.
+        let names = Dictionary(uniqueKeysWithValues: shown.map { ($0.holding.id.uuidString, $0.holding.name) })
         return VStack(alignment: .leading, spacing: 10) {
             MiniSectionTitle(title: tr("Valeur par placement"))
             Chart(shown, id: \.holding.id) { position in
-                BarMark(x: .value("Valeur", position.value), y: .value("Placement", position.holding.name))
-                    .foregroundStyle(palette.category(position.holding.kind.colorHex))
+                BarMark(x: .value("Valeur", position.value), y: .value("Placement", position.holding.id.uuidString))
+                    .foregroundStyle(palette.category(hex(of: position.holding)))
                     .cornerRadius(4)
             }
             .accessibilityLabel(tr("Valeur par placement"))
+            .chartYAxis {
+                AxisMarks { value in
+                    AxisValueLabel {
+                        if let key = value.as(String.self) {
+                            Text(names[key] ?? "")
+                        }
+                    }
+                }
+            }
             .chartXAxis {
                 AxisMarks(values: .automatic(desiredCount: 3)) { value in
                     AxisGridLine().foregroundStyle(palette.gridColor)
@@ -219,32 +266,57 @@ struct FinancesInvestmentsPage: View {
 
     private func row(_ position: PortfolioMath.Position) -> some View {
         let holding = position.holding
-        let tint = palette.category(holding.kind.colorHex)
-        return HStack(spacing: 12) {
-            Image(systemName: symbol(holding.kind))
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(tint)
-                .frame(width: 36, height: 36)
-                .background(tint.opacity(0.14), in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(holding.name)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                Text(detail(holding))
+        let tint = palette.category(hex(of: holding))
+        let icon = Image(systemName: symbol(holding.kind))
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(tint)
+            .frame(width: 36, height: 36)
+            .background(tint.opacity(0.14), in: Circle())
+            .accessibilityHidden(true)
+        let title = Text(holding.name)
+            .font(.body.weight(.semibold))
+            .foregroundStyle(.primary)
+        let lines = VStack(alignment: .leading, spacing: 2) {
+            Text(detail(holding))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if let since = sinceText(holding) {
+                Text(since)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
             }
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(TF.money(position.value, currency))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .monospacedDigit()
-                    .lineLimit(1)
-                gainLine(position)
+        }
+        let amounts = VStack(alignment: .trailing, spacing: 2) {
+            Text(TF.money(position.value, currency))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
+                .monospacedDigit()
+            gainLine(position)
+        }
+        // Side by side when it all fits; otherwise (long name, large text) the figures go under the name.
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                icon
+                VStack(alignment: .leading, spacing: 2) {
+                    title.lineLimit(1)
+                    lines.lineLimit(1)
+                }
+                Spacer(minLength: 8)
+                amounts.lineLimit(1)
+            }
+            HStack(alignment: .top, spacing: 12) {
+                icon
+                VStack(alignment: .leading, spacing: 4) {
+                    title.lineLimit(2)
+                    lines
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(TF.money(position.value, currency))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                            .monospacedDigit()
+                        gainLine(position)
+                    }
+                }
             }
         }
         .padding(.vertical, 8)
@@ -252,13 +324,24 @@ struct FinancesInvestmentsPage: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// « 12,5 · Action », followed by « depuis le 3 mars 2025 » when the purchase day is known.
+    /// « 50,49 parts · Actions »: the number of parts (four decimals at most) and the type.
     private func detail(_ holding: Holding) -> String {
-        var text = "\(TF.quantity(holding.quantity)) · \(holding.kind.title)"
-        if holding.kind != .cash, let date = holding.purchaseDate {
-            text += " · " + tr("depuis le \(Fmt.format(date, template: "dMMMyyyy"))")
+        guard holding.kind != .cash else { return holding.kind.title }
+        let quantity = TF.quantity(holding.quantity)
+        let amount: String
+        if holding.kind == .crypto {
+            amount = quantity
+        } else {
+            let one = Localization.isFrench ? holding.quantity <= 1 : holding.quantity == 1
+            amount = one ? tr("\(quantity) part") : tr("\(quantity) parts")
         }
-        return text
+        return "\(amount) · \(holding.kind.title)"
+    }
+
+    /// « depuis le 3 mars 2025 » when the purchase day is known (on its own line).
+    private func sinceText(_ holding: Holding) -> String? {
+        guard holding.kind != .cash, let date = holding.purchaseDate else { return nil }
+        return tr("depuis le \(Fmt.format(date, template: "dMMMyyyy"))")
     }
 
     /// The gain of a placement; « prix à renseigner » when its price is unknown (the gain would measure nothing);

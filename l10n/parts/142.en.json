@@ -1,0 +1,6 @@
+{
+ "%@ part": "%@ share",
+ "%@ parts": "%@ shares",
+ "Prix introuvable le %@ : les parts restent inchangées.": "Price unavailable for %@: the shares stay unchanged.",
+ "Conversion indisponible à cette date : les parts restent inchangées.": "Conversion unavailable on that date: the shares stay unchanged."
+}

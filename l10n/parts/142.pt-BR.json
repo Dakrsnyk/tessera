@@ -1,0 +1,6 @@
+{
+ "%@ part": "%@ cota",
+ "%@ parts": "%@ cotas",
+ "Prix introuvable le %@ : les parts restent inchangées.": "Preço não encontrado em %@: as cotas ficam inalteradas.",
+ "Conversion indisponible à cette date : les parts restent inchangées.": "Conversão indisponível nessa data: as cotas ficam inalteradas."
+}

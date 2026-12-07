@@ -1,0 +1,6 @@
+{
+ "%@ part": "%@ Anteil",
+ "%@ parts": "%@ Anteile",
+ "Prix introuvable le %@ : les parts restent inchangées.": "Kein Kurs am %@ gefunden: die Anteile bleiben unverändert.",
+ "Conversion indisponible à cette date : les parts restent inchangées.": "Umrechnung an diesem Datum nicht verfügbar: die Anteile bleiben unverändert."
+}

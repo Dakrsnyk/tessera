@@ -1,0 +1,6 @@
+{
+ "%@ part": "%@ participación",
+ "%@ parts": "%@ participaciones",
+ "Prix introuvable le %@ : les parts restent inchangées.": "Precio no encontrado el %@: las participaciones no cambian.",
+ "Conversion indisponible à cette date : les parts restent inchangées.": "Conversión no disponible en esa fecha: las participaciones no cambian."
+}
