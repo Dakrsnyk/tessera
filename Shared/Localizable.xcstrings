@@ -308163,7 +308163,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "contro %@ lo scorso %@ alla stessa ora"
+            "value": "contro %1$@ %2$@ della settimana scorsa, alla stessa ora"
           }
         },
         "ja": {
@@ -333180,6 +333180,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "× atividade “%@” (%@): %@ kcal gastas por dia."
+          }
+        }
+      }
+    },
+    "à %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "um %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a las %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "à %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alle %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@から"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "às %@"
           }
         }
       }

@@ -403,7 +403,7 @@ struct FitnessAppView: View {
 
     private func dayText(_ day: Date) -> String {
         if let tomorrow = DateMath.calendar.date(byAdding: .day, value: 1, to: Date()), DateMath.isSameDay(day, tomorrow) { return tr("demain") }
-        return Fmt.weekday(day).lowercased()
+        return Fmt.weekdayInSentence(day)
     }
 
     // MARK: Week

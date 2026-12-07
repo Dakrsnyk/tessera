@@ -202,7 +202,7 @@ enum InsightEngine {
         var parts: [String] = []
         let settings = payload.settings
         if case let .ready(events) = payload.events, let next = events.first(where: { $0.end > now }) {
-            let time = next.isAllDay ? tr("toute la journée") : "à \(Fmt.time(next.start, uses24Hour: settings.uses24HourClock))"
+            let time = next.isAllDay ? tr("toute la journée") : tr("à \(Fmt.time(next.start, uses24Hour: settings.uses24HourClock))")
             facts.append(tr("Prochain : \(next.title) \(time)"))
             parts.append("\(next.title) \(time)")
         }

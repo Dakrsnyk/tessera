@@ -362,7 +362,7 @@
  "%@ d'abord": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:167: return tr(\"\\(first.name) d'abord\")"
+   "App/Screens/Editor/StudioParts.swift:169: return tr(\"\\(first.name) d'abord\")"
   ]
  },
  "%@ d'affilée pour « %@ » : ton meilleur résultat. Bravo !": {
@@ -529,7 +529,7 @@
  "%@ en bas": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:165: return first == wide ? tr(\"\\(wide.name) en haut\") : tr(\"\\(wide.name) en bas\")"
+   "App/Screens/Editor/StudioParts.swift:167: return first == wide ? tr(\"\\(wide.name) en haut\") : tr(\"\\(wide.name) en bas\")"
   ]
  },
  "%@ en cours": {
@@ -541,7 +541,7 @@
  "%@ en haut": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:165: return first == wide ? tr(\"\\(wide.name) en haut\") : tr(\"\\(wide.name) en bas\")"
+   "App/Screens/Editor/StudioParts.swift:167: return first == wide ? tr(\"\\(wide.name) en haut\") : tr(\"\\(wide.name) en bas\")"
   ]
  },
  "%@ en retard": {
@@ -848,25 +848,25 @@
  "%@ n'existe pas dans cette taille.": {
   "placeholders": 1,
   "uses": [
-   "Shared/Model/Combo.swift:537: return tr(\"\\(design.name) n'existe pas dans cette taille.\")"
+   "Shared/Model/Combo.swift:553: return tr(\"\\(design.name) n'existe pas dans cette taille.\")"
   ]
  },
  "%@ n'existe pas en grand : ajoute d'autres widgets, jusqu'à 4.": {
   "placeholders": 1,
   "uses": [
-   "Shared/Model/Combo.swift:613: return fits(kinds[0], .large) ? .single(kinds[0]) : .invalid(tr(\"\\(kinds[0].title) n'existe pas en grand : ajoute d'autres widgets, jusqu'à 4.\"))"
+   "Shared/Model/Combo.swift:629: return fits(kinds[0], .large) ? .single(kinds[0]) : .invalid(tr(\"\\(kinds[0].title) n'existe pas en grand : ajoute d'autres widgets, jusqu'à 4.\"))"
   ]
  },
  "%@ n'existe pas en moyen : ajoute un 2e widget pour les réunir.": {
   "placeholders": 1,
   "uses": [
-   "Shared/Model/Combo.swift:599: return fits(kinds[0], .medium) ? .single(kinds[0]) : .invalid(tr(\"\\(kinds[0].title) n'existe pas en moyen : ajoute un 2e widget pour les réunir.\"))"
+   "Shared/Model/Combo.swift:615: return fits(kinds[0], .medium) ? .single(kinds[0]) : .invalid(tr(\"\\(kinds[0].title) n'existe pas en moyen : ajoute un 2e widget pour les réunir.\"))"
   ]
  },
  "%@ n'existe pas en petit.": {
   "placeholders": 1,
   "uses": [
-   "Shared/Model/Combo.swift:593: return fits(kind, .small) ? .single(kind) : .invalid(tr(\"\\(kind.title) n'existe pas en petit.\"))"
+   "Shared/Model/Combo.swift:609: return fits(kind, .small) ? .single(kind) : .invalid(tr(\"\\(kind.title) n'existe pas en petit.\"))"
   ]
  },
  "%@ nutriments en plus des calories, protéines, glucides et lipides, avec tes besoins calculés. Ce que tu notes est gardé : tout s'affiche dès que tu passes à Premium.": {
@@ -1025,7 +1025,7 @@
   "placeholders": 2,
   "uses": [
    "App/Screens/Content/HabitsApp.swift:205: MiniSectionTitle(title: tr(\"Cette semaine\"), detail: totals.total > 0 ? tr(\"\\(totals.done) sur \\(totals.total)\") : nil)",
-   "App/Screens/Editor/StudioParts.swift:308: EditorSection(title: tr(\"Dans ce widget\"), detail: capacity > 0 ? tr(\"\\(parts.count) sur \\(capacity)\") : nil) {",
+   "App/Screens/Editor/StudioParts.swift:310: EditorSection(title: tr(\"Dans ce widget\"), detail: capacity > 0 ? tr(\"\\(parts.count) sur \\(capacity)\") : nil) {",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:706: var parts = [tr(\"\\(TF.money(goal.saved, currency)) sur \\(TF.money(goal.target, currency))\")]",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:1061: var parts = [tr(\"\\(TF.money(goal.saved, currency)) sur \\(TF.money(goal.target, currency))\")]"
   ]
@@ -3031,7 +3031,7 @@
   "uses": [
    "Shared/Render/Tiles/MoneyTiles.swift:288: guard !positions.isEmpty else { return .empty(tr(\"Portefeuille\"), symbol: \"chart.line.uptrend.xyaxis\", message: tr(\"Ajoute tes placements dans Ardane, Finances › Placements.\")) }",
    "Shared/Render/Tiles/MoneyTiles.swift:334: return .empty(tr(\"Placements\"), symbol: symbol, message: tr(\"Ajoute tes placements dans Ardane, Finances › Placements.\"))",
-   "Shared/Render/Tiles/MoneyTiles.swift:382: return .empty(tr(\"Répartition\"), symbol: \"chart.pie\", message: tr(\"Ajoute tes placements dans Ardane, Finances › Placements.\"))"
+   "Shared/Render/Tiles/MoneyTiles.swift:383: return .empty(tr(\"Répartition\"), symbol: \"chart.pie\", message: tr(\"Ajoute tes placements dans Ardane, Finances › Placements.\"))"
   ]
  },
  "Ajoute tes repas en quelques secondes pour garder ton suivi juste.": {
@@ -3213,7 +3213,7 @@
  "Ajouter des liquidités": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:257: Button(tr(\"Ajouter des liquidités\")) { chooseCash() }"
+   "App/Screens/Spaces/HoldingEditor.swift:258: Button(tr(\"Ajouter des liquidités\")) { chooseCash() }"
   ]
  },
  "Ajouter des photos": {
@@ -3351,7 +3351,7 @@
   "uses": [
    "App/Screens/Editor/AddToHomeScreenGuide.swift:111: .navigationTitle(tr(\"Ajouter un widget\"))",
    "App/Screens/Editor/EditorView.swift:265: StudioRoundButton(symbol: \"plus\", title: tr(\"Ajouter un widget\"), identifier: \"stage-add\") {",
-   "App/Screens/Editor/StudioParts.swift:373: Text(tr(\"Ajouter un widget\"))"
+   "App/Screens/Editor/StudioParts.swift:375: Text(tr(\"Ajouter un widget\"))"
   ]
  },
  "Ajouter un widget à l'écran d'accueil": {
@@ -5107,7 +5107,7 @@
  "Aucun résultat. Essaie un autre nom ou saisis le placement à la main.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:269: if suggestions.isEmpty { return tr(\"Aucun résultat. Essaie un autre nom ou saisis le placement à la main.\") }"
+   "App/Screens/Spaces/HoldingEditor.swift:270: if suggestions.isEmpty { return tr(\"Aucun résultat. Essaie un autre nom ou saisis le placement à la main.\") }"
   ]
  },
  "Aucun style de cette famille avec ce filtre.": {
@@ -5601,7 +5601,7 @@
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesInvestments.swift:146: if rest > 0 { slices.append(Slice(id: \"others\", name: tr(\"Autres\"), value: rest, hex: PlacementColors.othersHex)) }",
    "App/Screens/MiniApps/Fitness/FitnessProgressCategories.swift:23: case .other: tr(\"Autres\")",
-   "Shared/Render/Tiles/MoneyTiles.swift:350: if rest > 0 { segments.append(TileSegment(label: tr(\"Autres\"), value: rest, colorHex: PlacementColors.othersHex)) }"
+   "Shared/Render/Tiles/MoneyTiles.swift:351: if rest > 0 { segments.append(TileSegment(label: tr(\"Autres\"), value: rest, colorHex: PlacementColors.othersHex)) }"
   ]
  },
  "Autres catégories": {
@@ -8803,17 +8803,17 @@
  "Ce widget est déjà dans le widget.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:337: return .refused(tr(\"Ce widget est déjà dans le widget.\"))",
-   "Shared/Model/Combo.swift:376: return .refused(tr(\"Ce widget est déjà dans le widget.\"))",
-   "Shared/Model/Combo.swift:547: return tr(\"Ce widget est déjà dans le widget.\")"
+   "Shared/Model/Combo.swift:353: return .refused(tr(\"Ce widget est déjà dans le widget.\"))",
+   "Shared/Model/Combo.swift:392: return .refused(tr(\"Ce widget est déjà dans le widget.\"))",
+   "Shared/Model/Combo.swift:563: return tr(\"Ce widget est déjà dans le widget.\")"
   ]
  },
  "Ce widget n'existe plus.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:352: guard current.indices.contains(index) else { return .refused(tr(\"Ce widget n'existe plus.\")) }",
-   "Shared/Model/Combo.swift:370: guard current.indices.contains(index) else { return .refused(tr(\"Ce widget n'existe plus.\")) }",
-   "Shared/Model/Combo.swift:400: return .refused(tr(\"Ce widget n'existe plus.\"))"
+   "Shared/Model/Combo.swift:368: guard current.indices.contains(index) else { return .refused(tr(\"Ce widget n'existe plus.\")) }",
+   "Shared/Model/Combo.swift:386: guard current.indices.contains(index) else { return .refused(tr(\"Ce widget n'existe plus.\")) }",
+   "Shared/Model/Combo.swift:416: return .refused(tr(\"Ce widget n'existe plus.\"))"
   ]
  },
  "Ce widget utilise Premium": {
@@ -8918,22 +8918,22 @@
  "Ces tailles ne remplissent pas un widget moyen ou grand : il faut 2 petits, 2 moyens, 1 moyen et 2 petits, ou 4 petits.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:549: return tr(\"Ces tailles ne remplissent pas un widget moyen ou grand : il faut 2 petits, 2 moyens, 1 moyen et 2 petits, ou 4 petits.\")"
+   "Shared/Model/Combo.swift:565: return tr(\"Ces tailles ne remplissent pas un widget moyen ou grand : il faut 2 petits, 2 moyens, 1 moyen et 2 petits, ou 4 petits.\")"
   ]
  },
  "Ces widgets ne tiennent pas ensemble en grand.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:626: return .invalid(tr(\"Ces widgets ne tiennent pas ensemble en grand.\"))"
+   "Shared/Model/Combo.swift:642: return .invalid(tr(\"Ces widgets ne tiennent pas ensemble en grand.\"))"
   ]
  },
  "Ces widgets ne tiennent pas ensemble.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:132: guard var part = parts.first, parts.count == 1 else { return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\")) }",
-   "App/Screens/Editor/StudioParts.swift:136: guard slots.count == parts.count else { return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\")) }",
-   "Shared/Model/Combo.swift:313: return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\"))",
-   "Shared/Model/Combo.swift:389: return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\"))"
+   "App/Screens/Editor/StudioParts.swift:134: guard var part = parts.first, parts.count == 1 else { return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\")) }",
+   "App/Screens/Editor/StudioParts.swift:138: guard slots.count == parts.count else { return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\")) }",
+   "Shared/Model/Combo.swift:329: return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\"))",
+   "Shared/Model/Combo.swift:405: return .refused(tr(\"Ces widgets ne tiennent pas ensemble.\"))"
   ]
  },
  "Cet aliment est à 0 kcal. C'est normal pour de l'eau, pas pour le reste.": {
@@ -9400,13 +9400,13 @@
  "Chercher un autre titre": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:380: Button(tr(\"Chercher un autre titre\")) { startSearch() }"
+   "App/Screens/Spaces/HoldingEditor.swift:381: Button(tr(\"Chercher un autre titre\")) { startSearch() }"
   ]
  },
  "Chercher un titre": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:218: Text(tr(\"Chercher un titre\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:219: Text(tr(\"Chercher un titre\"))"
   ]
  },
  "Chercher une ville": {
@@ -9652,7 +9652,7 @@
  "Choisis 1 widget, ou 2 à réunir.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:597: return .invalid(tr(\"Choisis 1 widget, ou 2 à réunir.\"))"
+   "Shared/Model/Combo.swift:613: return .invalid(tr(\"Choisis 1 widget, ou 2 à réunir.\"))"
   ]
  },
  "Choisis ce qui t'intéresse, puis autorise une seule fois : chaque mini-app en profite.": {
@@ -9676,7 +9676,7 @@
  "Choisis de 1 à 4 widgets.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:611: return .invalid(tr(\"Choisis de 1 à 4 widgets.\"))"
+   "Shared/Model/Combo.swift:627: return .invalid(tr(\"Choisis de 1 à 4 widgets.\"))"
   ]
  },
  "Choisis des photos (jusqu'à 12) ou écris une citation : ton premier widget se crée en quelques touches.": {
@@ -10305,7 +10305,7 @@
   "placeholders": 1,
   "uses": [
    "App/Screens/Spaces/CreateFlow.swift:777: Text(combined ? tr(\"Combiné · \\(draft.picked.count) widgets\") : tr(\"Widget simple\"))",
-   "Shared/Model/Combo.swift:231: isCombo ? tr(\"Combiné · \\(options.parts.count) widgets\") : kind.title"
+   "Shared/Model/Combo.swift:247: isCombo ? tr(\"Combiné · \\(options.parts.count) widgets\") : kind.title"
   ]
  },
  "Combinés": {
@@ -10862,19 +10862,19 @@
  "Conversion indisponible à cette date : les parts restent inchangées.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:323: : tr(\"Conversion indisponible à cette date : les parts restent inchangées.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:324: : tr(\"Conversion indisponible à cette date : les parts restent inchangées.\"))"
   ]
  },
  "Conversion indisponible à cette date : les parts se calculent avec le prix actuel.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:322: Text(useSearch ? tr(\"Conversion indisponible à cette date : les parts se calculent avec le prix actuel.\")"
+   "App/Screens/Spaces/HoldingEditor.swift:323: Text(useSearch ? tr(\"Conversion indisponible à cette date : les parts se calculent avec le prix actuel.\")"
   ]
  },
  "Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:235: Text(tr(\"Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:236: Text(tr(\"Conversion indisponible. Indique le nombre de parts ou le dernier prix connu.\"))"
   ]
  },
  "Converti depuis %@ au taux de référence de la BCE du jour de chaque opération (%@).": {
@@ -11325,15 +11325,15 @@
  "Cours : CoinGecko": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:448: tile.footnote = tr(\"Cours : CoinGecko\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:449: tile.footnote = tr(\"Cours : CoinGecko\")"
   ]
  },
  "Cours : Yahoo Finance, possiblement différés.": {
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesInvestments.swift:46: MiniFootnote(text: tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:260: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:407: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:261: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:408: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
    "App/Screens/Spaces/MoneySpaces.swift:59: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))"
   ]
  },
@@ -11657,7 +11657,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/KindOptionsSection.swift:176: Picker(tr(\"Crypto\"), selection: $design.options.coinID) {",
-   "App/Screens/Spaces/HoldingEditor.swift:368: Picker(tr(\"Crypto\"), selection: $holding.symbol) {",
+   "App/Screens/Spaces/HoldingEditor.swift:369: Picker(tr(\"Crypto\"), selection: $holding.symbol) {",
    "Shared/Domains/Portfolio.swift:11: case .crypto: tr(\"Crypto\")",
    "Shared/Model/KindCatalog.swift:198: KindInfo(kind: .crypto, title: tr(\"Crypto\"), summary: tr(\"Le cours d'une crypto et sa courbe sur 7 jours.\"), category: .investing, symbol: \"bitcoinsign.circle\", isPremium: true, families: SM + [rect],"
   ]
@@ -12185,7 +12185,7 @@
  "Dans ce widget": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:308: EditorSection(title: tr(\"Dans ce widget\"), detail: capacity > 0 ? tr(\"\\(parts.count) sur \\(capacity)\") : nil) {"
+   "App/Screens/Editor/StudioParts.swift:310: EditorSection(title: tr(\"Dans ce widget\"), detail: capacity > 0 ? tr(\"\\(parts.count) sur \\(capacity)\") : nil) {"
   ]
  },
  "Dans l'ordre": {
@@ -12242,7 +12242,7 @@
  "Date d'achat": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:297: DatePicker(tr(\"Date d'achat\"), selection: purchaseDateBinding, in: ...Date(), displayedComponents: .date)"
+   "App/Screens/Spaces/HoldingEditor.swift:298: DatePicker(tr(\"Date d'achat\"), selection: purchaseDateBinding, in: ...Date(), displayedComponents: .date)"
   ]
  },
  "Date d'un paiement": {
@@ -12762,8 +12762,8 @@
  "Dernier prix connu": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:227: PriceRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)",
-   "App/Screens/Spaces/HoldingEditor.swift:394: PriceRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)"
+   "App/Screens/Spaces/HoldingEditor.swift:228: PriceRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)",
+   "App/Screens/Spaces/HoldingEditor.swift:395: PriceRow(title: tr(\"Dernier prix connu\"), value: manualPriceBinding, unit: home)"
   ]
  },
  "Dernier quartier": {
@@ -12981,7 +12981,7 @@
  "Descendre": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:658: moveButton(symbol: \"chevron.down\", title: tr(\"Descendre\"), name: part.name, identifier: \"part-down-\\(index)\", isEnabled: ComboEditing.canMove(from: index, to: index + 1, in: parts)) {",
+   "App/Screens/Editor/StudioParts.swift:660: moveButton(symbol: \"chevron.down\", title: tr(\"Descendre\"), name: part.name, identifier: \"part-down-\\(index)\", isEnabled: ComboEditing.canMove(from: index, to: index + 1, in: parts)) {",
    "App/Screens/Spaces/FitnessSpace.swift:278: .accessibilityAction(named: Text(tr(\"Descendre\"))) { shift(id, by: 1) }",
    "App/Screens/Spaces/FitnessSpace.swift:280: moveArrow(\"arrow.down\", label: tr(\"Descendre\"), enabled: index + 1 < routine.exercises.count) { shift(id, by: 1) }"
   ]
@@ -13386,13 +13386,13 @@
  "Dominance BTC": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:465: TileRow(id: \"btc\", title: tr(\"Dominance BTC\"), value: Fmt.percent(global.bitcoinDominance / 100, decimals: 1), progress: global.bitcoinDominance / 100),"
+   "Shared/Render/Tiles/MoneyTiles.swift:466: TileRow(id: \"btc\", title: tr(\"Dominance BTC\"), value: Fmt.percent(global.bitcoinDominance / 100, decimals: 1), progress: global.bitcoinDominance / 100),"
   ]
  },
  "Dominance ETH": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:466: TileRow(id: \"eth\", title: tr(\"Dominance ETH\"), value: Fmt.percent(global.ethereumDominance / 100, decimals: 1), progress: global.ethereumDominance / 100),"
+   "Shared/Render/Tiles/MoneyTiles.swift:467: TileRow(id: \"eth\", title: tr(\"Dominance ETH\"), value: Fmt.percent(global.ethereumDominance / 100, decimals: 1), progress: global.ethereumDominance / 100),"
   ]
  },
  "Donjon": {
@@ -14915,7 +14915,7 @@
  "En grand, 2 widgets réunis doivent exister chacun en moyen : choisis un autre widget, ou une autre taille dans « Taille ».": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:346: return .refused(tr(\"En grand, 2 widgets réunis doivent exister chacun en moyen : choisis un autre widget, ou une autre taille dans « Taille ».\"))"
+   "Shared/Model/Combo.swift:362: return .refused(tr(\"En grand, 2 widgets réunis doivent exister chacun en moyen : choisis un autre widget, ou une autre taille dans « Taille ».\"))"
   ]
  },
  "En haut": {
@@ -16118,8 +16118,8 @@
   "uses": [
    "App/Premium/PaywallView.swift:51: .accessibilityLabel(Text(tr(\"Fermer\")))",
    "App/Screens/Editor/EditorView.swift:604: Text(tr(\"Fermer\"))",
-   "App/Screens/Editor/StudioParts.swift:279: .accessibilityLabel(Text(tr(\"Fermer\")))",
-   "App/Screens/Editor/StudioParts.swift:575: StudioPanelHeader(title: title, link: StudioPanelLink(title: tr(\"Fermer\"), identifier: \"parts-picker-close\", action: onClose))"
+   "App/Screens/Editor/StudioParts.swift:281: .accessibilityLabel(Text(tr(\"Fermer\")))",
+   "App/Screens/Editor/StudioParts.swift:577: StudioPanelHeader(title: title, link: StudioPanelLink(title: tr(\"Fermer\"), identifier: \"parts-picker-close\", action: onClose))"
   ]
  },
  "Fesses près du banc.": {
@@ -16956,7 +16956,7 @@
  "Gain depuis l'achat : %@ (%@)": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:348: Text(tr(\"Gain depuis l'achat : \\(Fmt.signedMoney(gain, currency: home)) (\\(Fmt.signedPercent(gain / holding.costBasis * 100)))\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:349: Text(tr(\"Gain depuis l'achat : \\(Fmt.signedMoney(gain, currency: home)) (\\(Fmt.signedPercent(gain / holding.costBasis * 100)))\"))"
   ]
  },
  "Gaine le ventre et serre les fessiers.": {
@@ -18659,7 +18659,7 @@
  "Il reste au moins un widget.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:353: guard current.count > 1 else { return .refused(tr(\"Il reste au moins un widget.\")) }"
+   "Shared/Model/Combo.swift:369: guard current.count > 1 else { return .refused(tr(\"Il reste au moins un widget.\")) }"
   ]
  },
  "Il te faut en moyenne **%@ %%** sur les %@ %% qui restent.": {
@@ -18941,7 +18941,7 @@
  "Indique aussi le nombre de parts : le prix actuel n'est pas disponible.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:246: Text(tr(\"Indique aussi le nombre de parts : le prix actuel n'est pas disponible.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:247: Text(tr(\"Indique aussi le nombre de parts : le prix actuel n'est pas disponible.\"))"
   ]
  },
  "Indique la taille du réservoir pour voir l'autonomie": {
@@ -20894,7 +20894,7 @@
  "Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:402: Text(tr(\"Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:403: Text(tr(\"Le cours se met à jour tout seul quand le symbole est celui de Yahoo Finance (XEQT.TO) ; sinon le dernier prix connu sert à calculer la valeur.\"))"
   ]
  },
  "Le coût mensuel ajoute la moyenne de tes pleins des trois derniers mois.": {
@@ -21100,13 +21100,13 @@
  "Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:250: Text(tr(\"Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:251: Text(tr(\"Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.\"))"
   ]
  },
  "Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:248: Text(tr(\"Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:249: Text(tr(\"Le nombre de parts se calcule avec le prix à la date d'achat : tu peux le corriger.\"))"
   ]
  },
  "Le pack « %@ »": {
@@ -21178,7 +21178,7 @@
  "Le prix se met à jour automatiquement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:400: Text(tr(\"Le prix se met à jour automatiquement.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:401: Text(tr(\"Le prix se met à jour automatiquement.\"))"
   ]
  },
  "Le prochain cours et le prochain examen.": {
@@ -21474,7 +21474,7 @@
  "Les cours s'affichent dès que la connexion est disponible.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:425: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:426: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
   ]
  },
  "Les dates à ne pas manquer.": {
@@ -21498,7 +21498,7 @@
  "Les données du marché s'affichent dès que la connexion est disponible.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:456: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:457: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")"
   ]
  },
  "Les données reçues sont illisibles.": {
@@ -21801,7 +21801,7 @@
  "Les variations apparaissent pour les placements cotés en direct.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:402: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))"
+   "Shared/Render/Tiles/MoneyTiles.swift:403: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))"
   ]
  },
  "Les ventes du jour et l'objectif du mois.": {
@@ -22050,9 +22050,9 @@
  "Liquidités": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:432: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
-   "App/Screens/Spaces/HoldingEditor.swift:433: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
-   "App/Screens/Spaces/HoldingEditor.swift:679: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
+   "App/Screens/Spaces/HoldingEditor.swift:433: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
+   "App/Screens/Spaces/HoldingEditor.swift:434: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
+   "App/Screens/Spaces/HoldingEditor.swift:684: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
    "Shared/Data/SampleData.swift:299: Holding(kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_500, costBasis: 1_500),"
   ]
  },
@@ -22111,8 +22111,8 @@
   "uses": [
    "App/Screens/Spaces/MoneySpaces.swift:84: Text(tr(\"Liste de suivi\"))",
    "Shared/Model/KindCatalog.swift:203: KindInfo(kind: .watchlist, title: tr(\"Liste de suivi\"), summary: tr(\"Plusieurs cryptos suivies en direct, en une liste.\"), category: .investing, symbol: \"list.star\", isPremium: false, families: SML, k",
-   "Shared/Render/Tiles/MoneyTiles.swift:425: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
-   "Shared/Render/Tiles/MoneyTiles.swift:427: var tile = Tile(title: tr(\"Liste de suivi\"), symbol: \"list.star\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:426: return .empty(tr(\"Liste de suivi\"), symbol: \"list.star\", message: tr(\"Les cours s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
+   "Shared/Render/Tiles/MoneyTiles.swift:428: var tile = Tile(title: tr(\"Liste de suivi\"), symbol: \"list.star\")"
   ]
  },
  "Litecoin": {
@@ -22691,19 +22691,19 @@
  "Maintenant en Grand : un seul widget.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:155: case .large: return tr(\"Maintenant en Grand : un seul widget.\")"
+   "App/Screens/Editor/StudioParts.swift:157: case .large: return tr(\"Maintenant en Grand : un seul widget.\")"
   ]
  },
  "Maintenant en Moyen : un seul widget.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:154: case .medium: return tr(\"Maintenant en Moyen : un seul widget.\")"
+   "App/Screens/Editor/StudioParts.swift:156: case .medium: return tr(\"Maintenant en Moyen : un seul widget.\")"
   ]
  },
  "Maintenant en Petit : un seul widget.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:153: case .small: return tr(\"Maintenant en Petit : un seul widget.\")"
+   "App/Screens/Editor/StudioParts.swift:155: case .small: return tr(\"Maintenant en Petit : un seul widget.\")"
   ]
  },
  "Maintenir": {
@@ -22886,15 +22886,15 @@
  "Marché %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:473: tile.inline = tr(\"Marché \\(PriceChange.percent(global.change24h))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:474: tile.inline = tr(\"Marché \\(PriceChange.percent(global.change24h))\")"
   ]
  },
  "Marché crypto": {
   "placeholders": 0,
   "uses": [
    "Shared/Model/KindCatalog.swift:204: KindInfo(kind: .marketOverview, title: tr(\"Marché crypto\"), summary: tr(\"La capitalisation totale du marché et ses principaux actifs.\"), category: .investing, symbol: \"globe.americas\", isPremium: true",
-   "Shared/Render/Tiles/MoneyTiles.swift:456: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
-   "Shared/Render/Tiles/MoneyTiles.swift:458: var tile = Tile(title: tr(\"Marché crypto\"), symbol: \"globe.americas\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:457: return .empty(tr(\"Marché crypto\"), symbol: \"globe.americas\", message: tr(\"Les données du marché s'affichent dès que la connexion est disponible.\"), emptySymbol: \"wifi.slash\")",
+   "Shared/Render/Tiles/MoneyTiles.swift:459: var tile = Tile(title: tr(\"Marché crypto\"), symbol: \"globe.americas\")"
   ]
  },
  "Marché de Campo de Ourique": {
@@ -24076,8 +24076,8 @@
  "Montant investi": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:241: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)",
-   "App/Screens/Spaces/HoldingEditor.swift:388: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)"
+   "App/Screens/Spaces/HoldingEditor.swift:242: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)",
+   "App/Screens/Spaces/HoldingEditor.swift:389: NumberRow(title: tr(\"Montant investi\"), value: $holding.costBasis, unit: home)"
   ]
  },
  "Montant nul : rien n'a été ajouté": {
@@ -24181,7 +24181,7 @@
  "Monter": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:655: moveButton(symbol: \"chevron.up\", title: tr(\"Monter\"), name: part.name, identifier: \"part-up-\\(index)\", isEnabled: ComboEditing.canMove(from: index, to: index - 1, in: parts)) {",
+   "App/Screens/Editor/StudioParts.swift:657: moveButton(symbol: \"chevron.up\", title: tr(\"Monter\"), name: part.name, identifier: \"part-up-\\(index)\", isEnabled: ComboEditing.canMove(from: index, to: index - 1, in: parts)) {",
    "App/Screens/Spaces/FitnessSpace.swift:277: .accessibilityAction(named: Text(tr(\"Monter\"))) { shift(id, by: -1) }",
    "App/Screens/Spaces/FitnessSpace.swift:279: moveArrow(\"arrow.up\", label: tr(\"Monter\"), enabled: index > 0) { shift(id, by: -1) }"
   ]
@@ -25067,7 +25067,7 @@
  "Nom ou symbole": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:193: TextField(tr(\"Nom ou symbole\"), text: $query)"
+   "App/Screens/Spaces/HoldingEditor.swift:194: TextField(tr(\"Nom ou symbole\"), text: $query)"
   ]
  },
  "Nom ou symbole (Tesla, NVDA…)": {
@@ -25079,8 +25079,8 @@
  "Nombre de parts": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:242: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)",
-   "App/Screens/Spaces/HoldingEditor.swift:387: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
+   "App/Screens/Spaces/HoldingEditor.swift:243: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)",
+   "App/Screens/Spaces/HoldingEditor.swift:388: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
   ]
  },
  "Non": {
@@ -26427,7 +26427,7 @@
  "Ordre": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:633: EditorSection(title: tr(\"Ordre\")) {",
+   "App/Screens/Editor/StudioParts.swift:635: EditorSection(title: tr(\"Ordre\")) {",
    "App/Screens/MiniApps/Photos/PhotosHybrid.swift:171: Picker(tr(\"Ordre\"), selection: rotation.order) {"
   ]
  },
@@ -28000,7 +28000,7 @@
  "Placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:150: SheetForm(title: tr(\"Placement\"), canSave: canSave, onSave: save) {"
+   "App/Screens/Spaces/HoldingEditor.swift:151: SheetForm(title: tr(\"Placement\"), canSave: canSave, onSave: save) {"
   ]
  },
  "Placements": {
@@ -28015,7 +28015,7 @@
  "Placements %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:373: tile.inline = tr(\"Placements \\(TF.money(summary.value, currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:374: tile.inline = tr(\"Placements \\(TF.money(summary.value, currency))\")"
   ]
  },
  "Plan": {
@@ -28390,8 +28390,8 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/KindCatalog.swift:202: KindInfo(kind: .topMover, title: tr(\"Plus forte variation\"), summary: tr(\"Le placement qui a le plus bougé en 24 h.\"), category: .investing, symbol: \"arrow.up.arrow.down\", isPremium: true, families: S",
-   "Shared/Render/Tiles/MoneyTiles.swift:402: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))",
-   "Shared/Render/Tiles/MoneyTiles.swift:405: var tile = Tile(title: tr(\"Plus forte variation\"), symbol: trend == false ? \"arrow.down.right\" : \"arrow.up.right\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:403: return .empty(tr(\"Plus forte variation\"), symbol: \"arrow.up.arrow.down\", message: tr(\"Les variations apparaissent pour les placements cotés en direct.\"))",
+   "Shared/Render/Tiles/MoneyTiles.swift:406: var tile = Tile(title: tr(\"Plus forte variation\"), symbol: trend == false ? \"arrow.down.right\" : \"arrow.up.right\")"
   ]
  },
  "Plus grosses dépenses": {
@@ -28923,13 +28923,13 @@
  "Pour 2 widgets en grand, chacun doit exister en moyen : ajoute un 3e ou un 4e widget.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:616: return .invalid(tr(\"Pour 2 widgets en grand, chacun doit exister en moyen : ajoute un 3e ou un 4e widget.\"))"
+   "Shared/Model/Combo.swift:632: return .invalid(tr(\"Pour 2 widgets en grand, chacun doit exister en moyen : ajoute un 3e ou un 4e widget.\"))"
   ]
  },
  "Pour 3 widgets, l'un d'eux doit exister en moyen.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:622: return .invalid(tr(\"Pour 3 widgets, l'un d'eux doit exister en moyen.\"))"
+   "Shared/Model/Combo.swift:638: return .invalid(tr(\"Pour 3 widgets, l'un d'eux doit exister en moyen.\"))"
   ]
  },
  "Pour adapter les questions suivantes. Le poids sert aussi à estimer les calories brûlées.": {
@@ -29025,13 +29025,13 @@
  "Pour réunir 2 widgets, chacun doit exister en petit.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:602: return .invalid(tr(\"Pour réunir 2 widgets, chacun doit exister en petit.\"))"
+   "Shared/Model/Combo.swift:618: return .invalid(tr(\"Pour réunir 2 widgets, chacun doit exister en petit.\"))"
   ]
  },
  "Pour réunir 4 widgets, chacun doit exister en petit.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:631: return .invalid(tr(\"Pour réunir 4 widgets, chacun doit exister en petit.\"))"
+   "Shared/Model/Combo.swift:647: return .invalid(tr(\"Pour réunir 4 widgets, chacun doit exister en petit.\"))"
   ]
  },
  "Pour savoir ce qu'il te reste chaque jour.": {
@@ -29540,7 +29540,7 @@
  "Prix actuel : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:282: Text(tr(\"Prix actuel : \\(Fmt.price(price.native, currency: price.currency))\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:283: Text(tr(\"Prix actuel : \\(Fmt.price(price.native, currency: price.currency))\"))"
   ]
  },
  "Prix au litre": {
@@ -29553,25 +29553,25 @@
  "Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:233: Text(tr(\"Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:234: Text(tr(\"Prix indisponible pour l'instant. Indique le dernier prix connu ci-dessus.\"))"
   ]
  },
  "Prix introuvable le %@ : les parts restent inchangées.": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:335: : tr(\"Prix introuvable le \\(day) : les parts restent inchangées.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:336: : tr(\"Prix introuvable le \\(day) : les parts restent inchangées.\"))"
   ]
  },
  "Prix introuvable le %@ : les parts se calculent avec le prix actuel, tu peux les corriger.": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:334: Text(useSearch ? tr(\"Prix introuvable le \\(day) : les parts se calculent avec le prix actuel, tu peux les corriger.\")"
+   "App/Screens/Spaces/HoldingEditor.swift:335: Text(useSearch ? tr(\"Prix introuvable le \\(day) : les parts se calculent avec le prix actuel, tu peux les corriger.\")"
   ]
  },
  "Prix le %@ : %@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:319: Text(tr(\"Prix le \\(day) : \\(Fmt.price(pastPrice.native, currency: pastPrice.currency))\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:320: Text(tr(\"Prix le \\(day) : \\(Fmt.price(pastPrice.native, currency: pastPrice.currency))\"))"
   ]
  },
  "Prix lumineux, rouge et blanc, DIN": {
@@ -30236,7 +30236,7 @@
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:200: NumberRow(title: tr(\"Quantité\"), value: $grams, unit: \"g\")",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:552: .accessibilityLabel(tr(\"Quantité\"))",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:555: Stepper(tr(\"Quantité\"), value: grams, in: ScanRecap.minGrams...ScanRecap.maxGrams, step: line.grams < 50 ? 5 : 10)",
-   "App/Screens/Spaces/HoldingEditor.swift:242: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
+   "App/Screens/Spaces/HoldingEditor.swift:243: PartsRow(title: holding.kind == .crypto ? tr(\"Quantité\") : tr(\"Nombre de parts\"), value: quantityBinding)"
   ]
  },
  "Quartz": {
@@ -30654,13 +30654,13 @@
  "Recherche du prix à cette date…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:315: Text(tr(\"Recherche du prix à cette date…\")).foregroundStyle(Color.secondary)"
+   "App/Screens/Spaces/HoldingEditor.swift:316: Text(tr(\"Recherche du prix à cette date…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recherche du prix…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:278: Text(tr(\"Recherche du prix…\")).foregroundStyle(Color.secondary)"
+   "App/Screens/Spaces/HoldingEditor.swift:279: Text(tr(\"Recherche du prix…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recherche du produit %@…": {
@@ -30672,7 +30672,7 @@
  "Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:268: if searchFailed { return tr(\"Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.\") }"
+   "App/Screens/Spaces/HoldingEditor.swift:269: if searchFailed { return tr(\"Recherche impossible pour l'instant. Vérifie ta connexion ou saisis le placement à la main.\") }"
   ]
  },
  "Recherche sur Open Food Facts…": {
@@ -30692,7 +30692,7 @@
  "Recherche…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:200: Text(tr(\"Recherche…\")).foregroundStyle(Color.secondary)"
+   "App/Screens/Spaces/HoldingEditor.swift:201: Text(tr(\"Recherche…\")).foregroundStyle(Color.secondary)"
   ]
  },
  "Recommandé : %@": {
@@ -31115,7 +31115,7 @@
  "Remplacer": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:412: Label(tr(\"Remplacer\"), systemImage: \"arrow.up.arrow.down\")",
+   "App/Screens/Editor/StudioParts.swift:414: Label(tr(\"Remplacer\"), systemImage: \"arrow.up.arrow.down\")",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:78: Label(tr(\"Remplacer\"), systemImage: \"arrow.triangle.2.circlepath\")",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:505: Label(tr(\"Remplacer\"), systemImage: \"arrow.triangle.2.circlepath\")",
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:541: .accessibilityHint(tr(\"Remplacer\"))"
@@ -31262,7 +31262,7 @@
  "Repassé en Moyen : %@ widgets réunis.": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:158: return tr(\"Repassé en Moyen : \\(count) widgets réunis.\")"
+   "App/Screens/Editor/StudioParts.swift:160: return tr(\"Repassé en Moyen : \\(count) widgets réunis.\")"
   ]
  },
  "Repos": {
@@ -31641,7 +31641,7 @@
  "Retirer": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:425: Label(tr(\"Retirer\"), systemImage: \"xmark\")",
+   "App/Screens/Editor/StudioParts.swift:427: Label(tr(\"Retirer\"), systemImage: \"xmark\")",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:263: Label(isFavorite ? tr(\"Retirer\") : tr(\"Favori\"), systemImage: isFavorite ? \"star.slash\" : \"star\")",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:1004: Button(tr(\"Retirer\")) {",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:465: Label(tr(\"Retirer\"), systemImage: \"minus.circle\")"
@@ -33118,7 +33118,7 @@
  "Saisir à la main": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:256: Button(tr(\"Saisir à la main\")) { useSearch = false }"
+   "App/Screens/Spaces/HoldingEditor.swift:257: Button(tr(\"Saisir à la main\")) { useSearch = false }"
   ]
  },
  "Saisis la charge un peu plus large que les épaules.": {
@@ -33347,7 +33347,7 @@
   "placeholders": 0,
   "uses": [
    "Shared/Render/Tiles/MoneyTiles.swift:320: tile.footnote = [tile.footnote, tr(\"Sans prix : compté au prix payé\")].compactMap { $0 }.joined(separator: \" · \")",
-   "Shared/Render/Tiles/MoneyTiles.swift:370: tile.footnote = [tile.footnote, tr(\"Sans prix : compté au prix payé\")].compactMap { $0 }.joined(separator: \" · \")"
+   "Shared/Render/Tiles/MoneyTiles.swift:371: tile.footnote = [tile.footnote, tr(\"Sans prix : compté au prix payé\")].compactMap { $0 }.joined(separator: \" · \")"
   ]
  },
  "Sans raccourci à créer": {
@@ -33997,7 +33997,7 @@
  "Seulement les widgets interactifs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:581: Text(tr(\"Seulement les widgets interactifs\"))",
+   "App/Screens/Editor/StudioParts.swift:583: Text(tr(\"Seulement les widgets interactifs\"))",
    "App/Screens/Spaces/LockScreenCreator.swift:56: Text(tr(\"Seulement les widgets interactifs\"))",
    "App/Screens/Spaces/SpaceBuilderView.swift:285: Text(tr(\"Seulement les widgets interactifs\"))"
   ]
@@ -34929,7 +34929,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesInvestments.swift:52: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
-   "App/Screens/Spaces/HoldingEditor.swift:167: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
+   "App/Screens/Spaces/HoldingEditor.swift:168: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
  },
  "Supprimer ce relevé ?": {
@@ -35116,8 +35116,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesInvestments.swift:52: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
-   "App/Screens/Spaces/HoldingEditor.swift:161: Text(tr(\"Supprimer le placement\")).frame(maxWidth: .infinity)",
-   "App/Screens/Spaces/HoldingEditor.swift:167: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
+   "App/Screens/Spaces/HoldingEditor.swift:162: Text(tr(\"Supprimer le placement\")).frame(maxWidth: .infinity)",
+   "App/Screens/Spaces/HoldingEditor.swift:168: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
  },
  "Supprimer le plein": {
@@ -35365,7 +35365,7 @@
  "Symbole (XEQT.TO, AAPL…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:374: TextField(tr(\"Symbole (XEQT.TO, AAPL…)\"), text: $holding.symbol)"
+   "App/Screens/Spaces/HoldingEditor.swift:375: TextField(tr(\"Symbole (XEQT.TO, AAPL…)\"), text: $holding.symbol)"
   ]
  },
  "Synchronisation partielle : %@ opérations lues, les plus anciennes de la période n'ont pas pu l'être. Le chiffre d'affaires peut être sous-estimé.": {
@@ -35910,7 +35910,7 @@
  "Ta position : %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:409: tile.detail = tr(\"Ta position : \\(TF.money(mover.value, currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:410: tile.detail = tr(\"Ta position : \\(TF.money(mover.value, currency))\")"
   ]
  },
  "Ta prochaine série, validée depuis l'écran d'accueil, avec le repos qui démarre.": {
@@ -37961,7 +37961,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/EditorView.swift:535: StudioNote(text: tr(\"Touche une partie du widget pour la changer.\"), symbol: \"hand.tap\")",
-   "App/Screens/Editor/StudioParts.swift:235: .accessibilityHint(Text(tr(\"Touche une partie du widget pour la changer.\")))"
+   "App/Screens/Editor/StudioParts.swift:237: .accessibilityHint(Text(tr(\"Touche une partie du widget pour la changer.\")))"
   ]
  },
  "Touche une photo pour la recadrer, la déplacer ou la retirer.": {
@@ -38117,7 +38117,7 @@
  "Tous les widgets de %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:518: Text(tr(\"Tous les widgets de \\(groupTitle)\"))"
+   "App/Screens/Editor/StudioParts.swift:520: Text(tr(\"Tous les widgets de \\(groupTitle)\"))"
   ]
  },
  "Tous les widgets des espaces": {
@@ -38969,8 +38969,8 @@
  "Un grand widget est déjà plein : il ne peut pas être réuni.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:531: guard design.displayFormat == .medium else { return tr(\"Un grand widget est déjà plein : il ne peut pas être réuni.\") }",
-   "Shared/Model/Combo.swift:535: guard format != .large else { return tr(\"Un grand widget est déjà plein : il ne peut pas être réuni.\") }"
+   "Shared/Model/Combo.swift:547: guard design.displayFormat == .medium else { return tr(\"Un grand widget est déjà plein : il ne peut pas être réuni.\") }",
+   "Shared/Model/Combo.swift:551: guard format != .large else { return tr(\"Un grand widget est déjà plein : il ne peut pas être réuni.\") }"
   ]
  },
  "Un grand widget réunit 4 widgets au plus.": {
@@ -38978,8 +38978,8 @@
   "uses": [
    "App/Screens/Spaces/CreateFlow.swift:154: case .large: return tr(\"Un grand widget réunit 4 widgets au plus.\")",
    "App/Screens/Spaces/CreateFlow.swift:795: return draft.format == .medium ? tr(\"Un widget moyen réunit 2 widgets au plus.\") : tr(\"Un grand widget réunit 4 widgets au plus.\")",
-   "Shared/Model/Combo.swift:326: return current.count < Composer.widgetLimit(for: .large) ? nil : tr(\"Un grand widget réunit 4 widgets au plus.\")",
-   "Shared/Model/Combo.swift:635: return .invalid(tr(\"Un grand widget réunit 4 widgets au plus.\"))"
+   "Shared/Model/Combo.swift:342: return current.count < Composer.widgetLimit(for: .large) ? nil : tr(\"Un grand widget réunit 4 widgets au plus.\")",
+   "Shared/Model/Combo.swift:651: return .invalid(tr(\"Un grand widget réunit 4 widgets au plus.\"))"
   ]
  },
  "Un horaire est déjà dans ton planning": {
@@ -39028,13 +39028,13 @@
  "Un petit widget en contient un seul. Pour en réunir plusieurs, choisis Moyen ou Grand dans « Taille ».": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:321: return tr(\"Un petit widget en contient un seul. Pour en réunir plusieurs, choisis Moyen ou Grand dans « Taille ».\")"
+   "Shared/Model/Combo.swift:337: return tr(\"Un petit widget en contient un seul. Pour en réunir plusieurs, choisis Moyen ou Grand dans « Taille ».\")"
   ]
  },
  "Un petit widget montre un seul widget.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:592: guard let kind = kinds.first, kinds.count == 1 else { return .invalid(tr(\"Un petit widget montre un seul widget.\")) }"
+   "Shared/Model/Combo.swift:608: guard let kind = kinds.first, kinds.count == 1 else { return .invalid(tr(\"Un petit widget montre un seul widget.\")) }"
   ]
  },
  "Un pied en avant pour la stabilité ; les mains se rejoignent devant la poitrine.": {
@@ -39122,13 +39122,13 @@
   "uses": [
    "App/Screens/Spaces/CreateFlow.swift:153: case .medium: return tr(\"Un widget moyen réunit 2 widgets au plus.\")",
    "App/Screens/Spaces/CreateFlow.swift:795: return draft.format == .medium ? tr(\"Un widget moyen réunit 2 widgets au plus.\") : tr(\"Un grand widget réunit 4 widgets au plus.\")",
-   "Shared/Model/Combo.swift:606: return .invalid(tr(\"Un widget moyen réunit 2 widgets au plus.\"))"
+   "Shared/Model/Combo.swift:622: return .invalid(tr(\"Un widget moyen réunit 2 widgets au plus.\"))"
   ]
  },
  "Un widget moyen réunit 2 widgets au plus. Pour en réunir jusqu'à 4, choisis Grand dans « Taille ».": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:324: : tr(\"Un widget moyen réunit 2 widgets au plus. Pour en réunir jusqu'à 4, choisis Grand dans « Taille ».\")"
+   "Shared/Model/Combo.swift:340: : tr(\"Un widget moyen réunit 2 widgets au plus. Pour en réunir jusqu'à 4, choisis Grand dans « Taille ».\")"
   ]
  },
  "Un widget qui change selon le moment : agenda le matin, tâches et focus la journée, bilan le soir.": {
@@ -39140,9 +39140,9 @@
  "Un widget réunit des widgets du même espace.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/Combo.swift:340: return .refused(tr(\"Un widget réunit des widgets du même espace.\"))",
-   "Shared/Model/Combo.swift:379: return .refused(tr(\"Un widget réunit des widgets du même espace.\"))",
-   "Shared/Model/Combo.swift:543: return tr(\"Un widget réunit des widgets du même espace.\")"
+   "Shared/Model/Combo.swift:356: return .refused(tr(\"Un widget réunit des widgets du même espace.\"))",
+   "Shared/Model/Combo.swift:395: return .refused(tr(\"Un widget réunit des widgets du même espace.\"))",
+   "Shared/Model/Combo.swift:559: return tr(\"Un widget réunit des widgets du même espace.\")"
   ]
  },
  "Un widget à la fois, rangé par thème : temps, santé, argent…": {
@@ -39422,7 +39422,7 @@
  "Va bien avec": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/StudioParts.swift:506: EditorSection(title: tr(\"Va bien avec\"), detail: groupTitle) {"
+   "App/Screens/Editor/StudioParts.swift:508: EditorSection(title: tr(\"Va bien avec\"), detail: groupTitle) {"
   ]
  },
  "Va jusqu'aux bras dans l'alignement des épaules.": {
@@ -41130,7 +41130,7 @@
  "capitalisation · %@ sur 24 h": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:462: tile.caption = tr(\"capitalisation · \\(move) sur 24 h\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:463: tile.caption = tr(\"capitalisation · \\(move) sur 24 h\")"
   ]
  },
  "ce mois-ci": {
@@ -41397,7 +41397,8 @@
  "depuis l'achat": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:344: tile.detail = tr(\"depuis l'achat\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:343: tile.caption = Fmt.signedMoney(summary.gain, currency: currency, decimals: 0) + percent + (isSmall ? \" · \" + tr(\"depuis l'achat\") : \"\")",
+   "Shared/Render/Tiles/MoneyTiles.swift:345: tile.detail = tr(\"depuis l'achat\")"
   ]
  },
  "depuis le %@": {
@@ -41569,7 +41570,7 @@
  "en %@ · total %@": {
   "placeholders": 2,
   "uses": [
-   "Shared/Render/Tiles/MoneyTiles.swift:386: tile.caption = tr(\"en \\(largest.kind.title.lowercased()) · total \\(TF.money(total, currency))\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:387: tile.caption = tr(\"en \\(largest.kind.title.lowercased()) · total \\(TF.money(total, currency))\")"
   ]
  },
  "en 30 jours": {
@@ -42765,7 +42766,7 @@
    "App/Screens/MiniApps/Finances/FinancesInvestments.swift:123: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),",
    "App/Screens/MiniApps/Finances/FinancesInvestments.swift:348: Text(tr(\"prix à renseigner\"))",
    "Shared/Render/Tiles/MoneyTiles.swift:314: detail: position.isEstimated ? tr(\"prix à renseigner\") : position.change24h.map { PriceChange.text($0, position.period, arrow: false) },",
-   "Shared/Render/Tiles/MoneyTiles.swift:359: detail = tr(\"prix à renseigner\")"
+   "Shared/Render/Tiles/MoneyTiles.swift:360: detail = tr(\"prix à renseigner\")"
   ]
  },
  "prochain texte à minuit": {
@@ -43286,7 +43287,7 @@
  "toute la journée": {
   "placeholders": 0,
   "uses": [
-   "Shared/Data/Insights.swift:205: let time = next.isAllDay ? tr(\"toute la journée\") : \"à \\(Fmt.time(next.start, uses24Hour: settings.uses24HourClock))\""
+   "Shared/Data/Insights.swift:205: let time = next.isAllDay ? tr(\"toute la journée\") : tr(\"à \\(Fmt.time(next.start, uses24Hour: settings.uses24HourClock))\")"
   ]
  },
  "toutes tes tâches sont faites": {
@@ -43837,8 +43838,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesInvestments.swift:47: MiniFootnote(text: tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:261: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:409: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:262: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:410: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
    "App/Screens/Spaces/MoneySpaces.swift:60: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))"
   ]
  },
@@ -44138,7 +44139,7 @@
  "Écris le début du nom ou le symbole, puis choisis dans la liste.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:220: Text(tr(\"Écris le début du nom ou le symbole, puis choisis dans la liste.\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:221: Text(tr(\"Écris le début du nom ou le symbole, puis choisis dans la liste.\"))"
   ]
  },
  "Écris ta note dans Ardane": {
@@ -44672,6 +44673,12 @@
    "App/Screens/Profile/NutritionTargetsCard.swift:214: parts.append(tr(\"× activité « \\(model.nutritionActivity.title) » (\\(TF.decimal(model.nutritionActivity.rawValue, 3))) : \\(TF.int(steps.dailyKcal)) kcal dépensées par jour.\"))"
   ]
  },
+ "à %@": {
+  "placeholders": 1,
+  "uses": [
+   "Shared/Data/Insights.swift:205: let time = next.isAllDay ? tr(\"toute la journée\") : tr(\"à \\(Fmt.time(next.start, uses24Hour: settings.uses24HourClock))\")"
+  ]
+ },
  "à définir": {
   "placeholders": 0,
   "uses": [
@@ -44819,8 +44826,8 @@
  "≈ %@ dans ta devise": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/HoldingEditor.swift:285: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))",
-   "App/Screens/Spaces/HoldingEditor.swift:327: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))"
+   "App/Screens/Spaces/HoldingEditor.swift:286: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))",
+   "App/Screens/Spaces/HoldingEditor.swift:328: Text(tr(\"≈ \\(Fmt.price(converted, currency: home)) dans ta devise\"))"
   ]
  },
  "≈ %@ km": {

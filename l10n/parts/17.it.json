@@ -371,7 +371,7 @@
  "%@ commandes ce mois-ci": "%@ ordini questo mese",
  "Ajoute ton revenu récurrent mensuel dans Ardane, espace Mon entreprise.": "Aggiungi le tue entrate ricorrenti mensili in Ardane, spazio La mia attività.",
  "ARR %@ · %@ abonnés": "ARR %@ · %@ abbonati",
- "contre %@ %@ dernier, même heure": "contro %@ lo scorso %@ alla stessa ora",
+ "contre %@ %@ dernier, même heure": "contro %1$@ %2$@ della settimana scorsa, alla stessa ora",
  "ce mois-ci · %@ de l'objectif": "questo mese · %@ dell'obiettivo",
  "panier %@": "carrello %@",
  "Source : états financiers déposés à la SEC (EDGAR)": "Fonte: bilanci depositati presso la SEC (EDGAR)",

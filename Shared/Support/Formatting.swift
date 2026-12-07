@@ -85,6 +85,11 @@ enum Fmt {
         format(date, template: "EEEE").capitalizedFirst
     }
 
+    /// Jour de la semaine au milieu d'une phrase, selon la langue : « dimanche », « Sunday », « Sonntag », « domingo ».
+    static func weekdayInSentence(_ date: Date) -> String {
+        format(date, template: "EEEE")
+    }
+
     static func month(_ date: Date) -> String {
         format(date, template: "MMMM").capitalizedFirst
     }

@@ -168,7 +168,7 @@ enum BusinessTiles {
         let values = BusinessMath.todayVersusLastWeek(state, at: now)
         var tile = Tile(title: tr("Ventes du jour"), symbol: "cart")
         tile.value = TF.money(values.today, currency)
-        let weekday = Fmt.weekday(now).lowercased()
+        let weekday = Fmt.weekdayInSentence(now)
         tile.caption = tr("contre \(TF.money(values.lastWeek, currency)) \(weekday) dernier, même heure")
         if let change = Stats.change(from: values.lastWeek, to: values.today) {
             tile.detail = Fmt.signedPercent(change * 100)
