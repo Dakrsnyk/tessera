@@ -405,7 +405,7 @@ final class MiniAppUITests: XCTestCase {
         goBack()
         XCTAssertTrue(hero.waitForExistence(timeout: 8))
 
-        for (identifier, title) in [("finances-bills", "Budget et récurrents"), ("finances-savings", "Épargne"), ("finances-trends", "Analyse")] {
+        for (identifier, title) in [("finances-investments", "Placements"), ("finances-bills", "Budget et récurrents"), ("finances-savings", "Épargne"), ("finances-trends", "Analyse")] {
             tap(app.buttons[identifier], title)
             XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 8), "Page \(title) absente")
             snapshot(identifier)
