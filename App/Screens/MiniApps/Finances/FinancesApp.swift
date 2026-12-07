@@ -201,6 +201,9 @@ struct FinancesAppView: View {
     /// The glass card of the band: the balance at the end of the chosen day; a tap shows every operation.
     private func hero(state: BudgetState, now: Date) -> some View {
         let balance = balanceAtDay(state, now: now)
+        // Beside the balance: the total with the placements (PDG, 2026-12-06), only when some are noted.
+        let positions = PortfolioMath.positions(model.portfolio, prices: model.prices)
+        let total = balance + PortfolioMath.summary(positions).value
         return NavigationLink(value: HomeRoute.page(.financesTransactions)) {
             VStack(alignment: .leading, spacing: 10) {
                 Text(tr("Solde").uppercased())
@@ -213,9 +216,32 @@ struct FinancesAppView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                     .foregroundStyle(balance < 0 ? palette.strong(Finances.overHex) : Color.primary)
-                Text(DateMath.isSameDay(day, now) ? tr("aujourd'hui") : Fmt.format(day, template: "dMMM"))
-                    .font(.subheadline)
-                    .foregroundStyle(Color.secondary)
+                HStack(alignment: .lastTextBaseline, spacing: 12) {
+                    Text(DateMath.isSameDay(day, now) ? tr("aujourd'hui") : Fmt.format(day, template: "dMMM"))
+                        .font(.subheadline)
+                        .foregroundStyle(Color.secondary)
+                        .lineLimit(1)
+                        .layoutPriority(1)
+                    Spacer(minLength: 8)
+                    // Today only: the placements are worth today's price, not the chosen day's.
+                    if !positions.isEmpty, DateMath.isSameDay(day, now) {
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(tr("Total avec placements"))
+                                .font(.caption)
+                                .foregroundStyle(Color.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                            Text((total < 0 ? "−" : "") + TF.money(abs(total), currency))
+                                .font(.title3.weight(.bold))
+                                .monospacedDigit()
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
+                                .foregroundStyle(total < 0 ? palette.strong(Finances.overHex) : Color.primary)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("finances-total-with-investments")
+                    }
+                }
                 Divider()
                 linkRow(tr("Opérations et relevé"))
             }
