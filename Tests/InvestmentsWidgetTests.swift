@@ -159,7 +159,7 @@ final class InvestmentsWidgetTests: XCTestCase {
 
     /// « Placements » est montré dans Finances à côté de « Solde » : les deux se réunissent, mais Solde ne se mêle pas aux
     /// autres widgets de placements.
-    func testPlacementsMergesWithFinancesAndPlacements() {
+    func testPlacementsMergesWithSoldeAndWithItsOwnSpace() {
         XCTAssertTrue(Fusion.shareFamily([.balance, .investments]))
         XCTAssertTrue(Fusion.shareFamily([.investments, .portfolio]))
         XCTAssertFalse(Fusion.shareFamily([.balance, .portfolio]))
