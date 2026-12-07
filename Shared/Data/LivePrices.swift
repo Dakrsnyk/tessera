@@ -11,7 +11,7 @@ enum LivePrices {
     static let cacheLifetime: TimeInterval = 5 * 60
 
     /// The kinds whose figures move with market prices.
-    static let kinds: Set<WidgetKind> = [.crypto, .portfolio, .allocation, .topMover, .watchlist, .marketOverview, .companyStock]
+    static let kinds: Set<WidgetKind> = [.crypto, .portfolio, .investments, .allocation, .topMover, .watchlist, .marketOverview, .companyStock]
 
     static func follows(_ kind: WidgetKind) -> Bool {
         kinds.contains(kind)

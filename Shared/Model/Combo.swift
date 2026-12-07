@@ -107,6 +107,22 @@ enum Fusion {
         kind.space.map { "space.\($0.rawValue)" } ?? "category.\(kind.category.rawValue)"
     }
 
+    /// The families a widget can merge in: its own and, for « Placements », Finances too, where Créer shows it next to
+    /// « Solde » (PDG, 2026-12-06).
+    static func categories(of kind: WidgetKind) -> Set<String> {
+        var families: Set<String> = [category(of: kind)]
+        if kind == .investments { families.insert("space.\(Space.budget.rawValue)") }
+        return families
+    }
+
+    /// True when all these widgets share one family (they can be one widget).
+    static func shareFamily(_ kinds: [WidgetKind]) -> Bool {
+        guard let first = kinds.first else { return true }
+        var common = categories(of: first)
+        for kind in kinds.dropFirst() { common.formIntersection(categories(of: kind)) }
+        return !common.isEmpty
+    }
+
     /// What the designs merge into, or nil when they can't: another category, a large widget,
     /// the same content twice, or sizes that don't fill a medium or a large widget.
     static func result(for designs: [WidgetDesign]) -> Result? {
@@ -123,7 +139,7 @@ enum Fusion {
                 parts.append(ComboPart(kind: design.kind, options: design.options, name: design.name, size: format))
             }
         }
-        guard Set(parts.map { category(of: $0.kind) }).count == 1 else { return nil }
+        guard shareFamily(parts.map(\.kind)) else { return nil }
         // Each widget brings its own information: the same content twice isn't worth a merge.
         let contents = parts.map { contentKey($0.kind, $0.options) }
         guard Set(contents).count == contents.count else { return nil }
@@ -253,7 +269,7 @@ enum ComboEditing {
 
     /// Same space, or same catalog category for widgets outside the spaces (the rule of `Fusion.category`).
     static func sameFamily(_ a: WidgetKind, _ b: WidgetKind) -> Bool {
-        Fusion.category(of: a) == Fusion.category(of: b)
+        Fusion.shareFamily([a, b])
     }
 
     /// The format the parts are shown at now.
@@ -329,14 +345,14 @@ enum ComboEditing {
 
     /// Adds a widget at the size the widget has now: never a bigger one.
     static func adding(_ part: ComboPart, to current: [ComboPart]) -> Change {
-        guard let first = current.first else {
+        guard !current.isEmpty else {
             return .applied(outcome([alone(part)], from: alone(part).size))
         }
         let old = format(of: current)
         if current.contains(where: { Fusion.contentKey($0.kind, $0.options) == Fusion.contentKey(part.kind, part.options) }) {
             return .refused(tr("Ce widget est déjà dans le widget."))
         }
-        guard sameFamily(first.kind, part.kind) else {
+        guard Fusion.shareFamily(current.map(\.kind) + [part.kind]) else {
             return .refused(tr("Un widget réunit des widgets du même espace."))
         }
         if let limit = limitReason(for: current) { return .refused(limit) }
@@ -371,11 +387,11 @@ enum ComboEditing {
         let old = format(of: current)
         var others = current
         others.remove(at: index)
-        if let other = others.first {
+        if !others.isEmpty {
             if others.contains(where: { Fusion.contentKey($0.kind, $0.options) == Fusion.contentKey(part.kind, part.options) }) {
                 return .refused(tr("Ce widget est déjà dans le widget."))
             }
-            guard sameFamily(other.kind, part.kind) else {
+            guard Fusion.shareFamily(others.map(\.kind) + [part.kind]) else {
                 return .refused(tr("Un widget réunit des widgets du même espace."))
             }
         }
@@ -539,7 +555,7 @@ extension Fusion {
                 parts.append(ComboPart(kind: design.kind, options: design.options, name: design.name, size: format))
             }
         }
-        guard Set(parts.map { category(of: $0.kind) }).count == 1 else {
+        guard shareFamily(parts.map(\.kind)) else {
             return tr("Un widget réunit des widgets du même espace.")
         }
         let contents = parts.map { contentKey($0.kind, $0.options) }

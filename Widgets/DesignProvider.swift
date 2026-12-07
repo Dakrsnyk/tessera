@@ -163,7 +163,7 @@ enum TimelinePlanner {
             return Plan(dates: dates, policy: .after(midnight.addingTimeInterval(60)))
         case .deadline, .nextClass, .studentDashboard, .flight, .nextActivity, .now, .myDay, .morning:
             return Plan(dates: every(15, count: 4), policy: .after(now.addingTimeInterval(60 * 60)))
-        case .portfolio, .allocation, .topMover, .watchlist, .marketOverview, .companyStock:
+        case .portfolio, .investments, .allocation, .topMover, .watchlist, .marketOverview, .companyStock:
             // Prices: as often as iOS allows (see `LivePrices.reloadInterval`).
             return Plan(dates: [now], policy: .after(now.addingTimeInterval(LivePrices.reloadInterval)))
         case .companySnapshot, .companyRevenue, .companyCompare:

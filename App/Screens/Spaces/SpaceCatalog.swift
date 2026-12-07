@@ -102,6 +102,8 @@ enum SpaceCatalog {
         switch space {
         case .life: kinds += [.birthday, .ageProgress, .holiday].filter { !kinds.contains($0) }
         case .productivity: kinds += [.aiProductivity].filter { !kinds.contains($0) }
+        // « Placements » is also offered in Finances (PDG, 2026-12-06): its space stays « Placements », it just shows here too.
+        case .budget: kinds += [.investments].filter { !kinds.contains($0) }
         default: break
         }
         // The order chosen by the CEO (2026-12-02); a widget not listed keeps its place after the listed ones.
@@ -115,7 +117,7 @@ enum SpaceCatalog {
 
     /// The order of the widgets of a space, in Créer and on the space's page (CEO, 2026-12-02).
     static let pickerOrder: [Space: [WidgetKind]] = [
-        .budget: [.balance, .quickExpense, .savingsGoal, .budgetLeft, .moneyFlow, .spendingByCategory, .netWorth, .billsUpcoming, .subscriptions, .aiFinance],
+        .budget: [.balance, .investments, .quickExpense, .savingsGoal, .budgetLeft, .moneyFlow, .spendingByCategory, .netWorth, .billsUpcoming, .subscriptions, .aiFinance],
         .fitness: [.todaysWorkout, .trainingStreak, .nextSet, .restTimer, .weeklyVolume, .caloriesBurned, .personalRecords, .workoutMonth],
         .student: [.timetable, .nextClass, .semesterProgress, .nextExam, .assignments, .gradeAverage, .studyHours, .flashcard],
     ]

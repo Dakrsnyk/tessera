@@ -21,7 +21,7 @@ enum WidgetGroup: String, CaseIterable, Identifiable {
         case .nutrition: [.caloriesLeft, .macros, .proteinLeft, .mealsToday, .nutritionWeek, .nutritionStreak, .quickFood, .nextMeal]
         case .fitness: [.todaysWorkout, .trainingStreak, .nextSet, .restTimer, .weeklyVolume, .personalRecords, .caloriesBurned, .workoutMonth]
         case .budget: [.budgetLeft, .balance, .savingsGoal, .spendingByCategory, .billsUpcoming, .netWorth, .subscriptions, .quickExpense]
-        case .investing: [.watchlist, .portfolio, .allocation, .topMover, .marketOverview]
+        case .investing: [.watchlist, .portfolio, .investments, .allocation, .topMover, .marketOverview]
         case .business: [.revenueGoal, .revenueTrend, .profit, .businessKPIs, .mrr, .revenueToday, .businessDashboard]
         case .companies: [.companySnapshot, .companyRevenue, .companyStock, .companyCompare]
         case .student: [.nextClass, .nextExam, .semesterProgress, .assignments, .gradeAverage, .flashcard, .studyHours, .timetable]

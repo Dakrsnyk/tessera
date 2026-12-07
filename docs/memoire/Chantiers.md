@@ -625,3 +625,9 @@ Demande du PDG : refaire toutes les pubs, même script, captures à jour (Graphi
 - Store : écrans d'accueil en images fixes mises en cache (`SetupStillPicture`), rendus des mosaïques étalés.
 - Compilé (runs 666, 667), version interne build 668 envoyée. Restes : traduire les nouveaux textes (l10n extract/merge/build/sync) ; styles « Noir et or » / « Blanc et or » dans le catalogue Studio (via `scripts/styles/library/*.json`) ; essai d'achat en bac à sable quand Apple active les produits.
 - 2026-12-02 : captures App Store et en-tête mis à jour (validés FR par le PDG) : `pub/Ardane_AppStore_Design/24_Mise_a_jour_2026-12-02/{fr,en}/` (hors dépôt), 8 captures 1206 × 2622 + en-tête 3840 × 1646. Gabarit `~/ardane-tools/film/src/store/bigtitle26.tsx` (compositions BT26-fr-63/en-63, -69 pour 1320 × 2868), en-tête = concept 9 de `banner.tsx` ; captures de l'app dans `film/public/store2026/{fr,en}` (kits runs 670 `[adkit]` et 671 `[adkit-en]`). Le widget Top 3 du jour est vide dans les données de démo : versions remplies du 31 oct. reprises.
+
+## 2026-12-06 : Placements dans Finances (builds 728 à 735, puis widget)
+- Page Finances › Placements (`FinancesInvestments.swift`) : valeur, gain, anneau et barres par placement, liste ; ajout par recherche Yahoo Finance pendant la frappe, montant investi, date d'achat et prix de ce jour-là (`HoldingEditor.swift`, `StockSearchService.swift`).
+- Couleurs partagées `PlacementColors` (Shared/Domains/Portfolio.swift) : page, widget « Placements » et lignes de « Portefeuille ».
+- Widget « Placements » (`.investments`, MoneyTiles.investments) ; tests `Tests/InvestmentsWidgetTests.swift`.
+- Reste : avis du PDG sur l'iPhone ; décision Yahoo (licence) avant la soumission ; le +14 705 % d'Apple (montant investi saisi ?).

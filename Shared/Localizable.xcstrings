@@ -22232,49 +22232,49 @@
         }
       }
     },
-    "Ajoute tes placements dans Ardane, espace Placements.": {
+    "Ajoute tes placements dans Ardane, Finances › Placements.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Füge deine Anlagen in Ardane im Bereich Anlagen hinzu."
+            "value": "Füge deine Geldanlagen in Ardane hinzu, Finanzen › Geldanlagen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add your investments in the Investments space in Ardane."
+            "value": "Add your investments in Ardane, Finances › Investments."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añade tus inversiones en el espacio Inversiones de Ardane."
+            "value": "Añade tus inversiones en Ardane, Finanzas › Inversiones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajoute tes placements dans Ardane, espace Placements."
+            "value": "Ajoute tes placements dans Ardane, Finances › Placements."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiungi i tuoi investimenti in Ardane, nello spazio Investimenti."
+            "value": "Aggiungi i tuoi investimenti in Ardane, Finanze › Investimenti."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardaneの投資スペースで投資を追加しましょう。"
+            "value": "Ardaneの「家計 › 投資」で投資を追加しましょう。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicione seus investimentos no Ardane, no espaço Investimentos."
+            "value": "Adicione seus investimentos no Ardane, Finanças › Investimentos."
           }
         }
       }
@@ -209245,6 +209245,53 @@
         }
       }
     },
+    "Placements %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldanlagen %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investments %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inversiones %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placements %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investimenti %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投資 %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investimentos %@"
+          }
+        }
+      }
+    },
     "Plan": {
       "extractionState": "manual",
       "localizations": {
@@ -259582,49 +259629,49 @@
         }
       }
     },
-    "Suis une entreprise dans Ardane, espace Sociétés cotées.": {
+    "Suis une entreprise dans Ardane, Finances › Sociétés cotées.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folge einem Unternehmen in Ardane, Bereich Börsennotierte Unternehmen."
+            "value": "Folge einem Unternehmen in Ardane, Finanzen › Börsennotierte Firmen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Follow a company in Ardane, Listed Companies space."
+            "value": "Follow a company in Ardane, Finances › Public companies."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sigue una empresa en Ardane, espacio Empresas cotizadas."
+            "value": "Sigue una empresa en Ardane, Finanzas › Empresas cotizadas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suis une entreprise dans Ardane, espace Sociétés cotées."
+            "value": "Suis une entreprise dans Ardane, Finances › Sociétés cotées."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segui un'azienda in Ardane, spazio Società quotate."
+            "value": "Segui un'azienda in Ardane, Finanze › Società quotate."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardaneの上場企業スペースで企業をフォローしましょう。"
+            "value": "Ardaneの「家計 › 上場企業」で企業をフォローしましょう。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acompanhe uma empresa no Ardane, espaço Empresas listadas."
+            "value": "Acompanhe uma empresa no Ardane, Finanças › Empresas listadas."
           }
         }
       }
@@ -273866,6 +273913,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seus passos, distância e andares em Meu dia e Fitness."
+          }
+        }
+      }
+    },
+    "Tes placements, leur valeur et ton gain depuis l'achat, une couleur par placement.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Geldanlagen, ihr Wert und dein Gewinn seit dem Kauf, eine Farbe pro Anlage."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your investments, their value and your gain since purchase, one color per investment."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus inversiones, su valor y tu ganancia desde la compra, un color por inversión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes placements, leur valeur et ton gain depuis l'achat, une couleur par placement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi investimenti, il loro valore e il tuo guadagno dall'acquisto, un colore per investimento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投資の評価額と購入後の損益を、投資ごとに色分けして表示します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus investimentos, o valor deles e seu ganho desde a compra, uma cor por investimento."
           }
         }
       }
@@ -309022,6 +309116,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "amanhã"
+          }
+        }
+      }
+    },
+    "depuis l'achat": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seit dem Kauf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "since purchase"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desde la compra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "depuis l'achat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dall'acquisto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入後"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desde a compra"
           }
         }
       }

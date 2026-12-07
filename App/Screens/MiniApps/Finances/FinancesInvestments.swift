@@ -19,17 +19,13 @@ struct FinancesInvestmentsPage: View {
         let hex: String
     }
 
-    /// One colour per placement, distinct from the next and readable in light and dark (CristalPalette adapts each).
-    private static let placementHexes = ["3366FF", "E5484D", "F08A24", "2F8F7A", "8E5BD9", "E0559E", "12A4B5", "C9A227", "7FA33A"]
-    private static let othersHex = "8A94A6"
     /// The ring shows this many placements, then groups the rest in « Autres ».
     private static let ringLimit = 7
 
-    /// The colour of a placement follows its place in the portfolio (the order they were added): it doesn't change
-    /// when values move.
+    /// The colour of a placement: the same in the widgets (`PlacementColors`, shared); it doesn't change when
+    /// values move.
     private func hex(of holding: Holding) -> String {
-        let index = model.portfolio.holdings.firstIndex { $0.id == holding.id } ?? 0
-        return Self.placementHexes[index % Self.placementHexes.count]
+        PlacementColors.hex(of: holding, in: model.portfolio.holdings)
     }
 
     private var currency: String { model.settings.currencyCode }
@@ -147,7 +143,7 @@ struct FinancesInvestmentsPage: View {
             Slice(id: $0.holding.id.uuidString, name: $0.holding.name, value: $0.value, hex: hex(of: $0.holding))
         }
         let rest = valued.dropFirst(Self.ringLimit).reduce(0) { $0 + $1.value }
-        if rest > 0 { slices.append(Slice(id: "others", name: tr("Autres"), value: rest, hex: Self.othersHex)) }
+        if rest > 0 { slices.append(Slice(id: "others", name: tr("Autres"), value: rest, hex: PlacementColors.othersHex)) }
         let byType = PortfolioMath.allocation(positions)
             .map { "\($0.kind.title) \(Fmt.percent(total > 0 ? $0.value / total : 0))" }
             .joined(separator: " · ")

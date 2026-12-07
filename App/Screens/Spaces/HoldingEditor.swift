@@ -30,6 +30,8 @@ private struct HoldingPastPrice: Equatable {
     let native: Double
     let currency: String
     let home: Double?
+    /// The day (DateMath.dayKey) this price belongs to: a price of another day is never used.
+    let day: String
 }
 
 /// What a computed number shows: parts with four decimals at most (six under 1, a small crypto amount must not be
@@ -113,6 +115,9 @@ struct HoldingEditor: View {
     @State private var pastPrice: HoldingPastPrice?
     @State private var pastLoading = false
     @State private var pastFailed = false
+    /// The parts and the purchase day the placement had when the editor opened (restored if the day comes back).
+    @State private var originQuantity: Double
+    @State private var originDay: String?
 
     init(holding: Holding) {
         var start = holding
@@ -122,6 +127,9 @@ struct HoldingEditor: View {
         _holding = State(initialValue: start)
         _useSearch = State(initialValue: isNew)
         _quantityEdited = State(initialValue: !isNew)
+        _originQuantity = State(initialValue: start.quantity)
+        // Without a saved date the picker shows today, so today is the original day.
+        _originDay = State(initialValue: DateMath.dayKey(start.purchaseDate ?? Date()))
     }
 
     private var home: String { model.settings.currencyCode }
@@ -618,7 +626,7 @@ struct HoldingEditor: View {
                 converted = TravelMath.convert(amount, from: currency, to: homeCode, rates: rates)
             }
         }
-        pastPrice = HoldingPastPrice(native: amount, currency: currency, home: converted)
+        pastPrice = HoldingPastPrice(native: amount, currency: currency, home: converted, day: DateMath.dayKey(date))
         pastLoading = false
         autoQuantity()
     }
@@ -628,14 +636,33 @@ struct HoldingEditor: View {
     private func autoQuantity() {
         guard holding.kind != .cash, !pastLoading else { return }
         if !useSearch && quantityEdited {
-            // An existing placement (parts already set): only the price of a purchase day the person has just chosen recomputes the
-            // parts, and never over parts typed in this session or without an amount invested.
-            guard dateTouched, !quantityTyped, holding.costBasis > 0, let past = pastPrice?.home, past > 0 else { return }
-            holding.quantity = holding.costBasis / past
+            // An existing placement (parts already set): only a purchase day the person has just chosen recomputes the
+            // parts, and never over parts typed in this session.
+            guard dateTouched, !quantityTyped, let date = holding.purchaseDate else { return }
+            let day = DateMath.dayKey(date)
+            if day == originDay {
+                // Back to the original day: the original parts.
+                holding.quantity = originQuantity
+            } else if isPast(date) {
+                // Only the price of this very day counts (not one left over from the previous day).
+                if holding.costBasis > 0, let past = pastPrice, past.day == day, let unit = past.home, unit > 0 {
+                    holding.quantity = holding.costBasis / unit
+                } else {
+                    // No price for this day: never keep the parts of another day, go back to the original ones.
+                    holding.quantity = originQuantity
+                }
+            } else if holding.costBasis > 0, let unit = currentUnit, unit > 0 {
+                // Today: the amount invested at the current price.
+                holding.quantity = holding.costBasis / unit
+            } else {
+                holding.quantity = originQuantity
+            }
             return
         }
         guard !quantityEdited else { return }
-        let unit = pastPrice?.home ?? holding.manualPrice
+        let currentDay = holding.purchaseDate.map { DateMath.dayKey($0) }
+        let pastUnit = pastPrice.flatMap { $0.day == currentDay ? $0.home : nil }
+        let unit = pastUnit ?? holding.manualPrice
         guard let unit, unit > 0 else { return }
         holding.quantity = holding.costBasis > 0 ? holding.costBasis / unit : 0
     }

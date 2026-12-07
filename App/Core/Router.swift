@@ -176,7 +176,12 @@ final class Router {
         case .scanFood: isFoodScanPresented = true
         case .addExpense: isAddExpensePresented = true
         case let .space(id):
-            if let space = Space(rawValue: id), let app = MiniApp(space: space), app.isBuilt {
+            if id == Space.investing.rawValue {
+                // Placements and listed companies live in Finances (PDG, 2026-12-06): their widgets open that page.
+                openApp(.finances, page: .financesInvestments)
+            } else if id == Space.markets.rawValue {
+                openApp(.finances, page: .financesCompanies)
+            } else if let space = Space(rawValue: id), let app = MiniApp(space: space), app.isBuilt {
                 // A widget opens its mini-app: the loop widget → iPhone → mini-app.
                 openApp(app)
             } else if let space = Space(rawValue: id) {

@@ -39,6 +39,42 @@ struct Holding: Codable, Hashable, Identifiable {
     var purchaseDate: Date? = nil
 }
 
+/// One colour per placement, the same in the Placements page and in the widgets (PDG, 2026-12-06). Nothing is
+/// saved: each placement has a preferred shade drawn from its id (a fixed hash, the same at every launch), takes
+/// it when it is free and otherwise the next free one, in the order of the portfolio. Removing a placement only
+/// changes the colour of those that had been pushed aside by it.
+enum PlacementColors {
+    /// Distinct from each other and readable in light and dark (CristalPalette adapts each).
+    static let palette = ["3366FF", "E5484D", "F08A24", "2F8F7A", "8E5BD9", "E0559E", "12A4B5", "C9A227", "7FA33A"]
+    /// The « Autres » group (the placements beyond the biggest ones).
+    static let othersHex = "8A94A6"
+
+    /// The shade a placement would like: a hash of its id's text (never `hashValue`, which changes at each launch).
+    static func preferredIndex(for id: UUID) -> Int {
+        let hash = id.uuidString.utf8.reduce(0) { ($0 &* 31 &+ Int($1)) & 0x7FFF_FFFF }
+        return hash % palette.count
+    }
+
+    /// The colour of every placement of the portfolio, by id. Past nine placements the cycle starts again.
+    static func assignment(for holdings: [Holding]) -> [UUID: String] {
+        var result: [UUID: String] = [:]
+        var used = Set<Int>()
+        for holding in holdings {
+            if used.count >= palette.count { used.removeAll() }
+            let preferred = preferredIndex(for: holding.id)
+            let index = (0..<palette.count).map { (preferred + $0) % palette.count }.first { !used.contains($0) } ?? preferred
+            used.insert(index)
+            result[holding.id] = palette[index]
+        }
+        return result
+    }
+
+    /// The colour of one placement among the portfolio's (its preferred shade when it is not in the list).
+    static func hex(of holding: Holding, in holdings: [Holding]) -> String {
+        assignment(for: holdings)[holding.id] ?? palette[preferredIndex(for: holding.id)]
+    }
+}
+
 struct PortfolioState: Codable, Hashable {
     var holdings: [Holding] = []
     var watchlist: [String] = ["bitcoin", "ethereum", "solana"]

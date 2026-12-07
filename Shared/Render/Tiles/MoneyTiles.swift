@@ -19,6 +19,7 @@ enum MoneyTiles {
         case .subscriptions: return subscriptions(data.budget, currency: currency, isLarge: context.isLarge)
         case .quickExpense: return quickExpense(data.budget, now: now, currency: currency, knowsBudget: data.knows(.monthlyBudget), isLarge: context.isLarge)
         case .portfolio: return portfolio(data, currency: currency, clock: clock, isLarge: context.isLarge)
+        case .investments: return investments(data, currency: currency, clock: clock, isSmall: context.isSmall, isLarge: context.isLarge)
         case .allocation: return allocation(data, currency: currency, isLarge: context.isLarge)
         case .topMover: return topMover(data, currency: currency, clock: clock, isLarge: context.isLarge)
         case .watchlist: return watchlist(data, currency: context.settings.cryptoCurrency.uppercased(), clock: clock, isSmall: context.isSmall, isLarge: context.isLarge)
@@ -284,7 +285,7 @@ enum MoneyTiles {
 
     static func portfolio(_ data: DomainData, currency: String, clock: PriceClock = PriceClock(), isLarge: Bool = false) -> Tile {
         let positions = PortfolioMath.positions(data.portfolio, prices: data.prices)
-        guard !positions.isEmpty else { return .empty(tr("Portefeuille"), symbol: "chart.line.uptrend.xyaxis", message: tr("Ajoute tes placements dans Ardane, espace Placements.")) }
+        guard !positions.isEmpty else { return .empty(tr("Portefeuille"), symbol: "chart.line.uptrend.xyaxis", message: tr("Ajoute tes placements dans Ardane, Finances › Placements.")) }
         let summary = PortfolioMath.summary(positions)
         var tile = Tile(title: tr("Portefeuille"), symbol: "chart.line.uptrend.xyaxis")
         tile.value = TF.money(summary.value, currency)
@@ -302,6 +303,8 @@ enum MoneyTiles {
         }
         let history = data.portfolio.history.map(\.value)
         if history.count >= 2, varies(history) { tile.visual = .line(Array(history.suffix(60))) }
+        // The colour of each placement is the one of the Placements page (`PlacementColors`).
+        let colors = PlacementColors.assignment(for: data.portfolio.holdings)
         tile.rows = positions.sorted { $0.value > $1.value }.prefix(isLarge ? 8 : 5).map { position in
             TileRow(
                 id: position.holding.id.uuidString,
@@ -309,7 +312,7 @@ enum MoneyTiles {
                 value: TF.money(position.value, currency),
                 // No price at all: counted at what was paid, and said so rather than shown as a measured gain.
                 detail: position.isEstimated ? tr("prix à renseigner") : position.change24h.map { PriceChange.text($0, position.period, arrow: false) },
-                colorHex: position.holding.kind.colorHex
+                colorHex: colors[position.holding.id] ?? position.holding.kind.colorHex
             )
         }
         tile.footnote = priceNote(data.prices.fetchedAt, clock: clock, isLarge: isLarge)
@@ -320,12 +323,64 @@ enum MoneyTiles {
         return tile
     }
 
+    /// « Placements » (the widget of Finances › Placements): the value of everything held, the gain since the purchase,
+    /// and one colour per placement, the same as on the page. Small: the figure, the gain and the bar of the parts
+    /// (from two valued placements); medium and large add the biggest placements as lines (« prix à renseigner »
+    /// when a placement has no price), large the note of the prices.
+    static func investments(_ data: DomainData, currency: String, clock: PriceClock = PriceClock(), isSmall: Bool = false, isLarge: Bool = false) -> Tile {
+        let symbol = "chart.pie.fill"
+        let positions = PortfolioMath.positions(data.portfolio, prices: data.prices).sorted { $0.value > $1.value }
+        guard !positions.isEmpty else {
+            return .empty(tr("Placements"), symbol: symbol, message: tr("Ajoute tes placements dans Ardane, Finances › Placements."))
+        }
+        let summary = PortfolioMath.summary(positions)
+        let colors = PlacementColors.assignment(for: data.portfolio.holdings)
+        func hex(_ position: PortfolioMath.Position) -> String { colors[position.holding.id] ?? position.holding.kind.colorHex }
+        var tile = Tile(title: tr("Placements"), symbol: symbol)
+        tile.value = TF.money(summary.value, currency)
+        let percent = summary.gainPercent.map { " (\(Fmt.signedPercent($0 * 100)))" } ?? ""
+        // A small widget hides `detail`: the caption then says since when.
+        tile.caption = Fmt.signedMoney(summary.gain, currency: currency, decimals: 0) + percent + (isSmall ? " · " + tr("depuis l'achat") : "")
+        tile.trend = abs(summary.gain) < 0.5 ? nil : summary.gain > 0
+        tile.detail = tr("depuis l'achat")
+        // A single placement would be a bar of 100 %: no chart then. The ring of the page shows the seven biggest, then « Autres ».
+        let valued = positions.filter { $0.value > 0 }
+        if valued.count >= 2 {
+            var segments = valued.prefix(7).map { TileSegment(label: $0.holding.name, value: $0.value, colorHex: hex($0)) }
+            let rest = valued.dropFirst(7).reduce(0) { $0 + $1.value }
+            if rest > 0 { segments.append(TileSegment(label: tr("Autres"), value: rest, colorHex: PlacementColors.othersHex)) }
+            tile.visual = .segments(segments)
+        }
+        // A small widget has no room for the lines (they would hide the bar): the figure, the gain and the bar.
+        if !isSmall {
+            tile.rows = positions.prefix(isLarge ? 8 : 4).map { position -> TileRow in
+                let holding = position.holding
+                let detail: String?
+                if position.isEstimated {
+                    detail = tr("prix à renseigner")
+                } else if holding.kind != .cash, holding.costBasis > 0 {
+                    detail = PriceChange.percent(position.gain / holding.costBasis * 100)
+                } else {
+                    detail = nil
+                }
+                return TileRow(id: holding.id.uuidString, title: holding.name, value: TF.money(position.value, currency), detail: detail, colorHex: hex(position))
+            }
+        }
+        tile.footnote = priceNote(data.prices.fetchedAt, source: data.prices.fetchedAt == nil ? nil : "Yahoo Finance · CoinGecko", clock: clock, isLarge: isLarge)
+        if summary.estimatedCount > 0 {
+            tile.footnote = [tile.footnote, tr("Sans prix : compté au prix payé")].compactMap { $0 }.joined(separator: " · ")
+        }
+        tile.shortValue = TF.money(summary.value, currency)
+        tile.inline = tr("Placements \(TF.money(summary.value, currency))")
+        return tile
+    }
+
     static func allocation(_ data: DomainData, currency: String, isLarge: Bool = false) -> Tile {
         let positions = PortfolioMath.positions(data.portfolio, prices: data.prices)
         let parts = PortfolioMath.allocation(positions)
         let total = parts.reduce(0) { $0 + $1.value }
         guard let largest = parts.max(by: { $0.value < $1.value }), total > 0 else {
-            return .empty(tr("Répartition"), symbol: "chart.pie", message: tr("Ajoute tes placements dans Ardane, espace Placements."))
+            return .empty(tr("Répartition"), symbol: "chart.pie", message: tr("Ajoute tes placements dans Ardane, Finances › Placements."))
         }
         var tile = Tile(title: tr("Répartition"), symbol: "chart.pie")
         tile.value = Fmt.percent(largest.value / total)

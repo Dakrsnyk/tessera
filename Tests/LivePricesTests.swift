@@ -66,7 +66,7 @@ final class LivePricesTests: XCTestCase {
     }
 
     func testPriceWidgetsAreTheOnesFollowed() {
-        for kind in [WidgetKind.crypto, .portfolio, .allocation, .topMover, .watchlist, .marketOverview, .companyStock] {
+        for kind in [WidgetKind.crypto, .portfolio, .investments, .allocation, .topMover, .watchlist, .marketOverview, .companyStock] {
             XCTAssertTrue(LivePrices.follows(kind), "\(kind)")
         }
         for kind in [WidgetKind.companySnapshot, .companyRevenue, .budgetLeft, .netWorth, .clock] {

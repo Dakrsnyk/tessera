@@ -290,7 +290,7 @@ extension WidgetKind {
         case .billsUpcoming, .subscriptions: [.bills]
         case .savingsGoal: [.savingsGoals]
         case .netWorth: [.accounts]
-        case .portfolio, .allocation, .topMover, .watchlist: [.holdings]
+        case .portfolio, .allocation, .topMover, .watchlist, .investments: [.holdings]
         case .revenueGoal: [.businessGoal, .sales]
         case .revenueTrend, .profit, .businessKPIs, .mrr, .revenueToday, .businessDashboard: [.sales]
         case .companySnapshot, .companyRevenue, .companyStock, .companyCompare: [.companies]

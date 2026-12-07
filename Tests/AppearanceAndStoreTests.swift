@@ -117,7 +117,7 @@ final class AppearanceAndStoreTests: XCTestCase {
         for combo in StoreComboCatalog.all {
             let design = combo.makeDesign()
             XCTAssertTrue(design.isCombo, combo.id)
-            XCTAssertEqual(Set(combo.parts.map { Fusion.category(of: $0.kind) }).count, 1, "\(combo.id) mixes categories")
+            XCTAssertTrue(Fusion.shareFamily(combo.parts.map(\.kind)), "\(combo.id) mixes categories")
             XCTAssertNotNil(ComboLayout.format(combo.comboParts), "\(combo.id) doesn't fill whole rows")
             for part in combo.parts {
                 let family: WidgetFamily = part.size == .medium ? .systemMedium : .systemSmall

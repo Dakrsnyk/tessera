@@ -98,7 +98,7 @@ enum WidgetKind: String, CaseIterable, Codable, Identifiable {
     // Budget
     case moneyFlow, budgetLeft, spendingByCategory, billsUpcoming, savingsGoal, netWorth, subscriptions, quickExpense, balance
     // Investissement
-    case crypto, portfolio, allocation, topMover, watchlist, marketOverview
+    case crypto, portfolio, allocation, topMover, watchlist, marketOverview, investments
     // Business
     case revenueGoal, revenueTrend, profit, businessKPIs, mrr, revenueToday, businessDashboard
     // Entreprises

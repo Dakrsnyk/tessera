@@ -59,7 +59,7 @@ enum DataNeeds {
             return [.fitness]
         case .budgetLeft, .spendingByCategory, .billsUpcoming, .savingsGoal, .netWorth, .subscriptions, .quickExpense, .balance:
             return [.budget]
-        case .portfolio, .allocation, .topMover:
+        case .portfolio, .allocation, .topMover, .investments:
             return [.portfolio]
         case .watchlist:
             return [.portfolio, .quotes]

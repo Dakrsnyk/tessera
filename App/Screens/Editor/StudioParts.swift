@@ -87,7 +87,9 @@ enum StudioPartRules {
     /// The widgets that can sit with this one in a widget: its space's, or its catalog category's outside the
     /// spaces (the rule of `Fusion.category`).
     static func candidates(for kind: WidgetKind) -> [WidgetKind] {
-        let pool = kind.space.map { SpaceCatalog.kinds(in: $0) } ?? WidgetKind.kinds(in: kind.category)
+        var pool = kind.space.map { SpaceCatalog.kinds(in: $0) } ?? WidgetKind.kinds(in: kind.category)
+        // « Placements » is offered in Finances too (`Fusion.categories`): Solde and the other Finances widgets go with it.
+        if kind == .investments { pool += SpaceCatalog.kinds(in: .budget).filter { !pool.contains($0) } }
         return pool.filter { ComboEditing.sameFamily($0, kind) }
     }
 

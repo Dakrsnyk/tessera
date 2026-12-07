@@ -287,7 +287,7 @@ enum BusinessTiles {
         guard let company = data.companies.first ?? data.following.followed.first.map({ ref in
             CompanyFinancials(ref: ref, annualRevenue: [], quarterlyRevenue: [], annualNetIncome: [], sharesOutstanding: nil, fetchedAt: Date())
         }) else {
-            return .empty(tr("Action"), symbol: "chart.line.uptrend.xyaxis.circle", message: tr("Suis une entreprise dans Ardane, espace Sociétés cotées."))
+            return .empty(tr("Action"), symbol: "chart.line.uptrend.xyaxis.circle", message: tr("Suis une entreprise dans Ardane, Finances › Sociétés cotées."))
         }
         var tile = Tile(title: company.ref.name, symbol: "chart.line.uptrend.xyaxis.circle")
         if let quote = data.stocks[company.ref.ticker] {
