@@ -34,6 +34,18 @@ enum ScreenshotMode {
                 for id in content.tasks.filter({ !$0.isDone }).prefix(tasksDone).map(\.id) { content.toggleTask(id) }
             }
         }
+        // Ads: `-screenshotMealsNone 1`, the day without any meal; `-screenshotFood pasta:250,tomatosauce:125,bread:40`, then this
+        // lunch noted now (AdMeals, « Same calories. Not the same protein. »). Saved like any change: give both, so that the
+        // capture is the same however many times it runs.
+        let foodText = UserDefaults.standard.string(forKey: "screenshotFood")
+        if UserDefaults.standard.bool(forKey: "screenshotMealsNone") || foodText != nil {
+            let clears = UserDefaults.standard.bool(forKey: "screenshotMealsNone")
+            let items = foodText.flatMap(AdMeals.items) ?? []
+            model.update(\.nutrition) { state in
+                if clears { AdMeals.clearDay(&state, now: Date()) }
+                AdMeals.log(items, into: &state, now: Date())
+            }
+        }
         // Ads: `-screenshotBedtime 5`, the tasks, the deadline and the project of « Empty your head before bed. » (AdBedtime).
         if UserDefaults.standard.object(forKey: "screenshotBedtime") != nil {
             let step = UserDefaults.standard.integer(forKey: "screenshotBedtime")

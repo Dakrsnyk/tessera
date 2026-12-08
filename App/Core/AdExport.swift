@@ -280,6 +280,22 @@ enum AdExport {
                 payload.domains.business.save(SalesEntry(date: MK.now, amount: amount))
             }
         }
+        // meals=none (ads, 2026-12-07): the day without any meal; food=id:g|id:g: then this lunch of the food table noted now
+        // (AdMeals), so that two meals of the same calories leave the same « Calories left » (« Same calories. Not the same protein. »).
+        // goals=app (2026-12-07): the nutrition goals the app holds (in the captures, those calculated for the sample person) instead
+        // of the sample's defaults, so that the widgets leave the same « Calories left » as the Nutrition screen captured beside them.
+        if let goals = job.string("goals") {
+            guard goals == "app" else { throw AdFailure("unknown goals « \(goals) » (app)") }
+            payload.domains.nutrition.goals = SharedStore.shared.state(NutritionState.self).goals
+        }
+        if let meals = job.string("meals") {
+            guard meals == "none" else { throw AdFailure("unknown meals « \(meals) » (none)") }
+            AdMeals.clearDay(&payload.domains.nutrition, now: MK.now)
+        }
+        if let list = job.string("food") {
+            guard let items = AdMeals.items(list) else { throw AdFailure("food « \(list) »: id:grams of FoodDatabase, separated by |") }
+            AdMeals.log(items, into: &payload.domains.nutrition, now: MK.now)
+        }
         // saved=N (ads, 2026-12-03): the first savings goal of the sample with N set aside, the ring at that level.
         if let saved = job.args["saved"].flatMap(Double.init), !payload.domains.budget.goals.isEmpty {
             payload.domains.budget.goals[0].saved = saved
@@ -876,6 +892,32 @@ enum AdBedtime {
         productivity.projects = step >= 5 ? [Project(name: "My week", colorHex: "2F8F7A", tasks: names.enumerated().map { pair in
             ProjectTask(title: pair.element, isDone: pair.offset < done, completedAt: pair.offset < done ? now : nil)
         })] : []
+    }
+}
+
+/// Ads, « Same calories. Not the same protein. »: the day without any meal, then a lunch of the food table noted now, as « Ajouter »
+/// of the Nutrition mini-app logs it (`food=` of an export job, `-screenshotMealsNone 1 -screenshotFood …` of a screen).
+enum AdMeals {
+    /// `id:grams` pairs separated by `|` or `,` (`pasta:250|tomatosauce:125`), ids of FoodDatabase with or without « builtin. »;
+    /// nil for an unknown food or a weight that is not a positive number.
+    static func items(_ text: String) -> [(food: FoodItem, grams: Double)]? {
+        var items: [(food: FoodItem, grams: Double)] = []
+        for pair in text.split(whereSeparator: { $0 == "|" || $0 == "," }) {
+            let parts = pair.split(separator: ":")
+            guard parts.count == 2, let grams = Double(parts[1]), grams > 0 else { return nil }
+            let id = String(parts[0])
+            guard let food = FoodDatabase.item(id) ?? FoodDatabase.item("builtin.\(id)") else { return nil }
+            items.append((food: food, grams: grams))
+        }
+        return items.isEmpty ? nil : items
+    }
+
+    static func clearDay(_ state: inout NutritionState, now: Date) {
+        state.entries.removeAll { DateMath.isSameDay($0.date, now) }
+    }
+
+    static func log(_ items: [(food: FoodItem, grams: Double)], into state: inout NutritionState, now: Date) {
+        for item in items { state.log(item.food, grams: item.grams, meal: .lunch, at: now) }
     }
 }
 

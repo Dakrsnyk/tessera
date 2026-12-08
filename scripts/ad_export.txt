@@ -2332,3 +2332,35 @@ widget p6-kpi-m-1-light kind=businessKPIs family=medium scale=3 theme=light date
 widget p6-kpi-m-1-dark kind=businessKPIs family=medium scale=3 theme=dark scheme=dark date=2026-12-20 sale=48
 widget p6-kpi-m-1-minimal kind=businessKPIs family=medium scale=3 theme=minimal date=2026-12-20 sale=48
 only p6-rt-m-0 p6-rt-m-1 p6-rg-s-0 p6-rg-s-1 p6-kpi-m-0 p6-kpi-m-1 p6-rt-m-1-joaillerie p6-rt-m-1-graphite p6-rt-m-1-perle p6-rt-m-1-light p6-rt-m-1-dark p6-rt-m-1-minimal p6-rg-s-1-joaillerie p6-rg-s-1-graphite p6-rg-s-1-perle p6-rg-s-1-light p6-rg-s-1-dark p6-rg-s-1-minimal p6-kpi-m-1-joaillerie p6-kpi-m-1-graphite p6-kpi-m-1-perle p6-kpi-m-1-light p6-kpi-m-1-dark p6-kpi-m-1-minimal
+# --- Pub « Same calories. Not the same protein. » (c1222-0900, Nutrition, 2026-12-07) : Calories restantes moyen, Macros moyen et
+# Protéines restantes petit, style Matcha, le mardi 22 déc. à 9 h 41, objectifs de l’app (goals=app, ceux de l’écran Nutrition) ; -0 journée sans repas (meals=none), -a et -b avec un déjeuner
+# noté (food=, ajouté le 2026-12-07) : A pâtes, sauce tomate, pain (541 kcal, ~20 g de protéines), B poulet, riz, brocoli (541 kcal,
+# ~56 g) : mêmes Calories restantes ; puis les trois widgets en état A dans 6 styles (Soft mint, Matcha, Linen paper, Clair, Sombre, Minimal).
+widget p7-cl-m-0 kind=caloriesLeft family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none
+widget p7-cl-m-a kind=caloriesLeft family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-cl-m-b kind=caloriesLeft family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-mac-m-0 kind=macros family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none
+widget p7-mac-m-a kind=macros family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-mac-m-b kind=macros family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-pl-s-0 kind=proteinLeft family=small scale=4 look=aura-matcha date=2026-12-22 goals=app meals=none
+widget p7-pl-s-a kind=proteinLeft family=small scale=4 look=aura-matcha date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-pl-s-b kind=proteinLeft family=small scale=4 look=aura-matcha date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-cl-m-a-menthe kind=caloriesLeft family=medium scale=3 look=menthe-douce date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-cl-m-a-matcha kind=caloriesLeft family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-cl-m-a-lin kind=caloriesLeft family=medium scale=3 look=mini-papier-lin date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-cl-m-a-light kind=caloriesLeft family=medium scale=3 theme=light date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-cl-m-a-dark kind=caloriesLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-cl-m-a-minimal kind=caloriesLeft family=medium scale=3 theme=minimal date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-mac-m-a-menthe kind=macros family=medium scale=3 look=menthe-douce date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-mac-m-a-matcha kind=macros family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-mac-m-a-lin kind=macros family=medium scale=3 look=mini-papier-lin date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-mac-m-a-light kind=macros family=medium scale=3 theme=light date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-mac-m-a-dark kind=macros family=medium scale=3 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-mac-m-a-minimal kind=macros family=medium scale=3 theme=minimal date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-pl-s-a-menthe kind=proteinLeft family=small scale=4 look=menthe-douce date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-pl-s-a-matcha kind=proteinLeft family=small scale=4 look=aura-matcha date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-pl-s-a-lin kind=proteinLeft family=small scale=4 look=mini-papier-lin date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-pl-s-a-light kind=proteinLeft family=small scale=4 theme=light date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-pl-s-a-dark kind=proteinLeft family=small scale=4 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+widget p7-pl-s-a-minimal kind=proteinLeft family=small scale=4 theme=minimal date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+only p7-cl-m-0 p7-cl-m-a p7-cl-m-b p7-mac-m-0 p7-mac-m-a p7-mac-m-b p7-pl-s-0 p7-pl-s-a p7-pl-s-b p7-cl-m-a-menthe p7-cl-m-a-matcha p7-cl-m-a-lin p7-cl-m-a-light p7-cl-m-a-dark p7-cl-m-a-minimal p7-mac-m-a-menthe p7-mac-m-a-matcha p7-mac-m-a-lin p7-mac-m-a-light p7-mac-m-a-dark p7-mac-m-a-minimal p7-pl-s-a-menthe p7-pl-s-a-matcha p7-pl-s-a-lin p7-pl-s-a-light p7-pl-s-a-dark p7-pl-s-a-minimal
