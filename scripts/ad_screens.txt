@@ -508,3 +508,11 @@ p10-fitness-progress app-fitness-progress -screenshotFitnessRoutine full -screen
 p10-fitness-back app-fitness-progress-back -screenshotFitnessRoutine full -screenshotAppearance dark
 p10-fitness-deadlift app-fitness-exercise-deadlift -screenshotFitnessRoutine full -screenshotAppearance dark
 only p10-fitness p10-fitness-progress p10-fitness-back p10-fitness-deadlift
+
+# Pub « Your day in two sentences. » (c1223-1300-2, 2026-12-08) : la liste de la mini-app Tâches en clair, sur le filtre « Aujourd'hui »
+# (-screenshotTasksFilter today : une tâche cochée y reste, barrée, alors qu'elle quitte « À faire »), avec les 3 tâches des pièces p11
+# du kit, dues aujourd'hui (-screenshotTasks, %20 pour les espaces) ; -2 : la première cochée, -3 : les deux premières.
+p11-tasks-list app-planning-tasks -screenshotTasks Call%20the%20dentist|Buy%20groceries|Send%20the%20report -screenshotTasksFilter today -screenshotTasksDone 0 -screenshotAppearance light
+p11-tasks-list-2 app-planning-tasks -screenshotTasks Call%20the%20dentist|Buy%20groceries|Send%20the%20report -screenshotTasksFilter today -screenshotTasksDone 1 -screenshotAppearance light
+p11-tasks-list-3 app-planning-tasks -screenshotTasks Call%20the%20dentist|Buy%20groceries|Send%20the%20report -screenshotTasksFilter today -screenshotTasksDone 2 -screenshotAppearance light
+only p11-tasks-list p11-tasks-list-2 p11-tasks-list-3
