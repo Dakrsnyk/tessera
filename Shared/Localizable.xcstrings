@@ -6910,100 +6910,6 @@
         }
       }
     },
-    "%@ pour 12 mois": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ für 12 Monate"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ for 12 months"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ por 12 meses"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ pour 12 mois"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ per 12 mesi"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "12か月で%@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ por 12 meses"
-          }
-        }
-      }
-    },
-    "%@ pour 12 mois, soit %@ par mois": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ für 12 Monate, also %2$@ pro Monat"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ for 12 months, or %2$@ a month"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ por 12 meses, o sea %2$@ al mes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ pour 12 mois, soit %@ par mois"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ per 12 mesi, cioè %2$@ al mese"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "12か月で%1$@（月あたり%2$@）"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ por 12 meses, ou seja %2$@ por mês"
-          }
-        }
-      }
-    },
     "%@ prêts à poser d'un coup, avec leurs styles.": {
       "extractionState": "manual",
       "localizations": {
@@ -10764,49 +10670,49 @@
         }
       }
     },
-    "%@, puis %@": {
+    "%@, débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (%@), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique %@ au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, danach %2$@"
+            "value": "%1$@, die am Ende der kostenlosen Testphase (%2$@) automatisch über deinen Apple-Account abgebucht werden, sofern du nicht mindestens 24 Stunden vor ihrem Ende kündigst. Verlängert sich automatisch %3$@ zum selben Preis, jederzeit kündbar. Die kostenlose Testphase gilt nur einmal pro Apple-Account."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, then %2$@"
+            "value": "%1$@, charged automatically to your Apple Account at the end of the free trial (%2$@), unless you cancel at least 24 hours before it ends. Renews automatically %3$@ at the same price; cancel anytime. The free trial applies once per Apple Account."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, luego %2$@"
+            "value": "%1$@, que se cobran automáticamente en tu cuenta de Apple al terminar la prueba gratuita (%2$@), salvo que la canceles al menos 24 h antes de que termine. Renovación automática %3$@ al mismo precio, cancelable en cualquier momento. La prueba gratuita solo se aplica una vez por cuenta de Apple."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, puis %@"
+            "value": "%@, débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (%@), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique %@ au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, poi %2$@"
+            "value": "%1$@, addebitati automaticamente sul tuo account Apple alla fine della prova gratuita (%2$@), salvo disdetta almeno 24 ore prima della sua fine. Rinnovo automatico %3$@ allo stesso prezzo, annullabile in qualsiasi momento. La prova gratuita vale una sola volta per account Apple."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@、その後%2$@"
+            "value": "無料トライアル（%2$@間）の終了時に、%1$@がApple Accountに自動で請求されます（終了の24時間前までに解約した場合を除く）。その後も%3$@同じ価格で自動更新され、いつでも解約できます。無料トライアルはApple Account 1つにつき1回限りです。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, depois %2$@"
+            "value": "%1$@, cobrados automaticamente na sua conta Apple ao fim do teste grátis (%2$@), a menos que você cancele pelo menos 24 h antes do fim. Renovação automática %3$@ pelo mesmo preço, cancelável a qualquer momento. O teste grátis vale uma única vez por conta Apple."
           }
         }
       }
@@ -10901,53 +10807,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, por volta de %@"
-          }
-        }
-      }
-    },
-    "%@. Rien n'est débité pendant l'essai. Renouvellement automatique %@, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. Während der Testphase wird nichts abgebucht. Verlängert sich automatisch %2$@, jederzeit kündbar. Die kostenlose Testphase gilt nur einmal pro Apple-Account."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. Nothing is charged during the trial. Renews automatically %2$@, cancel anytime. The free trial applies once per Apple account."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. No se cobra nada durante la prueba. Renovación automática %2$@, cancelable en cualquier momento. La prueba gratuita solo se aplica una vez por cuenta de Apple."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@. Rien n'est débité pendant l'essai. Renouvellement automatique %@, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. Durante la prova non viene addebitato nulla. Rinnovo automatico %2$@, annullabile in qualsiasi momento. La prova gratuita vale una sola volta per account Apple."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@。トライアル中は課金されません。%2$@自動更新され、いつでも解約できます。無料トライアルはApple ID 1つにつき1回限りです。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. Nada é cobrado durante o teste. Renovação automática %2$@, cancelável a qualquer momento. O teste grátis vale uma única vez por conta Apple."
           }
         }
       }
@@ -114681,53 +114540,6 @@
         }
       }
     },
-    "Essai gratuit": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gratis testen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Free trial"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba gratuita"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essai gratuit"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova gratuita"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無料トライアル"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teste grátis"
-          }
-        }
-      }
-    },
     "Essaie un autre filtre.": {
       "extractionState": "manual",
       "localizations": {
@@ -114818,53 +114630,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tente outra palavra ou remova um filtro."
-          }
-        }
-      }
-    },
-    "Essayer %@ jours gratuits": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Tage gratis testen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try %@ days free"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probar %@ días gratis"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essayer %@ jours gratuits"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova %@ giorni gratis"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@日間無料で試す"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testar %@ dias grátis"
           }
         }
       }
@@ -313397,53 +313162,6 @@
         }
       }
     },
-    "jour gratuit": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tag gratis"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "free day"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "día gratis"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "jour gratuit"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "giorno gratis"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日間無料"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dia grátis"
-          }
-        }
-      }
-    },
     "jour noté": {
       "extractionState": "manual",
       "localizations": {
@@ -313675,53 +313393,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "dias feitos"
-          }
-        }
-      }
-    },
-    "jours gratuits": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tage gratis"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "free days"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "días gratis"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "jours gratuits"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "giorni gratis"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日間無料"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dias grátis"
           }
         }
       }
@@ -321148,6 +320819,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "ou seja, %@ por dia"
+          }
+        }
+      }
+    },
+    "soit %@ par mois": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "entspricht %@ pro Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "equal to %@ per month"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "equivale a %@ al mes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "soit %@ par mois"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pari a %@ al mese"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月あたり%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "equivale a %@ por mês"
           }
         }
       }

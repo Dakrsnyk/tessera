@@ -262,12 +262,11 @@ final class PremiumStore {
         return days > 0 ? days : nil
     }
 
-    /// « 7 jours gratuits, puis 6,99 $ par mois » when the trial can still be claimed, else nil.
-    func introDescription(for product: Product) -> String? {
-        guard let days = trialDays(for: product), let subscription = product.subscription else { return nil }
-        let regular = Self.periodText(product.displayPrice, subscription.subscriptionPeriod)
-        // `Fmt.plural` already writes the number (« 7 jours gratuits »); it was written twice before (2026-11-23).
-        return tr("\(Fmt.plural(days, tr("jour gratuit"), tr("jours gratuits"))), puis \(regular)")
+    /// The amount billed and its period, « 59,99 $ par an » (a single payment: its price alone): the biggest price by the
+    /// purchase button (App Review 3.1.2(c), refusal of 2026-12-08). Before, the plans led with « 7 jours gratuits, puis… ».
+    static func billedAmount(of product: Product) -> String {
+        guard let subscription = product.subscription else { return product.displayPrice }
+        return periodText(product.displayPrice, subscription.subscriptionPeriod)
     }
 
     /// « 6,99 $ par mois », « 59,99 $ par an ».
@@ -283,11 +282,14 @@ final class PremiumStore {
 
 /// Shared by the paywall and the offer at the end of the first launch.
 extension PremiumStore {
-    /// What will be charged, and when, before the purchase is confirmed.
+    /// What will be charged, and when, before the purchase is confirmed. With a trial, the amount billed comes first and
+    /// the sentence says that it is charged by itself when the trial ends (App Review 3.1.2(c), refusal of 2026-12-08).
     func purchaseTerms(for product: Product) -> String {
-        if let intro = introDescription(for: product) {
+        if let days = trialDays(for: product), product.subscription != nil {
+            let regular = Self.billedAmount(of: product)
+            let trial = Fmt.plural(days, tr("jour"), tr("jours"))
             let period = product.id == PremiumConfiguration.yearlyID ? tr("chaque année") : tr("chaque mois")
-            return tr("\(intro). Rien n'est débité pendant l'essai. Renouvellement automatique \(period), annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.")
+            return tr("\(regular), débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (\(trial)), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique \(period) au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.")
         }
         switch product.id {
         case PremiumConfiguration.yearlyID:

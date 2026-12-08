@@ -211,7 +211,7 @@
  "%@ : gratuit %@, Premium %@": {
   "placeholders": 3,
   "uses": [
-   "App/Premium/PaywallView.swift:225: .accessibilityLabel(Text(tr(\"\\(title) : gratuit \\(free), Premium \\(premium)\")))"
+   "App/Premium/PaywallView.swift:230: .accessibilityLabel(Text(tr(\"\\(title) : gratuit \\(free), Premium \\(premium)\")))"
   ]
  },
  "%@ L · %@/L · %@ km%@": {
@@ -263,7 +263,7 @@
  "%@ au total": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:105: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:117: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))",
    "App/Screens/Spaces/MoneySpaces.swift:23: Text(tr(\"\\(Fmt.signedMoney(summary.gain, currency: currency, decimals: 0)) au total\"))"
   ]
  },
@@ -425,7 +425,7 @@
  "%@ de l'objectif de %@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:416: Text(tr(\"\\(Fmt.percent(share)) de l'objectif de \\(TF.money(goal, currency))\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:429: Text(tr(\"\\(Fmt.percent(share)) de l'objectif de \\(TF.money(goal, currency))\"))"
   ]
  },
  "%@ de la journée écoulée": {
@@ -481,19 +481,19 @@
  "%@ débités aujourd'hui pour 12 mois. Renouvellement automatique chaque année au même prix, annulable à tout moment.": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:294: return tr(\"\\(product.displayPrice) débités aujourd'hui pour 12 mois. Renouvellement automatique chaque année au même prix, annulable à tout moment.\")"
+   "App/Premium/PremiumStore.swift:296: return tr(\"\\(product.displayPrice) débités aujourd'hui pour 12 mois. Renouvellement automatique chaque année au même prix, annulable à tout moment.\")"
   ]
  },
  "%@ débités aujourd'hui pour un mois. Renouvellement automatique chaque mois, annulable à tout moment.": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:296: return tr(\"\\(product.displayPrice) débités aujourd'hui pour un mois. Renouvellement automatique chaque mois, annulable à tout moment.\")"
+   "App/Premium/PremiumStore.swift:298: return tr(\"\\(product.displayPrice) débités aujourd'hui pour un mois. Renouvellement automatique chaque mois, annulable à tout moment.\")"
   ]
  },
  "%@ débités une seule fois. Premium à vie, sans abonnement ni renouvellement.": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:298: return tr(\"\\(product.displayPrice) débités une seule fois. Premium à vie, sans abonnement ni renouvellement.\")"
+   "App/Premium/PremiumStore.swift:300: return tr(\"\\(product.displayPrice) débités une seule fois. Premium à vie, sans abonnement ni renouvellement.\")"
   ]
  },
  "%@ dépensé, %@ du mois écoulé": {
@@ -573,7 +573,7 @@
  "%@ exercices avec démonstration, technique et alternatives": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:157: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),"
+   "App/Premium/PaywallView.swift:162: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),"
   ]
  },
  "%@ exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Tes séances et tes propres exercices restent gratuits.": {
@@ -809,7 +809,7 @@
  "%@ milliards": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:375: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }"
+   "App/Screens/Spaces/MoneySpaces.swift:386: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }"
   ]
  },
  "%@ min": {
@@ -878,7 +878,7 @@
  "%@ par an": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:277: case (.year, 1): tr(\"\\(price) par an\")"
+   "App/Premium/PremiumStore.swift:276: case (.year, 1): tr(\"\\(price) par an\")"
   ]
  },
  "%@ par jour sur %@ %@": {
@@ -892,8 +892,8 @@
   "uses": [
    "App/Core/DataItems.swift:421: case .monthlyBudget: return tr(\"\\(TF.money(budget.monthlyBudget, currency)) par mois\")",
    "App/Core/DataItems.swift:427: case .businessGoal: return tr(\"\\(TF.money(business.monthlyGoal, currency)) par mois\")",
-   "App/Premium/OnboardingOffer.swift:167: ? store.monthlyEquivalent(of: product).map { tr(\"\\($0) par mois\") }",
-   "App/Premium/PaywallView.swift:277: return tr(\"\\(product.displayPrice) par mois\")"
+   "App/Premium/PremiumStore.swift:275: case (.month, 1): tr(\"\\(price) par mois\")",
+   "App/Screens/MiniApps/Finances/FinancesPages.swift:733: detail: tr(\"\\(TF.money(BudgetMath.billsMonthly(state) + BudgetMath.fixedExpensesMonthly(state), currency)) par mois\"))"
   ]
  },
  "%@ par mois jusqu'au %@": {
@@ -905,7 +905,7 @@
  "%@ par période": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:279: default: tr(\"\\(price) par période\")"
+   "App/Premium/PremiumStore.swift:278: default: tr(\"\\(price) par période\")"
   ]
  },
  "%@ par semaine": {
@@ -913,20 +913,20 @@
   "uses": [
    "App/Core/DataItems.swift:400: case .weeklyWorkouts: return tr(\"\\(fitness.weeklyGoal) par semaine\")",
    "App/Core/DataItems.swift:411: case .focusGoal: return tr(\"\\(Fmt.hours(productivity.weeklyFocusGoalHours)) par semaine\")",
-   "App/Premium/PremiumStore.swift:278: case (.week, 1): tr(\"\\(price) par semaine\")",
+   "App/Premium/PremiumStore.swift:277: case (.week, 1): tr(\"\\(price) par semaine\")",
    "App/Screens/Home/MyInfoSection.swift:39: add(\"workouts\", \"calendar\", tr(\"Séances\"), profile.knows(.weeklyWorkouts) ? tr(\"\\(fitness.weeklyGoal) par semaine\") : nil)"
   ]
  },
  "%@ part": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:332: amount = one ? tr(\"\\(quantity) part\") : tr(\"\\(quantity) parts\")"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:344: amount = one ? tr(\"\\(quantity) part\") : tr(\"\\(quantity) parts\")"
   ]
  },
  "%@ parts": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:332: amount = one ? tr(\"\\(quantity) part\") : tr(\"\\(quantity) parts\")"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:344: amount = one ? tr(\"\\(quantity) part\") : tr(\"\\(quantity) parts\")"
   ]
  },
  "%@ pas": {
@@ -940,18 +940,6 @@
   "placeholders": 1,
   "uses": [
    "App/Screens/Profile/DataItemViews.swift:296: Label(stepCounter.stepsToday.map { tr(\"\\(Fmt.number($0)) pas aujourd'hui\") } ?? tr(\"Accès autorisé\"), systemImage: \"checkmark.circle.fill\")"
-  ]
- },
- "%@ pour 12 mois": {
-  "placeholders": 1,
-  "uses": [
-   "App/Premium/PaywallView.swift:275: return tr(\"\\(product.displayPrice) pour 12 mois\")"
-  ]
- },
- "%@ pour 12 mois, soit %@ par mois": {
-  "placeholders": 2,
-  "uses": [
-   "App/Premium/PaywallView.swift:274: if let monthly = store.monthlyEquivalent(of: product) { return tr(\"\\(product.displayPrice) pour 12 mois, soit \\(monthly) par mois\") }"
   ]
  },
  "%@ prêts à poser d'un coup, avec leurs styles.": {
@@ -1006,7 +994,7 @@
  "%@ styles en plus": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:155: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
+   "App/Premium/PaywallView.swift:160: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
   ]
  },
  "%@ suivis cette semaine, dont %@ dans ta cible. Belle constance !": {
@@ -1196,7 +1184,7 @@
  "%@ · %@ ce mois-ci": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:334: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:347: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
   ]
  },
  "%@ · %@ de la semaine": {
@@ -1352,7 +1340,7 @@
  "%@ × %@ kg": {
   "placeholders": 2,
   "uses": [
-   "App/Core/AdExport.swift:586: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
+   "App/Core/AdExport.swift:643: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
    "App/Core/MarketingShots.swift:138: load: tr(\"\\(8) × \\(60) kg\"),"
   ]
  },
@@ -1467,28 +1455,22 @@
    "App/Screens/Profile/ProfileTopics.swift:578: KnownSummary(text: profile.calculatedActivity == nil ? tr(\"\\(level.title), d'après tes séances\") : level.title,"
   ]
  },
- "%@, puis %@": {
-  "placeholders": 2,
+ "%@, débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (%@), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique %@ au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.": {
+  "placeholders": 3,
   "uses": [
-   "App/Premium/PremiumStore.swift:270: return tr(\"\\(Fmt.plural(days, tr(\"jour gratuit\"), tr(\"jours gratuits\"))), puis \\(regular)\")"
+   "App/Premium/PremiumStore.swift:292: return tr(\"\\(regular), débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (\\(trial)), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique \\(period) au même pri"
   ]
  },
  "%@, une seule fois, sans abonnement": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:279: return tr(\"\\(product.displayPrice), une seule fois, sans abonnement\")"
+   "App/Premium/PaywallView.swift:301: return tr(\"\\(product.displayPrice), une seule fois, sans abonnement\")"
   ]
  },
  "%@, vers le %@": {
   "placeholders": 2,
   "uses": [
    "App/Screens/MiniApps/Nutrition/WeightPlanSummaryView.swift:184: stat(tr(\"Durée plus prudente\"), tr(\"\\(Fmt.plural(weeks, tr(\"semaine\"), tr(\"semaines\"))), vers le \\(Fmt.format(date, template: \"dMMMMyyyy\"))\"), highlighted: true)"
-  ]
- },
- "%@. Rien n'est débité pendant l'essai. Renouvellement automatique %@, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.": {
-  "placeholders": 2,
-  "uses": [
-   "App/Premium/PremiumStore.swift:290: return tr(\"\\(intro). Rien n'est débité pendant l'essai. Renouvellement automatique \\(period), annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.\")"
   ]
  },
  "%@/%@ séances · série %@": {
@@ -1595,13 +1577,15 @@
  "/an": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:165: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")"
+   "App/Premium/OnboardingOffer.swift:165: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")",
+   "App/Premium/PaywallView.swift:279: case PremiumConfiguration.yearlyID: tr(\"/an\")"
   ]
  },
  "/mois": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:165: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")"
+   "App/Premium/OnboardingOffer.swift:165: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")",
+   "App/Premium/PaywallView.swift:280: case PremiumConfiguration.monthlyID: tr(\"/mois\")"
   ]
  },
  "1 assiette": {
@@ -2397,7 +2381,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:265: MiniStat(title: tr(\"Abonnés\"), value: Fmt.number(recurring.subscribers),",
-   "App/Screens/Spaces/MoneySpaces.swift:243: IntRow(title: tr(\"Abonnés\"), value: $snapshot.subscribers)",
+   "App/Screens/Spaces/MoneySpaces.swift:254: IntRow(title: tr(\"Abonnés\"), value: $snapshot.subscribers)",
    "Shared/Domains/Business.swift:66: case .subscribers: tr(\"Abonnés\")"
   ]
  },
@@ -2503,7 +2487,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:64: .alert(tr(\"Achat\"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {",
-   "App/Premium/PaywallView.swift:54: .alert(tr(\"Achat\"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {"
+   "App/Premium/PaywallView.swift:63: .alert(tr(\"Achat\"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {"
   ]
  },
  "Achat annulé.": {
@@ -2620,7 +2604,7 @@
  "Actions en circulation": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:375: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }",
+   "App/Screens/Spaces/MoneySpaces.swift:386: if let shares = company.sharesOutstanding { ValueRow(title: tr(\"Actions en circulation\"), value: tr(\"\\(TF.decimal(shares / 1_000_000_000, 2)) milliards\")) }",
    "Shared/Render/Tiles/BusinessTiles.swift:242: rows.append(TileRow(id: \"shares\", title: tr(\"Actions en circulation\"), value: BigNumber.compact(shares), symbol: \"number\"))"
   ]
  },
@@ -2709,7 +2693,7 @@
  "Actuel": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:292: LineMark(x: .value(\"Jour\", point.index), y: .value(\"Actuel\", point.current ?? 0), series: .value(\"Série\", tr(\"Actuel\")))",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:305: LineMark(x: .value(\"Jour\", point.index), y: .value(\"Actuel\", point.current ?? 0), series: .value(\"Série\", tr(\"Actuel\")))",
    "Shared/Render/Tiles/TileView.swift:1635: ComparisonChart(current: value, reference: 1, currentLabel: tr(\"Actuel\"), referenceLabel: tr(\"Objectif\"), style: s, asPercent: true)"
   ]
  },
@@ -2961,7 +2945,7 @@
  "Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGecko).": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:65: Text(tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGe",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:77: Text(tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Finance, CoinGe",
    "App/Screens/Spaces/MoneySpaces.swift:17: HintRow(text: tr(\"Ajoute tes actions, ETF, cryptos et liquidités : écris le début du nom, choisis dans la liste, puis indique combien tu as investi. Les cours se mettent à jour en direct (Yahoo Financ"
   ]
  },
@@ -3330,7 +3314,7 @@
  "Ajouter un placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:79: Label(tr(\"Ajouter un placement\"), systemImage: \"plus.circle.fill\")",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:91: Label(tr(\"Ajouter un placement\"), systemImage: \"plus.circle.fill\")",
    "App/Screens/Spaces/MoneySpaces.swift:53: Label(tr(\"Ajouter un placement\"), systemImage: \"plus\")"
   ]
  },
@@ -3392,7 +3376,7 @@
  "Ajouter une entreprise": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:305: Section(tr(\"Ajouter une entreprise\")) {"
+   "App/Screens/Spaces/MoneySpaces.swift:316: Section(tr(\"Ajouter une entreprise\")) {"
   ]
  },
  "Ajouter une habitude": {
@@ -3427,7 +3411,7 @@
   "uses": [
    "App/Screens/Home/DailySection.swift:1433: TextField(tr(\"Ajouter une tâche\"), text: $draft)",
    "App/Screens/Home/DailySection.swift:1445: .accessibilityLabel(Text(tr(\"Ajouter une tâche\")))",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:47: TextField(tr(\"Ajouter une tâche\"), text: $quickTitle)"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:56: TextField(tr(\"Ajouter une tâche\"), text: $quickTitle)"
   ]
  },
  "Ajouter une ville": {
@@ -3914,7 +3898,7 @@
  "Analyses de plat": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:200: comparisonRow(tr(\"Analyses de plat\"), free: \"\\(PhotoScanQuota.freeLimit)\", premium: \"∞\")"
+   "App/Premium/PaywallView.swift:205: comparisonRow(tr(\"Analyses de plat\"), free: \"\\(PhotoScanQuota.freeLimit)\", premium: \"∞\")"
   ]
  },
  "Analyses de plat gratuites utilisées": {
@@ -4027,7 +4011,7 @@
  "Annuler": {
   "placeholders": 0,
   "uses": [
-   "App/Core/ScreenshotMode.swift:582: Button(tr(\"Annuler\")) {}",
+   "App/Core/ScreenshotMode.swift:634: Button(tr(\"Annuler\")) {}",
    "App/Screens/Content/HabitsView.swift:252: Button(tr(\"Annuler\")) { dismiss() }",
    "App/Screens/Content/MoneyView.swift:171: ToolbarItem(placement: .cancellationAction) { Button(tr(\"Annuler\")) { dismiss() } }",
    "App/Screens/Editor/EditorView.swift:419: Button(tr(\"Annuler\")) {"
@@ -4360,7 +4344,7 @@
  "Ardane Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:102: Text(tr(\"Ardane Premium\"))",
+   "App/Premium/PaywallView.swift:111: Text(tr(\"Ardane Premium\"))",
    "App/Screens/Home/HomeView.swift:183: Text(tr(\"Ardane Premium\"))",
    "App/Screens/Profile/ProfileView.swift:393: Text(model.isPremium ? tr(\"Ardane Premium\") : tr(\"Version gratuite\"))"
   ]
@@ -4605,7 +4589,7 @@
  "Arrêter": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:376: Button(tr(\"Arrêter\"), role: .destructive) { stop() }",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:385: Button(tr(\"Arrêter\"), role: .destructive) { stop() }",
    "Shared/Render/Kinds/ProductivityWidgets.swift:240: Label(tr(\"Arrêter\"), systemImage: \"stop.fill\")"
   ]
  },
@@ -5051,7 +5035,7 @@
  "Aucun placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:63: Label(tr(\"Aucun placement\"), systemImage: \"chart.pie.fill\")"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:75: Label(tr(\"Aucun placement\"), systemImage: \"chart.pie.fill\")"
   ]
  },
  "Aucun plein noté. À chaque plein, note les litres, le prix et le compteur : la consommation se calcule entre deux pleins complets.": {
@@ -5267,7 +5251,7 @@
  "Aucune société trouvée. Seules les sociétés déposant à la SEC sont disponibles.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:348: message = results.isEmpty ? tr(\"Aucune société trouvée. Seules les sociétés déposant à la SEC sont disponibles.\") : nil"
+   "App/Screens/Spaces/MoneySpaces.swift:359: message = results.isEmpty ? tr(\"Aucune société trouvée. Seules les sociétés déposant à la SEC sont disponibles.\") : nil"
   ]
  },
  "Aucune séance ce jour-là.": {
@@ -5304,7 +5288,7 @@
  "Aucune valeur": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:605: return parts.isEmpty ? tr(\"Aucune valeur\") : parts.joined(separator: \" · \")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:618: return parts.isEmpty ? tr(\"Aucune valeur\") : parts.joined(separator: \" · \")"
   ]
  },
  "Aucune vente notée pour l'instant.": {
@@ -5353,7 +5337,7 @@
  "Aujourd'hui %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:158: parts.append(DateMath.isSameDay(due, Date()) ? (task.hasTime ? tr(\"Aujourd'hui \\(Fmt.time(due, uses24Hour: true))\") : tr(\"Aujourd'hui\")) : Fmt.shortDay(due))",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:167: parts.append(DateMath.isSameDay(due, Date()) ? (task.hasTime ? tr(\"Aujourd'hui \\(Fmt.time(due, uses24Hour: true))\") : tr(\"Aujourd'hui\")) : Fmt.shortDay(due))",
    "Shared/Render/Tiles/BusinessTiles.swift:186: tile.inline = tr(\"Aujourd'hui \\(TF.money(values.today, currency))\")"
   ]
  },
@@ -5599,7 +5583,7 @@
  "Autres": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:146: if rest > 0 { slices.append(Slice(id: \"others\", name: tr(\"Autres\"), value: rest, hex: PlacementColors.othersHex)) }",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:158: if rest > 0 { slices.append(Slice(id: \"others\", name: tr(\"Autres\"), value: rest, hex: PlacementColors.othersHex)) }",
    "App/Screens/MiniApps/Fitness/FitnessProgressCategories.swift:23: case .other: tr(\"Autres\")",
    "Shared/Render/Tiles/MoneyTiles.swift:351: if rest > 0 { segments.append(TileSegment(label: tr(\"Autres\"), value: rest, colorHex: PlacementColors.othersHex)) }"
   ]
@@ -6051,6 +6035,7 @@
  "Bas du corps": {
   "placeholders": 0,
   "uses": [
+   "App/Core/AdExport.swift:963: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "Shared/Data/SampleData.swift:144: let lower = Routine(name: tr(\"Bas du corps\"), exercises: ["
   ]
  },
@@ -6337,8 +6322,8 @@
  "Bienvenue dans Ardane Premium !": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:287: message = tr(\"Bienvenue dans Ardane Premium !\")",
-   "App/Premium/PaywallView.swift:375: message = tr(\"Bienvenue dans Ardane Premium !\")"
+   "App/Premium/OnboardingOffer.swift:295: message = tr(\"Bienvenue dans Ardane Premium !\")",
+   "App/Premium/PaywallView.swift:411: message = tr(\"Bienvenue dans Ardane Premium !\")"
   ]
  },
  "Bilan": {
@@ -7673,7 +7658,7 @@
  "Bénéfice net": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:367: Section(tr(\"Bénéfice net\")) {",
+   "App/Screens/Spaces/MoneySpaces.swift:378: Section(tr(\"Bénéfice net\")) {",
    "Shared/Render/Tiles/BusinessTiles.swift:231: rows.append(TileRow(id: \"income\", title: tr(\"Bénéfice net\"), value: BigNumber.compact(income.value), detail: income.label, symbol: \"banknote\"))"
   ]
  },
@@ -8970,7 +8955,7 @@
  "Cette action ne peut pas être annulée.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:53: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:65: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:916: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:920: message: tr(\"Cette action ne peut pas être annulée.\")) { id in",
    "App/Screens/MiniApps/Studies/StudiesPages.swift:69: message: tr(\"Cette action ne peut pas être annulée.\")) { id in"
@@ -9004,7 +8989,7 @@
  "Cette période": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:302: legend(tr(\"Cette période\"), hex: accentHex, dashed: false)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:315: legend(tr(\"Cette période\"), hex: accentHex, dashed: false)"
   ]
  },
  "Cette sauvegarde vient d'une version plus récente d'Ardane. Mets l'app à jour, puis réessaie.": {
@@ -9019,7 +9004,7 @@
    "App/Screens/Content/HabitsApp.swift:205: MiniSectionTitle(title: tr(\"Cette semaine\"), detail: totals.total > 0 ? tr(\"\\(totals.done) sur \\(totals.total)\") : nil)",
    "App/Screens/Content/HabitsApp.swift:226: MiniSectionTitle(title: tr(\"Cette semaine\"))",
    "App/Screens/Home/DailySection.swift:1744: DayCard(title: tr(\"Cette semaine\"), symbol: \"calendar\", colorHex: \"E5484D\", route: .space(.fitness)) {",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:400: MiniSectionTitle(title: tr(\"Cette semaine\"), detail: \"\\(TF.decimal(hours, 1)) h / \\(TF.int(model.productivity.weeklyFocusGoalHours)) h\")"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:409: MiniSectionTitle(title: tr(\"Cette semaine\"), detail: \"\\(TF.decimal(hours, 1)) h / \\(TF.int(model.productivity.weeklyFocusGoalHours)) h\")"
   ]
  },
  "Cette semaine : %@ sur %@ dans l'objectif": {
@@ -9290,13 +9275,13 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:137: ProgressView(tr(\"Chargement des offres…\"))",
-   "App/Premium/PaywallView.swift:231: ProgressView(tr(\"Chargement des offres…\"))"
+   "App/Premium/PaywallView.swift:236: ProgressView(tr(\"Chargement des offres…\"))"
   ]
  },
  "Chargement des états financiers…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:379: HintRow(text: tr(\"Chargement des états financiers…\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:390: HintRow(text: tr(\"Chargement des états financiers…\"))"
   ]
  },
  "Charger avant de maîtriser.": {
@@ -9369,7 +9354,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Profile/DataItemViews.swift:115: action(tr(\"Chercher\"), symbol: \"magnifyingglass\") { sheets?.open { FoodSearchView() } }",
-   "App/Screens/Spaces/MoneySpaces.swift:314: Button(tr(\"Chercher\")) { Task { await search() } }",
+   "App/Screens/Spaces/MoneySpaces.swift:325: Button(tr(\"Chercher\")) { Task { await search() } }",
    "App/Screens/Spaces/TravelCarLifeSpaces.swift:149: Button(tr(\"Chercher\")) { Task { results = await DestinationSearch.search(query) } }"
   ]
  },
@@ -9436,7 +9421,7 @@
  "Chiffre d'affaires": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:381: Text(tr(\"Chiffre d'affaires\").uppercased())",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:394: Text(tr(\"Chiffre d'affaires\").uppercased())",
    "App/Screens/MiniApps/Business/BusinessPages.swift:181: .chartForegroundStyleScale([tr(\"Chiffre d'affaires\"): CristalPalette.of(style.id).category(BusinessFormat.accentHex), tr(\"Dépenses\"): CristalPalette.of(style.id).category(\"8A8A8E\").opacity(0.5), tr(\"B",
    "App/Screens/MiniApps/Business/BusinessPages.swift:196: MiniStat(title: tr(\"Chiffre d'affaires\"), value: TF.money(revenue, currency))",
    "App/Screens/MiniApps/Business/BusinessPages.swift:207: MiniStat(title: tr(\"Chiffre d'affaires\"), value: TF.money(thisMonth.revenue, currency))"
@@ -9445,8 +9430,8 @@
  "Chiffre d'affaires cumulé": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:284: MiniSectionTitle(title: tr(\"Chiffre d'affaires cumulé\"), detail: period == .day ? tr(\"cette semaine\") : nil)",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:297: .accessibilityLabel(tr(\"Chiffre d'affaires cumulé\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:297: MiniSectionTitle(title: tr(\"Chiffre d'affaires cumulé\"), detail: period == .day ? tr(\"cette semaine\") : nil)",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:310: .accessibilityLabel(tr(\"Chiffre d'affaires cumulé\"))"
   ]
  },
  "Chiffre d'affaires et indicateurs": {
@@ -9490,7 +9475,7 @@
  "Chiffres officiels déposés à la SEC (EDGAR, domaine public) : revenus, bénéfice, marge, croissance. Sociétés cotées aux États-Unis.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:297: Text(tr(\"Chiffres officiels déposés à la SEC (EDGAR, domaine public) : revenus, bénéfice, marge, croissance. Sociétés cotées aux États-Unis.\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:308: Text(tr(\"Chiffres officiels déposés à la SEC (EDGAR, domaine public) : revenus, bénéfice, marge, croissance. Sociétés cotées aux États-Unis.\"))"
   ]
  },
  "Chiffres énormes, couleur pleine": {
@@ -9575,7 +9560,7 @@
  "Choisir": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:247: Label(tr(\"Choisir\"), systemImage: \"slider.horizontal.3\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:260: Label(tr(\"Choisir\"), systemImage: \"slider.horizontal.3\")"
   ]
  },
  "Choisir dans la bibliothèque": {
@@ -9718,7 +9703,7 @@
  "Choisis les indicateurs à suivre ici : bénéfice, marge, panier moyen, conversion, MRR…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:255: Text(tr(\"Choisis les indicateurs à suivre ici : bénéfice, marge, panier moyen, conversion, MRR…\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:268: Text(tr(\"Choisis les indicateurs à suivre ici : bénéfice, marge, panier moyen, conversion, MRR…\"))"
   ]
  },
  "Choisis les mini-apps à afficher : leur carte montre tes vraies données, et apparaît même vide pour t'inviter à les remplir.": {
@@ -10058,7 +10043,7 @@
  "Clients abonnés": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:668: case .subscribers: tr(\"Clients abonnés\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:681: case .subscribers: tr(\"Clients abonnés\")"
   ]
  },
  "Club de Golf": {
@@ -10318,7 +10303,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Home/DailySection.swift:1284: figure(tr(\"Commandes\"), Fmt.number(kpis.orders))",
-   "App/Screens/Spaces/MoneySpaces.swift:169: IntRow(title: tr(\"Commandes\"), value: $sale.orders)",
+   "App/Screens/Spaces/MoneySpaces.swift:180: IntRow(title: tr(\"Commandes\"), value: $sale.orders)",
    "Shared/Domains/Business.swift:60: case .orders: tr(\"Commandes\")",
    "Shared/Render/Tiles/BusinessTiles.swift:125: TileRow(id: \"orders\", title: tr(\"Commandes\"), value: Fmt.number(k.orders), symbol: \"bag\"),"
   ]
@@ -10326,7 +10311,7 @@
  "Commandes divisées par les visiteurs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:666: case .conversion: tr(\"Commandes divisées par les visiteurs\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:679: case .conversion: tr(\"Commandes divisées par les visiteurs\")"
   ]
  },
  "Commandes, panier moyen, nouveaux clients et conversion.": {
@@ -10599,7 +10584,7 @@
   "uses": [
    "App/Screens/Explore/StoreCombos.swift:132: combo(\"focus-profond\", tr(\"Concentration\"), tr(\"Le minuteur et tes heures de travail profond.\"), .lagoon, \"1CB5E0\",",
    "App/Screens/Home/MyInfoSection.swift:69: add(\"focus\", \"brain.head.profile\", tr(\"Concentration\"), profile.knows(.focusGoal) ? tr(\"\\(Fmt.hours(productivity.weeklyFocusGoalHours)) / sem.\") : nil)",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:413: .navigationTitle(tr(\"Concentration\"))",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:422: .navigationTitle(tr(\"Concentration\"))",
    "App/Screens/Profile/DataItemViews.swift:177: title: tr(\"Concentration\"), unit: tr(\"h par semaine\"),"
   ]
  },
@@ -10618,8 +10603,8 @@
  "Conditions": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:267: Text(tr(\"Conditions\")).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())",
-   "App/Premium/PaywallView.swift:363: Button(tr(\"Conditions\")) { openURL(PremiumConfiguration.termsURL) }"
+   "App/Premium/OnboardingOffer.swift:273: Text(tr(\"Conditions\")).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())",
+   "App/Premium/PaywallView.swift:399: Button(tr(\"Conditions\")) { openURL(PremiumConfiguration.termsURL) }"
   ]
  },
  "Conditions d'utilisation": {
@@ -10638,8 +10623,8 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:932: MarketingHeadline(eyebrow: tr(\"Confidentialité\"), title: tr(\"Tes données\\nrestent à toi.\"), subtitle: tr(\"Sans compte, sans pub, sans suivi.\"))",
-   "App/Premium/OnboardingOffer.swift:270: Text(tr(\"Confidentialité\")).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())",
-   "App/Premium/PaywallView.swift:364: Button(tr(\"Confidentialité\")) { openURL(PremiumConfiguration.privacyURL) }",
+   "App/Premium/OnboardingOffer.swift:276: Text(tr(\"Confidentialité\")).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())",
+   "App/Premium/PaywallView.swift:400: Button(tr(\"Confidentialité\")) { openURL(PremiumConfiguration.privacyURL) }",
    "App/Screens/Profile/ProfileView.swift:204: Label(tr(\"Confidentialité\"), systemImage: \"hand.raised\")"
   ]
  },
@@ -10798,8 +10783,8 @@
   "placeholders": 0,
   "uses": [
    "App/Components/PermissionExplainer.swift:219: Text(tr(\"Continuer\"))",
-   "App/Premium/OnboardingOffer.swift:245: Text(trialDays.map { tr(\"Essayer \\($0) jours gratuits\") } ?? tr(\"Continuer\"))",
-   "App/Premium/PaywallView.swift:341: Text(trialDays.map { tr(\"Essayer \\($0) jours gratuits\") } ?? tr(\"Continuer\"))",
+   "App/Premium/OnboardingOffer.swift:251: Text(tr(\"Continuer\"))",
+   "App/Premium/PaywallView.swift:377: Text(tr(\"Continuer\"))",
    "App/Screens/MiniApps/Nutrition/CameraAccessGate.swift:73: Text(tr(\"Continuer\")).frame(maxWidth: .infinity, minHeight: 44)"
   ]
  },
@@ -11222,7 +11207,7 @@
  "Couleurs": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:204: comparisonRow(tr(\"Couleurs\"), free: \"\\(Palette.freeAccents.count)\", premium: \"∞\")",
+   "App/Premium/PaywallView.swift:209: comparisonRow(tr(\"Couleurs\"), free: \"\\(Palette.freeAccents.count)\", premium: \"∞\")",
    "App/Screens/Editor/StudioComponents.swift:23: case .colors: tr(\"Couleurs\")",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:738: Text(tr(\"Couleurs\")).font(.headline)"
   ]
@@ -11242,7 +11227,7 @@
  "Couleurs de l'app": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:194: comparisonRow(tr(\"Couleurs de l'app\"), free: \"1\", premium: \"\\(AppStyleID.allCases.count)\")"
+   "App/Premium/PaywallView.swift:199: comparisonRow(tr(\"Couleurs de l'app\"), free: \"1\", premium: \"\\(AppStyleID.allCases.count)\")"
   ]
  },
  "Couleurs du style": {
@@ -11331,7 +11316,7 @@
  "Cours : Yahoo Finance, possiblement différés.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:46: MiniFootnote(text: tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:57: MiniFootnote(text: tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
    "App/Screens/Spaces/HoldingEditor.swift:261: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
    "App/Screens/Spaces/HoldingEditor.swift:408: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))",
    "App/Screens/Spaces/MoneySpaces.swift:59: Text(tr(\"Cours : Yahoo Finance, possiblement différés.\"))"
@@ -11602,7 +11587,7 @@
  "Croissance des revenus": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:374: if let growth = company.revenueGrowth { ValueRow(title: tr(\"Croissance des revenus\"), value: Fmt.signedPercent(growth * 100)) }"
+   "App/Screens/Spaces/MoneySpaces.swift:385: if let growth = company.revenueGrowth { ValueRow(title: tr(\"Croissance des revenus\"), value: Fmt.signedPercent(growth * 100)) }"
   ]
  },
  "Croissant": {
@@ -12229,7 +12214,7 @@
   "uses": [
    "App/Screens/Editor/KindOptionsSection.swift:89: DatePicker(tr(\"Date\"), selection: $design.options.countdownDate, displayedComponents: .date)",
    "App/Screens/Editor/KindOptionsSection.swift:114: DatePicker(tr(\"Date\"), selection: Binding(",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:742: DatePicker(tr(\"Date\"), selection: $date, in: ...Date(), displayedComponents: .date)",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:755: DatePicker(tr(\"Date\"), selection: $date, in: ...Date(), displayedComponents: .date)",
    "App/Screens/MiniApps/Car/CarHybrid.swift:23: DatePicker(tr(\"Date\"), selection: $date, displayedComponents: .date).environment(\\.locale, Fmt.locale)"
   ]
  },
@@ -12720,7 +12705,7 @@
  "Depuis le 1er janvier : bénéfice de %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:341: detail: tr(\"Depuis le 1er janvier : bénéfice de \\(TF.money(yearProfit, currency))\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:354: detail: tr(\"Depuis le 1er janvier : bénéfice de \\(TF.money(yearProfit, currency))\"))"
   ]
  },
  "Depuis le centre": {
@@ -12811,7 +12796,7 @@
  "Dernière valeur : %@, %@.": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:746: Text(tr(\"Dernière valeur : \\(BusinessFormat.number(latest.value, unit: metric.unit)), \\(Fmt.shortDay(latest.date)).\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:759: Text(tr(\"Dernière valeur : \\(BusinessFormat.number(latest.value, unit: metric.unit)), \\(Fmt.shortDay(latest.date)).\"))"
   ]
  },
  "Dernières ventes": {
@@ -13633,7 +13618,7 @@
  "Du %@ au %@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:236: return tr(\"Du \\(dayMonth(BusinessMath.interval(period.math, containing: now).start)) au \\(dayMonth(now))\")",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:249: return tr(\"Du \\(dayMonth(BusinessMath.interval(period.math, containing: now).start)) au \\(dayMonth(now))\")",
    "Shared/Render/Tiles/StudentTiles.swift:166: tile.detail = tr(\"Du \\(Fmt.format(start, template: \"dMMM\")) au \\(Fmt.format(end, template: \"dMMM\"))\")",
    "Shared/Render/Tiles/TravelTiles.swift:39: tile.detail = tr(\"Du \\(Fmt.format(trip.start, template: \"dMMM\")) au \\(Fmt.format(trip.end, template: \"dMMM\"))\")"
   ]
@@ -14116,7 +14101,7 @@
  "Déjà affiché en haut": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:628: Text(kpi == .revenue ? tr(\"Déjà affiché en haut\") : explanation(kpi)).font(.caption).foregroundStyle(Color.secondary)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:641: Text(kpi == .revenue ? tr(\"Déjà affiché en haut\") : explanation(kpi)).font(.caption).foregroundStyle(Color.secondary)"
   ]
  },
  "Déjà ajouté à l'instant": {
@@ -14340,8 +14325,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Content/MoneyView.swift:124: Text(tr(\"Dépense\")).tag(false)",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:185: MiniActionButton(title: tr(\"Dépense\"), symbol: \"minus\", colorHex: accentHex, isProminent: false) { sheet = .cost(nil) }",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:471: Label(tr(\"Dépense\"), systemImage: \"minus\")",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:198: MiniActionButton(title: tr(\"Dépense\"), symbol: \"minus\", colorHex: accentHex, isProminent: false) { sheet = .cost(nil) }",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:484: Label(tr(\"Dépense\"), systemImage: \"minus\")",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:407: title: expense.note.isEmpty ? (category?.name ?? tr(\"Dépense\")) : expense.note,"
   ]
  },
@@ -14584,7 +14569,7 @@
  "Développé couché": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:583: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
+   "App/Core/AdExport.swift:640: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
    "App/Core/MarketingShots.swift:135: exercise: tr(\"Développé couché\"),",
    "App/Screens/Spaces/LockScreenCreator.swift:121: exercise: tr(\"Développé couché\"), setNumber: 3, sets: 4, load: tr(\"8 × 60 kg\"),",
    "Shared/Data/SampleData.swift:139: ExerciseTemplate(name: tr(\"Développé couché\"), sets: 4, reps: 8, weight: 60, restSeconds: 120),"
@@ -14738,7 +14723,7 @@
  "Effacer les tâches terminées": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:78: Button(tr(\"Effacer les tâches terminées\"), role: .destructive) {"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:87: Button(tr(\"Effacer les tâches terminées\"), role: .destructive) {"
   ]
  },
  "Effacer toutes mes données": {
@@ -14960,7 +14945,7 @@
    "App/Core/DailyBrief.swift:544: case ..<0: return tr(\"En retard\")",
    "App/Screens/Home/DailySection.swift:1423: .foregroundStyle(item.when == tr(\"En retard\") ? Color.red : .secondary)",
    "App/Screens/MiniApps/Planning/PlanningApp.swift:76: countTile(tr(\"En retard\"), overdue.count, overdue.isEmpty ? nil : MiniStyle.alertHex)",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:55: section(tr(\"En retard\"), open.filter { $0.isOverdue(at: now) })"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:64: section(tr(\"En retard\"), open.filter { $0.isOverdue(at: now) })"
   ]
  },
  "En semaine": {
@@ -15250,7 +15235,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:116: case .companies: tr(\"Entreprises suivies\")",
-   "App/Screens/Spaces/MoneySpaces.swift:295: Text(tr(\"Entreprises suivies\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:306: Text(tr(\"Entreprises suivies\"))"
   ]
  },
  "Entretien": {
@@ -15345,12 +15330,6 @@
    "Shared/Model/StyleLibraryData.swift:5272: list.append(StyleLook(id: \"jeu-esport\", name: tr(\"Esport\"), summary: tr(\"Diagonales, vert acide, ombre longue\"), family: \"gaming\", themeID: .dark, accentHex: \"B6FF00\", background: .gradient, font: .th"
   ]
  },
- "Essai gratuit": {
-  "placeholders": 0,
-  "uses": [
-   "App/Premium/PaywallView.swift:264: if store.introDescription(for: product) != nil { return tr(\"Essai gratuit\") }"
-  ]
- },
  "Essaie un autre filtre.": {
   "placeholders": 0,
   "uses": [
@@ -15361,13 +15340,6 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/ExploreView.swift:626: message: tr(\"Essaie un autre mot, ou retire un filtre.\"),"
-  ]
- },
- "Essayer %@ jours gratuits": {
-  "placeholders": 1,
-  "uses": [
-   "App/Premium/OnboardingOffer.swift:245: Text(trialDays.map { tr(\"Essayer \\($0) jours gratuits\") } ?? tr(\"Continuer\"))",
-   "App/Premium/PaywallView.swift:341: Text(trialDays.map { tr(\"Essayer \\($0) jours gratuits\") } ?? tr(\"Continuer\"))"
   ]
  },
  "Essayer avec un exemple": {
@@ -15409,13 +15381,13 @@
  "Et avec Premium, tout le reste :": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:140: Text(tr(\"Et avec Premium, tout le reste :\"))"
+   "App/Premium/PaywallView.swift:35: Text(tr(\"Et avec Premium, tout le reste :\"))"
   ]
  },
  "Et les polices Serif et Mono": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:158: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
+   "App/Premium/PaywallView.swift:163: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
   ]
  },
  "Ethereum": {
@@ -15518,7 +15490,7 @@
  "Exercices": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:202: comparisonRow(tr(\"Exercices\"), free: \"—\", premium: \"\\(ExerciseLibrary.all.count)\")",
+   "App/Premium/PaywallView.swift:207: comparisonRow(tr(\"Exercices\"), free: \"—\", premium: \"\\(ExerciseLibrary.all.count)\")",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:139: .navigationTitle(onPick == nil ? tr(\"Exercices\") : tr(\"Ajouter un exercice\"))",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:508: shortcut(symbol: \"list.bullet\", title: tr(\"Exercices\"), value: HomeRoute.page(.fitnessLibrary), identifier: \"fitness-library\", premium: true)"
   ]
@@ -16116,7 +16088,7 @@
  "Fermer": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:51: .accessibilityLabel(Text(tr(\"Fermer\")))",
+   "App/Premium/PaywallView.swift:60: .accessibilityLabel(Text(tr(\"Fermer\")))",
    "App/Screens/Editor/EditorView.swift:604: Text(tr(\"Fermer\"))",
    "App/Screens/Editor/StudioParts.swift:281: .accessibilityLabel(Text(tr(\"Fermer\")))",
    "App/Screens/Editor/StudioParts.swift:577: StudioPanelHeader(title: title, link: StudioPanelLink(title: tr(\"Fermer\"), identifier: \"parts-picker-close\", action: onClose))"
@@ -16324,7 +16296,7 @@
  "Filtre": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:37: Picker(tr(\"Filtre\"), selection: $filter) {"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:46: Picker(tr(\"Filtre\"), selection: $filter) {"
   ]
  },
  "Fin": {
@@ -16593,20 +16565,20 @@
  "Fonds d'écran": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:206: comparisonRow(tr(\"Fonds d'écran\"), free: \"\\(WallpaperCatalog.all.filter { !$0.isPremium }.count)\", premium: \"\\(WallpaperCatalog.all.count)\")",
+   "App/Premium/PaywallView.swift:211: comparisonRow(tr(\"Fonds d'écran\"), free: \"\\(WallpaperCatalog.all.filter { !$0.isPremium }.count)\", premium: \"\\(WallpaperCatalog.all.count)\")",
    "App/Screens/Explore/ExploreView.swift:30: case .wallpapers: tr(\"Fonds d'écran\")"
   ]
  },
  "Fonds et polices": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:205: comparisonRow(tr(\"Fonds et polices\"), free: \"—\", premium: \"✓\")"
+   "App/Premium/PaywallView.swift:210: comparisonRow(tr(\"Fonds et polices\"), free: \"—\", premium: \"✓\")"
   ]
  },
  "Fonds photo, couleurs libres": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:158: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
+   "App/Premium/PaywallView.swift:163: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
   ]
  },
  "Fondu rose vers bleu, lueur partagée": {
@@ -16866,6 +16838,7 @@
  "Full body": {
   "placeholders": 0,
   "uses": [
+   "App/Core/AdExport.swift:963: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "Shared/Data/SampleData.swift:149: let full = Routine(name: tr(\"Full body\"), exercises: [",
    "Shared/Domains/ExerciseLibrary.swift:51: case .fullBody: tr(\"Full body\")"
   ]
@@ -17612,7 +17585,7 @@
  "Gratuit": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:187: Text(tr(\"Gratuit\")).frame(width: 72)",
+   "App/Premium/PaywallView.swift:192: Text(tr(\"Gratuit\")).frame(width: 72)",
    "App/Screens/Explore/StoreShowcase.swift:73: subtitle: look.isPremium ? tr(\"Premium\") : tr(\"Gratuit\"),"
   ]
  },
@@ -17888,7 +17861,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:95: case .habits: tr(\"Habitudes\")",
-   "App/Premium/PaywallView.swift:199: comparisonRow(tr(\"Habitudes\"), free: \"\\(AppModel.freeHabitLimit)\", premium: \"∞\")",
+   "App/Premium/PaywallView.swift:204: comparisonRow(tr(\"Habitudes\"), free: \"\\(AppModel.freeHabitLimit)\", premium: \"∞\")",
    "App/Screens/Content/HabitsApp.swift:149: .navigationTitle(tr(\"Habitudes\"))",
    "App/Screens/Content/HabitsApp.swift:696: Text(tr(\"Habitudes\")).font(.body.weight(.medium))"
   ]
@@ -18116,10 +18089,10 @@
  "Haut du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:573: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
+   "App/Core/AdExport.swift:630: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
+   "App/Core/AdExport.swift:963: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "App/Core/MarketingShots.swift:133: WorkoutActivityAttributes(routineName: tr(\"Haut du corps\")),",
-   "App/Screens/Spaces/LockScreenCreator.swift:119: let attributes = WorkoutActivityAttributes(routineName: tr(\"Haut du corps\"))",
-   "Shared/Data/SampleData.swift:138: let upper = Routine(name: tr(\"Haut du corps\"), exercises: ["
+   "App/Screens/Spaces/LockScreenCreator.swift:119: let attributes = WorkoutActivityAttributes(routineName: tr(\"Haut du corps\"))"
   ]
  },
  "Haut du corps détendu.": {
@@ -18307,7 +18280,7 @@
  "Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes habitudes": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:156: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab"
+   "App/Premium/PaywallView.swift:161: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab"
   ]
  },
  "Hollow hold": {
@@ -18577,7 +18550,7 @@
  "Icônes": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:195: comparisonRow(tr(\"Icônes\"), free: \"1\", premium: \"\\(AppIconChoice.all.count)\")",
+   "App/Premium/PaywallView.swift:200: comparisonRow(tr(\"Icônes\"), free: \"1\", premium: \"\\(AppIconChoice.all.count)\")",
    "App/Screens/Editor/StudioPanels.swift:405: StudioColorRow(title: tr(\"Icônes\"), hex: $design.style.iconHex, fallback: style.icon)"
   ]
  },
@@ -18647,7 +18620,7 @@
  "Il reste %@ : environ %@ par jour d'ici la fin du mois.": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:428: Text(tr(\"Il reste \\(TF.money(goal - revenue, currency)) : environ \\(TF.money(perDay, currency)) par jour d'ici la fin du mois.\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:441: Text(tr(\"Il reste \\(TF.money(goal - revenue, currency)) : environ \\(TF.money(perDay, currency)) par jour d'ici la fin du mois.\"))"
   ]
  },
  "Il reste %@ sur %@": {
@@ -18830,7 +18803,7 @@
  "Imports (horaire, CSV, Stripe)": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:207: comparisonRow(tr(\"Imports (horaire, CSV, Stripe)\"), free: \"—\", premium: \"✓\")"
+   "App/Premium/PaywallView.swift:212: comparisonRow(tr(\"Imports (horaire, CSV, Stripe)\"), free: \"—\", premium: \"✓\")"
   ]
  },
  "Impossible d'obtenir les taux de la BCE. Vérifie ta connexion, puis réessaie.": {
@@ -18921,8 +18894,8 @@
  "Indicateurs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:245: MiniSectionTitle(title: tr(\"Indicateurs\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:372: Section(tr(\"Indicateurs\")) {",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:258: MiniSectionTitle(title: tr(\"Indicateurs\"))",
+   "App/Screens/Spaces/MoneySpaces.swift:383: Section(tr(\"Indicateurs\")) {",
    "Shared/Model/KindCatalog.swift:213: KindInfo(kind: .businessKPIs, title: tr(\"Indicateurs\"), summary: tr(\"Commandes, panier moyen, nouveaux clients et conversion.\"), category: .business, symbol: \"square.grid.2x2\", isPremium: true, famili"
   ]
  },
@@ -19358,7 +19331,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:43: case .day: tr(\"Jour\")",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:298: .chartXAxisLabel(period == .year ? tr(\"Mois\") : tr(\"Jour\"))",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:311: .chartXAxisLabel(period == .year ? tr(\"Mois\") : tr(\"Jour\"))",
    "App/Screens/MiniApps/Planning/PlanningApp.swift:395: DatePicker(tr(\"Jour\"), selection: Binding(get: { task.due ?? Date() }, set: { task.due = $0 }), displayedComponents: .date)",
    "App/Screens/MiniApps/Planning/PlanningCalendar.swift:10: case .day: tr(\"Jour\")"
   ]
@@ -20117,7 +20090,7 @@
  "La SEC ne répond pas. Réessaie dans un instant.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:350: message = tr(\"La SEC ne répond pas. Réessaie dans un instant.\")"
+   "App/Screens/Spaces/MoneySpaces.swift:361: message = tr(\"La SEC ne répond pas. Réessaie dans un instant.\")"
   ]
  },
  "La barre reste près du corps.": {
@@ -20621,7 +20594,7 @@
  "Lance une session de concentration": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:379: Text(tr(\"Lance une session de concentration\")).font(.headline)"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:388: Text(tr(\"Lance une session de concentration\")).font(.headline)"
   ]
  },
  "Lance une session depuis l'écran d'accueil": {
@@ -20786,7 +20759,7 @@
  "Le bénéfice rapporté aux ventes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:661: case .margin: tr(\"Le bénéfice rapporté aux ventes\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:674: case .margin: tr(\"Le bénéfice rapporté aux ventes\")"
   ]
  },
  "Le carburant est la moyenne de tes pleins des trois derniers mois ; l'entretien prévu est réparti sur douze mois.": {
@@ -20810,7 +20783,7 @@
  "Le chiffre d'affaires reste toujours en haut. Chaque indicateur est comparé à la période précédente, arrêtée au même moment.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:642: Text(tr(\"Le chiffre d'affaires reste toujours en haut. Chaque indicateur est comparé à la période précédente, arrêtée au même moment.\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:655: Text(tr(\"Le chiffre d'affaires reste toujours en haut. Chaque indicateur est comparé à la période précédente, arrêtée au même moment.\"))"
   ]
  },
  "Le chiffre d'affaires, les dépenses et le bénéfice viennent des ventes que tu notes.": {
@@ -21094,7 +21067,7 @@
  "Le nombre de commandes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:662: case .orders: tr(\"Le nombre de commandes\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:675: case .orders: tr(\"Le nombre de commandes\")"
   ]
  },
  "Le nombre de parts se calcule avec le prix actuel : tu peux le corriger.": {
@@ -21292,13 +21265,13 @@
  "Le total de tes dépenses": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:659: case .costs: tr(\"Le total de tes dépenses\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:672: case .costs: tr(\"Le total de tes dépenses\")"
   ]
  },
  "Le total de tes ventes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:658: case .revenue: tr(\"Le total de tes ventes\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:671: case .revenue: tr(\"Le total de tes ventes\")"
   ]
  },
  "Le widget À venir": {
@@ -21371,7 +21344,7 @@
  "Les %@ autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:155: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
+   "App/Premium/PaywallView.swift:160: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
   ]
  },
  "Les %@ catégories": {
@@ -21390,13 +21363,13 @@
  "Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonnement dans les réglages de ton compte App Store. L'essai gratuit s'applique une seule fois par compte ; s'il n'est pas annulé au moins 24 h avant sa fin, l'abonnement est débité au prix normal.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:357: ? tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
+   "App/Premium/PaywallView.swift:393: ? tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
   ]
  },
  "Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonnement dans les réglages de ton compte App Store. L'essai gratuit s'applique une seule fois par compte ; s'il n'est pas annulé au moins 24 h avant sa fin, l'abonnement est débité au prix normal. L'achat à vie est un paiement unique, sans renouvellement.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:358: : tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
+   "App/Premium/PaywallView.swift:394: : tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
   ]
  },
  "Les achats ne sont pas autorisés sur cet appareil.": {
@@ -21462,7 +21435,7 @@
  "Les clients arrivés sur la période": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:664: case .newCustomers: tr(\"Les clients arrivés sur la période\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:677: case .newCustomers: tr(\"Les clients arrivés sur la période\")"
   ]
  },
  "Les cours marqués « À vérifier » ont été lus avec un doute : regarde-les de près.": {
@@ -21813,7 +21786,7 @@
  "Les visites notées avec tes ventes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:665: case .visitors: tr(\"Les visites notées avec tes ventes\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:678: case .visitors: tr(\"Les visites notées avec tes ventes\")"
   ]
  },
  "Les widgets interactifs et la séance en direct demandent iOS 17. Si une action ne répond pas, déverrouille ton iPhone : iOS peut demander Face ID pour certaines actions.": {
@@ -21897,14 +21870,14 @@
  "Libellé (publicité, matériel…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:212: TextField(tr(\"Libellé (publicité, matériel…)\"), text: $cost.label)"
+   "App/Screens/Spaces/MoneySpaces.swift:223: TextField(tr(\"Libellé (publicité, matériel…)\"), text: $cost.label)"
   ]
  },
  "Libre": {
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Planning/PlanningCalendar.swift:360: .accessibilityValue(Text(list.isEmpty ? tr(\"Libre\") : Fmt.plural(list.count, tr(\"élément\"), tr(\"éléments\"))))",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:192: Text(tr(\"Libre\")).font(.subheadline).foregroundStyle(.secondary).card(padding: 12)",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:201: Text(tr(\"Libre\")).font(.subheadline).foregroundStyle(.secondary).card(padding: 12)",
    "Shared/Render/Tiles/DashboardTiles.swift:310: tile.value = tr(\"Libre\")"
   ]
  },
@@ -22050,10 +22023,10 @@
  "Liquidités": {
   "placeholders": 0,
   "uses": [
+   "App/Core/AdExport.swift:999: Holding(id: id(\"05\"), kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_250, costBasis: 1_250),",
    "App/Screens/Spaces/HoldingEditor.swift:433: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
    "App/Screens/Spaces/HoldingEditor.swift:434: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
-   "App/Screens/Spaces/HoldingEditor.swift:684: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
-   "Shared/Data/SampleData.swift:299: Holding(kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_500, costBasis: 1_500),"
+   "App/Screens/Spaces/HoldingEditor.swift:684: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }"
   ]
  },
  "Lire": {
@@ -22456,7 +22429,7 @@
   "uses": [
    "App/Screens/MiniApps/Business/BusinessPages.swift:262: MiniStat(title: tr(\"MRR\"), value: TF.money(recurring.mrr, currency),",
    "App/Screens/MiniApps/Business/BusinessPages.swift:284: .accessibilityLabel(tr(\"MRR\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:242: NumberRow(title: tr(\"MRR\"), value: $snapshot.mrr, unit: model.settings.currencyCode)",
+   "App/Screens/Spaces/MoneySpaces.swift:253: NumberRow(title: tr(\"MRR\"), value: $snapshot.mrr, unit: model.settings.currencyCode)",
    "Shared/Domains/Business.swift:65: case .mrr: tr(\"MRR\")"
   ]
  },
@@ -22475,7 +22448,7 @@
  "MRR, abonnés, ARR": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:348: detail: tr(\"MRR, abonnés, ARR\"), value: BusinessMath.recurring(state).map { TF.money($0.mrr, currency) })"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:361: detail: tr(\"MRR, abonnés, ARR\"), value: BusinessMath.recurring(state).map { TF.money($0.mrr, currency) })"
   ]
  },
  "Ma bibliothèque": {
@@ -22923,7 +22896,7 @@
  "Marge nette": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:373: if let margin = company.netMargin { ValueRow(title: tr(\"Marge nette\"), value: Fmt.percent(margin, decimals: 1)) }",
+   "App/Screens/Spaces/MoneySpaces.swift:384: if let margin = company.netMargin { ValueRow(title: tr(\"Marge nette\"), value: Fmt.percent(margin, decimals: 1)) }",
    "Shared/Render/Tiles/BusinessTiles.swift:234: rows.append(TileRow(id: \"margin\", title: tr(\"Marge nette\"), value: Fmt.percent(margin, decimals: 1), symbol: \"percent\"))"
   ]
  },
@@ -23236,7 +23209,7 @@
  "Merci ! Tous les widgets et tous les styles sont débloqués.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:290: Text(tr(\"Merci ! Tous les widgets et tous les styles sont débloqués.\"))"
+   "App/Premium/PaywallView.swift:312: Text(tr(\"Merci ! Tous les widgets et tous les styles sont débloqués.\"))"
   ]
  },
  "Merci pour ton soutien": {
@@ -23324,7 +23297,7 @@
  "Mes indicateurs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:646: .navigationTitle(tr(\"Mes indicateurs\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:659: .navigationTitle(tr(\"Mes indicateurs\"))"
   ]
  },
  "Mes informations": {
@@ -23661,7 +23634,7 @@
  "Mis à jour": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:376: ValueRow(title: tr(\"Mis à jour\"), value: Fmt.shortDay(company.fetchedAt))"
+   "App/Screens/Spaces/MoneySpaces.swift:387: ValueRow(title: tr(\"Mis à jour\"), value: Fmt.shortDay(company.fetchedAt))"
   ]
  },
  "Mise en ligne": {
@@ -23759,7 +23732,7 @@
    "App/Screens/MiniApps/Finances/FinancesApplePay.swift:482: SheetForm(title: tr(\"Modifier la dépense\"), canSave: expense.amount > 0, onSave: save) {",
    "App/Screens/MiniApps/Travel/TravelApp.swift:417: SheetForm(title: isNew ? tr(\"Dépense de voyage\") : tr(\"Modifier la dépense\"), canSave: expense.amount > 0, onSave: save) {",
    "App/Screens/Spaces/BudgetSpace.swift:203: SheetForm(title: isNew ? tr(\"Dépense\") : tr(\"Modifier la dépense\"), canSave: expense.amount > 0, onSave: save) {",
-   "App/Screens/Spaces/MoneySpaces.swift:209: SheetForm(title: isNew ? tr(\"Dépense\") : tr(\"Modifier la dépense\"), canSave: cost.amount > 0, onSave: save) {"
+   "App/Screens/Spaces/MoneySpaces.swift:220: SheetForm(title: isNew ? tr(\"Dépense\") : tr(\"Modifier la dépense\"), canSave: cost.amount > 0, onSave: save) {"
   ]
  },
  "Modifier la série ?": {
@@ -23771,7 +23744,7 @@
  "Modifier la vente": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:165: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
+   "App/Screens/Spaces/MoneySpaces.swift:176: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
   ]
  },
  "Modifier le cours": {
@@ -23791,7 +23764,7 @@
  "Modifier le projet": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:314: Button(tr(\"Modifier le projet\")) { editing = project }"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:323: Button(tr(\"Modifier le projet\")) { editing = project }"
   ]
  },
  "Modifier le revenu": {
@@ -23853,7 +23826,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:45: case .month: tr(\"Mois\")",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:298: .chartXAxisLabel(period == .year ? tr(\"Mois\") : tr(\"Jour\"))",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:311: .chartXAxisLabel(period == .year ? tr(\"Mois\") : tr(\"Jour\"))",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:737: case .month: tr(\"Mois\")",
    "App/Screens/MiniApps/Planning/PlanningCalendar.swift:12: case .month: tr(\"Mois\")"
   ]
@@ -23964,7 +23937,7 @@
  "Mon portefeuille": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:242: MiniSectionTitle(title: tr(\"Mon portefeuille\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:254: MiniSectionTitle(title: tr(\"Mon portefeuille\"))",
    "App/Screens/Spaces/MoneySpaces.swift:56: Text(tr(\"Mon portefeuille\"))"
   ]
  },
@@ -24948,7 +24921,7 @@
  "Nom (abonnés, devis envoyés, NPS…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:688: TextField(tr(\"Nom (abonnés, devis envoyés, NPS…)\"), text: $metric.name)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:701: TextField(tr(\"Nom (abonnés, devis envoyés, NPS…)\"), text: $metric.name)"
   ]
  },
  "Nom (café, bus…)": {
@@ -25073,7 +25046,7 @@
  "Nom ou symbole (Tesla, NVDA…)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:307: TextField(tr(\"Nom ou symbole (Tesla, NVDA…)\"), text: $query)"
+   "App/Screens/Spaces/MoneySpaces.swift:318: TextField(tr(\"Nom ou symbole (Tesla, NVDA…)\"), text: $query)"
   ]
  },
  "Nombre de parts": {
@@ -25181,7 +25154,7 @@
  "Note tes ventes (le total du jour suffit) et tes dépenses : chiffre d'affaires, bénéfice, panier moyen et comparaisons se calculent tout seuls.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:176: Text(tr(\"Note tes ventes (le total du jour suffit) et tes dépenses : chiffre d'affaires, bénéfice, panier moyen et comparaisons se calculent tout seuls.\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:189: Text(tr(\"Note tes ventes (le total du jour suffit) et tes dépenses : chiffre d'affaires, bénéfice, panier moyen et comparaisons se calculent tout seuls.\"))"
   ]
  },
  "Note tes ventes : ton chiffre d'affaires du mois apparaîtra ici.": {
@@ -25400,7 +25373,7 @@
  "Nouveau projet": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:332: Label(tr(\"Nouveau projet\"), systemImage: \"folder.badge.plus\")",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:341: Label(tr(\"Nouveau projet\"), systemImage: \"folder.badge.plus\")",
    "App/Screens/Profile/DataItemViews.swift:164: buttons(add: tr(\"Nouveau projet\"), space: model.isFilled(.projects) ? .productivity : nil) {",
    "App/Screens/Spaces/ProductivitySpace.swift:41: Label(tr(\"Nouveau projet\"), systemImage: \"plus\")",
    "App/Screens/Spaces/ProductivitySpace.swift:130: SheetForm(title: project.name.isEmpty ? tr(\"Nouveau projet\") : project.name, canSave: !project.name.trimmed.isEmpty, onSave: save) {"
@@ -25449,7 +25422,7 @@
  "Nouveaux clients": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:170: IntRow(title: tr(\"Nouveaux clients\"), value: $sale.newCustomers)",
+   "App/Screens/Spaces/MoneySpaces.swift:181: IntRow(title: tr(\"Nouveaux clients\"), value: $sale.newCustomers)",
    "Shared/Domains/Business.swift:62: case .newCustomers: tr(\"Nouveaux clients\")",
    "Shared/Render/Tiles/BusinessTiles.swift:127: TileRow(id: \"customers\", title: tr(\"Nouveaux clients\"), value: Fmt.number(k.newCustomers), symbol: \"person.badge.plus\"),"
   ]
@@ -25497,7 +25470,7 @@
  "Nouvel indicateur": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:686: SheetForm(title: isNew ? tr(\"Nouvel indicateur\") : metric.name, canSave: !metric.name.trimmed.isEmpty, onSave: save) {",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:699: SheetForm(title: isNew ? tr(\"Nouvel indicateur\") : metric.name, canSave: !metric.name.trimmed.isEmpty, onSave: save) {",
    "App/Screens/MiniApps/Business/BusinessPages.swift:326: MiniActionButton(title: tr(\"Nouvel indicateur\"), symbol: \"plus\", colorHex: BusinessFormat.accentHex) {"
   ]
  },
@@ -25745,7 +25718,7 @@
  "Nutriments": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:201: comparisonRow(tr(\"Nutriments\"), free: \"\\(Nutrient.free.count)\", premium: \"\\(Nutrient.allCases.count)\")",
+   "App/Premium/PaywallView.swift:206: comparisonRow(tr(\"Nutriments\"), free: \"\\(Nutrient.free.count)\", premium: \"\\(Nutrient.allCases.count)\")",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:318: .navigationTitle(embedded ? tr(\"Bilan\") : tr(\"Nutriments\"))",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:873: case .nutrients: tr(\"Nutriments\")"
   ]
@@ -25878,7 +25851,7 @@
    "App/ArdaneApp.swift:149: Button(tr(\"OK\")) { router.isIconPickerPresented = false }",
    "App/ArdaneApp.swift:354: Button(tr(\"OK\")) { dismiss() }",
    "App/Premium/OnboardingOffer.swift:65: Button(tr(\"OK\"), role: .cancel) {",
-   "App/Premium/PaywallView.swift:55: Button(tr(\"OK\"), role: .cancel) {"
+   "App/Premium/PaywallView.swift:64: Button(tr(\"OK\"), role: .cancel) {"
   ]
  },
  "Objectif": {
@@ -25930,7 +25903,7 @@
  "Objectif atteint": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:433: Text(tr(\"Objectif atteint\"))",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:446: Text(tr(\"Objectif atteint\"))",
    "App/Screens/MiniApps/Nutrition/NutritionApp.swift:208: insightCard(symbol: \"checkmark.seal.fill\", title: tr(\"Objectif atteint\"), message: tr(\"Tu es dans ta cible de calories aujourd'hui.\"), action: nil)",
    "Shared/Render/Tiles/MoneyTiles.swift:130: tile.detail = left == 0 ? tr(\"Objectif atteint\") : tr(\"Reste \\(TF.money(left, currency))\")",
    "Shared/Render/Tiles/NutritionTiles.swift:187: tile.caption = left == 0 ? tr(\"Objectif atteint\") : tr(\"à trouver sur \\(TF.int(goal)) g\")"
@@ -26669,7 +26642,7 @@
  "Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:154: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
+   "App/Premium/PaywallView.swift:159: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
   ]
  },
  "Packs, collections, fonds d'écran.": {
@@ -26705,7 +26678,7 @@
  "Pages": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:330: MiniSectionTitle(title: tr(\"Pages\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:343: MiniSectionTitle(title: tr(\"Pages\"))"
   ]
  },
  "Paiement en ligne": {
@@ -26717,7 +26690,7 @@
  "Paiement unique": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:266: if product.id == PremiumConfiguration.lifetimeID { return tr(\"Paiement unique\") }"
+   "App/Premium/PaywallView.swift:273: product.id == PremiumConfiguration.lifetimeID ? tr(\"Paiement unique\") : nil"
   ]
  },
  "Paillettes": {
@@ -27838,7 +27811,7 @@
  "Photos et citations": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:198: comparisonRow(tr(\"Photos et citations\"), free: \"∞\", premium: \"∞\")",
+   "App/Premium/PaywallView.swift:203: comparisonRow(tr(\"Photos et citations\"), free: \"∞\", premium: \"∞\")",
    "App/Screens/MiniApps/MiniApp.swift:23: case .photos: tr(\"Photos et citations\")",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:50: .navigationTitle(tr(\"Photos et citations\"))",
    "App/Screens/Spaces/CreateFlow.swift:49: case .photos: tr(\"Photos et citations\")"
@@ -28008,7 +27981,7 @@
   "uses": [
    "App/Core/DataItems.swift:115: case .holdings: tr(\"Placements\")",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:457: FinancesRow(symbol: \"chart.pie.fill\", colorHex: \"3366FF\", title: tr(\"Placements\"),",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:49: .navigationTitle(tr(\"Placements\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:61: .navigationTitle(tr(\"Placements\"))",
    "Shared/Model/KindCatalog.swift:20: case .investing: tr(\"Placements\")"
   ]
  },
@@ -28340,7 +28313,7 @@
  "Plus c'est haut, mieux c'est": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:691: Toggle(tr(\"Plus c'est haut, mieux c'est\"), isOn: $metric.higherIsBetter)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:704: Toggle(tr(\"Plus c'est haut, mieux c'est\"), isOn: $metric.higherIsBetter)"
   ]
  },
  "Plus d'informations : un widget dans sa version moyenne, ou 2 widgets réunis côte à côte.": {
@@ -29396,7 +29369,7 @@
   "uses": [
    "App/Components/UIComponents.swift:103: if !compact { Text(tr(\"Premium\")) }",
    "App/Components/UIComponents.swift:110: .accessibilityLabel(Text(tr(\"Premium\")))",
-   "App/Premium/PaywallView.swift:188: Text(tr(\"Premium\")).frame(width: 72).foregroundStyle(Color.premiumInk)",
+   "App/Premium/PaywallView.swift:193: Text(tr(\"Premium\")).frame(width: 72).foregroundStyle(Color.premiumInk)",
    "App/Screens/Content/HabitsApp.swift:482: unit: model.isPremium ? tr(\"jours\") : tr(\"Premium\"), colorHex: habit.colorHex)"
   ]
  },
@@ -29861,7 +29834,7 @@
   "uses": [
    "App/Core/DataItems.swift:98: case .projects: tr(\"Projets\")",
    "App/Screens/MiniApps/Planning/PlanningApp.swift:90: MiniRow(symbol: \"folder.fill\", colorHex: accentHex, title: tr(\"Projets\"), detail: tr(\"Tâches regroupées par projet\"),",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:338: .navigationTitle(tr(\"Projets\"))",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:347: .navigationTitle(tr(\"Projets\"))",
    "App/Screens/Spaces/ProductivitySpace.swift:17: Section(tr(\"Projets\")) {"
   ]
  },
@@ -29937,7 +29910,7 @@
  "Précédent": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:287: LineMark(x: .value(\"Jour\", point.index), y: .value(\"Précédent\", point.previous), series: .value(\"Série\", tr(\"Précédent\")))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:300: LineMark(x: .value(\"Jour\", point.index), y: .value(\"Précédent\", point.previous), series: .value(\"Série\", tr(\"Précédent\")))"
   ]
  },
  "Préférences": {
@@ -30137,21 +30110,21 @@
   "uses": [
    "App/Screens/Editor/KindOptionsSection.swift:73: EditorSection(title: tr(\"Période\")) {",
    "App/Screens/Editor/KindOptionsSection.swift:74: Picker(tr(\"Période\"), selection: $design.options.progressUnit) {",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:217: Picker(tr(\"Période\"), selection: $period) {",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:230: Picker(tr(\"Période\"), selection: $period) {",
    "App/Screens/MiniApps/Business/BusinessSources.swift:323: LabeledContent(tr(\"Période\"), value: \"\\(Fmt.shortDay(period.lowerBound)) – \\(Fmt.shortDay(period.upperBound))\")"
   ]
  },
  "Période précédente": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:303: legend(tr(\"Période précédente\"), hex: \"8A8A8E\", dashed: true)",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:238: .accessibilityLabel(Text(tr(\"Période précédente\")))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:316: legend(tr(\"Période précédente\"), hex: \"8A8A8E\", dashed: true)",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:247: .accessibilityLabel(Text(tr(\"Période précédente\")))"
   ]
  },
  "Période suivante": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:242: .accessibilityLabel(Text(tr(\"Période suivante\")))"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:251: .accessibilityLabel(Text(tr(\"Période suivante\")))"
   ]
  },
  "Pétales de pivoine, rose profond, serif": {
@@ -30751,7 +30724,7 @@
  "Records, volume, bénéfice, MRR, devoirs, vol, carburant…": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:152: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
+   "App/Premium/PaywallView.swift:157: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
   ]
  },
  "Rectangle": {
@@ -30979,7 +30952,7 @@
  "Regroupe les tâches d'un même projet (un déménagement, un rapport, un voyage) et suis leur avancement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:295: Text(tr(\"Regroupe les tâches d'un même projet (un déménagement, un rapport, un voyage) et suis leur avancement.\"))"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:304: Text(tr(\"Regroupe les tâches d'un même projet (un déménagement, un rapport, un voyage) et suis leur avancement.\"))"
   ]
  },
  "Relevé": {
@@ -31478,7 +31451,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:111: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer\"))",
-   "App/Premium/PaywallView.swift:321: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
+   "App/Premium/PaywallView.swift:353: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
   ]
  },
  "Restaurer": {
@@ -31497,7 +31470,7 @@
  "Restaurer mes achats": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:321: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
+   "App/Premium/PaywallView.swift:353: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
   ]
  },
  "Restaurer une sauvegarde": {
@@ -31810,7 +31783,7 @@
  "Revenu mensuel récurrent (abonnements)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:667: case .mrr: tr(\"Revenu mensuel récurrent (abonnements)\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:680: case .mrr: tr(\"Revenu mensuel récurrent (abonnements)\")"
   ]
  },
  "Revenu par abonné": {
@@ -31822,9 +31795,9 @@
  "Revenu récurrent": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:347: BusinessRow(symbol: \"arrow.triangle.2.circlepath\", colorHex: MiniStyle.goodHex, title: tr(\"Revenu récurrent\"),",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:360: BusinessRow(symbol: \"arrow.triangle.2.circlepath\", colorHex: MiniStyle.goodHex, title: tr(\"Revenu récurrent\"),",
    "App/Screens/MiniApps/Business/BusinessPages.swift:310: .navigationTitle(tr(\"Revenu récurrent\"))",
-   "App/Screens/Spaces/MoneySpaces.swift:240: SheetForm(title: tr(\"Revenu récurrent\"), canSave: snapshot.mrr > 0, onSave: save) {",
+   "App/Screens/Spaces/MoneySpaces.swift:251: SheetForm(title: tr(\"Revenu récurrent\"), canSave: snapshot.mrr > 0, onSave: save) {",
    "Shared/Render/Tiles/BusinessTiles.swift:143: var tile = Tile(title: tr(\"Revenu récurrent\"), symbol: \"arrow.triangle.2.circlepath\")"
   ]
  },
@@ -31864,7 +31837,7 @@
  "Revenus annuels": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:362: Section(tr(\"Revenus annuels\")) {",
+   "App/Screens/Spaces/MoneySpaces.swift:373: Section(tr(\"Revenus annuels\")) {",
    "Shared/Render/Tiles/BusinessTiles.swift:332: var tile = Tile(title: tr(\"Revenus annuels\"), symbol: \"chart.bar.doc.horizontal\")"
   ]
  },
@@ -32088,7 +32061,7 @@
  "Rien %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:211: lines.append(tr(\"Rien \\(period.previousText)\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:224: lines.append(tr(\"Rien \\(period.previousText)\"))"
   ]
  },
  "Rien au programme pour l'instant. Ajoute tes vols, ton hébergement et ce que tu veux faire : tout se range ici jour par jour.": {
@@ -32210,7 +32183,7 @@
  "Rien de prévu.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:252: Text(tr(\"Rien de prévu.\")).font(.subheadline).foregroundStyle(.secondary).card(padding: 12)"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:261: Text(tr(\"Rien de prévu.\")).font(.subheadline).foregroundStyle(.secondary).card(padding: 12)"
   ]
  },
  "Rien de renseigné": {
@@ -32715,7 +32688,7 @@
  "Récapitulatif": {
   "placeholders": 0,
   "uses": [
-   "App/Core/ScreenshotMode.swift:578: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
+   "App/Core/ScreenshotMode.swift:630: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:140: if case .recap = stage { return tr(\"Récapitulatif\") }"
   ]
  },
@@ -32766,7 +32739,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:146: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
-   "App/Premium/PaywallView.swift:242: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
+   "App/Premium/PaywallView.swift:247: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
    "App/Screens/MiniApps/Business/BusinessSources.swift:360: Button(tr(\"Réessayer\")) { attempt += 1 }",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:181: prominentButton(tr(\"Réessayer\")) {"
   ]
@@ -32834,8 +32807,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/StudioPanels.swift:96: StudioGroup(title: tr(\"Répartition\"), detail: \"\\(segments.count)\") {",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:151: MiniSectionTitle(title: tr(\"Répartition\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:158: .accessibilityLabel(tr(\"Répartition\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:163: MiniSectionTitle(title: tr(\"Répartition\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:170: .accessibilityLabel(tr(\"Répartition\"))",
    "Shared/Model/KindCatalog.swift:201: KindInfo(kind: .allocation, title: tr(\"Répartition\"), summary: tr(\"La part de chaque type de placement dans ton portefeuille.\"), category: .investing, symbol: \"chart.pie\", isPremium: true, families: S"
   ]
  },
@@ -32944,7 +32917,7 @@
  "Résultats": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:340: BusinessRow(symbol: \"chart.bar.xaxis\", colorHex: \"3366FF\", title: tr(\"Résultats\"),",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:353: BusinessRow(symbol: \"chart.bar.xaxis\", colorHex: \"3366FF\", title: tr(\"Résultats\"),",
    "App/Screens/MiniApps/Business/BusinessPages.swift:238: .navigationTitle(tr(\"Résultats\"))",
    "App/Screens/Spaces/NutritionSpace.swift:266: Text(category.map(\\.title) ?? (query.trimmed.isEmpty ? tr(\"Suggestions\") : tr(\"Résultats\")))"
   ]
@@ -33322,7 +33295,7 @@
  "Sans date": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:58: section(tr(\"Sans date\"), open.filter { $0.due == nil })"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:67: section(tr(\"Sans date\"), open.filter { $0.due == nil })"
   ]
  },
  "Sans empattement": {
@@ -33706,7 +33679,7 @@
    "App/Screens/Home/DailySection.swift:434: DailyPager(id: \"workout\", titles: [tr(\"Séance\"), tr(\"Semaine\")]) { page in",
    "App/Screens/MiniApps/Business/BusinessApp.swift:44: case .week: tr(\"Semaine\")",
    "App/Screens/MiniApps/Planning/PlanningCalendar.swift:11: case .week: tr(\"Semaine\")",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:202: .navigationTitle(tr(\"Semaine\"))"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:211: .navigationTitle(tr(\"Semaine\"))"
   ]
  },
  "Semaine %@": {
@@ -33984,7 +33957,7 @@
  "Session en cours": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:372: Text(tr(\"Session en cours\")).font(.subheadline.weight(.semibold)).foregroundStyle(focusStrong)"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:381: Text(tr(\"Session en cours\")).font(.subheadline.weight(.semibold)).foregroundStyle(focusStrong)"
   ]
  },
  "Session terminée": {
@@ -34392,7 +34365,7 @@
  "Source : SEC EDGAR (données XBRL des dépôts 10-K et 10-Q). À titre informatif, pas un conseil d'investissement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:382: HintRow(text: tr(\"Source : SEC EDGAR (données XBRL des dépôts 10-K et 10-Q). À titre informatif, pas un conseil d'investissement.\"))"
+   "App/Screens/Spaces/MoneySpaces.swift:393: HintRow(text: tr(\"Source : SEC EDGAR (données XBRL des dépôts 10-K et 10-Q). À titre informatif, pas un conseil d'investissement.\"))"
   ]
  },
  "Source : états financiers déposés à la SEC (EDGAR)": {
@@ -34631,8 +34604,8 @@
  "Statistiques détaillées": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:156: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab",
-   "App/Premium/PaywallView.swift:203: comparisonRow(tr(\"Statistiques détaillées\"), free: \"—\", premium: \"✓\")"
+   "App/Premium/PaywallView.swift:161: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab",
+   "App/Premium/PaywallView.swift:208: comparisonRow(tr(\"Statistiques détaillées\"), free: \"—\", premium: \"✓\")"
   ]
  },
  "Statut « à payer », « prévu » ou « en attente » dans le fichier.": {
@@ -34751,7 +34724,7 @@
  "Styles": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:196: comparisonRow(tr(\"Styles\"), free: \"\\(StyleCatalog.freeIDs.count)\", premium: \"\\(StyleCatalog.all.count)\")",
+   "App/Premium/PaywallView.swift:201: comparisonRow(tr(\"Styles\"), free: \"\\(StyleCatalog.freeIDs.count)\", premium: \"\\(StyleCatalog.all.count)\")",
    "App/Screens/Explore/ExploreView.swift:35: case .styles: tr(\"Styles\")"
   ]
  },
@@ -34851,7 +34824,7 @@
  "Suivis à la main": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:353: BusinessRow(symbol: \"gauge.with.dots.needle.33percent\", colorHex: \"F2A33A\", title: tr(\"Suivis à la main\"),",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:366: BusinessRow(symbol: \"gauge.with.dots.needle.33percent\", colorHex: \"F2A33A\", title: tr(\"Suivis à la main\"),",
    "App/Screens/MiniApps/Business/BusinessPages.swift:340: .navigationTitle(tr(\"Suivis à la main\"))"
   ]
  },
@@ -34928,7 +34901,7 @@
  "Supprimer ce placement ?": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:52: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:64: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
    "App/Screens/Spaces/HoldingEditor.swift:168: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
  },
@@ -35037,7 +35010,7 @@
  "Supprimer l'indicateur": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:703: Button(tr(\"Supprimer l'indicateur\"), role: .destructive) {"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:716: Button(tr(\"Supprimer l'indicateur\"), role: .destructive) {"
   ]
  },
  "Supprimer l'objectif": {
@@ -35093,7 +35066,7 @@
  "Supprimer la vente": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:176: Button(tr(\"Supprimer la vente\"), role: .destructive) {"
+   "App/Screens/Spaces/MoneySpaces.swift:187: Button(tr(\"Supprimer la vente\"), role: .destructive) {"
   ]
  },
  "Supprimer le compte": {
@@ -35115,7 +35088,7 @@
  "Supprimer le placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:52: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:64: .confirmDelete($pendingHolding, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),",
    "App/Screens/Spaces/HoldingEditor.swift:162: Text(tr(\"Supprimer le placement\")).frame(maxWidth: .infinity)",
    "App/Screens/Spaces/HoldingEditor.swift:168: .confirmDelete($pendingDelete, title: tr(\"Supprimer ce placement ?\"), button: tr(\"Supprimer le placement\"),"
   ]
@@ -36432,7 +36405,7 @@
   "uses": [
    "App/Screens/Content/TasksView.swift:52: Text(tr(\"Terminées\"))",
    "App/Screens/MiniApps/Planning/PlanningPages.swift:16: case .done: tr(\"Terminées\")",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:75: section(tr(\"Terminées\"), done)"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:84: section(tr(\"Terminées\"), done)"
   ]
  },
  "Terminés": {
@@ -36785,7 +36758,7 @@
  "Tes propres indicateurs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:354: detail: metricNames.isEmpty ? tr(\"Tes propres indicateurs\") : metricNames)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:367: detail: metricNames.isEmpty ? tr(\"Tes propres indicateurs\") : metricNames)"
   ]
  },
  "Tes records apparaîtront après ta première séance.": {
@@ -37405,8 +37378,8 @@
  "Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:290: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")",
-   "App/Premium/PaywallView.swift:377: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")"
+   "App/Premium/OnboardingOffer.swift:298: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")",
+   "App/Premium/PaywallView.swift:413: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")"
   ]
  },
  "Ton activité [business]": {
@@ -37430,7 +37403,7 @@
  "Ton activité, chiffres à l'appui": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:175: Text(tr(\"Ton activité, chiffres à l'appui\")).font(.title3.weight(.bold))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:188: Text(tr(\"Ton activité, chiffres à l'appui\")).font(.title3.weight(.bold))"
   ]
  },
  "Ton année en un coup d'œil": {
@@ -37560,7 +37533,7 @@
  "Ton objectif de poids": {
   "placeholders": 0,
   "uses": [
-   "App/Core/ScreenshotMode.swift:578: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
+   "App/Core/ScreenshotMode.swift:630: .navigationTitle(mode == \"nutrition-plan\" ? tr(\"Ton objectif de poids\") : tr(\"Récapitulatif\"))",
    "App/Screens/MiniApps/Nutrition/WeightPlanSummaryView.swift:83: Label(tr(\"Ton objectif de poids\"), systemImage: \"scalemass\")",
    "App/Screens/Profile/NutritionTargetsCard.swift:114: .navigationTitle(tr(\"Ton objectif de poids\"))"
   ]
@@ -37770,7 +37743,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:88: Text(tr(\"Ton écran d'accueil, à ton image\"))",
-   "App/Premium/PaywallView.swift:82: Text(tr(\"Ton écran d'accueil, à ton image\"))"
+   "App/Premium/PaywallView.swift:91: Text(tr(\"Ton écran d'accueil, à ton image\"))"
   ]
  },
  "Top 3 du jour": {
@@ -38111,7 +38084,7 @@
  "Tous les packs": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:154: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
+   "App/Premium/PaywallView.swift:159: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
   ]
  },
  "Tous les widgets de %@": {
@@ -38123,7 +38096,7 @@
  "Tous les widgets des espaces": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:152: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
+   "App/Premium/PaywallView.swift:157: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
   ]
  },
  "Tous les widgets et tous les styles": {
@@ -38316,7 +38289,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/PaywallContext.swift:87: title: tr(\"Toute la bibliothèque d'exercices\"),",
-   "App/Premium/PaywallView.swift:157: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),",
+   "App/Premium/PaywallView.swift:162: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:67: Text(tr(\"Toute la bibliothèque d'exercices\"))"
   ]
  },
@@ -38646,7 +38619,7 @@
  "Tu profites de Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:288: Text(tr(\"Tu profites de Premium\"))"
+   "App/Premium/PaywallView.swift:310: Text(tr(\"Tu profites de Premium\"))"
   ]
  },
  "Tu retrouveras tout dans Profil › Autorisations.": {
@@ -38745,7 +38718,7 @@
  "Types de widgets": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:193: comparisonRow(tr(\"Types de widgets\"), free: \"\\(WidgetKind.freeKinds.count)\", premium: \"\\(WidgetKind.offered.count)\")"
+   "App/Premium/PaywallView.swift:198: comparisonRow(tr(\"Types de widgets\"), free: \"\\(WidgetKind.freeKinds.count)\", premium: \"\\(WidgetKind.offered.count)\")"
   ]
  },
  "Typo": {
@@ -39374,7 +39347,7 @@
  "Unité (facultatif)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:690: TextField(tr(\"Unité (facultatif)\"), text: $metric.unit)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:703: TextField(tr(\"Unité (facultatif)\"), text: $metric.unit)"
   ]
  },
  "Unités": {
@@ -39448,21 +39421,21 @@
  "Valeur": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:699: NumberRow(title: tr(\"Valeur\"), value: $firstValue)",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:740: NumberRow(title: tr(\"Valeur\"), value: $value, unit: metric.unit.isEmpty ? nil : metric.unit)",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:712: NumberRow(title: tr(\"Valeur\"), value: $firstValue)",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:753: NumberRow(title: tr(\"Valeur\"), value: $value, unit: metric.unit.isEmpty ? nil : metric.unit)",
    "App/Screens/Profile/NutritionTargetsCard.swift:311: TextField(tr(\"Valeur\"), text: $text)"
   ]
  },
  "Valeur d'aujourd'hui (facultatif)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:698: Section(tr(\"Valeur d'aujourd'hui (facultatif)\")) {"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:711: Section(tr(\"Valeur d'aujourd'hui (facultatif)\")) {"
   ]
  },
  "Valeur du portefeuille": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:95: Text(tr(\"Valeur du portefeuille\").uppercased())"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:107: Text(tr(\"Valeur du portefeuille\").uppercased())"
   ]
  },
  "Valeur nette": {
@@ -39484,8 +39457,8 @@
  "Valeur par placement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:205: MiniSectionTitle(title: tr(\"Valeur par placement\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:211: .accessibilityLabel(tr(\"Valeur par placement\"))"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:217: MiniSectionTitle(title: tr(\"Valeur par placement\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:223: .accessibilityLabel(tr(\"Valeur par placement\"))"
   ]
  },
  "Valeur principale": {
@@ -39497,7 +39470,7 @@
  "Valeur visée": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:694: NumberRow(title: tr(\"Valeur visée\"), value: $target)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:707: NumberRow(title: tr(\"Valeur visée\"), value: $target)"
   ]
  },
  "Valeurs indicatives, pas un avis médical.": {
@@ -39644,9 +39617,9 @@
  "Vente": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:182: MiniActionButton(title: tr(\"Vente\"), symbol: \"plus\", colorHex: accentHex) { sheet = .sale(nil) }",
-   "App/Screens/MiniApps/Business/BusinessApp.swift:458: Label(tr(\"Vente\"), systemImage: \"plus\")",
-   "App/Screens/Spaces/MoneySpaces.swift:165: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:195: MiniActionButton(title: tr(\"Vente\"), symbol: \"plus\", colorHex: accentHex) { sheet = .sale(nil) }",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:471: Label(tr(\"Vente\"), systemImage: \"plus\")",
+   "App/Screens/Spaces/MoneySpaces.swift:176: SheetForm(title: isNew ? tr(\"Vente\") : tr(\"Modifier la vente\"), canSave: sale.amount > 0, onSave: save) {"
   ]
  },
  "Ventes": {
@@ -39666,7 +39639,7 @@
  "Ventes divisées par les commandes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:663: case .averageBasket: tr(\"Ventes divisées par les commandes\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:676: case .averageBasket: tr(\"Ventes divisées par les commandes\")"
   ]
  },
  "Ventes du jour": {
@@ -39679,7 +39652,7 @@
  "Ventes et dépenses": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:333: BusinessRow(symbol: \"list.bullet.rectangle\", colorHex: accentHex, title: tr(\"Ventes et dépenses\"),",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:346: BusinessRow(symbol: \"list.bullet.rectangle\", colorHex: accentHex, title: tr(\"Ventes et dépenses\"),",
    "App/Screens/MiniApps/Business/BusinessPages.swift:39: .navigationTitle(tr(\"Ventes et dépenses\"))"
   ]
  },
@@ -39698,7 +39671,7 @@
  "Ventes moins dépenses": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:660: case .profit: tr(\"Ventes moins dépenses\")"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:673: case .profit: tr(\"Ventes moins dépenses\")"
   ]
  },
  "Ventes sur 30 jours": {
@@ -40303,7 +40276,7 @@
  "Visiteurs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Spaces/MoneySpaces.swift:171: IntRow(title: tr(\"Visiteurs\"), value: $sale.visitors)",
+   "App/Screens/Spaces/MoneySpaces.swift:182: IntRow(title: tr(\"Visiteurs\"), value: $sale.visitors)",
    "Shared/Domains/Business.swift:63: case .visitors: tr(\"Visiteurs\")"
   ]
  },
@@ -40726,20 +40699,20 @@
  "Widgets enregistrés": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:197: comparisonRow(tr(\"Widgets enregistrés\"), free: \"\\(AppModel.freeDesignLimit)\", premium: \"∞\")"
+   "App/Premium/PaywallView.swift:202: comparisonRow(tr(\"Widgets enregistrés\"), free: \"\\(AppModel.freeDesignLimit)\", premium: \"∞\")"
   ]
  },
  "Widgets illimités · %@ styles · fonds d'écran · statistiques": {
   "placeholders": 1,
   "uses": [
    "App/Premium/OnboardingOffer.swift:93: Text(tr(\"Widgets illimités · \\(StyleCatalog.all.count) styles · fonds d'écran · statistiques\"))",
-   "App/Premium/PaywallView.swift:87: Text(tr(\"Widgets illimités · \\(StyleCatalog.all.count) styles · fonds d'écran · statistiques\"))"
+   "App/Premium/PaywallView.swift:96: Text(tr(\"Widgets illimités · \\(StyleCatalog.all.count) styles · fonds d'écran · statistiques\"))"
   ]
  },
  "Widgets intelligents": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:153: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
+   "App/Premium/PaywallView.swift:158: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
   ]
  },
  "Widgets lancés par iOS": {
@@ -41136,7 +41109,7 @@
  "ce mois-ci": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:265: note: kpi.isSnapshot ? tr(\"ce mois-ci\") : nil)",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:278: note: kpi.isSnapshot ? tr(\"ce mois-ci\") : nil)",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:272: detail: earned > 0 || expected == nil ? tr(\"ce mois-ci\") : tr(\"prévus\"),",
    "App/Screens/MiniApps/Finances/FinancesApp.swift:300: guard comparison.previous > 0, abs(difference) >= 1 else { return tr(\"ce mois-ci\") }",
    "Shared/Render/Tiles/BusinessTiles.swift:41: tile.caption = tr(\"ce mois-ci\")"
@@ -41151,20 +41124,20 @@
  "cette semaine": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:284: MiniSectionTitle(title: tr(\"Chiffre d'affaires cumulé\"), detail: period == .day ? tr(\"cette semaine\") : nil)",
+   "App/Screens/MiniApps/Business/BusinessApp.swift:297: MiniSectionTitle(title: tr(\"Chiffre d'affaires cumulé\"), detail: period == .day ? tr(\"cette semaine\") : nil)",
    "App/Screens/MiniApps/Studies/StudiesPages.swift:463: figure(tr(\"Étude\"), Fmt.minutes(Double(studied)), detail: tr(\"cette semaine\"), hex: nil)"
   ]
  },
  "chaque année": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:289: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
+   "App/Premium/PremiumStore.swift:291: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
   ]
  },
  "chaque mois": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:289: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
+   "App/Premium/PremiumStore.swift:291: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
   ]
  },
  "choisi": {
@@ -41404,7 +41377,7 @@
  "depuis le %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:340: return tr(\"depuis le \\(Fmt.format(date, template: \"dMMMyyyy\"))\")"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:352: return tr(\"depuis le \\(Fmt.format(date, template: \"dMMMyyyy\"))\")"
   ]
  },
  "dernier %@": {
@@ -41527,7 +41500,7 @@
  "dépense": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:334: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:347: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
   ]
  },
  "dépense moyenne par jour": {
@@ -41539,7 +41512,7 @@
  "dépenses": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:334: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:347: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
   ]
  },
  "dépensé aujourd'hui": {
@@ -41948,10 +41921,10 @@
  "jour": {
   "placeholders": 0,
   "uses": [
+   "App/Premium/PremiumStore.swift:290: let trial = Fmt.plural(days, tr(\"jour\"), tr(\"jours\"))",
    "App/Screens/Content/HabitsApp.swift:175: caption: streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : nil",
    "App/Screens/Content/HabitsApp.swift:358: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))",
-   "App/Screens/Content/HabitsApp.swift:465: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))",
-   "App/Screens/Content/HabitsApp.swift:641: detail: tr(\"Meilleure série : \\(Fmt.plural(habit.bestStreak, tr(\"jour\"), tr(\"jours\")))\"),"
+   "App/Screens/Content/HabitsApp.swift:465: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))"
   ]
  },
  "jour depuis": {
@@ -41966,12 +41939,6 @@
   "uses": [
    "App/Screens/Content/HabitsApp.swift:490: MiniSectionTitle(title: Fmt.monthYear(today), detail: Fmt.plural(month, tr(\"jour fait\"), tr(\"jours faits\")))",
    "App/Screens/Content/HabitsApp.swift:557: .accessibilityLabel(Text(\"\\(Fmt.monthYear(today)) : \\(Fmt.plural(HabitsHybrid.doneCount(habit, inMonthOf: today), tr(\"jour fait\"), tr(\"jours faits\")))\"))"
-  ]
- },
- "jour gratuit": {
-  "placeholders": 0,
-  "uses": [
-   "App/Premium/PremiumStore.swift:270: return tr(\"\\(Fmt.plural(days, tr(\"jour gratuit\"), tr(\"jours gratuits\"))), puis \\(regular)\")"
   ]
  },
  "jour noté": {
@@ -41992,10 +41959,10 @@
  "jours": {
   "placeholders": 0,
   "uses": [
+   "App/Premium/PremiumStore.swift:290: let trial = Fmt.plural(days, tr(\"jour\"), tr(\"jours\"))",
    "App/Screens/Content/HabitsApp.swift:175: caption: streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : nil",
    "App/Screens/Content/HabitsApp.swift:358: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))",
-   "App/Screens/Content/HabitsApp.swift:465: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))",
-   "App/Screens/Content/HabitsApp.swift:480: MiniStat(title: tr(\"Série\"), value: \"\\(streak)\", unit: tr(\"jours\"), colorHex: habit.colorHex)"
+   "App/Screens/Content/HabitsApp.swift:465: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))"
   ]
  },
  "jours depuis": {
@@ -42010,12 +41977,6 @@
   "uses": [
    "App/Screens/Content/HabitsApp.swift:490: MiniSectionTitle(title: Fmt.monthYear(today), detail: Fmt.plural(month, tr(\"jour fait\"), tr(\"jours faits\")))",
    "App/Screens/Content/HabitsApp.swift:557: .accessibilityLabel(Text(\"\\(Fmt.monthYear(today)) : \\(Fmt.plural(HabitsHybrid.doneCount(habit, inMonthOf: today), tr(\"jour fait\"), tr(\"jours faits\")))\"))"
-  ]
- },
- "jours gratuits": {
-  "placeholders": 0,
-  "uses": [
-   "App/Premium/PremiumStore.swift:270: return tr(\"\\(Fmt.plural(days, tr(\"jour gratuit\"), tr(\"jours gratuits\"))), puis \\(regular)\")"
   ]
  },
  "jours notés": {
@@ -42249,7 +42210,7 @@
  "minutes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:394: Text(tr(\"minutes\")).font(.caption).foregroundStyle(.secondary)"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:403: Text(tr(\"minutes\")).font(.caption).foregroundStyle(.secondary)"
   ]
  },
  "mois": {
@@ -42400,7 +42361,7 @@
  "objectif %@ · %@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:603: parts.append(tr(\"objectif \\(BusinessFormat.number(target, unit: metric.unit)) · \\(Fmt.percent(latest.value / target))\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:616: parts.append(tr(\"objectif \\(BusinessFormat.number(target, unit: metric.unit)) · \\(Fmt.percent(latest.value / target))\"))"
   ]
  },
  "objectifs": {
@@ -42541,7 +42502,7 @@
  "pas encore de données": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:559: Text(note ?? (comparison.current == nil ? tr(\"pas encore de données\") : tr(\"rien avant\"))).font(.caption).foregroundStyle(.tertiary)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:572: Text(note ?? (comparison.current == nil ? tr(\"pas encore de données\") : tr(\"rien avant\"))).font(.caption).foregroundStyle(.tertiary)"
   ]
  },
  "pas encore de ventes ce mois-ci": {
@@ -42660,14 +42621,14 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:429: case .holdings: return Fmt.plural(portfolio.holdings.count, tr(\"placement\"), tr(\"placements\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:123: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:135: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
   ]
  },
  "placements": {
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:429: case .holdings: return Fmt.plural(portfolio.holdings.count, tr(\"placement\"), tr(\"placements\"))",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:123: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:135: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),"
   ]
  },
  "places libres : tu peux encore ajouter des widgets.": {
@@ -42751,7 +42712,7 @@
  "priorité %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:161: if task.priority != .none { parts.append(tr(\"priorité \\(task.priority.title.lowercased())\")) }"
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:170: if task.priority != .none { parts.append(tr(\"priorité \\(task.priority.title.lowercased())\")) }"
   ]
  },
  "priorités": {
@@ -42763,8 +42724,8 @@
  "prix à renseigner": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:123: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),",
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:348: Text(tr(\"prix à renseigner\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:135: Label(Fmt.plural(summary.estimatedCount, tr(\"placement\"), tr(\"placements\")) + \" · \" + tr(\"prix à renseigner\"),",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:360: Text(tr(\"prix à renseigner\"))",
    "Shared/Render/Tiles/MoneyTiles.swift:314: detail: position.isEstimated ? tr(\"prix à renseigner\") : position.change24h.map { PriceChange.text($0, position.period, arrow: false) },",
    "Shared/Render/Tiles/MoneyTiles.swift:360: detail = tr(\"prix à renseigner\")"
   ]
@@ -42889,7 +42850,7 @@
  "rien avant": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:559: Text(note ?? (comparison.current == nil ? tr(\"pas encore de données\") : tr(\"rien avant\"))).font(.caption).foregroundStyle(.tertiary)"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:572: Text(note ?? (comparison.current == nil ? tr(\"pas encore de données\") : tr(\"rien avant\"))).font(.caption).foregroundStyle(.tertiary)"
   ]
  },
  "riz complet": {
@@ -42943,7 +42904,8 @@
  "sans engagement": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:168: : tr(\"sans engagement\")"
+   "App/Premium/OnboardingOffer.swift:168: : tr(\"sans engagement\")",
+   "App/Premium/PaywallView.swift:299: return tr(\"sans engagement\")"
   ]
  },
  "sauvegarde": {
@@ -43011,6 +42973,13 @@
   "placeholders": 1,
   "uses": [
    "Shared/Render/Tiles/MoneyTiles.swift:59: tile.caption = remaining >= 0 ? tr(\"soit \\(TF.money(BudgetMath.perDayLeft(state, at: now), currency)) par jour\") : tr(\"au-dessus du budget\")"
+  ]
+ },
+ "soit %@ par mois": {
+  "placeholders": 1,
+  "uses": [
+   "App/Premium/OnboardingOffer.swift:167: ? store.monthlyEquivalent(of: product).map { tr(\"soit \\($0) par mois\") }",
+   "App/Premium/PaywallView.swift:288: store.monthlyEquivalent(of: product).map { tr(\"soit \\($0) par mois\") }"
   ]
  },
  "solde %@": {
@@ -43197,7 +43166,7 @@
  "ta taille": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AppModel.swift:1289: if profile.heightCm == nil { missing.append(tr(\"ta taille\")) }"
+   "App/Core/AppModel.swift:1293: if profile.heightCm == nil { missing.append(tr(\"ta taille\")) }"
   ]
  },
  "terminée": {
@@ -43263,19 +43232,19 @@
  "ton genre": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AppModel.swift:1291: if profile.calculatorSex == nil { missing.append(tr(\"ton genre\")) }"
+   "App/Core/AppModel.swift:1295: if profile.calculatorSex == nil { missing.append(tr(\"ton genre\")) }"
   ]
  },
  "ton poids": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AppModel.swift:1290: if profile.weightKg == nil { missing.append(tr(\"ton poids\")) }"
+   "App/Core/AppModel.swift:1294: if profile.weightKg == nil { missing.append(tr(\"ton poids\")) }"
   ]
  },
  "ton âge": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AppModel.swift:1288: if age == nil { missing.append(tr(\"ton âge\")) }"
+   "App/Core/AppModel.swift:1292: if age == nil { missing.append(tr(\"ton âge\")) }"
   ]
  },
  "tout est prêt": {
@@ -43387,7 +43356,7 @@
  "vente": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:334: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:347: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
   ]
  },
  "vente notée": {
@@ -43399,7 +43368,7 @@
  "ventes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Business/BusinessApp.swift:334: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
+   "App/Screens/MiniApps/Business/BusinessApp.swift:347: detail: tr(\"\\(Fmt.plural(salesCount, tr(\"vente\"), tr(\"ventes\"))) · \\(Fmt.plural(costsCount, tr(\"dépense\"), tr(\"dépenses\"))) ce mois-ci\"))"
   ]
  },
  "ventes notées": {
@@ -43514,7 +43483,7 @@
  "« Maintenant » change selon le moment, et les analyses résument ta journée": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:153: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
+   "App/Premium/PaywallView.swift:158: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
   ]
  },
  "¼ tasse": {
@@ -43837,7 +43806,7 @@
  "À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:47: MiniFootnote(text: tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
+   "App/Screens/MiniApps/Finances/FinancesInvestments.swift:59: MiniFootnote(text: tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
    "App/Screens/Spaces/HoldingEditor.swift:262: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
    "App/Screens/Spaces/HoldingEditor.swift:410: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))",
    "App/Screens/Spaces/MoneySpaces.swift:60: Text(tr(\"À titre informatif seulement : Ardane ne donne aucun conseil d'investissement.\"))"
@@ -43873,7 +43842,7 @@
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesApp.swift:321: MiniSectionTitle(title: tr(\"À venir\"), detail: total > 0 ? tr(\"\\(TF.money(total, currency, decimals: 2)) en 14 jours\") : nil)",
    "App/Screens/MiniApps/Planning/PlanningPages.swift:15: case .upcoming: tr(\"À venir\")",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:72: section(tr(\"À venir\"), upcoming)",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:81: section(tr(\"À venir\"), upcoming)",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:260: sectionHeader(tr(\"À venir\"), route: .studiesDeadlines, identifier: \"studies-deadlines\")"
   ]
  },
@@ -43990,7 +43959,7 @@
  "Échéance : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:324: Text(tr(\"Échéance : \\(Fmt.longDay(deadline))\"))",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:333: Text(tr(\"Échéance : \\(Fmt.longDay(deadline))\"))",
    "Shared/Render/Tiles/ProductivityTiles.swift:32: tile.detail = tr(\"Échéance : \\(Fmt.longDay(deadline))\")"
   ]
  },
@@ -44577,7 +44546,7 @@
  "Étude": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:623: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
+   "App/Core/AdExport.swift:680: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:222: MiniStat(title: tr(\"Étude\"), value: Fmt.minutes(studied), detail: tr(\"sur \\(Fmt.hours(state.weeklyStudyGoalHours))\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:578: Label(state.course(state.timerCourseID)?.name ?? tr(\"Étude\"), systemImage: \"timer\")",
    "App/Screens/MiniApps/Studies/StudiesDeadlines.swift:298: Text(state.course(session.courseID)?.name ?? tr(\"Étude\"))"
@@ -44786,7 +44755,7 @@
   "uses": [
    "App/Screens/MiniApps/Planning/PlanningApp.swift:245: detail: items.isEmpty ? nil : Fmt.plural(items.count, tr(\"élément\"), tr(\"éléments\")))",
    "App/Screens/MiniApps/Planning/PlanningCalendar.swift:360: .accessibilityValue(Text(list.isEmpty ? tr(\"Libre\") : Fmt.plural(list.count, tr(\"élément\"), tr(\"éléments\"))))",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:190: MiniSectionTitle(title: Fmt.longDay(day), detail: items.isEmpty ? nil : Fmt.plural(items.count, tr(\"élément\"), tr(\"éléments\")))",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:199: MiniSectionTitle(title: Fmt.longDay(day), detail: items.isEmpty ? nil : Fmt.plural(items.count, tr(\"élément\"), tr(\"éléments\")))",
    "App/Screens/MiniApps/Studies/StudiesPages.swift:114: MiniSectionTitle(title: Fmt.longDay(day), detail: count == 0 ? nil : Fmt.plural(count, tr(\"élément\"), tr(\"éléments\")))"
   ]
  },
@@ -44795,7 +44764,7 @@
   "uses": [
    "App/Screens/MiniApps/Planning/PlanningApp.swift:245: detail: items.isEmpty ? nil : Fmt.plural(items.count, tr(\"élément\"), tr(\"éléments\")))",
    "App/Screens/MiniApps/Planning/PlanningCalendar.swift:360: .accessibilityValue(Text(list.isEmpty ? tr(\"Libre\") : Fmt.plural(list.count, tr(\"élément\"), tr(\"éléments\"))))",
-   "App/Screens/MiniApps/Planning/PlanningPages.swift:190: MiniSectionTitle(title: Fmt.longDay(day), detail: items.isEmpty ? nil : Fmt.plural(items.count, tr(\"élément\"), tr(\"éléments\")))",
+   "App/Screens/MiniApps/Planning/PlanningPages.swift:199: MiniSectionTitle(title: Fmt.longDay(day), detail: items.isEmpty ? nil : Fmt.plural(items.count, tr(\"élément\"), tr(\"éléments\")))",
    "App/Screens/MiniApps/Studies/StudiesPages.swift:114: MiniSectionTitle(title: Fmt.longDay(day), detail: count == 0 ? nil : Fmt.plural(count, tr(\"élément\"), tr(\"éléments\")))"
   ]
  },

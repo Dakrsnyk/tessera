@@ -23,11 +23,20 @@ struct PaywallView: View {
                         BeforeAfterShowcase()
                         header
                     }
-                    perks
+                    // The plans right under the title, before the advantages: their amount billed is seen without a long
+                    // scroll (App Review 3.1.2(c), refusal of 2026-12-08).
                     if model.isPremium {
                         activeState
                     } else {
                         plans
+                    }
+                    VStack(spacing: 12) {
+                        if context != nil {
+                            Text(tr("Et avec Premium, tout le reste :"))
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        perks
                     }
                     comparison
                     legal
@@ -137,10 +146,6 @@ struct PaywallView: View {
                 .padding(.horizontal, -20)
                 .accessibilityHidden(true)
             }
-            Text(tr("Et avec Premium, tout le reste :"))
-                .font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 6)
         }
         .padding(.top, 4)
         .accessibilityElement(children: .contain)
@@ -251,6 +256,8 @@ struct PaywallView: View {
                         product: product,
                         isSelected: selectedID == product.id,
                         badge: badge(for: product),
+                        unit: unit(for: product),
+                        perMonth: perMonth(for: product),
                         subtitle: subtitle(for: product)
                     ) {
                         selectedID = product.id
@@ -260,21 +267,36 @@ struct PaywallView: View {
         }
     }
 
+    /// No « Essai gratuit » badge nor colored « −28 % » any more: no trial nor calculated price is set off more than the
+    /// amount billed (App Review 3.1.2(c), refusal of 2026-12-08). The yearly plan's price per month is under its amount.
     private func badge(for product: Product) -> String? {
-        if store.introDescription(for: product) != nil { return tr("Essai gratuit") }
-        if product.id == PremiumConfiguration.yearlyID, let savings = store.yearlySavingsPercent { return "−\(savings) %" }
-        if product.id == PremiumConfiguration.lifetimeID { return tr("Paiement unique") }
-        return nil
+        product.id == PremiumConfiguration.lifetimeID ? tr("Paiement unique") : nil
     }
 
-    private func subtitle(for product: Product) -> String {
-        if let intro = store.introDescription(for: product) { return intro }
+    /// The period after the amount billed (« 59,99 $ /an »); nothing for the lifetime purchase.
+    private func unit(for product: Product) -> String? {
+        switch product.id {
+        case PremiumConfiguration.yearlyID: tr("/an")
+        case PremiumConfiguration.monthlyID: tr("/mois")
+        default: nil
+        }
+    }
+
+    /// The yearly plan's price per month, « soit 5,00 $ par mois »: a calculated price, so in small UNDER the amount billed,
+    /// never before it (App Review 3.1.2(c), refusal of 2026-12-08), as in the offer at the end of the first setup.
+    private func perMonth(for product: Product) -> String? {
+        store.monthlyEquivalent(of: product).map { tr("soit \($0) par mois") }
+    }
+
+    /// Under the plan's name, in small: « sans engagement » for the monthly plan, the single payment for the lifetime
+    /// one, nothing for the yearly one (its price per month is under its amount). The trial is told only in the terms
+    /// under the button (App Review 3.1.2(c), refusal of 2026-12-08).
+    private func subtitle(for product: Product) -> String? {
         switch product.id {
         case PremiumConfiguration.yearlyID:
-            if let monthly = store.monthlyEquivalent(of: product) { return tr("\(product.displayPrice) pour 12 mois, soit \(monthly) par mois") }
-            return tr("\(product.displayPrice) pour 12 mois")
+            return nil
         case PremiumConfiguration.monthlyID:
-            return tr("\(product.displayPrice) par mois")
+            return tr("sans engagement")
         default:
             return tr("\(product.displayPrice), une seule fois, sans abonnement")
         }
@@ -298,18 +320,28 @@ struct PaywallView: View {
 
     private var purchaseBar: some View {
         let product = store.products.first { $0.id == selectedID }
-        let trialDays = product.flatMap { store.trialDays(for: $0) }
         return VStack(spacing: 8) {
             if store.loadState == .loaded {
+                // The amount billed of the chosen plan, the biggest price, right above the button and always on screen;
+                // then, smaller and under the button, when it is charged (App Review 3.1.2(c), refusal of 2026-12-08;
+                // same order as the offer at the end of the first setup).
+                if let product {
+                    Text(PremiumStore.billedAmount(of: product))
+                        .font(.title3.weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(.primary)
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("paywall-billed")
+                }
+                purchaseButton(product: product)
                 if let product {
                     Text(store.purchaseTerms(for: product))
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("paywall-terms")
                 }
-                purchaseButton(product: product, trialDays: trialDays)
             }
             Button {
                 Task {
@@ -324,6 +356,8 @@ struct PaywallView: View {
             }
             .disabled(store.isRestoring)
         }
+        // Pinned under the plans: at the biggest text sizes it would leave them no room, nor show the amount billed.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 20)
         .padding(.top, 10)
@@ -331,14 +365,16 @@ struct PaywallView: View {
         .background(.bar)
     }
 
-    private func purchaseButton(product: Product?, trialDays: Int?) -> some View {
+    /// « Continuer », never « Essayer 7 jours gratuits »: the trial is not promoted more than the amount billed (App Review
+    /// 3.1.2(c), refusal of 2026-12-08).
+    private func purchaseButton(product: Product?) -> some View {
         Button {
             guard let product else { return }
             Task { await buy(product) }
         } label: {
             HStack {
                 if store.purchasingID != nil { ProgressView().tint(AppFill.onAccent) }
-                Text(trialDays.map { tr("Essayer \($0) jours gratuits") } ?? tr("Continuer"))
+                Text(tr("Continuer"))
                     .font(.headline)
                     .foregroundStyle(.onAccent)
             }
@@ -397,39 +433,69 @@ private struct PlanSurface: ViewModifier {
     }
 }
 
+/// A plan: its name and, in small, « sans engagement » or the single payment; on the right, the amount billed, the
+/// biggest price of the card, and in small under it the yearly plan's price per month (App Review 3.1.2(c), refusal of
+/// 2026-12-08). In the accessibility text sizes the amount goes under the name, so that the name is never squeezed
+/// letter by letter.
 private struct PlanCard: View {
     let product: Product
     let isSelected: Bool
     let badge: String?
-    let subtitle: String
+    /// « /an », « /mois » after the amount billed; nil for a single payment.
+    let unit: String?
+    /// « soit 5,00 $ par mois », under the amount billed; nil but for the yearly plan.
+    let perMonth: String?
+    let subtitle: String?
     let action: () -> Void
     @Environment(\.appStyle) private var style
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 8) {
+            VStack(alignment: .trailing, spacing: 4) {
+                HStack(spacing: 14) {
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .font(.title3)
+                        .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                    VStack(alignment: .leading, spacing: 3) {
                         Text(product.displayName)
-                            .font(.headline)
+                            .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.primary)
+                        // Under the name, not beside it: with the amount billed on the same line, the name had no room.
                         if let badge {
                             Text(badge)
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(Color.premiumInk)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 3)
                                 .background(Color.premiumFill, in: Capsule())
                         }
+                        if let subtitle {
+                            Text(subtitle)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if typeSize.isAccessibilitySize {
+                            price
+                            perMonthLine(alignment: .leading)
+                        }
                     }
-                    Text(subtitle)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    // All the width the price leaves, without a Spacer: beside one, the column only gets half of it
+                    // and the name breaks in the middle of « Premium » (Pieges-connus, 2026-11-05).
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if !typeSize.isAccessibilitySize {
+                        price
+                            .layoutPriority(1)
+                    }
                 }
-                Spacer(minLength: 0)
+                // Under the amount billed, on the card's whole width: in the price column, its longer line (« equal to
+                // $3.75 per month ») would set the column's width and squeeze the plan's name.
+                if !typeSize.isAccessibilitySize {
+                    perMonthLine(alignment: .trailing)
+                }
             }
             .padding(16)
             .modifier(PlanSurface(isSelected: isSelected, tint: CristalPalette.of(style.id).tintColor))
@@ -440,5 +506,43 @@ private struct PlanCard: View {
         }
         .buttonStyle(.pressable)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        // As the bar under the plans: past this size the price per month could grow bigger than the amount billed,
+        // which is cut to one line (App Review 3.1.2(c), refusal of 2026-12-08).
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    /// The amount billed and its period, « 59,99 $ /an », read « 59,99 $ par an » by VoiceOver, not « slash an ».
+    private var price: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 2) {
+            Text(product.displayPrice)
+                .font(.title2.weight(.heavy))
+                .monospacedDigit()
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                // The amount first: when the line is short, the period shrinks, never the amount billed.
+                .layoutPriority(1)
+            if let unit {
+                Text(unit)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(PremiumStore.billedAmount(of: product)))
+    }
+
+    /// The yearly plan's price per month, smaller and under the amount billed.
+    @ViewBuilder private func perMonthLine(alignment: HorizontalAlignment) -> some View {
+        if let perMonth {
+            Text(perMonth)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(alignment == .trailing ? .trailing : .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: alignment == .trailing ? .trailing : .leading)
+        }
     }
 }

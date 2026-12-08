@@ -6,6 +6,16 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-08 : refus d'Apple (3.1.2(c), abonnements) et correction de la page Premium
+- Version 1.0 (build 713) refusée le 2026-12-08 : l'essai gratuit ne disait pas assez que le paiement démarre seul, il était plus mis en avant que le montant facturé, et ce montant n'était pas assez visible.
+- Corrigé dans `PaywallView`, `OnboardingOffer` et `PremiumStore` :
+  - le montant facturé (« 44,99 $ /an ») est le plus gros prix de chaque plan, et il est répété en gros au-dessus du bouton ;
+  - l'essai gratuit n'apparaît que dans le texte sous le bouton : « débités automatiquement… à la fin de l'essai gratuit (7 jours), sauf annulation au moins 24 h avant » ;
+  - le bouton dit « Continuer » ;
+  - il n'y a plus de badge « Essai gratuit » ni « −28 % ».
+- Nouveau texte traduit dans les 6 langues (part 145).
+- Suite : un `[check]`, puis une version publique `[testflight]` avec le oui du PDG. Le PDG vérifie la page sur son iPhone et remplace la capture « Review Information » des 2 abonnements (l'ancienne montre la mise en page refusée). Ensuite, dans App Store Connect, il choisit le nouveau build pour la version 1.0 et fait « Resubmit to App Review ». Étapes et message en anglais : `docs/lancement/reponse-apple-2026-12-08.md`.
+
 ## 2026-12-02 : logo « Ardoise » dans l'app et les pubs
 - Build public 673 : icône Ardoise principale et gratuite ; il remplace le 672 dans la soumission à Apple.
 - 18 vidéos validées (publiées du 6 au 11 déc.) : carte de fin refaite (logo Ardoise, halo gris neutre), contrôlées. Fichiers changés, donc **à revalider par le PDG au QG**. Les autres vidéos (réserve) gardent l'ancien logo : relancer `~/ardane-tools/campaign/_logo-ardoise/` si l'une est reprise.

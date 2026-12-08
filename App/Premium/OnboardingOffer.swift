@@ -4,7 +4,8 @@ import WidgetKit
 
 /// The offer at the end of the first launch, in the « Avant / Après » look chosen by the PDG on 2026-12-02 (before,
 /// the « Vitrine » of 2026-11-23): one Home Screen cut in two by a slider (`BeforeAfterShowcase`), the yearly and the
-/// monthly plan side by side, and the free week, on black and gold (dark mode) or white and gold (light mode). Shown
+/// monthly plan side by side, their amount billed first (the free week only in the terms, App Review 3.1.2(c), refusal
+/// of 2026-12-08), on black and gold (dark mode) or white and gold (light mode). Shown
 /// after the notifications page, never blocking: « Plus tard » enters the app. It comes back once, three days later,
 /// for someone still without Premium (`WelcomeOfferReturn`, PDG 2026-11-27).
 struct OnboardingOffer: View {
@@ -19,7 +20,6 @@ struct OnboardingOffer: View {
 
     private var plans: [Product] { [store.yearly, store.monthly].compactMap { $0 } }
     private var selected: Product? { plans.first { $0.id == selectedID } }
-    private var trialDays: Int? { selected.flatMap { store.trialDays(for: $0) } }
 
     // MARK: Colors (black and gold / white and gold, from the mockup)
 
@@ -154,6 +154,11 @@ struct OnboardingOffer: View {
                     planCard(product)
                 }
             }
+            // Same height for both cards, whatever the length of the line under the amount.
+            .fixedSize(horizontal: false, vertical: true)
+            // Two cards side by side: past this size the amount billed would be cut (« $44… »), and it must stay the
+            // most visible price (App Review 3.1.2(c), refusal of 2026-12-08).
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .padding(.top, 4)
         }
     }
@@ -164,7 +169,7 @@ struct OnboardingOffer: View {
         // The amount billed is the biggest price (App Review 3.1.2): the yearly price per month only comes under it.
         let unit = yearly ? tr("/an") : tr("/mois")
         let detail: String? = yearly
-            ? store.monthlyEquivalent(of: product).map { tr("\($0) par mois") }
+            ? store.monthlyEquivalent(of: product).map { tr("soit \($0) par mois") }
             : tr("sans engagement")
         return Button {
             Haptics.tap()
@@ -172,21 +177,14 @@ struct OnboardingOffer: View {
         } label: {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .center, spacing: 6) {
+                    // All the width left by the check mark, without a Spacer, which would take half of it. No gold
+                    // « −28 % » badge any more: a calculated price set off by its color (App Review 3.1.2(c), refusal
+                    // of 2026-12-08); the price per month stays in small under the amount billed.
                     Text(yearly ? tr("Annuel") : tr("Mensuel"))
                         .font(.subheadline.weight(.bold))
                         .lineLimit(1)
-                    // Inside the card: drawn over its edge, the badge was cut off (2026-11-23 capture). Computed from
-                    // the real prices of the App Store; hidden when they cannot be compared.
-                    if yearly, let savings = store.yearlySavingsPercent {
-                        Text(verbatim: "−\(savings) %")
-                            .font(.caption.weight(.heavy))
-                            .foregroundStyle(Color(hex: "0A0A0A"))
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 2)
-                            .background(gold, in: Capsule())
-                            .fixedSize()
-                    }
-                    Spacer(minLength: 4)
+                        .minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
                         .foregroundStyle(isSelected ? gold : ink2)
@@ -197,23 +195,30 @@ struct OnboardingOffer: View {
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
+                        // The amount first: when the card is narrow, the period shrinks, never the amount billed.
+                        .layoutPriority(1)
                     Text(unit)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(ink2)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
+                // Read « 59,99 $ par an » by VoiceOver, not « slash an ».
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(PremiumStore.billedAmount(of: product)))
                 if let detail {
+                    // Two lines if needed: « entspricht 5,00 € pro Monat » is wider than a card on a small iPhone.
                     Text(detail)
                         .font(.footnote)
                         .foregroundStyle(ink2)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .minimumScaleFactor(0.8)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .foregroundStyle(ink)
             .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(cardFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -236,13 +241,25 @@ struct OnboardingOffer: View {
 
     private var purchaseBar: some View {
         VStack(spacing: 8) {
+            // The amount billed of the chosen plan, the biggest price by the button, always on screen (App Review 3.1.2(c),
+            // refusal of 2026-12-08): the cards can be under the bar on a small iPhone.
+            if let selected {
+                Text(PremiumStore.billedAmount(of: selected))
+                    .font(.title3.weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(ink)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("onboarding-offer-billed")
+            }
             Button {
                 guard let selected else { return }
                 Task { await buy(selected) }
             } label: {
                 HStack {
                     if store.purchasingID != nil { ProgressView().tint(buyInk) }
-                    Text(trialDays.map { tr("Essayer \($0) jours gratuits") } ?? tr("Continuer"))
+                    // « Continuer », never « Essayer 7 jours gratuits »: the trial is not promoted more than the amount
+                    // billed (App Review 3.1.2(c), refusal of 2026-12-08).
+                    Text(tr("Continuer"))
                         .font(.headline)
                         .foregroundStyle(buyInk)
                 }
@@ -257,7 +274,7 @@ struct OnboardingOffer: View {
             // What is charged and when, right under the button (App Store rule 3.1.2).
             if let selected {
                 Text(store.purchaseTerms(for: selected))
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(ink2)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -273,6 +290,8 @@ struct OnboardingOffer: View {
             .font(.caption.weight(.medium))
             .foregroundStyle(ink2)
         }
+        // Pinned under the plans: at the biggest text sizes it would leave them no room, nor show the amount billed.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .padding(.horizontal, 22)
         .padding(.top, 10)
         .padding(.bottom, 8)
