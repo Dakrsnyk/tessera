@@ -48,7 +48,12 @@ final class PremiumTrialOfferTests: XCTestCase {
             .appendingPathComponent("Config/Ardane.storekit")
         guard let text = try? String(contentsOf: url, encoding: .utf8) else { throw XCTSkip("Config/Ardane.storekit is not readable from here") }
         XCTAssertFalse(text.contains("payAsYouGo"))
-        XCTAssertFalse(text.contains("4,99") || text.contains("4.99"))
+        // The old offer was a first month at 4,99 $. Since 2026-12-08 4,99 $ is the real monthly price (aligned on App
+        // Store Connect): what must not come back is a paid introductory offer, so no offer carries a price.
+        for plan in try subscriptions() {
+            let offer = plan["introductoryOffer"] as? [String: Any] ?? [:]
+            XCTAssertNil(offer["displayPrice"], "\(plan["productID"] ?? "?") has a paid introductory offer")
+        }
     }
 
     func testTrialLengthInDays() {
