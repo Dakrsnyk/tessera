@@ -447,3 +447,12 @@ only p5-expense-empty p5-expense-3 p5-expense-38 p5-expense-empty-light p5-expen
 p7-nutri-empty app-nutrition -screenshotMealsNone 1 -screenshotScanButtons YES -screenshotAppearance light
 p7-nutri-a app-nutrition -screenshotMealsNone 1 -screenshotFood pasta:250,tomatosauce:125,bread:40 -screenshotScanButtons YES -screenshotAppearance light
 only p7-nutri-empty p7-nutri-a
+
+# « Every family dinner: "So… how are your investments?" » (c1219-1300, 2026-12-07) : Finances › Placements en anglais et en clair, avec
+# le portefeuille fictif et les cours fixes des widgets p8 (-screenshotInvest 1, AdInvest ; aucun cours réseau, pas de « Yahoo Finance »
+# en bas), en tranches -screenshotScroll (s00 haut, s50 milieu, s100 bas). Le portefeuille fictif reste enregistré : bloc à garder en
+# dernier. Barre d'état à 9:41 et date du jour du run : à corriger au montage.
+p8-invest-s00 app-finances-investments -screenshotInvest 1 -screenshotScroll 0 -screenshotAppearance light
+p8-invest-s50 app-finances-investments -screenshotInvest 1 -screenshotScroll 0.5 -screenshotAppearance light
+p8-invest-s100 app-finances-investments -screenshotInvest 1 -screenshotScroll 1 -screenshotAppearance light
+only p8-invest-s00 p8-invest-s50 p8-invest-s100
