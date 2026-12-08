@@ -64,6 +64,8 @@ final class PaywallCaptureTests: XCTestCase {
             try await capture(paywall, name: "paywall-premium-\(look)-long", scheme: scheme, height: 1500)
             let offer = OnboardingOffer(onDone: {}).environment(model).environment(store)
             try await capture(offer, name: "paywall-onboarding-\(look)", scheme: scheme)
+            // The plans of this offer are under the slider and the title: the whole page, as for the Premium page.
+            try await capture(offer, name: "paywall-onboarding-\(look)-long", scheme: scheme, height: 1500)
         }
         // Big text (the largest size that is not an accessibility one, then the second accessibility size): the plan's
         // name must stay whole and the amount billed must stay the biggest price (review of 2026-12-08).
@@ -71,7 +73,7 @@ final class PaywallCaptureTests: XCTestCase {
             let paywall = PaywallView(context: nil).environment(model).environment(store).environment(\.dynamicTypeSize, size)
             try await capture(paywall, name: "paywall-premium-light-\(label)", scheme: .light, height: 1500)
             let offer = OnboardingOffer(onDone: {}).environment(model).environment(store).environment(\.dynamicTypeSize, size)
-            try await capture(offer, name: "paywall-onboarding-light-\(label)", scheme: .light)
+            try await capture(offer, name: "paywall-onboarding-light-\(label)", scheme: .light, height: 1500)
         }
     }
 
