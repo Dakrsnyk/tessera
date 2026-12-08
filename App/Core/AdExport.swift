@@ -962,7 +962,7 @@ enum AdInvest {
         var state = PortfolioState()
         state.holdings = [
             Holding(id: id("01"), kind: .etf, name: "World ETF", symbol: "WORLD", quantity: 160, costBasis: 5_400, manualPrice: 41.25),
-            Holding(id: id("02"), kind: .stock, name: tr("Exemple Inc."), symbol: "EXMP", quantity: 18, costBasis: 2_700, manualPrice: 186.4),
+            Holding(id: id("02"), kind: .stock, name: "SagSécurité Inc.", symbol: "EXMP", quantity: 18, costBasis: 2_700, manualPrice: 186.4),
             Holding(id: id("03"), kind: .crypto, name: "Bitcoin", symbol: "bitcoin", quantity: 0.08, costBasis: 4_200),
             Holding(id: id("04"), kind: .crypto, name: "Ethereum", symbol: "ethereum", quantity: 1.2, costBasis: 3_000),
             Holding(id: id("05"), kind: .cash, name: tr("Liquidités"), symbol: "CAD", quantity: 1_250, costBasis: 1_250),
