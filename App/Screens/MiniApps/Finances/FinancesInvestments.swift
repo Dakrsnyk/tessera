@@ -22,6 +22,16 @@ struct FinancesInvestmentsPage: View {
     /// The ring shows this many placements, then groups the rest in « Autres ».
     private static let ringLimit = 7
 
+    /// Ads (`-screenshotInvest`, made-up portfolio and fixed prices): no price provider named under figures it did not give.
+    /// Always false in Release.
+    private static var hidesPriceSource: Bool {
+        #if DEBUG
+        return ScreenshotMode.isActive && UserDefaults.standard.object(forKey: "screenshotInvest") != nil
+        #else
+        return false
+        #endif
+    }
+
     /// The colour of a placement: the same in the widgets (`PlacementColors`, shared); it doesn't change when
     /// values move.
     private func hex(of holding: Holding) -> String {
@@ -43,7 +53,9 @@ struct FinancesInvestmentsPage: View {
                 valueCard(positions: positions)
                 holdingsList(positions: positions)
             }
-            MiniFootnote(text: tr("Cours : Yahoo Finance, possiblement différés."))
+            if !Self.hidesPriceSource {
+                MiniFootnote(text: tr("Cours : Yahoo Finance, possiblement différés."))
+            }
             MiniFootnote(text: tr("À titre informatif seulement : Ardane ne donne aucun conseil d'investissement."))
         }
         .navigationTitle(tr("Placements"))

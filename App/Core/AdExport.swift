@@ -198,6 +198,10 @@ enum AdExport {
             guard let layout = LayoutKind(rawValue: raw) else { throw AdFailure("unknown layout « \(raw) »") }
             design.style.layout = layout
         }
+        // hide=footnote|caption… (2026-12-07): the Studio's hidden parts (« footnote » takes away the note naming the price provider).
+        if let parts = job.string("hide") {
+            design.style.hidden.formUnion(parts.split(separator: "|").map(String.init))
+        }
         // quote=N [notes=<palette>] (ads, 2026-12-04): a quote widget with note N of AdNotes.
         if kind == .quote, let number = job.args["quote"].flatMap(Int.init) {
             design.options.quote = AdNotes.quote(number, palette: job.string("notes"))
@@ -217,8 +221,17 @@ enum AdExport {
             parser.locale = Locale(identifier: "en_US_POSIX")
             parser.dateFormat = "yyyy-MM-dd"
             guard let day = parser.date(from: raw) else { throw AdFailure("date « \(raw) » is not YYYY-MM-DD") }
-            MK.nowOverride = Calendar.current.date(bySettingHour: 9, minute: 41, second: 0, of: day) ?? day
+            // time=HH:MM (2026-12-07): that hour instead of 9:41 (an ad posted at 13:00).
+            var hour = 9, minute = 41
+            if let time = job.string("time") {
+                let parts = time.split(separator: ":").compactMap { Int($0) }
+                guard parts.count == 2, (0..<24).contains(parts[0]), (0..<60).contains(parts[1]) else { throw AdFailure("time « \(time) » is not HH:MM") }
+                hour = parts[0]
+                minute = parts[1]
+            }
+            MK.nowOverride = Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: day) ?? day
         }
+        if job.string("time") != nil, job.string("date") == nil { throw AdFailure("time= needs date=") }
         defer { MK.nowOverride = nil }
         let familyText = job.string("family") ?? "small"
         guard let widgetFamily = family(familyText) else { throw AdFailure("unknown family « \(familyText) »") }
@@ -280,14 +293,23 @@ enum AdExport {
                 payload.domains.business.save(SalesEntry(date: MK.now, amount: amount))
             }
         }
-        // meals=none (ads, 2026-12-07): the day without any meal; food=id:g|id:g: then this lunch of the food table noted now
-        // (AdMeals), so that two meals of the same calories leave the same « Calories left » (« Same calories. Not the same protein. »).
+        // invest=1|2 (ads, 2026-12-07): the made-up portfolio, watchlist and fixed prices of AdInvest (no network, no third-party
+        // brand); 2: a minute later, the coins having moved a little (« live »).
+        if let raw = job.string("invest") {
+            guard let step = Int(raw), (1...2).contains(step) else { throw AdFailure("invest « \(raw) »: 1 or 2") }
+            AdInvest.apply(step, to: &payload.domains, now: MK.now)
+            payload.crypto = .ready(AdInvest.bitcoin(step, now: MK.now, currency: payload.settings.currencyCode))
+            // The coins in the currency of the portfolio: one « $ » everywhere, never « $ » beside « US$ ».
+            payload.settings.cryptoCurrency = payload.settings.currencyCode.lowercased()
+        }
         // goals=app (2026-12-07): the nutrition goals the app holds (in the captures, those calculated for the sample person) instead
         // of the sample's defaults, so that the widgets leave the same « Calories left » as the Nutrition screen captured beside them.
         if let goals = job.string("goals") {
             guard goals == "app" else { throw AdFailure("unknown goals « \(goals) » (app)") }
             payload.domains.nutrition.goals = SharedStore.shared.state(NutritionState.self).goals
         }
+        // meals=none (ads, 2026-12-07): the day without any meal; food=id:g|id:g: then this lunch of the food table noted now
+        // (AdMeals), so that two meals of the same calories leave the same « Calories left » (« Same calories. Not the same protein. »).
         if let meals = job.string("meals") {
             guard meals == "none" else { throw AdFailure("unknown meals « \(meals) » (none)") }
             AdMeals.clearDay(&payload.domains.nutrition, now: MK.now)
@@ -918,6 +940,69 @@ enum AdMeals {
 
     static func log(_ items: [(food: FoodItem, grams: Double)], into state: inout NutritionState, now: Date) {
         for item in items { state.log(item.food, grams: item.grams, meal: .lunch, at: now) }
+    }
+}
+
+/// Ads, « Every family dinner: "So… how are your investments?" » (c1219-1300): a made-up portfolio worth about $20,000, in gain (cash at
+/// 1,250 so that the rounded shares add up to 100 %), with no
+/// third-party brand (a generic « World ETF » in place of the sample's ETF), a watchlist of four coins and fixed prices, so that
+/// every run shows the same figures (`invest=` of an export job, `-screenshotInvest` of a screen). Fixed ids: the colours of the
+/// placements (`PlacementColors`, drawn from the id) are the same on the widgets and on the Placements page.
+/// Step 1: the prices of the capture; step 2: a minute later, each coin moved by `moves` (« live »).
+enum AdInvest {
+    private static let coins: [(id: String, symbol: String, name: String, price: Double, change: Double)] = [
+        ("bitcoin", "BTC", "Bitcoin", 64_210, 2.4), ("ethereum", "ETH", "Ethereum", 3_180, -1.2),
+        ("solana", "SOL", "Solana", 148, 5.6), ("cardano", "ADA", "Cardano", 0.62, 1.9),
+    ]
+    private static let moves: [String: Double] = ["bitcoin": 0.003, "ethereum": -0.002, "solana": 0.003, "cardano": -0.002]
+    private static let shareChanges: [String: Double] = ["WORLD": 0.6, "EXMP": 1.1]
+
+    static func portfolio() -> PortfolioState {
+        func id(_ last: String) -> UUID { UUID(uuidString: "AD000000-0000-4000-8000-0000000000\(last)") ?? UUID() }
+        var state = PortfolioState()
+        state.holdings = [
+            Holding(id: id("01"), kind: .etf, name: "World ETF", symbol: "WORLD", quantity: 160, costBasis: 5_400, manualPrice: 41.25),
+            Holding(id: id("02"), kind: .stock, name: tr("Exemple Inc."), symbol: "EXMP", quantity: 18, costBasis: 2_700, manualPrice: 186.4),
+            Holding(id: id("03"), kind: .crypto, name: "Bitcoin", symbol: "bitcoin", quantity: 0.08, costBasis: 4_200),
+            Holding(id: id("04"), kind: .crypto, name: "Ethereum", symbol: "ethereum", quantity: 1.2, costBasis: 3_000),
+            Holding(id: id("05"), kind: .cash, name: tr("Liquidités"), symbol: "CAD", quantity: 1_250, costBasis: 1_250),
+        ]
+        state.watchlist = coins.map(\.id)
+        return state
+    }
+
+    /// The price and the change of a coin at this step: the change of step 2 follows from the same previous close.
+    private static func quote(_ coin: (id: String, symbol: String, name: String, price: Double, change: Double), step: Int) -> (price: Double, change: Double) {
+        let move = step == 2 ? moves[coin.id] ?? 0 : 0
+        return (coin.price * (1 + move), ((1 + coin.change / 100) * (1 + move) - 1) * 100)
+    }
+
+    static func apply(_ step: Int, to data: inout DomainData, now: Date) {
+        data.portfolio = portfolio()
+        var prices: [String: Double] = [:]
+        var changes = shareChanges
+        data.quotes = coins.map { coin in
+            let live = quote(coin, step: step)
+            prices[coin.id] = live.price
+            changes[coin.id] = live.change
+            return CoinQuote(id: coin.id, symbol: coin.symbol, name: coin.name, price: live.price, change24h: live.change, fetchedAt: now)
+        }
+        data.prices = PriceBook(prices: prices, changes: changes, fetchedAt: now)
+    }
+
+    /// Bitcoin for the Crypto widget: a fixed week (56 points, rising with a dip) ending at the price of the step.
+    static func bitcoin(_ step: Int, now: Date, currency: String) -> CoinSnapshot {
+        let coin = coins[0]
+        let current = quote(coin, step: step)
+        var line = (0..<56).map { index -> Double in
+            let point = Double(index)
+            return 1 + sin(point / 6) * 0.018 + point * 0.0006
+        }
+        let scale = coin.price / (line.last ?? 1)
+        line = line.map { $0 * scale }
+        line[line.count - 1] = current.price
+        return CoinSnapshot(id: coin.id, symbol: coin.symbol, name: coin.name, currency: currency.uppercased(), price: current.price,
+                            change24h: current.change, sparkline: line, fetchedAt: now)
     }
 }
 

@@ -2386,3 +2386,14 @@ widget p7-pl-s-b-light kind=proteinLeft family=small scale=4 theme=light date=20
 widget p7-pl-s-b-dark kind=proteinLeft family=small scale=4 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
 widget p7-pl-s-b-minimal kind=proteinLeft family=small scale=4 theme=minimal date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
 only p7-cl-m-b-menthe p7-cl-m-b-matcha p7-cl-m-b-lin p7-cl-m-b-light p7-cl-m-b-dark p7-cl-m-b-minimal p7-mac-m-b-menthe p7-mac-m-b-matcha p7-mac-m-b-lin p7-mac-m-b-light p7-mac-m-b-dark p7-mac-m-b-minimal p7-pl-s-b-menthe p7-pl-s-b-matcha p7-pl-s-b-lin p7-pl-s-b-light p7-pl-s-b-dark p7-pl-s-b-minimal
+# --- Pub « Every family dinner: "So… how are your investments?" » (c1219-1300, Placements, 2026-12-07) : le mardi 22 déc. à 13 h
+# (time=, ajouté le 2026-12-07), thème Light, couleur de Finances ; portefeuille fictif d'une valeur d'environ 20 000 $ (20 158 $, +3 608 $),
+# « World ETF » générique, quatre cryptos suivies et cours fixes en $ (invest=1, AdInvest, sans réseau) ; -2 : une minute plus tard,
+# cours bougés (invest=2). Liste de suivi sans sa note de bas (hide=footnote : elle nomme le fournisseur des cours).
+widget p8-pf-s kind=portfolio family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1
+widget p8-al-s kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1
+widget p8-cr-s kind=crypto family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1
+widget p8-cr-s-2 kind=crypto family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:01 invest=2
+widget p8-wl-m kind=watchlist family=medium scale=3 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 hide=footnote
+widget p8-wl-m-2 kind=watchlist family=medium scale=3 theme=light accent=2F8F7A date=2026-12-22 time=13:01 invest=2 hide=footnote
+only p8-pf-s p8-al-s p8-cr-s p8-cr-s-2 p8-wl-m p8-wl-m-2

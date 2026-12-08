@@ -34,6 +34,15 @@ enum ScreenshotMode {
                 for id in content.tasks.filter({ !$0.isDone }).prefix(tasksDone).map(\.id) { content.toggleTask(id) }
             }
         }
+        // Ads: `-screenshotInvest 1` (or 2, a minute later), the made-up portfolio, watchlist and fixed prices of AdInvest
+        // (c1219-1300); AppModel.refreshMarkets then keeps them instead of reading the live prices.
+        if UserDefaults.standard.object(forKey: "screenshotInvest") != nil {
+            let step = min(max(UserDefaults.standard.integer(forKey: "screenshotInvest"), 1), 2)
+            var data = SampleData.domains(now: Date())
+            AdInvest.apply(step, to: &data, now: Date())
+            model.update(\.portfolio) { $0 = data.portfolio }
+            model.seedDemoCaches(data)
+        }
         // Ads: `-screenshotMealsNone 1`, the day without any meal; `-screenshotFood pasta:250,tomatosauce:125,bread:40`, then this
         // lunch noted now (AdMeals, « Same calories. Not the same protein. »). Saved like any change: give both, so that the
         // capture is the same however many times it runs.

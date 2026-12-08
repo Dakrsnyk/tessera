@@ -627,6 +627,10 @@ final class AppModel {
     }
 
     func refreshMarkets() async {
+        #if DEBUG
+        // Ads (`-screenshotInvest`, ScreenshotMode): the fixed prices of the capture stay, never the live ones.
+        if ScreenshotMode.isActive, UserDefaults.standard.object(forKey: "screenshotInvest") != nil { return }
+        #endif
         prices = await MarketService.priceBook(for: portfolio, allowNetwork: true)
         quotes = await MarketService.coinQuotes(portfolio.watchlist, allowNetwork: true)
         global = await MarketService.global(allowNetwork: true)
