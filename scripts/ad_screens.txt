@@ -465,3 +465,29 @@ p9-barbe-a-papa-studio-b studio-style -screenshotStudioKind habits -screenshotSt
 p9-y2k-frutiger-studio studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook y2k-frutiger -screenshotLights 1 -screenshotAppearance light
 p9-y2k-frutiger-studio-b studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook y2k-frutiger -screenshotAppearance light
 only p9-barbe-a-papa-studio p9-barbe-a-papa-studio-b p9-y2k-frutiger-studio p9-y2k-frutiger-studio-b
+
+# c1219-1930, pub 2 (2026-12-08) : le menu Style du Studio qui défile de haut en bas (demande du PDG), dans l'état exact de
+# hs-studio-plain, en 21 tranches (-screenshotScroll 0 à 1 par pas de 0.05), recollées par la production. Bloc en dernier :
+# le -screenshotScroll enregistré reste pour les captures suivantes du run.
+p9-style-s00 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0
+p9-style-s05 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.05
+p9-style-s10 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.10
+p9-style-s15 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.15
+p9-style-s20 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.20
+p9-style-s25 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.25
+p9-style-s30 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.30
+p9-style-s35 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.35
+p9-style-s40 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.40
+p9-style-s45 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.45
+p9-style-s50 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.50
+p9-style-s55 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.55
+p9-style-s60 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.60
+p9-style-s65 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.65
+p9-style-s70 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.70
+p9-style-s75 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.75
+p9-style-s80 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.80
+p9-style-s85 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.85
+p9-style-s90 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.90
+p9-style-s95 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.95
+p9-style-s100 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 1
+only p9-style-s00 p9-style-s05 p9-style-s10 p9-style-s15 p9-style-s20 p9-style-s25 p9-style-s30 p9-style-s35 p9-style-s40 p9-style-s45 p9-style-s50 p9-style-s55 p9-style-s60 p9-style-s65 p9-style-s70 p9-style-s75 p9-style-s80 p9-style-s85 p9-style-s90 p9-style-s95 p9-style-s100
