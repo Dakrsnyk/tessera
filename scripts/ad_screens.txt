@@ -499,3 +499,12 @@ p9-style-s62 studio-style -screenshotStudioKind habits -screenshotStudioFormat m
 p9-style-s63 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.63
 p9-style-s64 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.64
 only p9-style-s61 p9-style-s62 p9-style-s63 p9-style-s64
+
+# c1223-0900-2 « What's your deadlift PR? » (Fitness, 2026-12-08) : la mini-app Fitness en haut et sa page Progrès, en sombre, le même
+# jour (UTC) que les widgets p10 du kit d'images, la séance de démo en cours sur Full body quel que soit le jour (AdFitness).
+p10-fitness app-fitness -screenshotFitnessRoutine full -screenshotScroll 0 -screenshotAppearance dark
+p10-fitness-progress app-fitness-progress -screenshotFitnessRoutine full -screenshotAppearance dark
+# En plus, pour voir le record de soulevé de terre (100 kg × 5) à l'écran : la catégorie Dos de Progrès et la page de l'exercice.
+p10-fitness-back app-fitness-progress-back -screenshotFitnessRoutine full -screenshotAppearance dark
+p10-fitness-deadlift app-fitness-exercise-deadlift -screenshotFitnessRoutine full -screenshotAppearance dark
+only p10-fitness p10-fitness-progress p10-fitness-back p10-fitness-deadlift
