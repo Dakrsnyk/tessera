@@ -242,6 +242,12 @@ enum AdExport {
         let size = WidgetMetrics.size(widgetFamily)
         let ink = job.string("ink").flatMap { isHex($0) ? $0 : nil }
         var payload = MK.payload(widgetDesign)
+        // clock=12 (ads, 2026-12-08): the 12-hour clock of the app's settings (« at 2:00 » instead of « at 14:00 », the default),
+        // for an ad in English (« Your day in two sentences. »); clock=24 the default.
+        if let clock = job.string("clock") {
+            guard clock == "12" || clock == "24" else { throw AdFailure("clock « \(clock) »: 12 or 24") }
+            payload.settings.uses24HourClock = clock == "24"
+        }
         // bedtime=N (ads, 2026-12-04): the evening list, the deadline and the project of « Empty your head before bed. ».
         if let step = job.args["bedtime"].flatMap(Int.init) {
             AdBedtime.apply(step, tasks: &payload.content.tasks, productivity: &payload.domains.productivity, now: MK.now)

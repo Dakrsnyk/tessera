@@ -19,7 +19,7 @@ struct PlanningTasksPage: View {
     }
 
     @Environment(AppModel.self) private var model
-    @State private var filter: Filter = .open
+    @State private var filter: Filter = Self.initialFilter
     @State private var editing: TaskItem?
     @State private var quickTitle = ""
     /// The day shown by the « Aujourd'hui » filter: any day, before or after.
@@ -27,6 +27,15 @@ struct PlanningTasksPage: View {
     @Environment(\.appStyle) private var style
 
     private var accentHex: String { MiniApp.planning.colorHex }
+
+    /// « À faire »; in the test builds, `-screenshotTasksFilter today` opens the page on « Aujourd'hui », where a checked task
+    /// stays in the list (ads, « Your day in two sentences. », 2026-12-08).
+    private static var initialFilter: Filter {
+        #if DEBUG
+        if let raw = UserDefaults.standard.string(forKey: "screenshotTasksFilter"), let filter = Filter(rawValue: raw) { return filter }
+        #endif
+        return .open
+    }
 
     var body: some View {
         let now = Date()

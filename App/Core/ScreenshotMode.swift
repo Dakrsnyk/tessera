@@ -26,11 +26,19 @@ enum ScreenshotMode {
         // Ads: `-screenshotTasksDone 1`, the demo tasks with their first N open ones checked (the Tasks screen just after a
         // tap). Saved like any change: in scripts/ad_screens.txt a last line with 0 puts the list back for the next captures.
         // `-screenshotTasksDone 0` puts the demo list back unchecked (the captures that follow see the usual tasks).
-        if UserDefaults.standard.object(forKey: "screenshotTasksDone") != nil {
+        // Ads (« Your day in two sentences. », c1223-1300-2, 2026-12-08): `-screenshotTasks Call%20the%20dentist|Buy%20groceries`,
+        // these open tasks due today instead of the demo ones, as `tasks=` of an export job (the launch arguments are cut at the
+        // spaces, hence the %20); with `-screenshotTasksDone N`, the first N of them checked.
+        let adTasks = UserDefaults.standard.string(forKey: "screenshotTasks")
+        if UserDefaults.standard.object(forKey: "screenshotTasksDone") != nil || adTasks != nil {
             let tasksDone = UserDefaults.standard.integer(forKey: "screenshotTasksDone")
             model.updateContent { content in
-                // From the demo list each time, so the capture is the same however many times it runs.
-                content.tasks = SampleData.content(now: Date()).tasks
+                // From the demo list (or the given one) each time, so the capture is the same however many times it runs.
+                content.tasks = adTasks.map { text in
+                    text.split(separator: "|").map { name in
+                        TaskItem(title: String(name).removingPercentEncoding ?? String(name), due: DateMath.startOfDay(Date()))
+                    }
+                } ?? SampleData.content(now: Date()).tasks
                 for id in content.tasks.filter({ !$0.isDone }).prefix(tasksDone).map(\.id) { content.toggleTask(id) }
             }
         }
