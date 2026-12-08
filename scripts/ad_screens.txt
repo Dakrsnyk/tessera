@@ -456,3 +456,12 @@ p8-invest-s00 app-finances-investments -screenshotInvest 1 -screenshotScroll 0 -
 p8-invest-s50 app-finances-investments -screenshotInvest 1 -screenshotScroll 0.5 -screenshotAppearance light
 p8-invest-s100 app-finances-investments -screenshotInvest 1 -screenshotScroll 1 -screenshotAppearance light
 only p8-invest-s00 p8-invest-s50 p8-invest-s100
+
+# c1219-1930, personnalisation de l'accueil (2026-12-08) : le Studio du widget Habitudes moyen dans les styles barbe-a-papa et y2k-frutiger,
+# comme hs-studio-aura-matcha (-studio, habitudes de « One light… » : -screenshotLights 1), puis avec les habitudes de démo de l'app
+# (-studio-b, Meditate, Fitness, Reading…, plus proches des widgets p9), en clair.
+p9-barbe-a-papa-studio studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook barbe-a-papa -screenshotLights 1 -screenshotAppearance light
+p9-barbe-a-papa-studio-b studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook barbe-a-papa -screenshotAppearance light
+p9-y2k-frutiger-studio studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook y2k-frutiger -screenshotLights 1 -screenshotAppearance light
+p9-y2k-frutiger-studio-b studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook y2k-frutiger -screenshotAppearance light
+only p9-barbe-a-papa-studio p9-barbe-a-papa-studio-b p9-y2k-frutiger-studio p9-y2k-frutiger-studio-b
