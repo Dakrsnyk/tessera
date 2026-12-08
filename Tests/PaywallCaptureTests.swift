@@ -65,6 +65,14 @@ final class PaywallCaptureTests: XCTestCase {
             let offer = OnboardingOffer(onDone: {}).environment(model).environment(store)
             try await capture(offer, name: "paywall-onboarding-\(look)", scheme: scheme)
         }
+        // Big text (the largest size that is not an accessibility one, then the second accessibility size): the plan's
+        // name must stay whole and the amount billed must stay the biggest price (review of 2026-12-08).
+        for (size, label) in [(DynamicTypeSize.xxxLarge, "xxxl"), (.accessibility2, "ax2")] {
+            let paywall = PaywallView(context: nil).environment(model).environment(store).environment(\.dynamicTypeSize, size)
+            try await capture(paywall, name: "paywall-premium-light-\(label)", scheme: .light, height: 1500)
+            let offer = OnboardingOffer(onDone: {}).environment(model).environment(store).environment(\.dynamicTypeSize, size)
+            try await capture(offer, name: "paywall-onboarding-light-\(label)", scheme: .light)
+        }
     }
 
     /// Shows `view` alone in a window of an iPhone's size (393 × 852 points), waits for its products and its
