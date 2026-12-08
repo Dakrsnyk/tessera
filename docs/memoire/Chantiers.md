@@ -15,6 +15,7 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
   - il n'y a plus de badge « Essai gratuit » ni « −28 % ».
 - Nouveau texte traduit dans les 6 langues (part 145).
 - 2026-12-08 : version publique envoyée, build 758 (run 758), sur demande du PDG. Captures avant/après : runs 757 et 760, 0 test en échec. Planches dans `docs/design/2026-12-08-paywall-3-1-2c/` ; le test `Tests/PaywallCaptureTests.swift` les refait à chaque `[unit]`.
+- 2026-12-08 : prix de test (`Config/Ardane.storekit`) alignés sur App Store Connect (44,99 $, 4,99 $) ; run 762 : tous les tests passent. La capture « Review Information » des abonnements est verrouillée (« Ready for Review ») : on la laisse, le message à Apple l'explique.
 - Suite : Le PDG vérifie la page sur son iPhone et remplace la capture « Review Information » des 2 abonnements (l'ancienne montre la mise en page refusée). Ensuite, dans App Store Connect, il choisit le nouveau build pour la version 1.0 et fait « Resubmit to App Review ». Étapes et message en anglais : `docs/lancement/reponse-apple-2026-12-08.md`.
 
 ## 2026-12-02 : logo « Ardoise » dans l'app et les pubs
