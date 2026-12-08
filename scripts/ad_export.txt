@@ -2365,3 +2365,24 @@ widget p7-pl-s-a-dark kind=proteinLeft family=small scale=4 theme=dark scheme=da
 widget p7-pl-s-a-minimal kind=proteinLeft family=small scale=4 theme=minimal date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
 # (pièces p7-* rendues par le run suivant : le message du commit 4f43fb04 citait aussi le tag des écrans, la CI n’a rien rendu)
 only p7-cl-m-0 p7-cl-m-a p7-cl-m-b p7-mac-m-0 p7-mac-m-a p7-mac-m-b p7-pl-s-0 p7-pl-s-a p7-pl-s-b p7-cl-m-a-menthe p7-cl-m-a-matcha p7-cl-m-a-lin p7-cl-m-a-light p7-cl-m-a-dark p7-cl-m-a-minimal p7-mac-m-a-menthe p7-mac-m-a-matcha p7-mac-m-a-lin p7-mac-m-a-light p7-mac-m-a-dark p7-mac-m-a-minimal p7-pl-s-a-menthe p7-pl-s-a-matcha p7-pl-s-a-lin p7-pl-s-a-light p7-pl-s-a-dark p7-pl-s-a-minimal
+# c1222-0900, suite (2026-12-07) : les trois widgets en état B (poulet, riz, brocoli) dans les 6 mêmes styles, pour que la séquence
+# des styles garde les protéines restantes de l'accueil final (B) au lieu de sauter à celles de A.
+widget p7-cl-m-b-menthe kind=caloriesLeft family=medium scale=3 look=menthe-douce date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-cl-m-b-matcha kind=caloriesLeft family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-cl-m-b-lin kind=caloriesLeft family=medium scale=3 look=mini-papier-lin date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-cl-m-b-light kind=caloriesLeft family=medium scale=3 theme=light date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-cl-m-b-dark kind=caloriesLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-cl-m-b-minimal kind=caloriesLeft family=medium scale=3 theme=minimal date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-mac-m-b-menthe kind=macros family=medium scale=3 look=menthe-douce date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-mac-m-b-matcha kind=macros family=medium scale=3 look=aura-matcha date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-mac-m-b-lin kind=macros family=medium scale=3 look=mini-papier-lin date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-mac-m-b-light kind=macros family=medium scale=3 theme=light date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-mac-m-b-dark kind=macros family=medium scale=3 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-mac-m-b-minimal kind=macros family=medium scale=3 theme=minimal date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-pl-s-b-menthe kind=proteinLeft family=small scale=4 look=menthe-douce date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-pl-s-b-matcha kind=proteinLeft family=small scale=4 look=aura-matcha date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-pl-s-b-lin kind=proteinLeft family=small scale=4 look=mini-papier-lin date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-pl-s-b-light kind=proteinLeft family=small scale=4 theme=light date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-pl-s-b-dark kind=proteinLeft family=small scale=4 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+widget p7-pl-s-b-minimal kind=proteinLeft family=small scale=4 theme=minimal date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
+only p7-cl-m-b-menthe p7-cl-m-b-matcha p7-cl-m-b-lin p7-cl-m-b-light p7-cl-m-b-dark p7-cl-m-b-minimal p7-mac-m-b-menthe p7-mac-m-b-matcha p7-mac-m-b-lin p7-mac-m-b-light p7-mac-m-b-dark p7-mac-m-b-minimal p7-pl-s-b-menthe p7-pl-s-b-matcha p7-pl-s-b-lin p7-pl-s-b-light p7-pl-s-b-dark p7-pl-s-b-minimal
