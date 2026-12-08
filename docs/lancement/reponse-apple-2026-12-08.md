@@ -1,7 +1,7 @@
 # Refus d'Apple du 2026-12-08 (3.1.2(c)) : ce que le PDG fait pour resoumettre
 
 1. Installer la nouvelle version publique (`[testflight]`) sur l'iPhone et ouvrir la page Premium : vérifier que le montant facturé (44,99 $ /an, 4,99 $ /mois) est le prix le plus gros, et que l'essai gratuit n'apparaît qu'en petit sous le bouton « Continuer ».
-2. Prendre une capture de cette page (plans visibles), puis, dans App Store Connect › Abonnements, remplacer la capture « Review Information » de **Premium annuel** et de **Premium mensuel** par cette capture : l'ancienne montre encore « 3,75 $ /mois » en gros, la mise en page refusée.
+2. Capture « Review Information » des 2 abonnements : **ne pas y toucher**. Ils sont « Ready for Review », donc Apple la verrouille (« Save » grisé, constaté le 2026-12-08). Le message ci-dessous l'explique. Captures prêtes au cas où elle se débloque : `docs/design/2026-12-08-paywall-3-1-2c/capture-review-premium-annuel.png` et `…-mensuel.png`.
 3. Version 1.0 : retirer le build 713, choisir le nouveau build, puis « Resubmit to App Review » avec le message ci-dessous (en réponse au message d'Apple dans App Review, ou dans les notes de la version).
 
 Les prix cités sont ceux de la capture TestFlight du 2026-12-03 (44,99 $ par an, 4,99 $ par mois). S'ils ont changé dans App Store Connect, les remplacer.
@@ -17,6 +17,6 @@ Thank you for your review. We have updated both subscription purchase screens: t
 - The per-month equivalent of the yearly plan ("equal to $3.75 per month") is shown in smaller secondary text under the billed amount. The colored "savings" badge has been removed.
 - The purchase button now reads "Continue".
 
-We have also updated the review screenshot of both subscriptions to show the new screen. The new build is attached to version 1.0.
+The review screenshot attached to both subscriptions still shows the previous screen: App Store Connect keeps it locked while they are Ready for Review. Build 758, attached to version 1.0, contains the corrected purchase screens.
 
 Thank you.
