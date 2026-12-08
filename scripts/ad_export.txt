@@ -2397,3 +2397,17 @@ widget p8-cr-s-2 kind=crypto family=small scale=4 theme=light accent=2F8F7A date
 widget p8-wl-m kind=watchlist family=medium scale=3 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 hide=footnote
 widget p8-wl-m-2 kind=watchlist family=medium scale=3 theme=light accent=2F8F7A date=2026-12-22 time=13:01 invest=2 hide=footnote
 only p8-pf-s p8-al-s p8-cr-s p8-cr-s-2 p8-wl-m p8-wl-m-2
+# --- c1219-1930, personnalisation de l'accueil (2026-12-08) : deux styles du kit k500 (barbe-a-papa, y2k-frutiger), mêmes données et
+# tailles que k500, sans argent : Habitudes moyen à 2/3 (Reading pas coché, todo=1) puis 3/3, Calories petit à 1 122 kcal puis après
+# le repas photo noté (meal=photo, comme g144-cal-1), À venir moyen (« Today », aucune date).
+widget p9-barbe-a-papa-habits-m-2 kind=habits family=medium scale=3 look=barbe-a-papa todo=1
+widget p9-barbe-a-papa-habits-m-3 kind=habits family=medium scale=3 look=barbe-a-papa
+widget p9-barbe-a-papa-cal-s-0 kind=caloriesLeft family=small scale=4 look=barbe-a-papa
+widget p9-barbe-a-papa-cal-s-1 kind=caloriesLeft family=small scale=4 look=barbe-a-papa meal=photo
+widget p9-barbe-a-papa-upnext-m kind=upNext family=medium scale=3 look=barbe-a-papa
+widget p9-y2k-frutiger-habits-m-2 kind=habits family=medium scale=3 look=y2k-frutiger todo=1
+widget p9-y2k-frutiger-habits-m-3 kind=habits family=medium scale=3 look=y2k-frutiger
+widget p9-y2k-frutiger-cal-s-0 kind=caloriesLeft family=small scale=4 look=y2k-frutiger
+widget p9-y2k-frutiger-cal-s-1 kind=caloriesLeft family=small scale=4 look=y2k-frutiger meal=photo
+widget p9-y2k-frutiger-upnext-m kind=upNext family=medium scale=3 look=y2k-frutiger
+only p9-barbe-a-papa-habits-m-2 p9-barbe-a-papa-habits-m-3 p9-barbe-a-papa-cal-s-0 p9-barbe-a-papa-cal-s-1 p9-barbe-a-papa-upnext-m p9-y2k-frutiger-habits-m-2 p9-y2k-frutiger-habits-m-3 p9-y2k-frutiger-cal-s-0 p9-y2k-frutiger-cal-s-1 p9-y2k-frutiger-upnext-m
