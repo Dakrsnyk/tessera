@@ -14,7 +14,8 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
   - le bouton dit « Continuer » ;
   - il n'y a plus de badge « Essai gratuit » ni « −28 % ».
 - Nouveau texte traduit dans les 6 langues (part 145).
-- Suite : un `[check]`, puis une version publique `[testflight]` avec le oui du PDG. Le PDG vérifie la page sur son iPhone et remplace la capture « Review Information » des 2 abonnements (l'ancienne montre la mise en page refusée). Ensuite, dans App Store Connect, il choisit le nouveau build pour la version 1.0 et fait « Resubmit to App Review ». Étapes et message en anglais : `docs/lancement/reponse-apple-2026-12-08.md`.
+- 2026-12-08 : version publique envoyée, build 758 (run 758), sur demande du PDG. Captures avant/après : runs 757 et 760, 0 test en échec. Planches dans `docs/design/2026-12-08-paywall-3-1-2c/` ; le test `Tests/PaywallCaptureTests.swift` les refait à chaque `[unit]`.
+- Suite : Le PDG vérifie la page sur son iPhone et remplace la capture « Review Information » des 2 abonnements (l'ancienne montre la mise en page refusée). Ensuite, dans App Store Connect, il choisit le nouveau build pour la version 1.0 et fait « Resubmit to App Review ». Étapes et message en anglais : `docs/lancement/reponse-apple-2026-12-08.md`.
 
 ## 2026-12-02 : logo « Ardoise » dans l'app et les pubs
 - Build public 673 : icône Ardoise principale et gratuite ; il remplace le 672 dans la soumission à Apple.
