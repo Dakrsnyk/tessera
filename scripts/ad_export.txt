@@ -2363,4 +2363,5 @@ widget p7-pl-s-a-lin kind=proteinLeft family=small scale=4 look=mini-papier-lin 
 widget p7-pl-s-a-light kind=proteinLeft family=small scale=4 theme=light date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
 widget p7-pl-s-a-dark kind=proteinLeft family=small scale=4 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
 widget p7-pl-s-a-minimal kind=proteinLeft family=small scale=4 theme=minimal date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
+# (pièces p7-* rendues par le run suivant : le message du commit 4f43fb04 citait aussi le tag des écrans, la CI n’a rien rendu)
 only p7-cl-m-0 p7-cl-m-a p7-cl-m-b p7-mac-m-0 p7-mac-m-a p7-mac-m-b p7-pl-s-0 p7-pl-s-a p7-pl-s-b p7-cl-m-a-menthe p7-cl-m-a-matcha p7-cl-m-a-lin p7-cl-m-a-light p7-cl-m-a-dark p7-cl-m-a-minimal p7-mac-m-a-menthe p7-mac-m-a-matcha p7-mac-m-a-lin p7-mac-m-a-light p7-mac-m-a-dark p7-mac-m-a-minimal p7-pl-s-a-menthe p7-pl-s-a-matcha p7-pl-s-a-lin p7-pl-s-a-light p7-pl-s-a-dark p7-pl-s-a-minimal
