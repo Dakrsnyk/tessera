@@ -440,3 +440,10 @@ p5-expense-38 add-expense -screenshotExpenseAmount 38 -screenshotAppearance dark
 p5-expense-empty-light add-expense -screenshotAppearance light
 p5-expense-38-light add-expense -screenshotExpenseAmount 38 -screenshotAppearance light
 only p5-expense-empty p5-expense-3 p5-expense-38 p5-expense-empty-light p5-expense-38-light
+
+# « Same calories. Not the same protein. » (c1222-0900, 2026-12-07) : la mini-app Nutrition (bouton Scan visible, jamais touché) sur la
+# journée vide (-screenshotMealsNone 1), puis avec le déjeuner A noté (pâtes 250 g, sauce tomate 125 g, pain 40 g, -screenshotFood,
+# captures seulement, AdMeals), en clair. La date affichée est celle du jour du run (pas de date imposée pour les écrans) : à cacher au montage.
+p7-nutri-empty app-nutrition -screenshotMealsNone 1 -screenshotScanButtons YES -screenshotAppearance light
+p7-nutri-a app-nutrition -screenshotMealsNone 1 -screenshotFood pasta:250,tomatosauce:125,bread:40 -screenshotScanButtons YES -screenshotAppearance light
+only p7-nutri-empty p7-nutri-a
