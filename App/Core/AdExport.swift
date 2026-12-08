@@ -318,6 +318,11 @@ enum AdExport {
             guard let items = AdMeals.items(list) else { throw AdFailure("food « \(list) »: id:grams of FoodDatabase, separated by |") }
             AdMeals.log(items, into: &payload.domains.nutrition, now: MK.now)
         }
+        // fitness=full (or upper, lower; ads, 2026-12-08): the demo workout under way on that routine of the sample, whatever the
+        // day (AdFitness), so that « Séance du jour » shows « Full body · In progress » like the Fitness screen captured beside it.
+        if let id = job.string("fitness") {
+            guard AdFitness.startDemoSession(id, in: &payload.domains.fitness, now: MK.now) else { throw AdFailure("fitness « \(id) »: upper, lower or full") }
+        }
         // saved=N (ads, 2026-12-03): the first savings goal of the sample with N set aside, the ring at that level.
         if let saved = job.args["saved"].flatMap(Double.init), !payload.domains.budget.goals.isEmpty {
             payload.domains.budget.goals[0].saved = saved
@@ -940,6 +945,26 @@ enum AdMeals {
 
     static func log(_ items: [(food: FoodItem, grams: Double)], into state: inout NutritionState, now: Date) {
         for item in items { state.log(item.food, grams: item.grams, meal: .lunch, at: now) }
+    }
+}
+
+/// Ads, « What's your deadlift PR? » (c1223-0900-2): the demo workout under way on a chosen routine of the sample, whatever the day
+/// of the run (`fitness=full` of an export job, `-screenshotFitnessRoutine full` of a screen). As SampleData.fitness does with the
+/// day's routine: started 25 minutes ago, three sets done, the rest running. The session the sample had started is dropped, never
+/// archived, so that the history (records, week, streak) stays the sample's; the same however many times it runs.
+enum AdFitness {
+    /// The routines of SampleData.fitness by a short id.
+    private static let names = ["upper": tr("Haut du corps"), "lower": tr("Bas du corps"), "full": tr("Full body")]
+
+    /// False, the state left as it is, when the id or its routine is unknown.
+    @discardableResult
+    static func startDemoSession(_ id: String, in state: inout FitnessState, now: Date) -> Bool {
+        guard let name = names[id], let routine = state.routines.first(where: { $0.name == name }) else { return false }
+        state.cancelActive()
+        state.startSession(routine, at: now.addingTimeInterval(-25 * 60))
+        for _ in 0..<3 { state.completeNextSet(at: now.addingTimeInterval(-60)) }
+        state.active?.restEndsAt = now.addingTimeInterval(75)
+        return true
     }
 }
 

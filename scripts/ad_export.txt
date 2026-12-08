@@ -2411,3 +2411,29 @@ widget p9-y2k-frutiger-cal-s-0 kind=caloriesLeft family=small scale=4 look=y2k-f
 widget p9-y2k-frutiger-cal-s-1 kind=caloriesLeft family=small scale=4 look=y2k-frutiger meal=photo
 widget p9-y2k-frutiger-upnext-m kind=upNext family=medium scale=3 look=y2k-frutiger
 only p9-barbe-a-papa-habits-m-2 p9-barbe-a-papa-habits-m-3 p9-barbe-a-papa-cal-s-0 p9-barbe-a-papa-cal-s-1 p9-barbe-a-papa-upnext-m p9-y2k-frutiger-habits-m-2 p9-y2k-frutiger-habits-m-3 p9-y2k-frutiger-cal-s-0 p9-y2k-frutiger-cal-s-1 p9-y2k-frutiger-upnext-m
+
+# c1223-0900-2 « What's your deadlift PR? » (Fitness, 2026-12-08) : Records et Séance du jour moyens, Série d'entraînement petit,
+# en Carbone rouge sombre puis dans 6 styles, sans date= (données du jour du run, comme les écrans p10) ; fitness=full : la séance
+# de démo en cours est Full body quel que soit le jour (AdFitness, soulevé de terre 3 × 5 à 100 kg), comme -screenshotFitnessRoutine.
+widget p10-records-m-carbon kind=personalRecords family=medium scale=3 theme=carbon accent=E5383B scheme=dark fitness=full render=snapshot
+widget p10-today-m-carbon kind=todaysWorkout family=medium scale=3 theme=carbon accent=E5383B scheme=dark fitness=full render=snapshot
+widget p10-streak-s-carbon kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark fitness=full render=snapshot
+widget p10-records-m-sp-scoreboard kind=personalRecords family=medium scale=3 look=sp-scoreboard fitness=full render=snapshot
+widget p10-today-m-sp-scoreboard kind=todaysWorkout family=medium scale=3 look=sp-scoreboard fitness=full render=snapshot
+widget p10-streak-s-sp-scoreboard kind=trainingStreak family=small scale=4 look=sp-scoreboard fitness=full render=snapshot
+widget p10-records-m-sp-salle kind=personalRecords family=medium scale=3 look=sp-salle fitness=full render=snapshot
+widget p10-today-m-sp-salle kind=todaysWorkout family=medium scale=3 look=sp-salle fitness=full render=snapshot
+widget p10-streak-s-sp-salle kind=trainingStreak family=small scale=4 look=sp-salle fitness=full render=snapshot
+widget p10-records-m-brut-carbone kind=personalRecords family=medium scale=3 look=brut-carbone fitness=full render=snapshot
+widget p10-today-m-brut-carbone kind=todaysWorkout family=medium scale=3 look=brut-carbone fitness=full render=snapshot
+widget p10-streak-s-brut-carbone kind=trainingStreak family=small scale=4 look=brut-carbone fitness=full render=snapshot
+widget p10-records-m-sp-stade kind=personalRecords family=medium scale=3 look=sp-stade fitness=full render=snapshot
+widget p10-today-m-sp-stade kind=todaysWorkout family=medium scale=3 look=sp-stade fitness=full render=snapshot
+widget p10-streak-s-sp-stade kind=trainingStreak family=small scale=4 look=sp-stade fitness=full render=snapshot
+widget p10-records-m-dark kind=personalRecords family=medium scale=3 theme=dark scheme=dark fitness=full render=snapshot
+widget p10-today-m-dark kind=todaysWorkout family=medium scale=3 theme=dark scheme=dark fitness=full render=snapshot
+widget p10-streak-s-dark kind=trainingStreak family=small scale=4 theme=dark scheme=dark fitness=full render=snapshot
+widget p10-records-m-monochrome kind=personalRecords family=medium scale=3 theme=monochrome scheme=dark fitness=full render=snapshot
+widget p10-today-m-monochrome kind=todaysWorkout family=medium scale=3 theme=monochrome scheme=dark fitness=full render=snapshot
+widget p10-streak-s-monochrome kind=trainingStreak family=small scale=4 theme=monochrome scheme=dark fitness=full render=snapshot
+only p10-records-m-carbon p10-today-m-carbon p10-streak-s-carbon p10-records-m-sp-scoreboard p10-today-m-sp-scoreboard p10-streak-s-sp-scoreboard p10-records-m-sp-salle p10-today-m-sp-salle p10-streak-s-sp-salle p10-records-m-brut-carbone p10-today-m-brut-carbone p10-streak-s-brut-carbone p10-records-m-sp-stade p10-today-m-sp-stade p10-streak-s-sp-stade p10-records-m-dark p10-today-m-dark p10-streak-s-dark p10-records-m-monochrome p10-today-m-monochrome p10-streak-s-monochrome

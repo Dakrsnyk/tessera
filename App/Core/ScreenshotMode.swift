@@ -55,6 +55,11 @@ enum ScreenshotMode {
                 AdMeals.log(items, into: &state, now: Date())
             }
         }
+        // Ads: `-screenshotFitnessRoutine full` (or upper, lower), the demo workout under way on that routine whatever the day of
+        // the run (AdFitness, « What's your deadlift PR? »). Saved like any change, and the same however many times it runs.
+        if let id = UserDefaults.standard.string(forKey: "screenshotFitnessRoutine") {
+            model.update(\.fitness) { state in _ = AdFitness.startDemoSession(id, in: &state, now: Date()) }
+        }
         // Ads: `-screenshotBedtime 5`, the tasks, the deadline and the project of « Empty your head before bed. » (AdBedtime).
         if UserDefaults.standard.object(forKey: "screenshotBedtime") != nil {
             let step = UserDefaults.standard.integer(forKey: "screenshotBedtime")
