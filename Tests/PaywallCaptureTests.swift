@@ -77,6 +77,40 @@ final class PaywallCaptureTests: XCTestCase {
         }
     }
 
+    /// The review screenshot of each subscription in App Store Connect (« Review Information »), asked by Apple after
+    /// the refusal of 2026-12-08: the offer of the first launch scrolled down to its plans, yearly then monthly chosen,
+    /// at the prices of App Store Connect (44,99 $ and 4,99 $, the same in Config/Ardane.storekit).
+    func testReviewScreenshotsOfTheTwoSubscriptions() async throws {
+        #if DEBUG
+        let previous = DebugPremium.isUnlocked
+        DebugPremium.setUnlocked(false)
+        defer { DebugPremium.setUnlocked(previous) }
+        #endif
+        let defaults = UserDefaults.standard
+        defaults.set("bottom", forKey: "screenshotScroll")
+        defer {
+            defaults.removeObject(forKey: "screenshotScroll")
+            defaults.removeObject(forKey: "screenshotPlan")
+        }
+        let model = AppModel(store: SharedStore(directory: directory))
+        let store = PremiumStore()
+        store.start(model: model)
+        for _ in 0..<200 where store.loadState != .loaded {
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        XCTAssertEqual(store.loadState, .loaded, "The products of Ardane.storekit did not load")
+        for _ in 0..<50 where !store.isIntroEligible {
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        for plan in ["yearly", "monthly"] {
+            defaults.set(plan, forKey: "screenshotPlan")
+            for scheme in [ColorScheme.dark, .light] {
+                let offer = OnboardingOffer(onDone: {}).environment(model).environment(store)
+                try await capture(offer, name: "review-\(plan)-\(scheme == .dark ? "dark" : "light")", scheme: scheme)
+            }
+        }
+    }
+
     /// Shows `view` alone in a window of an iPhone's size (393 × 852 points), waits for its products and its
     /// animations, then keeps a PNG of it as an attachment named `name`.
     private func capture<V: View>(_ view: V, name: String, scheme: ColorScheme, height: CGFloat = 852) async throws {

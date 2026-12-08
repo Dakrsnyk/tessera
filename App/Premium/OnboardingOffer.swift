@@ -14,9 +14,18 @@ struct OnboardingOffer: View {
     @Environment(PremiumStore.self) private var store
     @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var scheme
-    @State private var selectedID = PremiumConfiguration.yearlyID
+    @State private var selectedID = Self.initialPlan
     @State private var message: String?
     @State private var finishesAfterMessage = false
+
+    /// The yearly plan; in Debug, the plan of `screenshotPlan` (« monthly »), for the review screenshot of each
+    /// subscription in App Store Connect (2026-12-08).
+    private static var initialPlan: String {
+        #if DEBUG
+        if UserDefaults.standard.string(forKey: "screenshotPlan") == "monthly" { return PremiumConfiguration.monthlyID }
+        #endif
+        return PremiumConfiguration.yearlyID
+    }
 
     private var plans: [Product] { [store.yearly, store.monthly].compactMap { $0 } }
     private var selected: Product? { plans.first { $0.id == selectedID } }
