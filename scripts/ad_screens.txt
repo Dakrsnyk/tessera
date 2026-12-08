@@ -491,3 +491,11 @@ p9-style-s90 studio-style -screenshotStudioKind habits -screenshotStudioFormat m
 p9-style-s95 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.95
 p9-style-s100 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 1
 only p9-style-s00 p9-style-s05 p9-style-s10 p9-style-s15 p9-style-s20 p9-style-s25 p9-style-s30 p9-style-s35 p9-style-s40 p9-style-s45 p9-style-s50 p9-style-s55 p9-style-s60 p9-style-s65 p9-style-s70 p9-style-s75 p9-style-s80 p9-style-s85 p9-style-s90 p9-style-s95 p9-style-s100
+
+# c1219-1930, pub 2 (2026-12-08) : 4 tranches de plus entre p9-style-s60 et s65, où la liste paresseuse saute d'environ 1 000 px
+# (zone visible : 858 px), mêmes arguments que p9-style-s60.
+p9-style-s61 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.61
+p9-style-s62 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.62
+p9-style-s63 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.63
+p9-style-s64 studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme light -screenshotLights 1 -screenshotAppearance light -screenshotScroll 0.64
+only p9-style-s61 p9-style-s62 p9-style-s63 p9-style-s64
