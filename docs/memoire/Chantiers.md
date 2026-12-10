@@ -6,6 +6,9 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-09 : Ardane disponible sur l'App Store
+- Version 1.0 (build 758) acceptée et en vente. Au départ, l'app est tout en bas des recherches : app neuve, ni téléchargements ni notes. Leviers : pubs (téléchargements), notes, mot-clé dans le titre à la version 1.0.1.
+
 ## 2026-12-08 : refus d'Apple (3.1.2(c), abonnements) et correction de la page Premium
 - Version 1.0 (build 713) refusée le 2026-12-08 : l'essai gratuit ne disait pas assez que le paiement démarre seul, il était plus mis en avant que le montant facturé, et ce montant n'était pas assez visible.
 - Corrigé dans `PaywallView`, `OnboardingOffer` et `PremiumStore` :
