@@ -103,11 +103,13 @@ struct OnboardingOffer: View {
 
     private var header: some View {
         VStack(spacing: 4) {
-            Text(tr("Ton écran d'accueil, à ton image"))
-                .font(.title2.weight(.heavy))
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            // On one line when it can: a size smaller rather than two lines (in French the title took two lines on an
+            // iPhone 11 Pro and pushed the monthly plan under the bar, run 764); two lines only when even that is too wide.
+            ViewThatFits(in: .horizontal) {
+                title.font(.title2.weight(.heavy)).lineLimit(1)
+                title.font(.title3.weight(.heavy)).lineLimit(1)
+                title.font(.title2.weight(.heavy)).fixedSize(horizontal: false, vertical: true)
+            }
             Text(tr("Widgets illimités · \(StyleCatalog.all.count) styles · fonds d'écran · statistiques"))
                 .font(.footnote)
                 .foregroundStyle(ink2)
@@ -116,6 +118,12 @@ struct OnboardingOffer: View {
         }
         .padding(.horizontal, 4)
         .frame(maxWidth: .infinity)
+    }
+
+    private var title: some View {
+        Text(tr("Ton écran d'accueil, à ton image"))
+            .multilineTextAlignment(.center)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private var laterButton: some View {

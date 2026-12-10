@@ -182,19 +182,21 @@ struct BeforeAfterShowcase: View {
             }
     }
 
+    /// The two chips side by side under the phone, centered: at the phone's width they did not fit under the small
+    /// phone of the first launch's offer, and « Avec Ardane ✦ » broke on two lines (run 764, 2026-12-09).
     private var labels: some View {
-        HStack {
+        HStack(spacing: 8) {
             chip(tr("Avant"), fill: Color.black.opacity(0.5), ink: .white)
-            Spacer(minLength: 8)
             chip(tr("Avec Ardane ✦"), fill: gold, ink: Color(hex: "0A0A0A"))
         }
-        .frame(width: screenWidth + bezel * 2)
         .accessibilityHidden(true)
     }
 
     private func chip(_ text: String, fill: Color, ink: Color) -> some View {
         Text(text)
             .font(.caption.weight(.heavy))
+            .lineLimit(1)
+            .fixedSize()
             .foregroundStyle(ink)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
