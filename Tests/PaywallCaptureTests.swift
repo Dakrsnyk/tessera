@@ -81,7 +81,7 @@ final class PaywallCaptureTests: XCTestCase {
     }
 
     /// The review screenshot of each subscription in App Store Connect (« Review Information »), asked by Apple after
-    /// the refusal of 2026-12-08: the offer of the first launch scrolled down to its plans, yearly then monthly chosen,
+    /// the refusal of 2026-12-08: the offer of the first launch scrolled to its bottom (on one screen since 2026-12-09), yearly then monthly chosen,
     /// at the prices of App Store Connect (44,99 $ and 4,99 $, the same in Config/Ardane.storekit).
     func testReviewScreenshotsOfTheTwoSubscriptions() async throws {
         #if DEBUG
