@@ -6,5 +6,6 @@
  "Supprimer le voyage ?": "¿Eliminar el viaje?",
  "Supprimer le voyage": "Eliminar el viaje",
  "Ses dépenses, sa liste et les vols, hébergements et activités de ses dates seront aussi supprimés.": "También se eliminarán sus gastos, su lista y los vuelos, alojamientos y actividades de sus fechas.",
- "dépassé de %@": "superado en %@"
+ "dépassé de %@": "superado en %@",
+ "%@, facturés après l'essai gratuit de %@ jours": "%1$@, que se cobran tras la prueba gratuita de %2$@ días"
 }

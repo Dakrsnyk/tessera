@@ -6,5 +6,6 @@
  "Supprimer le voyage ?": "Reise löschen?",
  "Supprimer le voyage": "Reise löschen",
  "Ses dépenses, sa liste et les vols, hébergements et activités de ses dates seront aussi supprimés.": "Auch ihre Ausgaben, ihre Liste sowie die Flüge, Unterkünfte und Aktivitäten ihrer Daten werden gelöscht.",
- "dépassé de %@": "um %@ überschritten"
+ "dépassé de %@": "um %@ überschritten",
+ "%@, facturés après l'essai gratuit de %@ jours": "%1$@, abgebucht nach der kostenlosen Testphase von %2$@ Tagen"
 }

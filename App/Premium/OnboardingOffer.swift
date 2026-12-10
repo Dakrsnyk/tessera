@@ -3,11 +3,14 @@ import SwiftUI
 import WidgetKit
 
 /// The offer at the end of the first launch, in the « Avant / Après » look chosen by the PDG on 2026-12-02 (before,
-/// the « Vitrine » of 2026-11-23): one Home Screen cut in two by a slider (`BeforeAfterShowcase`), the yearly and the
-/// monthly plan side by side, their amount billed first (the free week only in the terms, App Review 3.1.2(c), refusal
-/// of 2026-12-08), on black and gold (dark mode) or white and gold (light mode). Shown
-/// after the notifications page, never blocking: « Plus tard » enters the app. It comes back once, three days later,
-/// for someone still without Premium (`WelcomeOfferReturn`, PDG 2026-11-27).
+/// the « Vitrine » of 2026-11-23), laid out again on 2026-12-09 (« plus propre », the 7-day trial shown, on one screen of an
+/// iPhone 11 Pro without a scroll; mockup in docs/design/2026-12-09-paywall-epure/): a smaller Home Screen cut in two by a
+/// slider (`BeforeAfterShowcase`), the title, the yearly and the monthly plan as two full-width rows with their amount
+/// billed as the biggest price, then a light bar: the amount billed of the chosen plan followed, in small, by the trial
+/// (`BilledLine`), « Continuer », the terms, and Restaurer · Conditions · Confidentialité (App Review 3.1.2(c), refusal of
+/// 2026-12-08). Black and gold (dark mode) or white and gold (light mode). Shown after the notifications page, never
+/// blocking: « Plus tard » enters the app. It comes back once, three days later, for someone still without Premium
+/// (`WelcomeOfferReturn`, PDG 2026-11-27).
 struct OnboardingOffer: View {
     /// Called once: « Plus tard », a purchase, or Premium found by « Restaurer ».
     let onDone: () -> Void
@@ -37,6 +40,8 @@ struct OnboardingOffer: View {
     private var ink2: Color { Color(hex: isDark ? "9A9A98" : "6B6B69") }
     private var gold: Color { Color(hex: isDark ? "C9A45C" : "A8842F") }
     private var cardFill: Color { Color(hex: isDark ? "151515" : "FFFFFF") }
+    /// The chosen plan's row: a touch of gold in the fill, under its gold border.
+    private var selectedFill: Color { Color(hex: isDark ? "17150F" : "FBF7EE") }
     private var cardLine: Color { Color(hex: isDark ? "2C2C2C" : "DCDCD8") }
     /// The bottom color of the page background, also behind the purchase bar so that nothing shows through.
     private var pageBottom: Color { Color(hex: isDark ? "0A0A0A" : "E7E6E3") }
@@ -51,20 +56,24 @@ struct OnboardingOffer: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            topBar
-            ScrollView {
-                VStack(spacing: 18) {
-                    BeforeAfterShowcase()
-                    header
-                    planCards
-                }
-                .padding(.horizontal, 22)
-                .padding(.bottom, 16)
+        ScrollView {
+            VStack(spacing: 0) {
+                // Smaller than on the Premium page, and only the top half of its screen: with the plans and the bar, the
+                // whole offer fits on an iPhone 11 Pro (PDG 2026-12-09).
+                BeforeAfterShowcase(screenWidth: 160, visibleShare: 0.42)
+                    .padding(.top, 6)
+                header
+                    .padding(.top, 14)
+                planRows
+                    .padding(.top, 20)
             }
-            .screenshotScroll()
-            .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
         }
+        .screenshotScroll()
+        // On the right of the picture, not in a bar of its own: the 44 points it took are what the plans needed.
+        .overlay(alignment: .topTrailing) { laterButton }
+        .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
         .foregroundStyle(ink)
         .background { pageBackground }
         // `.contain` first: an identifier set on the whole screen would replace the buttons' own ones.
@@ -93,9 +102,9 @@ struct OnboardingOffer: View {
     // MARK: Parts
 
     private var header: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 4) {
             Text(tr("Ton écran d'accueil, à ton image"))
-                .font(.title.weight(.heavy))
+                .font(.title2.weight(.heavy))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -105,47 +114,33 @@ struct OnboardingOffer: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .padding(.horizontal, 4)
         .frame(maxWidth: .infinity)
     }
 
-    private var topBar: some View {
-        HStack {
-            Button {
-                Task {
-                    let outcome = await store.restore()
-                    finishesAfterMessage = outcome == .restored
-                    message = PremiumStore.message(for: outcome)
-                }
-            } label: {
-                Text(store.isRestoring ? tr("Restauration…") : tr("Restaurer"))
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .disabled(store.isRestoring || store.purchasingID != nil)
-            .accessibilityIdentifier("onboarding-offer-restore")
-            Spacer()
-            Button {
-                Haptics.tap()
-                onDone()
-            } label: {
-                Text(tr("Plus tard"))
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityIdentifier("onboarding-offer-later")
+    private var laterButton: some View {
+        Button {
+            Haptics.tap()
+            onDone()
+        } label: {
+            Text(tr("Plus tard"))
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(ink2)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
-        .font(.subheadline.weight(.semibold))
-        .foregroundStyle(ink2)
-        .frame(minHeight: 44)
-        .padding(.horizontal, 22)
+        .padding(.trailing, 14)
+        // Over the picture's side: at the accessibility sizes it would grow over the picture and the title.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityIdentifier("onboarding-offer-later")
     }
 
-    @ViewBuilder private var planCards: some View {
+    @ViewBuilder private var planRows: some View {
         switch store.loadState {
         case .idle, .loading:
             ProgressView(tr("Chargement des offres…"))
                 .tint(ink2)
-                .frame(maxWidth: .infinity, minHeight: 96)
+                .frame(maxWidth: .infinity, minHeight: 154)
         case let .failed(reason):
             VStack(spacing: 10) {
                 Text(reason)
@@ -156,26 +151,25 @@ struct OnboardingOffer: View {
                     .buttonStyle(.bordered)
                     .tint(gold)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 154)
         case .loaded:
-            HStack(spacing: 10) {
+            VStack(spacing: 10) {
                 ForEach(plans, id: \.id) { product in
-                    planCard(product)
+                    planRow(product)
                 }
             }
-            // Same height for both cards, whatever the length of the line under the amount.
-            .fixedSize(horizontal: false, vertical: true)
-            // Two cards side by side: past this size the amount billed would be cut (« $44… »), and it must stay the
-            // most visible price (App Review 3.1.2(c), refusal of 2026-12-08).
+            // Past this size the amount billed would be cut, and it must stay the most visible price (App Review
+            // 3.1.2(c), refusal of 2026-12-08).
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-            .padding(.top, 4)
         }
     }
 
-    private func planCard(_ product: Product) -> some View {
+    /// One plan on the whole width: the choice and the plan's name on the left; on the right the amount billed, the
+    /// biggest price of the screen, and under it, in small, the yearly plan's price per month or « sans engagement ». No
+    /// trial in the rows: it is said once, after the amount billed, above the button (App Review 3.1.2(c)).
+    private func planRow(_ product: Product) -> some View {
         let isSelected = product.id == selectedID
         let yearly = product.id == PremiumConfiguration.yearlyID
-        // The amount billed is the biggest price (App Review 3.1.2): the yearly price per month only comes under it.
         let unit = yearly ? tr("/an") : tr("/mois")
         let detail: String? = yearly
             ? store.monthlyEquivalent(of: product).map { tr("soit \($0) par mois") }
@@ -184,51 +178,50 @@ struct OnboardingOffer: View {
             Haptics.tap()
             selectedID = product.id
         } label: {
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(alignment: .center, spacing: 6) {
-                    // All the width left by the check mark, without a Spacer, which would take half of it. No gold
-                    // « −28 % » badge any more: a calculated price set off by its color (App Review 3.1.2(c), refusal
-                    // of 2026-12-08); the price per month stays in small under the amount billed.
-                    Text(yearly ? tr("Annuel") : tr("Mensuel"))
-                        .font(.subheadline.weight(.bold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                        .font(.title3)
-                        .foregroundStyle(isSelected ? gold : ink2)
+            HStack(spacing: 12) {
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(isSelected ? Color(hex: "0A0A0A") : ink2, isSelected ? gold : ink2)
+                // All the width the price leaves, without a Spacer, which would take half of it.
+                Text(yearly ? tr("Annuel") : tr("Mensuel"))
+                    .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .trailing, spacing: 1) {
+                    HStack(alignment: .firstTextBaseline, spacing: 2) {
+                        Text(product.displayPrice)
+                            .font(.title2.weight(.bold))
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            // The amount first: when the row is narrow, the period shrinks, never the amount billed.
+                            .layoutPriority(1)
+                        Text(unit)
+                            .font(.subheadline.weight(.semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    // Read « 59,99 $ par an » by VoiceOver, not « slash an ».
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(PremiumStore.billedAmount(of: product)))
+                    if let detail {
+                        Text(detail)
+                            .font(.caption)
+                            .foregroundStyle(ink2)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
                 }
-                HStack(alignment: .firstTextBaseline, spacing: 2) {
-                    Text(product.displayPrice)
-                        .font(.title2.weight(.heavy))
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                        // The amount first: when the card is narrow, the period shrinks, never the amount billed.
-                        .layoutPriority(1)
-                    Text(unit)
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ink2)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
-                // Read « 59,99 $ par an » by VoiceOver, not « slash an ».
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(PremiumStore.billedAmount(of: product)))
-                if let detail {
-                    // Two lines if needed: « entspricht 5,00 € pro Monat » is wider than a card on a small iPhone.
-                    Text(detail)
-                        .font(.footnote)
-                        .foregroundStyle(ink2)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.8)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                .layoutPriority(1)
             }
             .foregroundStyle(ink)
-            .padding(14)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(cardFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(.leading, 15)
+            .padding(.trailing, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 72)
+            .background(isSelected ? selectedFill : cardFill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .strokeBorder(isSelected ? gold : cardLine, lineWidth: isSelected ? 1.5 : 1)
@@ -249,15 +242,13 @@ struct OnboardingOffer: View {
     private var buyInk: Color { Color(hex: isDark ? "0A0A0A" : "F4F4F2") }
 
     private var purchaseBar: some View {
-        VStack(spacing: 8) {
-            // The amount billed of the chosen plan, the biggest price by the button, always on screen (App Review 3.1.2(c),
-            // refusal of 2026-12-08): the cards can be under the bar on a small iPhone.
+        VStack(spacing: 10) {
+            // The amount billed of the chosen plan, always on screen by the button (the rows can be under the bar on a
+            // small iPhone), then in small the trial it comes after (App Review 3.1.2(c), refusal of 2026-12-08).
             if let selected {
-                Text(PremiumStore.billedAmount(of: selected))
-                    .font(.title3.weight(.bold))
-                    .monospacedDigit()
-                    .foregroundStyle(ink)
+                BilledLine(product: selected, trialDays: store.trialDays(for: selected), ink: ink, secondary: ink2)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("onboarding-offer-billed")
             }
             Button {
@@ -283,28 +274,54 @@ struct OnboardingOffer: View {
             // What is charged and when, right under the button (App Store rule 3.1.2).
             if let selected {
                 Text(store.purchaseTerms(for: selected))
-                    .font(.footnote)
+                    .font(.caption)
                     .foregroundStyle(ink2)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(spacing: 16) {
-                Button { openURL(PremiumConfiguration.termsURL) } label: {
-                    Text(tr("Conditions")).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                }
-                Button { openURL(PremiumConfiguration.privacyURL) } label: {
-                    Text(tr("Confidentialité")).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                }
-            }
-            .font(.caption.weight(.medium))
-            .foregroundStyle(ink2)
+            links
         }
         // Pinned under the plans: at the biggest text sizes it would leave them no room, nor show the amount billed.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .padding(.horizontal, 22)
-        .padding(.top, 10)
-        .padding(.bottom, 8)
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 2)
         .background(pageBottom)
+    }
+
+    /// Restaurer · Conditions · Confidentialité, on one line under the terms (« Restaurer » was alone at the top left).
+    private var links: some View {
+        HStack(spacing: 8) {
+            Button {
+                Task {
+                    let outcome = await store.restore()
+                    finishesAfterMessage = outcome == .restored
+                    message = PremiumStore.message(for: outcome)
+                }
+            } label: {
+                linkLabel(store.isRestoring ? tr("Restauration…") : tr("Restaurer"))
+            }
+            .disabled(store.isRestoring || store.purchasingID != nil)
+            .accessibilityIdentifier("onboarding-offer-restore")
+            dot
+            Button { openURL(PremiumConfiguration.termsURL) } label: { linkLabel(tr("Conditions")) }
+            dot
+            Button { openURL(PremiumConfiguration.privacyURL) } label: { linkLabel(tr("Confidentialité")) }
+        }
+        .font(.caption.weight(.medium))
+        .foregroundStyle(ink2)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        // Three links on one line: past this size « Confidentialité » would be cut.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
+    private func linkLabel(_ text: String) -> some View {
+        Text(text).frame(minHeight: 36).contentShape(Rectangle())
+    }
+
+    private var dot: some View {
+        Text(verbatim: "·").foregroundStyle(ink2.opacity(0.6)).accessibilityHidden(true)
     }
 
     private func buy(_ product: Product) async {
@@ -321,6 +338,41 @@ struct OnboardingOffer: View {
         case let .failed(reason):
             message = reason
         }
+    }
+}
+
+/// The amount billed of the chosen plan by the purchase button, the trial after it in small: « 59,99 $ par an, facturés
+/// après l'essai gratuit de 7 jours » (PDG 2026-12-09: the trial shown again, App Review 3.1.2(c): the amount billed stays
+/// bigger and bolder than the trial and than the button's « Continuer », the trial never comes first). « jours » without
+/// `Fmt.plural`: the only trial is a week (`PremiumTrialOfferTests`). Without a trial (already used, or the lifetime purchase), the
+/// amount alone. Shared by the offer of the first launch and the Premium page.
+struct BilledLine: View {
+    let product: Product
+    /// Days of the trial the person can still claim (`PremiumStore.trialDays(for:)`), nil without one.
+    let trialDays: Int?
+    var ink: Color = .primary
+    var secondary: Color = .secondary
+
+    var body: some View {
+        Text(text)
+    }
+
+    private var text: AttributedString {
+        let billed = PremiumStore.billedAmount(of: product)
+        guard let trialDays, product.subscription != nil else {
+            var alone = AttributedString(billed)
+            alone.font = Font.title3.weight(.bold).monospacedDigit()
+            alone.foregroundColor = ink
+            return alone
+        }
+        var line = AttributedString(tr("\(billed), facturés après l'essai gratuit de \(trialDays) jours"))
+        line.font = Font.footnote
+        line.foregroundColor = secondary
+        if let range = line.range(of: billed) {
+            line[range].font = Font.title3.weight(.bold).monospacedDigit()
+            line[range].foregroundColor = ink
+        }
+        return line
     }
 }
 

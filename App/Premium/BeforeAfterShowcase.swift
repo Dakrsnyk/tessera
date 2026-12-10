@@ -39,7 +39,7 @@ enum LuxeGoldLooks {
 }
 
 /// « Avant / Après » (PDG 2026-12-02): one Home Screen cut in two by a slider. Left, a plain iPhone; right, the same
-/// iPhone with real Ardane widgets. Only the top 75 % of the screen is shown, so the screen can be drawn larger; the
+/// iPhone with real Ardane widgets. Only the top of the screen is shown (75 % on the Premium page), so the screen can be drawn larger; the
 /// bottom of the frame fades into the page. The slider glides on its own once when the view appears (never with
 /// Reduce Motion), then follows the finger.
 struct BeforeAfterShowcase: View {
@@ -50,13 +50,21 @@ struct BeforeAfterShowcase: View {
     @State private var userMoved = false
     @State private var dragStart: CGFloat?
 
-    private let screenWidth: CGFloat = 218
+    private let screenWidth: CGFloat
+    private let visibleShare: CGFloat
     private let bezel: CGFloat = 6
-    private static let visibleShare: CGFloat = 0.75
+
+    /// `screenWidth`: the width of the miniature's screen, `visibleShare`: the share of its height that is shown. 218 and
+    /// 75 % on the Premium page; smaller in the offer of the first launch, which must fit on one screen without a scroll
+    /// (PDG 2026-12-09).
+    init(screenWidth: CGFloat = 218, visibleShare: CGFloat = 0.75) {
+        self.screenWidth = screenWidth
+        self.visibleShare = visibleShare
+    }
     private static let limits: ClosedRange<CGFloat> = 0.06...0.94
 
     private var scale: CGFloat { screenWidth / SetupScreen.size.width }
-    private var screenHeight: CGFloat { SetupScreen.size.height * scale * Self.visibleShare }
+    private var screenHeight: CGFloat { SetupScreen.size.height * scale * visibleShare }
     private var corner: CGFloat { screenWidth * 0.12 }
     private var isDark: Bool { scheme == .dark }
     private var gold: Color { Color(hex: isDark ? "C9A45C" : "A8842F") }

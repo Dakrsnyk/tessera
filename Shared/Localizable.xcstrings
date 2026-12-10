@@ -10717,6 +10717,53 @@
         }
       }
     },
+    "%@, facturés après l'essai gratuit de %@ jours": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, abgebucht nach der kostenlosen Testphase von %2$@ Tagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, billed after the %2$@-day free trial"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, que se cobran tras la prueba gratuita de %2$@ días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, facturés après l'essai gratuit de %@ jours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, addebitati dopo la prova gratuita di %2$@ giorni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@（%2$@日間の無料トライアル終了後に請求）"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, cobrados após o teste grátis de %2$@ dias"
+          }
+        }
+      }
+    },
     "%@, une seule fois, sans abonnement": {
       "extractionState": "manual",
       "localizations": {

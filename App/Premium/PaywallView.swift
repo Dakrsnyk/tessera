@@ -322,15 +322,13 @@ struct PaywallView: View {
         let product = store.products.first { $0.id == selectedID }
         return VStack(spacing: 8) {
             if store.loadState == .loaded {
-                // The amount billed of the chosen plan, the biggest price, right above the button and always on screen;
-                // then, smaller and under the button, when it is charged (App Review 3.1.2(c), refusal of 2026-12-08;
-                // same order as the offer at the end of the first setup).
+                // The amount billed of the chosen plan right above the button and always on screen, followed in small by
+                // the trial; then, under the button, when it is charged (App Review 3.1.2(c), refusal of 2026-12-08; same
+                // line as the offer at the end of the first setup, PDG 2026-12-09).
                 if let product {
-                    Text(PremiumStore.billedAmount(of: product))
-                        .font(.title3.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(.primary)
+                    BilledLine(product: product, trialDays: store.trialDays(for: product))
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("paywall-billed")
                 }
                 purchaseButton(product: product)

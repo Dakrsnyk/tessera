@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Ardane paywall - final (Yearly selected)</title>
+<style>
+@font-face { font-family: Inter; src: url("Inter-opsz.woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 375px; height: 812px; overflow: hidden; background: #0A0A0A; }
+body { font-family: Inter, -apple-system, sans-serif; color: #F4F4F2; -webkit-font-smoothing: antialiased; }
+.screen {
+  position: relative; width: 375px; height: 812px; overflow: hidden;
+  background: radial-gradient(ellipse 120% 60% at 50% 25%, #2B2B2B 0%, #121212 60%, #0A0A0A 100%);
+}
+/* status bar */
+.status { position: absolute; top: 0; left: 0; right: 0; height: 44px; }
+.status .time { position: absolute; left: 33px; top: 13px; font-size: 15px; font-weight: 600; letter-spacing: -0.2px; color: #fff; }
+.status svg { position: absolute; right: 18px; top: 17px; }
+/* close */
+.later { position: absolute; top: 52px; right: 20px; height: 20px; font-size: 15px; line-height: 20px; font-weight: 500; color: #9A9A98; }
+/* content column: 44 (status) .. 778 (home indicator zone) */
+.page { position: absolute; top: 44px; bottom: 34px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+.hero { margin-top: 16px; width: 180px; height: 196px; flex: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 6px, #000 172px, transparent 196px), linear-gradient(90deg, transparent 0, #000 7px, #000 173px, transparent 180px);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.hero img { width: 180px; display: block; }
+.labels { margin-top: 8px; display: flex; gap: 8px; flex: none; }
+.pill { height: 24px; padding: 0 12px; border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 24px; white-space: nowrap; }
+.pill.before { background: #1C1C1C; color: #F4F4F2; box-shadow: inset 0 0 0 1px #3A3A3A; }
+.pill.with { background: linear-gradient(90deg, #B8913F, #E3C47E); color: #0A0A0A; }
+h1 { margin-top: 26px; padding: 0 24px; width: 100%; text-align: center; font-size: 24px; line-height: 30px; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; }
+.sub { margin-top: 4px; padding: 0 24px; width: 100%; text-align: center; font-size: 14px; line-height: 19px; color: #9A9A98; }
+.plans { margin-top: 30px; width: 335px; display: flex; flex-direction: column; gap: 10px; flex: none; }
+.plan { height: 72px; border-radius: 18px; background: #151515; border: 1px solid #2C2C2C; display: flex; align-items: center; padding: 0 16px 0 15px; }
+.plan.sel { border: 1.5px solid #C9A45C; padding: 0 15.5px 0 14.5px; background: #17150F; }
+.radio { width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid #4A4A48; flex: none; display: flex; align-items: center; justify-content: center; }
+.sel .radio { border-color: #C9A45C; background: #C9A45C; }
+.name { margin-left: 12px; flex: 1; font-size: 17px; font-weight: 600; line-height: 22px; display: flex; align-items: center; gap: 8px; }
+.tag { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: #9A9A98; text-transform: uppercase; line-height: 12px; }
+.right { text-align: right; flex: none; }
+.price { font-size: 22px; font-weight: 700; line-height: 26px; letter-spacing: -0.3px; }
+.price small { font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.eq { font-size: 12px; color: #9A9A98; line-height: 16px; margin-top: 1px; }
+.bottom { margin-top: 24px; width: 335px; flex: none; }
+.summary { text-align: center; font-size: 13px; color: #9A9A98; line-height: 20px; white-space: nowrap; }
+.summary b { color: #F4F4F2; font-weight: 600; font-size: 15px; }
+.cta { margin-top: 12px; height: 52px; border-radius: 16px; background: linear-gradient(90deg, #B8913F, #E3C47E);
+  color: #0A0A0A; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.legal { margin-top: 12px; font-size: 12px; line-height: 15px; color: #8A8A88; text-align: center; }
+.links { margin-top: 12px; display: flex; justify-content: center; gap: 8px; font-size: 12px; font-weight: 500; color: #C8C8C6; line-height: 16px; }
+.links .dot { color: #555; }
+.home { position: absolute; bottom: 8px; left: 50%; margin-left: -67px; width: 134px; height: 5px; border-radius: 3px; background: #fff; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="status">
+    <div class="time">9:41</div>
+    <svg width="68" height="12" viewBox="0 0 68 12" fill="#fff">
+      <rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/>
+      <rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/>
+      <path d="M30.5 3.2a8.2 8.2 0 0 1 11 0l-1.3 1.3a6.4 6.4 0 0 0-8.4 0zM33 5.8a4.6 4.6 0 0 1 6 0l-1.3 1.3a2.8 2.8 0 0 0-3.4 0zM36 8.2l1.6 1.6L36 11.4l-1.6-1.6z"/>
+      <rect x="44.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/>
+      <rect x="46" y="2" width="18" height="8" rx="1.8"/><rect x="66.3" y="4" width="1.5" height="4" rx=".7" fill-opacity=".5"/>
+    </svg>
+  </div>
+
+  <div class="later">Later</div>
+
+  <div class="page">
+    <div class="hero"><img src="hero-phone-dark.png" alt=""></div>
+    <div class="labels"><div class="pill before">Before</div><div class="pill with">With Ardane ✦</div></div>
+
+    <h1>Your Home Screen, your way</h1>
+    <p class="sub">Unlimited widgets · 504 styles · wallpapers · stats</p>
+
+    <div class="plans">
+      <div class="plan sel">
+        <div class="radio"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M1.5 5.2l3 3 6-6.4" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="name">Yearly <span class="tag">Best value</span></div>
+        <div class="right">
+          <div class="price">$59.99<small>/year</small></div>
+          <div class="eq">$5.00/month</div>
+        </div>
+      </div>
+      <div class="plan">
+        <div class="radio"></div>
+        <div class="name">Monthly</div>
+        <div class="right">
+          <div class="price">$6.99<small>/month</small></div>
+          <div class="eq">Cancel anytime</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="summary"><b>$59.99/year</b>, billed after the 7-day free trial</div>
+      <div class="cta">Continue</div>
+      <div class="legal">Payment is charged to your Apple Account when the 7-day free trial ends. Renews automatically at $59.99/year unless canceled at least 24 hours before the end of the trial or current period in Settings › Apple Account › Subscriptions. One free trial per Apple Account.</div>
+      <div class="links"><span>Restore Purchases</span><span class="dot">·</span><span>Terms of Use</span><span class="dot">·</span><span>Privacy Policy</span></div>
+    </div>
+  </div>
+
+  <div class="home"></div>
+</div>
+</body>
+</html>
