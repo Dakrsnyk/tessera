@@ -67,7 +67,7 @@ final class PaywallCaptureTests: XCTestCase {
             // The whole page, as for the Premium page.
             try await capture(offer, name: "paywall-onboarding-\(look)-long", scheme: scheme, height: 1500)
             // The PDG's iPhone 11 Pro (375 × 812 points): the whole offer on one screen, the plans above the bar
-            // (layout of 2026-12-09).
+            // (layout of 2026-12-09), and the four links on one line (« Code promo » added on 2026-12-10).
             try await capture(offer, name: "paywall-onboarding-\(look)-375", scheme: scheme, width: 375, height: 812)
         }
         // Big text (the largest size that is not an accessibility one, then the second accessibility size): the plan's
