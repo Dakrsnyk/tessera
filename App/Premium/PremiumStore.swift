@@ -162,6 +162,18 @@ final class PremiumStore {
         return .failed
     }
 
+    /// After Apple's offer-code sheet closes (« Code promo »): the subscription a code gives arrives through
+    /// `Transaction.updates`, sometimes a moment after the sheet. Reads the entitlements for about four seconds and
+    /// tells whether Premium is now active. False when no code was used.
+    func premiumAfterOfferCode() async -> Bool {
+        for attempt in 0..<5 {
+            await refreshEntitlements()
+            if model?.isPremium ?? false { return true }
+            if attempt < 4 { try? await Task.sleep(for: .seconds(1)) }
+        }
+        return false
+    }
+
     /// The message shown after a restore; nil when the person cancelled.
     static func message(for outcome: RestoreOutcome) -> String? {
         switch outcome {

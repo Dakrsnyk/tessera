@@ -211,7 +211,7 @@
  "%@ : gratuit %@, Premium %@": {
   "placeholders": 3,
   "uses": [
-   "App/Premium/PaywallView.swift:230: .accessibilityLabel(Text(tr(\"\\(title) : gratuit \\(free), Premium \\(premium)\")))"
+   "App/Premium/PaywallView.swift:235: .accessibilityLabel(Text(tr(\"\\(title) : gratuit \\(free), Premium \\(premium)\")))"
   ]
  },
  "%@ L · %@/L · %@ km%@": {
@@ -481,19 +481,19 @@
  "%@ débités aujourd'hui pour 12 mois. Renouvellement automatique chaque année au même prix, annulable à tout moment.": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:296: return tr(\"\\(product.displayPrice) débités aujourd'hui pour 12 mois. Renouvellement automatique chaque année au même prix, annulable à tout moment.\")"
+   "App/Premium/PremiumStore.swift:308: return tr(\"\\(product.displayPrice) débités aujourd'hui pour 12 mois. Renouvellement automatique chaque année au même prix, annulable à tout moment.\")"
   ]
  },
  "%@ débités aujourd'hui pour un mois. Renouvellement automatique chaque mois, annulable à tout moment.": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:298: return tr(\"\\(product.displayPrice) débités aujourd'hui pour un mois. Renouvellement automatique chaque mois, annulable à tout moment.\")"
+   "App/Premium/PremiumStore.swift:310: return tr(\"\\(product.displayPrice) débités aujourd'hui pour un mois. Renouvellement automatique chaque mois, annulable à tout moment.\")"
   ]
  },
  "%@ débités une seule fois. Premium à vie, sans abonnement ni renouvellement.": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:300: return tr(\"\\(product.displayPrice) débités une seule fois. Premium à vie, sans abonnement ni renouvellement.\")"
+   "App/Premium/PremiumStore.swift:312: return tr(\"\\(product.displayPrice) débités une seule fois. Premium à vie, sans abonnement ni renouvellement.\")"
   ]
  },
  "%@ dépensé, %@ du mois écoulé": {
@@ -573,7 +573,7 @@
  "%@ exercices avec démonstration, technique et alternatives": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:162: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),"
+   "App/Premium/PaywallView.swift:167: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),"
   ]
  },
  "%@ exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Tes séances et tes propres exercices restent gratuits.": {
@@ -878,7 +878,7 @@
  "%@ par an": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:276: case (.year, 1): tr(\"\\(price) par an\")"
+   "App/Premium/PremiumStore.swift:288: case (.year, 1): tr(\"\\(price) par an\")"
   ]
  },
  "%@ par jour sur %@ %@": {
@@ -892,7 +892,7 @@
   "uses": [
    "App/Core/DataItems.swift:421: case .monthlyBudget: return tr(\"\\(TF.money(budget.monthlyBudget, currency)) par mois\")",
    "App/Core/DataItems.swift:427: case .businessGoal: return tr(\"\\(TF.money(business.monthlyGoal, currency)) par mois\")",
-   "App/Premium/PremiumStore.swift:275: case (.month, 1): tr(\"\\(price) par mois\")",
+   "App/Premium/PremiumStore.swift:287: case (.month, 1): tr(\"\\(price) par mois\")",
    "App/Screens/MiniApps/Finances/FinancesPages.swift:733: detail: tr(\"\\(TF.money(BudgetMath.billsMonthly(state) + BudgetMath.fixedExpensesMonthly(state), currency)) par mois\"))"
   ]
  },
@@ -905,7 +905,7 @@
  "%@ par période": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PremiumStore.swift:278: default: tr(\"\\(price) par période\")"
+   "App/Premium/PremiumStore.swift:290: default: tr(\"\\(price) par période\")"
   ]
  },
  "%@ par semaine": {
@@ -913,7 +913,7 @@
   "uses": [
    "App/Core/DataItems.swift:400: case .weeklyWorkouts: return tr(\"\\(fitness.weeklyGoal) par semaine\")",
    "App/Core/DataItems.swift:411: case .focusGoal: return tr(\"\\(Fmt.hours(productivity.weeklyFocusGoalHours)) par semaine\")",
-   "App/Premium/PremiumStore.swift:277: case (.week, 1): tr(\"\\(price) par semaine\")",
+   "App/Premium/PremiumStore.swift:289: case (.week, 1): tr(\"\\(price) par semaine\")",
    "App/Screens/Home/MyInfoSection.swift:39: add(\"workouts\", \"calendar\", tr(\"Séances\"), profile.knows(.weeklyWorkouts) ? tr(\"\\(fitness.weeklyGoal) par semaine\") : nil)"
   ]
  },
@@ -994,7 +994,7 @@
  "%@ styles en plus": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:160: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
+   "App/Premium/PaywallView.swift:165: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
   ]
  },
  "%@ suivis cette semaine, dont %@ dans ta cible. Belle constance !": {
@@ -1458,19 +1458,19 @@
  "%@, débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (%@), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique %@ au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.": {
   "placeholders": 3,
   "uses": [
-   "App/Premium/PremiumStore.swift:292: return tr(\"\\(regular), débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (\\(trial)), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique \\(period) au même pri"
+   "App/Premium/PremiumStore.swift:304: return tr(\"\\(regular), débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (\\(trial)), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique \\(period) au même pri"
   ]
  },
  "%@, facturés après l'essai gratuit de %@ jours": {
   "placeholders": 2,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:364: var line = AttributedString(tr(\"\\(billed), facturés après l'essai gratuit de \\(trialDays) jours\"))"
+   "App/Premium/OnboardingOffer.swift:399: var line = AttributedString(tr(\"\\(billed), facturés après l'essai gratuit de \\(trialDays) jours\"))"
   ]
  },
  "%@, une seule fois, sans abonnement": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:301: return tr(\"\\(product.displayPrice), une seule fois, sans abonnement\")"
+   "App/Premium/PaywallView.swift:306: return tr(\"\\(product.displayPrice), une seule fois, sans abonnement\")"
   ]
  },
  "%@, vers le %@": {
@@ -1583,15 +1583,15 @@
  "/an": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:171: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")",
-   "App/Premium/PaywallView.swift:279: case PremiumConfiguration.yearlyID: tr(\"/an\")"
+   "App/Premium/OnboardingOffer.swift:186: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")",
+   "App/Premium/PaywallView.swift:284: case PremiumConfiguration.yearlyID: tr(\"/an\")"
   ]
  },
  "/mois": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:171: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")",
-   "App/Premium/PaywallView.swift:280: case PremiumConfiguration.monthlyID: tr(\"/mois\")"
+   "App/Premium/OnboardingOffer.swift:186: let unit = yearly ? tr(\"/an\") : tr(\"/mois\")",
+   "App/Premium/PaywallView.swift:285: case PremiumConfiguration.monthlyID: tr(\"/mois\")"
   ]
  },
  "1 assiette": {
@@ -2492,8 +2492,8 @@
  "Achat": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:82: .alert(tr(\"Achat\"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {",
-   "App/Premium/PaywallView.swift:63: .alert(tr(\"Achat\"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {"
+   "App/Premium/OnboardingOffer.swift:87: .alert(tr(\"Achat\"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {",
+   "App/Premium/PaywallView.swift:68: .alert(tr(\"Achat\"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {"
   ]
  },
  "Achat annulé.": {
@@ -3904,7 +3904,7 @@
  "Analyses de plat": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:205: comparisonRow(tr(\"Analyses de plat\"), free: \"\\(PhotoScanQuota.freeLimit)\", premium: \"∞\")"
+   "App/Premium/PaywallView.swift:210: comparisonRow(tr(\"Analyses de plat\"), free: \"\\(PhotoScanQuota.freeLimit)\", premium: \"∞\")"
   ]
  },
  "Analyses de plat gratuites utilisées": {
@@ -4010,7 +4010,7 @@
  "Annuel": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:185: Text(yearly ? tr(\"Annuel\") : tr(\"Mensuel\"))",
+   "App/Premium/OnboardingOffer.swift:200: Text(yearly ? tr(\"Annuel\") : tr(\"Mensuel\"))",
    "Shared/Domains/Budget.swift:53: var title: String { self == .monthly ? tr(\"Mensuel\") : tr(\"Annuel\") }"
   ]
  },
@@ -4350,7 +4350,7 @@
  "Ardane Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:111: Text(tr(\"Ardane Premium\"))",
+   "App/Premium/PaywallView.swift:116: Text(tr(\"Ardane Premium\"))",
    "App/Screens/Home/HomeView.swift:183: Text(tr(\"Ardane Premium\"))",
    "App/Screens/Profile/ProfileView.swift:393: Text(model.isPremium ? tr(\"Ardane Premium\") : tr(\"Version gratuite\"))"
   ]
@@ -4963,7 +4963,7 @@
  "Aucun achat Premium trouvé pour ce compte Apple.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:169: case .notFound: tr(\"Aucun achat Premium trouvé pour ce compte Apple.\")"
+   "App/Premium/PremiumStore.swift:181: case .notFound: tr(\"Aucun achat Premium trouvé pour ce compte Apple.\")"
   ]
  },
  "Aucun aliment n'est assez sûr pour être ajouté seul : confirme-les plus bas.": {
@@ -5666,7 +5666,7 @@
  "Avant": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/BeforeAfterShowcase.swift:187: chip(tr(\"Avant\"), fill: Color.black.opacity(0.5), ink: .white)"
+   "App/Premium/BeforeAfterShowcase.swift:189: chip(tr(\"Avant\"), fill: Color.black.opacity(0.5), ink: .white)"
   ]
  },
  "Avant 18 ans, privilégie la technique et des charges légères.": {
@@ -5703,7 +5703,7 @@
  "Avec Ardane ✦": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/BeforeAfterShowcase.swift:189: chip(tr(\"Avec Ardane ✦\"), fill: gold, ink: Color(hex: \"0A0A0A\"))"
+   "App/Premium/BeforeAfterShowcase.swift:190: chip(tr(\"Avec Ardane ✦\"), fill: gold, ink: Color(hex: \"0A0A0A\"))"
   ]
  },
  "Avec Premium, choisis l'icône d'Ardane parmi %@ et change-la quand tu veux. L'icône par défaut reste gratuite.": {
@@ -6328,8 +6328,10 @@
  "Bienvenue dans Ardane Premium !": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:328: message = tr(\"Bienvenue dans Ardane Premium !\")",
-   "App/Premium/PaywallView.swift:409: message = tr(\"Bienvenue dans Ardane Premium !\")"
+   "App/Premium/OnboardingOffer.swift:355: message = tr(\"Bienvenue dans Ardane Premium !\")",
+   "App/Premium/OnboardingOffer.swift:363: message = tr(\"Bienvenue dans Ardane Premium !\")",
+   "App/Premium/PaywallView.swift:402: message = tr(\"Bienvenue dans Ardane Premium !\")",
+   "App/Premium/PaywallView.swift:448: message = tr(\"Bienvenue dans Ardane Premium !\")"
   ]
  },
  "Bilan": {
@@ -9280,8 +9282,8 @@
  "Chargement des offres…": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:139: ProgressView(tr(\"Chargement des offres…\"))",
-   "App/Premium/PaywallView.swift:236: ProgressView(tr(\"Chargement des offres…\"))"
+   "App/Premium/OnboardingOffer.swift:154: ProgressView(tr(\"Chargement des offres…\"))",
+   "App/Premium/PaywallView.swift:241: ProgressView(tr(\"Chargement des offres…\"))"
   ]
  },
  "Chargement des états financiers…": {
@@ -10158,6 +10160,13 @@
    "Shared/Model/StyleLibraryData.swift:5963: list.append(StyleLook(id: \"cyber-vaisseau\", name: tr(\"Interface de vaisseau\"), summary: tr(\"Cockpit orange, jauges, cadres biseautés\"), family: \"cyberpunk\", themeID: .dark, accentHex: \"FF7A1A\", backgr"
   ]
  },
+ "Code promo": {
+  "placeholders": 0,
+  "uses": [
+   "App/Premium/OnboardingOffer.swift:321: Button { showsOfferCode = true } label: { linkLabel(tr(\"Code promo\")) }",
+   "App/Premium/PaywallView.swift:383: Text(tr(\"Code promo\"))"
+  ]
+ },
  "Code-barres": {
   "placeholders": 0,
   "uses": [
@@ -10609,8 +10618,8 @@
  "Conditions": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:305: Button { openURL(PremiumConfiguration.termsURL) } label: { linkLabel(tr(\"Conditions\")) }",
-   "App/Premium/PaywallView.swift:397: Button(tr(\"Conditions\")) { openURL(PremiumConfiguration.termsURL) }"
+   "App/Premium/OnboardingOffer.swift:325: Button { openURL(PremiumConfiguration.termsURL) } label: { linkLabel(tr(\"Conditions\")) }",
+   "App/Premium/PaywallView.swift:436: Button(tr(\"Conditions\")) { openURL(PremiumConfiguration.termsURL) }"
   ]
  },
  "Conditions d'utilisation": {
@@ -10629,8 +10638,8 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:932: MarketingHeadline(eyebrow: tr(\"Confidentialité\"), title: tr(\"Tes données\\nrestent à toi.\"), subtitle: tr(\"Sans compte, sans pub, sans suivi.\"))",
-   "App/Premium/OnboardingOffer.swift:307: Button { openURL(PremiumConfiguration.privacyURL) } label: { linkLabel(tr(\"Confidentialité\")) }",
-   "App/Premium/PaywallView.swift:398: Button(tr(\"Confidentialité\")) { openURL(PremiumConfiguration.privacyURL) }",
+   "App/Premium/OnboardingOffer.swift:327: Button { openURL(PremiumConfiguration.privacyURL) } label: { linkLabel(tr(\"Confidentialité\")) }",
+   "App/Premium/PaywallView.swift:437: Button(tr(\"Confidentialité\")) { openURL(PremiumConfiguration.privacyURL) }",
    "App/Screens/Profile/ProfileView.swift:204: Label(tr(\"Confidentialité\"), systemImage: \"hand.raised\")"
   ]
  },
@@ -10789,8 +10798,8 @@
   "placeholders": 0,
   "uses": [
    "App/Components/PermissionExplainer.swift:219: Text(tr(\"Continuer\"))",
-   "App/Premium/OnboardingOffer.swift:260: Text(tr(\"Continuer\"))",
-   "App/Premium/PaywallView.swift:375: Text(tr(\"Continuer\"))",
+   "App/Premium/OnboardingOffer.swift:275: Text(tr(\"Continuer\"))",
+   "App/Premium/PaywallView.swift:414: Text(tr(\"Continuer\"))",
    "App/Screens/MiniApps/Nutrition/CameraAccessGate.swift:73: Text(tr(\"Continuer\")).frame(maxWidth: .infinity, minHeight: 44)"
   ]
  },
@@ -11213,7 +11222,7 @@
  "Couleurs": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:209: comparisonRow(tr(\"Couleurs\"), free: \"\\(Palette.freeAccents.count)\", premium: \"∞\")",
+   "App/Premium/PaywallView.swift:214: comparisonRow(tr(\"Couleurs\"), free: \"\\(Palette.freeAccents.count)\", premium: \"∞\")",
    "App/Screens/Editor/StudioComponents.swift:23: case .colors: tr(\"Couleurs\")",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:738: Text(tr(\"Couleurs\")).font(.headline)"
   ]
@@ -11233,7 +11242,7 @@
  "Couleurs de l'app": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:199: comparisonRow(tr(\"Couleurs de l'app\"), free: \"1\", premium: \"\\(AppStyleID.allCases.count)\")"
+   "App/Premium/PaywallView.swift:204: comparisonRow(tr(\"Couleurs de l'app\"), free: \"1\", premium: \"\\(AppStyleID.allCases.count)\")"
   ]
  },
  "Couleurs du style": {
@@ -15387,13 +15396,13 @@
  "Et avec Premium, tout le reste :": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:35: Text(tr(\"Et avec Premium, tout le reste :\"))"
+   "App/Premium/PaywallView.swift:37: Text(tr(\"Et avec Premium, tout le reste :\"))"
   ]
  },
  "Et les polices Serif et Mono": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:163: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
+   "App/Premium/PaywallView.swift:168: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
   ]
  },
  "Ethereum": {
@@ -15496,7 +15505,7 @@
  "Exercices": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:207: comparisonRow(tr(\"Exercices\"), free: \"—\", premium: \"\\(ExerciseLibrary.all.count)\")",
+   "App/Premium/PaywallView.swift:212: comparisonRow(tr(\"Exercices\"), free: \"—\", premium: \"\\(ExerciseLibrary.all.count)\")",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:139: .navigationTitle(onPick == nil ? tr(\"Exercices\") : tr(\"Ajouter un exercice\"))",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:508: shortcut(symbol: \"list.bullet\", title: tr(\"Exercices\"), value: HomeRoute.page(.fitnessLibrary), identifier: \"fitness-library\", premium: true)"
   ]
@@ -16094,7 +16103,7 @@
  "Fermer": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:60: .accessibilityLabel(Text(tr(\"Fermer\")))",
+   "App/Premium/PaywallView.swift:62: .accessibilityLabel(Text(tr(\"Fermer\")))",
    "App/Screens/Editor/EditorView.swift:604: Text(tr(\"Fermer\"))",
    "App/Screens/Editor/StudioParts.swift:281: .accessibilityLabel(Text(tr(\"Fermer\")))",
    "App/Screens/Editor/StudioParts.swift:577: StudioPanelHeader(title: title, link: StudioPanelLink(title: tr(\"Fermer\"), identifier: \"parts-picker-close\", action: onClose))"
@@ -16571,20 +16580,20 @@
  "Fonds d'écran": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:211: comparisonRow(tr(\"Fonds d'écran\"), free: \"\\(WallpaperCatalog.all.filter { !$0.isPremium }.count)\", premium: \"\\(WallpaperCatalog.all.count)\")",
+   "App/Premium/PaywallView.swift:216: comparisonRow(tr(\"Fonds d'écran\"), free: \"\\(WallpaperCatalog.all.filter { !$0.isPremium }.count)\", premium: \"\\(WallpaperCatalog.all.count)\")",
    "App/Screens/Explore/ExploreView.swift:30: case .wallpapers: tr(\"Fonds d'écran\")"
   ]
  },
  "Fonds et polices": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:210: comparisonRow(tr(\"Fonds et polices\"), free: \"—\", premium: \"✓\")"
+   "App/Premium/PaywallView.swift:215: comparisonRow(tr(\"Fonds et polices\"), free: \"—\", premium: \"✓\")"
   ]
  },
  "Fonds photo, couleurs libres": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:163: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
+   "App/Premium/PaywallView.swift:168: (.photo, \"photo\", tr(\"Fonds photo, couleurs libres\"), tr(\"Et les polices Serif et Mono\")),"
   ]
  },
  "Fondu rose vers bleu, lueur partagée": {
@@ -17591,7 +17600,7 @@
  "Gratuit": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:192: Text(tr(\"Gratuit\")).frame(width: 72)",
+   "App/Premium/PaywallView.swift:197: Text(tr(\"Gratuit\")).frame(width: 72)",
    "App/Screens/Explore/StoreShowcase.swift:73: subtitle: look.isPremium ? tr(\"Premium\") : tr(\"Gratuit\"),"
   ]
  },
@@ -17867,7 +17876,7 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:95: case .habits: tr(\"Habitudes\")",
-   "App/Premium/PaywallView.swift:204: comparisonRow(tr(\"Habitudes\"), free: \"\\(AppModel.freeHabitLimit)\", premium: \"∞\")",
+   "App/Premium/PaywallView.swift:209: comparisonRow(tr(\"Habitudes\"), free: \"\\(AppModel.freeHabitLimit)\", premium: \"∞\")",
    "App/Screens/Content/HabitsApp.swift:149: .navigationTitle(tr(\"Habitudes\"))",
    "App/Screens/Content/HabitsApp.swift:696: Text(tr(\"Habitudes\")).font(.body.weight(.medium))"
   ]
@@ -18286,7 +18295,7 @@
  "Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes habitudes": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:161: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab"
+   "App/Premium/PaywallView.swift:166: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab"
   ]
  },
  "Hollow hold": {
@@ -18556,7 +18565,7 @@
  "Icônes": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:200: comparisonRow(tr(\"Icônes\"), free: \"1\", premium: \"\\(AppIconChoice.all.count)\")",
+   "App/Premium/PaywallView.swift:205: comparisonRow(tr(\"Icônes\"), free: \"1\", premium: \"\\(AppIconChoice.all.count)\")",
    "App/Screens/Editor/StudioPanels.swift:405: StudioColorRow(title: tr(\"Icônes\"), hex: $design.style.iconHex, fallback: style.icon)"
   ]
  },
@@ -18809,7 +18818,7 @@
  "Imports (horaire, CSV, Stripe)": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:212: comparisonRow(tr(\"Imports (horaire, CSV, Stripe)\"), free: \"—\", premium: \"✓\")"
+   "App/Premium/PaywallView.swift:217: comparisonRow(tr(\"Imports (horaire, CSV, Stripe)\"), free: \"—\", premium: \"✓\")"
   ]
  },
  "Impossible d'obtenir les taux de la BCE. Vérifie ta connexion, puis réessaie.": {
@@ -19785,7 +19794,9 @@
  "L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:171: case .failed: tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")"
+   "App/Premium/OnboardingOffer.swift:349: message = tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")",
+   "App/Premium/PaywallView.swift:396: message = tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")",
+   "App/Premium/PremiumStore.swift:183: case .failed: tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")"
   ]
  },
  "L'accueil « %@ »": {
@@ -21350,7 +21361,7 @@
  "Les %@ autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/PaywallView.swift:160: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
+   "App/Premium/PaywallView.swift:165: (.styles, \"paintpalette\", tr(\"\\(StyleCatalog.premiumCount) styles en plus\"), tr(\"Les \\(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…\")),"
   ]
  },
  "Les %@ catégories": {
@@ -21369,13 +21380,13 @@
  "Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonnement dans les réglages de ton compte App Store. L'essai gratuit s'applique une seule fois par compte ; s'il n'est pas annulé au moins 24 h avant sa fin, l'abonnement est débité au prix normal.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:391: ? tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
+   "App/Premium/PaywallView.swift:430: ? tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
   ]
  },
  "Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonnement dans les réglages de ton compte App Store. L'essai gratuit s'applique une seule fois par compte ; s'il n'est pas annulé au moins 24 h avant sa fin, l'abonnement est débité au prix normal. L'achat à vie est un paiement unique, sans renouvellement.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:392: : tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
+   "App/Premium/PaywallView.swift:431: : tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
   ]
  },
  "Les achats ne sont pas autorisés sur cet appareil.": {
@@ -23163,7 +23174,7 @@
  "Mensuel": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:185: Text(yearly ? tr(\"Annuel\") : tr(\"Mensuel\"))",
+   "App/Premium/OnboardingOffer.swift:200: Text(yearly ? tr(\"Annuel\") : tr(\"Mensuel\"))",
    "Shared/Domains/Budget.swift:53: var title: String { self == .monthly ? tr(\"Mensuel\") : tr(\"Annuel\") }"
   ]
  },
@@ -23215,7 +23226,7 @@
  "Merci ! Tous les widgets et tous les styles sont débloqués.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:312: Text(tr(\"Merci ! Tous les widgets et tous les styles sont débloqués.\"))"
+   "App/Premium/PaywallView.swift:317: Text(tr(\"Merci ! Tous les widgets et tous les styles sont débloqués.\"))"
   ]
  },
  "Merci pour ton soutien": {
@@ -25724,7 +25735,7 @@
  "Nutriments": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:206: comparisonRow(tr(\"Nutriments\"), free: \"\\(Nutrient.free.count)\", premium: \"\\(Nutrient.allCases.count)\")",
+   "App/Premium/PaywallView.swift:211: comparisonRow(tr(\"Nutriments\"), free: \"\\(Nutrient.free.count)\", premium: \"\\(Nutrient.allCases.count)\")",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:318: .navigationTitle(embedded ? tr(\"Bilan\") : tr(\"Nutriments\"))",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:873: case .nutrients: tr(\"Nutriments\")"
   ]
@@ -25856,8 +25867,8 @@
   "uses": [
    "App/ArdaneApp.swift:149: Button(tr(\"OK\")) { router.isIconPickerPresented = false }",
    "App/ArdaneApp.swift:354: Button(tr(\"OK\")) { dismiss() }",
-   "App/Premium/OnboardingOffer.swift:83: Button(tr(\"OK\"), role: .cancel) {",
-   "App/Premium/PaywallView.swift:64: Button(tr(\"OK\"), role: .cancel) {"
+   "App/Premium/OnboardingOffer.swift:88: Button(tr(\"OK\"), role: .cancel) {",
+   "App/Premium/PaywallView.swift:69: Button(tr(\"OK\"), role: .cancel) {"
   ]
  },
  "Objectif": {
@@ -26648,7 +26659,7 @@
  "Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:159: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
+   "App/Premium/PaywallView.swift:164: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
   ]
  },
  "Packs, collections, fonds d'écran.": {
@@ -26696,7 +26707,7 @@
  "Paiement unique": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:273: product.id == PremiumConfiguration.lifetimeID ? tr(\"Paiement unique\") : nil"
+   "App/Premium/PaywallView.swift:278: product.id == PremiumConfiguration.lifetimeID ? tr(\"Paiement unique\") : nil"
   ]
  },
  "Paillettes": {
@@ -27817,7 +27828,7 @@
  "Photos et citations": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:203: comparisonRow(tr(\"Photos et citations\"), free: \"∞\", premium: \"∞\")",
+   "App/Premium/PaywallView.swift:208: comparisonRow(tr(\"Photos et citations\"), free: \"∞\", premium: \"∞\")",
    "App/Screens/MiniApps/MiniApp.swift:23: case .photos: tr(\"Photos et citations\")",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:50: .navigationTitle(tr(\"Photos et citations\"))",
    "App/Screens/Spaces/CreateFlow.swift:49: case .photos: tr(\"Photos et citations\")"
@@ -28401,7 +28412,7 @@
   "placeholders": 0,
   "uses": [
    "App/Components/PermissionExplainer.swift:228: Button(tr(\"Plus tard\")) { dismiss() }",
-   "App/Premium/OnboardingOffer.swift:126: Text(tr(\"Plus tard\"))",
+   "App/Premium/OnboardingOffer.swift:139: Text(tr(\"Plus tard\"))",
    "App/Screens/MiniApps/Nutrition/CameraAccessGate.swift:80: Text(tr(\"Plus tard\")).frame(maxWidth: .infinity, minHeight: 44)",
    "App/Screens/MiniApps/Nutrition/WeightPlanSummaryView.swift:272: PlanButton(title: tr(\"Plus tard\"), filled: false, accent: accent) {"
   ]
@@ -29375,7 +29386,7 @@
   "uses": [
    "App/Components/UIComponents.swift:103: if !compact { Text(tr(\"Premium\")) }",
    "App/Components/UIComponents.swift:110: .accessibilityLabel(Text(tr(\"Premium\")))",
-   "App/Premium/PaywallView.swift:193: Text(tr(\"Premium\")).frame(width: 72).foregroundStyle(Color.premiumInk)",
+   "App/Premium/PaywallView.swift:198: Text(tr(\"Premium\")).frame(width: 72).foregroundStyle(Color.premiumInk)",
    "App/Screens/Content/HabitsApp.swift:482: unit: model.isPremium ? tr(\"jours\") : tr(\"Premium\"), colorHex: habit.colorHex)"
   ]
  },
@@ -30730,7 +30741,7 @@
  "Records, volume, bénéfice, MRR, devoirs, vol, carburant…": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:157: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
+   "App/Premium/PaywallView.swift:162: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
   ]
  },
  "Rectangle": {
@@ -31456,14 +31467,14 @@
  "Restauration…": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:300: linkLabel(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer\"))",
-   "App/Premium/PaywallView.swift:351: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
+   "App/Premium/OnboardingOffer.swift:316: linkLabel(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer\"))",
+   "App/Premium/PaywallView.swift:372: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
   ]
  },
  "Restaurer": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:300: linkLabel(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer\"))",
+   "App/Premium/OnboardingOffer.swift:316: linkLabel(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer\"))",
    "App/Screens/Profile/ProfileView.swift:323: Button(tr(\"Restaurer\"), role: .destructive) {"
   ]
  },
@@ -31476,7 +31487,7 @@
  "Restaurer mes achats": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:351: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
+   "App/Premium/PaywallView.swift:372: Text(store.isRestoring ? tr(\"Restauration…\") : tr(\"Restaurer mes achats\"))"
   ]
  },
  "Restaurer une sauvegarde": {
@@ -32744,8 +32755,8 @@
  "Réessayer": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:148: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
-   "App/Premium/PaywallView.swift:247: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
+   "App/Premium/OnboardingOffer.swift:163: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
+   "App/Premium/PaywallView.swift:252: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
    "App/Screens/MiniApps/Business/BusinessSources.swift:360: Button(tr(\"Réessayer\")) { attempt += 1 }",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:181: prominentButton(tr(\"Réessayer\")) {"
   ]
@@ -34610,8 +34621,8 @@
  "Statistiques détaillées": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:161: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab",
-   "App/Premium/PaywallView.swift:208: comparisonRow(tr(\"Statistiques détaillées\"), free: \"—\", premium: \"✓\")"
+   "App/Premium/PaywallView.swift:166: (.history, \"chart.bar.xaxis\", tr(\"Statistiques détaillées\"), tr(\"Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes hab",
+   "App/Premium/PaywallView.swift:213: comparisonRow(tr(\"Statistiques détaillées\"), free: \"—\", premium: \"✓\")"
   ]
  },
  "Statut « à payer », « prévu » ou « en attente » dans le fichier.": {
@@ -34730,7 +34741,7 @@
  "Styles": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:201: comparisonRow(tr(\"Styles\"), free: \"\\(StyleCatalog.freeIDs.count)\", premium: \"\\(StyleCatalog.all.count)\")",
+   "App/Premium/PaywallView.swift:206: comparisonRow(tr(\"Styles\"), free: \"\\(StyleCatalog.freeIDs.count)\", premium: \"\\(StyleCatalog.all.count)\")",
    "App/Screens/Explore/ExploreView.swift:35: case .styles: tr(\"Styles\")"
   ]
  },
@@ -37378,14 +37389,14 @@
  "Ton accès Premium est rétabli.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:168: case .restored: tr(\"Ton accès Premium est rétabli.\")"
+   "App/Premium/PremiumStore.swift:180: case .restored: tr(\"Ton accès Premium est rétabli.\")"
   ]
  },
  "Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:331: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")",
-   "App/Premium/PaywallView.swift:411: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")"
+   "App/Premium/OnboardingOffer.swift:366: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")",
+   "App/Premium/PaywallView.swift:450: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")"
   ]
  },
  "Ton activité [business]": {
@@ -37748,8 +37759,8 @@
  "Ton écran d'accueil, à ton image": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:106: Text(tr(\"Ton écran d'accueil, à ton image\"))",
-   "App/Premium/PaywallView.swift:91: Text(tr(\"Ton écran d'accueil, à ton image\"))"
+   "App/Premium/OnboardingOffer.swift:129: Text(tr(\"Ton écran d'accueil, à ton image\"))",
+   "App/Premium/PaywallView.swift:96: Text(tr(\"Ton écran d'accueil, à ton image\"))"
   ]
  },
  "Top 3 du jour": {
@@ -38090,7 +38101,7 @@
  "Tous les packs": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:159: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
+   "App/Premium/PaywallView.swift:164: (.packs, \"bag.fill\", tr(\"Tous les packs\"), tr(\"Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…\")),"
   ]
  },
  "Tous les widgets de %@": {
@@ -38102,7 +38113,7 @@
  "Tous les widgets des espaces": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:157: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
+   "App/Premium/PaywallView.swift:162: (.widgets, \"square.stack.3d.up.fill\", tr(\"Tous les widgets des espaces\"), tr(\"Records, volume, bénéfice, MRR, devoirs, vol, carburant…\")),"
   ]
  },
  "Tous les widgets et tous les styles": {
@@ -38295,7 +38306,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/PaywallContext.swift:87: title: tr(\"Toute la bibliothèque d'exercices\"),",
-   "App/Premium/PaywallView.swift:162: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),",
+   "App/Premium/PaywallView.swift:167: (.exercises, \"books.vertical.fill\", tr(\"Toute la bibliothèque d'exercices\"), tr(\"\\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives\")),",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:67: Text(tr(\"Toute la bibliothèque d'exercices\"))"
   ]
  },
@@ -38625,7 +38636,7 @@
  "Tu profites de Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:310: Text(tr(\"Tu profites de Premium\"))"
+   "App/Premium/PaywallView.swift:315: Text(tr(\"Tu profites de Premium\"))"
   ]
  },
  "Tu retrouveras tout dans Profil › Autorisations.": {
@@ -38724,7 +38735,7 @@
  "Types de widgets": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:198: comparisonRow(tr(\"Types de widgets\"), free: \"\\(WidgetKind.freeKinds.count)\", premium: \"\\(WidgetKind.offered.count)\")"
+   "App/Premium/PaywallView.swift:203: comparisonRow(tr(\"Types de widgets\"), free: \"\\(WidgetKind.freeKinds.count)\", premium: \"\\(WidgetKind.offered.count)\")"
   ]
  },
  "Typo": {
@@ -40705,20 +40716,20 @@
  "Widgets enregistrés": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:202: comparisonRow(tr(\"Widgets enregistrés\"), free: \"\\(AppModel.freeDesignLimit)\", premium: \"∞\")"
+   "App/Premium/PaywallView.swift:207: comparisonRow(tr(\"Widgets enregistrés\"), free: \"\\(AppModel.freeDesignLimit)\", premium: \"∞\")"
   ]
  },
  "Widgets illimités · %@ styles · fonds d'écran · statistiques": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:111: Text(tr(\"Widgets illimités · \\(StyleCatalog.all.count) styles · fonds d'écran · statistiques\"))",
-   "App/Premium/PaywallView.swift:96: Text(tr(\"Widgets illimités · \\(StyleCatalog.all.count) styles · fonds d'écran · statistiques\"))"
+   "App/Premium/OnboardingOffer.swift:118: Text(tr(\"Widgets illimités · \\(StyleCatalog.all.count) styles · fonds d'écran · statistiques\"))",
+   "App/Premium/PaywallView.swift:101: Text(tr(\"Widgets illimités · \\(StyleCatalog.all.count) styles · fonds d'écran · statistiques\"))"
   ]
  },
  "Widgets intelligents": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:158: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
+   "App/Premium/PaywallView.swift:163: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
   ]
  },
  "Widgets lancés par iOS": {
@@ -41137,13 +41148,13 @@
  "chaque année": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:291: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
+   "App/Premium/PremiumStore.swift:303: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
   ]
  },
  "chaque mois": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:291: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
+   "App/Premium/PremiumStore.swift:303: let period = product.id == PremiumConfiguration.yearlyID ? tr(\"chaque année\") : tr(\"chaque mois\")"
   ]
  },
  "choisi": {
@@ -41927,7 +41938,7 @@
  "jour": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:290: let trial = Fmt.plural(days, tr(\"jour\"), tr(\"jours\"))",
+   "App/Premium/PremiumStore.swift:302: let trial = Fmt.plural(days, tr(\"jour\"), tr(\"jours\"))",
    "App/Screens/Content/HabitsApp.swift:175: caption: streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : nil",
    "App/Screens/Content/HabitsApp.swift:358: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))",
    "App/Screens/Content/HabitsApp.swift:465: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))"
@@ -41965,7 +41976,7 @@
  "jours": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PremiumStore.swift:290: let trial = Fmt.plural(days, tr(\"jour\"), tr(\"jours\"))",
+   "App/Premium/PremiumStore.swift:302: let trial = Fmt.plural(days, tr(\"jour\"), tr(\"jours\"))",
    "App/Screens/Content/HabitsApp.swift:175: caption: streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : nil",
    "App/Screens/Content/HabitsApp.swift:358: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))",
    "App/Screens/Content/HabitsApp.swift:465: Text(streak > 0 ? tr(\"Série de \\(Fmt.plural(streak, tr(\"jour\"), tr(\"jours\")))\") : tr(\"Pas encore de série\"))"
@@ -42910,8 +42921,8 @@
  "sans engagement": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:174: : tr(\"sans engagement\")",
-   "App/Premium/PaywallView.swift:299: return tr(\"sans engagement\")"
+   "App/Premium/OnboardingOffer.swift:189: : tr(\"sans engagement\")",
+   "App/Premium/PaywallView.swift:304: return tr(\"sans engagement\")"
   ]
  },
  "sauvegarde": {
@@ -42984,8 +42995,8 @@
  "soit %@ par mois": {
   "placeholders": 1,
   "uses": [
-   "App/Premium/OnboardingOffer.swift:173: ? store.monthlyEquivalent(of: product).map { tr(\"soit \\($0) par mois\") }",
-   "App/Premium/PaywallView.swift:288: store.monthlyEquivalent(of: product).map { tr(\"soit \\($0) par mois\") }"
+   "App/Premium/OnboardingOffer.swift:188: ? store.monthlyEquivalent(of: product).map { tr(\"soit \\($0) par mois\") }",
+   "App/Premium/PaywallView.swift:293: store.monthlyEquivalent(of: product).map { tr(\"soit \\($0) par mois\") }"
   ]
  },
  "solde %@": {
@@ -43489,7 +43500,7 @@
  "« Maintenant » change selon le moment, et les analyses résument ta journée": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:158: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
+   "App/Premium/PaywallView.swift:163: (.smart, \"wand.and.stars\", tr(\"Widgets intelligents\"), tr(\"« Maintenant » change selon le moment, et les analyses résument ta journée\")),"
   ]
  },
  "¼ tasse": {

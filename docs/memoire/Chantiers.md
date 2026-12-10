@@ -6,6 +6,11 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-10 : version 1.0.2, bouton « Code promo »
+- Demande du PDG : un endroit pour entrer un code promo au moment de l'achat. « Code promo » ouvre la feuille d'Apple (`offerCodeRedemption`) : dans l'offre de bienvenue, sur la ligne Restaurer · Code promo · Conditions · Confidentialité (l'offre tient toujours sur un écran) ; dans la page Premium, à côté de « Restaurer mes achats ». Un code qui donne Premium ferme l'offre comme un achat (`PremiumStore.premiumAfterOfferCode`).
+- Le code ARDANE30 était refusé par l'App Store lui-même (saisie et lien) le 2026-12-10 : le bouton ne règle pas ça ; vérifier l'offre dans App Store Connect (statut, date de début, pays, éligibilité) ou attendre quelques heures après sa création.
+- Build public à soumettre seulement après l'acceptation de la 1.0.1 (build 765), accord du PDG.
+
 ## 2026-12-09 (soir) : version 1.0.1, offre de bienvenue refaite
 - Le PDG trouvait l'écran d'achat mal disposé (aperçu énorme, barre du bas qui prenait 40 % de l'écran, essai invisible). 3 maquettes jugées « règles d'Apple » et design ; « épuré » retenue et validée par le PDG : `docs/design/2026-12-09-paywall-epure/`.
 - `OnboardingOffer` : aperçu réduit (`BeforeAfterShowcase(screenWidth:visibleShare:)`), 2 lignes Annuel / Mensuel, « Plus tard » à droite de l'aperçu, Restaurer · Conditions · Confidentialité en bas. `BilledLine` (aussi sur la page Premium) : « 59,99 $ par an, facturés après l'essai gratuit de 7 jours », montant en title3 gras, essai en footnote, seulement si le compte y a droit.

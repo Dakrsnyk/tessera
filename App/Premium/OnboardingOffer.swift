@@ -20,6 +20,8 @@ struct OnboardingOffer: View {
     @State private var selectedID = Self.initialPlan
     @State private var message: String?
     @State private var finishesAfterMessage = false
+    /// Apple's sheet to type an offer code (« Code promo », PDG 2026-12-10).
+    @State private var showsOfferCode = false
 
     /// The yearly plan; in Debug, the plan of `screenshotPlan` (« monthly »), for the review screenshot of each
     /// subscription in App Store Connect (2026-12-08).
@@ -79,6 +81,9 @@ struct OnboardingOffer: View {
         // `.contain` first: an identifier set on the whole screen would replace the buttons' own ones.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("onboarding-offer")
+        .offerCodeRedemption(isPresented: $showsOfferCode) { result in
+            Task { await offerCodeClosed(result) }
+        }
         .alert(tr("Achat"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button(tr("OK"), role: .cancel) {
                 if finishesAfterMessage { onDone() }
@@ -297,9 +302,10 @@ struct OnboardingOffer: View {
         .background(pageBottom)
     }
 
-    /// Restaurer · Conditions · Confidentialité, on one line under the terms (« Restaurer » was alone at the top left).
+    /// Restaurer · Code promo · Conditions · Confidentialité, on one line under the terms (« Restaurer » was alone at the
+    /// top left; « Code promo » added on 2026-12-10, on the same line so that the offer still fits on one screen).
     private var links: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 6) {
             Button {
                 Task {
                     let outcome = await store.restore()
@@ -312,6 +318,10 @@ struct OnboardingOffer: View {
             .disabled(store.isRestoring || store.purchasingID != nil)
             .accessibilityIdentifier("onboarding-offer-restore")
             dot
+            Button { showsOfferCode = true } label: { linkLabel(tr("Code promo")) }
+                .disabled(store.isRestoring || store.purchasingID != nil)
+                .accessibilityIdentifier("onboarding-offer-code")
+            dot
             Button { openURL(PremiumConfiguration.termsURL) } label: { linkLabel(tr("Conditions")) }
             dot
             Button { openURL(PremiumConfiguration.privacyURL) } label: { linkLabel(tr("Confidentialité")) }
@@ -320,7 +330,7 @@ struct OnboardingOffer: View {
         .foregroundStyle(ink2)
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-        // Three links on one line: past this size « Confidentialité » would be cut.
+        // Four links on one line: past this size « Confidentialité » would be cut.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
@@ -330,6 +340,19 @@ struct OnboardingOffer: View {
 
     private var dot: some View {
         Text(verbatim: "·").foregroundStyle(ink2.opacity(0.6)).accessibilityHidden(true)
+    }
+
+    /// Apple's sheet closed: a code that gave Premium (a trial or a reduced price) enters the app like a purchase;
+    /// nothing is said when no code was used.
+    private func offerCodeClosed(_ result: Result<Void, Error>) async {
+        if case .failure = result {
+            message = tr("L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.")
+            return
+        }
+        guard await store.premiumAfterOfferCode() else { return }
+        Haptics.success()
+        finishesAfterMessage = true
+        message = tr("Bienvenue dans Ardane Premium !")
     }
 
     private func buy(_ product: Product) async {

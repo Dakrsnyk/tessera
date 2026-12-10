@@ -12,6 +12,8 @@ struct PaywallView: View {
     @State private var selectedID = PremiumConfiguration.yearlyID
     @State private var message: String?
     @State private var didPurchase = false
+    /// Apple's sheet to type an offer code (« Code promo », PDG 2026-12-10).
+    @State private var showsOfferCode = false
 
     var body: some View {
         NavigationStack {
@@ -59,6 +61,9 @@ struct PaywallView: View {
                     }
                     .accessibilityLabel(Text(tr("Fermer")))
                 }
+            }
+            .offerCodeRedemption(isPresented: $showsOfferCode) { result in
+                Task { await offerCodeClosed(result) }
             }
             .alert(tr("Achat"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
                 Button(tr("OK"), role: .cancel) {
@@ -341,18 +346,11 @@ struct PaywallView: View {
                         .accessibilityIdentifier("paywall-terms")
                 }
             }
-            Button {
-                Task {
-                    let outcome = await store.restore()
-                    didPurchase = outcome == .restored
-                    message = PremiumStore.message(for: outcome)
-                }
-            } label: {
-                Text(store.isRestoring ? tr("Restauration…") : tr("Restaurer mes achats"))
-                    .font(.footnote.weight(.medium))
-                    .frame(minHeight: 32)
+            // « Code promo » next to « Restaurer mes achats » (PDG 2026-12-10); under it when both do not fit on one line.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 20) { restoreButton; offerCodeButton }
+                VStack(spacing: 0) { restoreButton; offerCodeButton }
             }
-            .disabled(store.isRestoring)
         }
         // Pinned under the plans: at the biggest text sizes it would leave them no room, nor show the amount billed.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
@@ -361,6 +359,47 @@ struct PaywallView: View {
         .padding(.top, 10)
         .padding(.bottom, 6)
         .background(.bar)
+    }
+
+    private var restoreButton: some View {
+        Button {
+            Task {
+                let outcome = await store.restore()
+                didPurchase = outcome == .restored
+                message = PremiumStore.message(for: outcome)
+            }
+        } label: {
+            Text(store.isRestoring ? tr("Restauration…") : tr("Restaurer mes achats"))
+                .font(.footnote.weight(.medium))
+                .lineLimit(1)
+                .frame(minHeight: 32)
+        }
+        .disabled(store.isRestoring)
+    }
+
+    /// Opens Apple's sheet to type an offer code.
+    private var offerCodeButton: some View {
+        Button { showsOfferCode = true } label: {
+            Text(tr("Code promo"))
+                .font(.footnote.weight(.medium))
+                .lineLimit(1)
+                .frame(minHeight: 32)
+        }
+        .disabled(store.isRestoring || store.purchasingID != nil)
+        .accessibilityIdentifier("paywall-offer-code")
+    }
+
+    /// Apple's sheet closed: a code that gave Premium (a trial or a reduced price) counts as a purchase; nothing is
+    /// said when no code was used.
+    private func offerCodeClosed(_ result: Result<Void, Error>) async {
+        if case .failure = result {
+            message = tr("L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.")
+            return
+        }
+        guard await store.premiumAfterOfferCode() else { return }
+        Haptics.success()
+        didPurchase = true
+        message = tr("Bienvenue dans Ardane Premium !")
     }
 
     /// « Continuer », never « Essayer 7 jours gratuits »: the trial is not promoted more than the amount billed (App Review
