@@ -6,6 +6,11 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-09 (soir) : version 1.0.1, offre de bienvenue refaite
+- Le PDG trouvait l'écran d'achat mal disposé (aperçu énorme, barre du bas qui prenait 40 % de l'écran, essai invisible). 3 maquettes jugées « règles d'Apple » et design ; « épuré » retenue et validée par le PDG : `docs/design/2026-12-09-paywall-epure/`.
+- `OnboardingOffer` : aperçu réduit (`BeforeAfterShowcase(screenWidth:visibleShare:)`), 2 lignes Annuel / Mensuel, « Plus tard » à droite de l'aperçu, Restaurer · Conditions · Confidentialité en bas. `BilledLine` (aussi sur la page Premium) : « 59,99 $ par an, facturés après l'essai gratuit de 7 jours », montant en title3 gras, essai en footnote, seulement si le compte y a droit.
+- Envoyé en `[testflight]` (version 1.0.1, commit 38b6b6ee). Reste au PDG : dans App Store Connect, créer la version 1.0.1, choisir le build, mot-clé dans le titre si voulu, soumettre. Capture 375 × 812 ajoutée à `PaywallCaptureTests` pour prouver que tout tient sur son iPhone 11 Pro.
+
 ## 2026-12-09 : Ardane disponible sur l'App Store
 - Version 1.0 (build 758) acceptée et en vente. Au départ, l'app est tout en bas des recherches : app neuve, ni téléchargements ni notes. Leviers : pubs (téléchargements), notes, mot-clé dans le titre à la version 1.0.1.
 

@@ -64,8 +64,11 @@ final class PaywallCaptureTests: XCTestCase {
             try await capture(paywall, name: "paywall-premium-\(look)-long", scheme: scheme, height: 1500)
             let offer = OnboardingOffer(onDone: {}).environment(model).environment(store)
             try await capture(offer, name: "paywall-onboarding-\(look)", scheme: scheme)
-            // The plans of this offer are under the slider and the title: the whole page, as for the Premium page.
+            // The whole page, as for the Premium page.
             try await capture(offer, name: "paywall-onboarding-\(look)-long", scheme: scheme, height: 1500)
+            // The PDG's iPhone 11 Pro (375 × 812 points): the whole offer on one screen, the plans above the bar
+            // (layout of 2026-12-09).
+            try await capture(offer, name: "paywall-onboarding-\(look)-375", scheme: scheme, width: 375, height: 812)
         }
         // Big text (the largest size that is not an accessibility one, then the second accessibility size): the plan's
         // name must stay whole and the amount billed must stay the biggest price (review of 2026-12-08).
@@ -111,14 +114,15 @@ final class PaywallCaptureTests: XCTestCase {
         }
     }
 
-    /// Shows `view` alone in a window of an iPhone's size (393 × 852 points), waits for its products and its
+    /// Shows `view` alone in a window of an iPhone's size (393 × 852 points by default), waits for its products and its
     /// animations, then keeps a PNG of it as an attachment named `name`.
-    private func capture<V: View>(_ view: V, name: String, scheme: ColorScheme, height: CGFloat = 852) async throws {
+    private func capture<V: View>(_ view: V, name: String, scheme: ColorScheme, width: CGFloat = 393,
+                                  height: CGFloat = 852) async throws {
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else {
             throw XCTSkip("No window scene in the test host")
         }
         let window = UIWindow(windowScene: scene)
-        window.frame = CGRect(x: 0, y: 0, width: 393, height: height)
+        window.frame = CGRect(x: 0, y: 0, width: width, height: height)
         window.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light
         window.rootViewController = UIHostingController(rootView: view)
         window.isHidden = false
