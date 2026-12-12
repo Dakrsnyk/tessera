@@ -16,6 +16,7 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 - B, C et D ont « puis 59,99 $ par an » en gras sous le texte du bouton.
 - Risque Apple : refus pour un bouton « Try for Free » vu sur les forums Apple (motif 3.1.2(c), même que le nôtre du 2026-12-08). Aucun cas vérifié n'a été trouvé d'un bouton qui nomme l'essai accepté après un tel refus. Le montant facturé (30 pt) reste le plus gros prix de l'écran.
 - 2026-12-12 : le PDG choisit **A** et demande l'envoi puis la soumission automatique. Code (pièces `Offer*` partagées dans `OnboardingOffer.swift`, `BilledLine` supprimée), version **1.0.3** (la 1.0.2 est en vente depuis le 12 déc. 03 h 38 UTC), soumission automatique par la CI (`[soumettre]`, `scripts/signing/submit_for_review.py`) : App Store Connect web demandait une reconnexion. Captures de contrôle par `[unit]`.
+- 2026-12-12 (19 h 23 UTC) : **1.0.3 (build 770) soumise à Apple, « En attente de vérification »**, par la CI seule (`submit:` du journal du run 770 ; `testflight.txt` n'est pas dans `ci-report`). Le premier commit ce6665d0 n'avait déclenché aucun run GitHub (raison inconnue) : relancé par 6cfbceba. Le PDG confirme que le lien ARDANE30 ouvre bien l'offre. Carrousel ARDANE30 (palette D noir/vert/blanc, touche dorée) : `pub/campagne-2026-12/promo-ardane30/final/`.
 - Même jour : vidéos de 18 h (s7-fonds-1-styles-1, déplacée au 14 déc. 13 h) retirées des 4 studios ; « planning » est maintenant au 12 déc. 18 h dans le calendrier.
 
 ## 2026-12-10 : version 1.0.2, bouton « Code promo »
