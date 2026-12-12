@@ -14,43 +14,53 @@ struct PaywallView: View {
     @State private var didPurchase = false
     /// Apple's sheet to type an offer code (« Code promo », PDG 2026-12-10).
     @State private var showsOfferCode = false
+    @Environment(\.colorScheme) private var scheme
+
+    /// Black and gold (dark) or white and gold (light), the look of the offer at the end of the first setup ("modèle A",
+    /// PDG 2026-12-12).
+    private var palette: OfferPalette { OfferPalette(scheme: scheme) }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 28) {
+                VStack(spacing: 22) {
                     if let context {
                         contextHeader(context)
                     } else {
-                        BeforeAfterShowcase()
-                        header
+                        OfferHeaderCard(palette: palette)
                     }
-                    // The plans right under the title, before the advantages: their amount billed is seen without a long
-                    // scroll (App Review 3.1.2(c), refusal of 2026-12-08).
+                    // The plans side by side right under the header, before the advantages: their amount billed is seen
+                    // without a scroll (App Review 3.1.2(c), refusal of 2026-12-08).
                     if model.isPremium {
                         activeState
                     } else {
                         plans
                     }
-                    VStack(spacing: 12) {
-                        if context != nil {
+                    if context == nil {
+                        OfferBenefits(palette: palette)
+                    } else {
+                        VStack(spacing: 12) {
                             Text(tr("Et avec Premium, tout le reste :"))
                                 .font(.subheadline.weight(.semibold))
                                 .frame(maxWidth: .infinity, alignment: .leading)
+                            perks
                         }
-                        perks
                     }
                     comparison
                     legal
                 }
                 .padding(.horizontal, 20)
+                .padding(.top, 8)
                 .padding(.bottom, 24)
             }
-            .cristalScreen()
+            .foregroundStyle(palette.ink)
+            .background { palette.pageBackground }
             .screenshotScroll()
-            .safeAreaInset(edge: .bottom) {
+            .safeAreaInset(edge: .bottom, spacing: 0) {
                 if !model.isPremium { purchaseBar }
             }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
@@ -58,8 +68,17 @@ struct PaywallView: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(palette.ink)
                     }
                     .accessibilityLabel(Text(tr("Fermer")))
+                }
+                ToolbarItem(placement: .principal) {
+                    if context == nil {
+                        Text(tr("Ardane Premium"))
+                            .font(.headline)
+                            .foregroundStyle(palette.ink)
+                            .accessibilityAddTraits(.isHeader)
+                    }
                 }
             }
             .offerCodeRedemption(isPresented: $showsOfferCode) { result in
@@ -89,24 +108,6 @@ struct PaywallView: View {
     }
 
     // MARK: Sections
-
-    /// The general paywall's title under the « Avant / Après » picture (PDG 2026-12-02).
-    private var header: some View {
-        VStack(spacing: 6) {
-            Text(tr("Ton écran d'accueil, à ton image"))
-                .font(.title.weight(.heavy))
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            Text(tr("Widgets illimités · \(StyleCatalog.all.count) styles · fonds d'écran · statistiques"))
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 4)
-    }
 
     /// What was touched: its picture (the widgets as they will look), what it needs, then the rest.
     private func contextHeader(_ context: PaywallContext) -> some View {
@@ -186,7 +187,7 @@ struct PaywallView: View {
                     .padding(row.perk == highlighted ? -10 : 0)
             }
         }
-        .card(padding: 20)
+        .offerPanel(palette, padding: 20)
     }
 
     private var comparison: some View {
@@ -195,7 +196,7 @@ struct PaywallView: View {
                 Text("")
                 Spacer()
                 Text(tr("Gratuit")).frame(width: 72)
-                Text(tr("Premium")).frame(width: 72).foregroundStyle(Color.premiumInk)
+                Text(tr("Premium")).frame(width: 72).foregroundStyle(palette.gold)
             }
             .font(.caption.weight(.semibold))
             .foregroundStyle(.secondary)
@@ -216,7 +217,7 @@ struct PaywallView: View {
             comparisonRow(tr("Fonds d'écran"), free: "\(WallpaperCatalog.all.filter { !$0.isPremium }.count)", premium: "\(WallpaperCatalog.all.count)")
             comparisonRow(tr("Imports (horaire, CSV, Stripe)"), free: "—", premium: "✓")
         }
-        .card(padding: 18)
+        .offerPanel(palette, padding: 18)
     }
 
     private func comparisonRow(_ title: String, free: String, premium: String) -> some View {
@@ -239,7 +240,8 @@ struct PaywallView: View {
         switch store.loadState {
         case .idle, .loading:
             ProgressView(tr("Chargement des offres…"))
-                .frame(maxWidth: .infinity, minHeight: 120)
+                .tint(palette.ink2)
+                .frame(maxWidth: .infinity, minHeight: 116)
         case let .failed(reason):
             VStack(spacing: 10) {
                 Image(systemName: "wifi.exclamationmark")
@@ -253,57 +255,9 @@ struct PaywallView: View {
                     .buttonStyle(.bordered)
             }
             .frame(maxWidth: .infinity)
-            .card()
+            .offerPanel(palette)
         case .loaded:
-            VStack(spacing: 10) {
-                ForEach(store.products, id: \.id) { product in
-                    PlanCard(
-                        product: product,
-                        isSelected: selectedID == product.id,
-                        badge: badge(for: product),
-                        unit: unit(for: product),
-                        perMonth: perMonth(for: product),
-                        subtitle: subtitle(for: product)
-                    ) {
-                        selectedID = product.id
-                    }
-                }
-            }
-        }
-    }
-
-    /// No « Essai gratuit » badge nor colored « −28 % » any more: no trial nor calculated price is set off more than the
-    /// amount billed (App Review 3.1.2(c), refusal of 2026-12-08). The yearly plan's price per month is under its amount.
-    private func badge(for product: Product) -> String? {
-        product.id == PremiumConfiguration.lifetimeID ? tr("Paiement unique") : nil
-    }
-
-    /// The period after the amount billed (« 59,99 $ /an »); nothing for the lifetime purchase.
-    private func unit(for product: Product) -> String? {
-        switch product.id {
-        case PremiumConfiguration.yearlyID: tr("/an")
-        case PremiumConfiguration.monthlyID: tr("/mois")
-        default: nil
-        }
-    }
-
-    /// The yearly plan's price per month, « soit 5,00 $ par mois »: a calculated price, so in small UNDER the amount billed,
-    /// never before it (App Review 3.1.2(c), refusal of 2026-12-08), as in the offer at the end of the first setup.
-    private func perMonth(for product: Product) -> String? {
-        store.monthlyEquivalent(of: product).map { tr("soit \($0) par mois") }
-    }
-
-    /// Under the plan's name, in small: « sans engagement » for the monthly plan, the single payment for the lifetime
-    /// one, nothing for the yearly one (its price per month is under its amount). The trial is told only in the terms
-    /// under the button (App Review 3.1.2(c), refusal of 2026-12-08).
-    private func subtitle(for product: Product) -> String? {
-        switch product.id {
-        case PremiumConfiguration.yearlyID:
-            return nil
-        case PremiumConfiguration.monthlyID:
-            return tr("sans engagement")
-        default:
-            return tr("\(product.displayPrice), une seule fois, sans abonnement")
+            OfferPlanCards(products: store.products, selectedID: $selectedID, palette: palette, idPrefix: "paywall")
         }
     }
 
@@ -320,73 +274,7 @@ struct PaywallView: View {
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .card(padding: 20)
-    }
-
-    private var purchaseBar: some View {
-        let product = store.products.first { $0.id == selectedID }
-        return VStack(spacing: 8) {
-            if store.loadState == .loaded {
-                // The amount billed of the chosen plan right above the button and always on screen, followed in small by
-                // the trial; then, under the button, when it is charged (App Review 3.1.2(c), refusal of 2026-12-08; same
-                // line as the offer at the end of the first setup, PDG 2026-12-09).
-                if let product {
-                    BilledLine(product: product, trialDays: store.trialDays(for: product))
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("paywall-billed")
-                }
-                purchaseButton(product: product)
-                if let product {
-                    Text(store.purchaseTerms(for: product))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("paywall-terms")
-                }
-            }
-            // « Code promo » next to « Restaurer mes achats » (PDG 2026-12-10); under it when both do not fit on one line.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 20) { restoreButton; offerCodeButton }
-                VStack(spacing: 0) { restoreButton; offerCodeButton }
-            }
-        }
-        // Pinned under the plans: at the biggest text sizes it would leave them no room, nor show the amount billed.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 20)
-        .padding(.top, 10)
-        .padding(.bottom, 6)
-        .background(.bar)
-    }
-
-    private var restoreButton: some View {
-        Button {
-            Task {
-                let outcome = await store.restore()
-                didPurchase = outcome == .restored
-                message = PremiumStore.message(for: outcome)
-            }
-        } label: {
-            Text(store.isRestoring ? tr("Restauration…") : tr("Restaurer mes achats"))
-                .font(.footnote.weight(.medium))
-                .lineLimit(1)
-                .frame(minHeight: 32)
-        }
-        .disabled(store.isRestoring)
-    }
-
-    /// Opens Apple's sheet to type an offer code.
-    private var offerCodeButton: some View {
-        Button { showsOfferCode = true } label: {
-            Text(tr("Code promo"))
-                .font(.footnote.weight(.medium))
-                .lineLimit(1)
-                .frame(minHeight: 32)
-        }
-        .disabled(store.isRestoring || store.purchasingID != nil)
-        .accessibilityIdentifier("paywall-offer-code")
+        .offerPanel(palette, padding: 20)
     }
 
     /// Apple's sheet closed: a code that gave Premium (a trial or a reduced price) counts as a purchase; nothing is
@@ -402,24 +290,23 @@ struct PaywallView: View {
         message = tr("Bienvenue dans Ardane Premium !")
     }
 
-    /// « Continuer », never « Essayer 7 jours gratuits »: the trial is not promoted more than the amount billed (App Review
-    /// 3.1.2(c), refusal of 2026-12-08).
-    private func purchaseButton(product: Product?) -> some View {
-        Button {
-            guard let product else { return }
-            Task { await buy(product) }
-        } label: {
-            HStack {
-                if store.purchasingID != nil { ProgressView().tint(AppFill.onAccent) }
-                Text(tr("Continuer"))
-                    .font(.headline)
-                    .foregroundStyle(.onAccent)
-            }
-            .frame(maxWidth: .infinity, minHeight: 52)
-        }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.roundedRectangle(radius: 16))
-        .disabled(product == nil || store.purchasingID != nil)
+    private var purchaseBar: some View {
+        let product = store.products.first { $0.id == selectedID }
+        return OfferPurchaseBar(
+            product: product, palette: palette, idPrefix: "paywall",
+            onBuy: {
+                guard let product else { return }
+                Task { await buy(product) }
+            },
+            onRestore: {
+                Task {
+                    let outcome = await store.restore()
+                    didPurchase = outcome == .restored
+                    message = PremiumStore.message(for: outcome)
+                }
+            },
+            onOfferCode: { showsOfferCode = true }
+        )
     }
 
     private var legal: some View {
@@ -452,134 +339,6 @@ struct PaywallView: View {
             break
         case let .failed(reason):
             message = reason
-        }
-    }
-}
-
-/// A plan's surface: the chosen one on the soft tint of the action color, the others on a Cristal panel.
-private struct PlanSurface: ViewModifier {
-    let isSelected: Bool
-    let tint: Color
-
-    @ViewBuilder func body(content: Content) -> some View {
-        if isSelected {
-            content.background(tint, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        } else {
-            content.cristalPanel(radius: 18)
-        }
-    }
-}
-
-/// A plan: its name and, in small, « sans engagement » or the single payment; on the right, the amount billed, the
-/// biggest price of the card, and in small under it the yearly plan's price per month (App Review 3.1.2(c), refusal of
-/// 2026-12-08). In the accessibility text sizes the amount goes under the name, so that the name is never squeezed
-/// letter by letter.
-private struct PlanCard: View {
-    let product: Product
-    let isSelected: Bool
-    let badge: String?
-    /// « /an », « /mois » after the amount billed; nil for a single payment.
-    let unit: String?
-    /// « soit 5,00 $ par mois », under the amount billed; nil but for the yearly plan.
-    let perMonth: String?
-    let subtitle: String?
-    let action: () -> Void
-    @Environment(\.appStyle) private var style
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .trailing, spacing: 4) {
-                HStack(spacing: 14) {
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                        .font(.title3)
-                        .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(product.displayName)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.primary)
-                        // Under the name, not beside it: with the amount billed on the same line, the name had no room.
-                        if let badge {
-                            Text(badge)
-                                .font(.caption2.weight(.bold))
-                                .foregroundStyle(Color.premiumInk)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 3)
-                                .background(Color.premiumFill, in: Capsule())
-                        }
-                        if let subtitle {
-                            Text(subtitle)
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        if typeSize.isAccessibilitySize {
-                            price
-                            perMonthLine(alignment: .leading)
-                        }
-                    }
-                    // All the width the price leaves, without a Spacer: beside one, the column only gets half of it
-                    // and the name breaks in the middle of « Premium » (Pieges-connus, 2026-11-05).
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if !typeSize.isAccessibilitySize {
-                        price
-                            .layoutPriority(1)
-                    }
-                }
-                // Under the amount billed, on the card's whole width: in the price column, its longer line (« equal to
-                // $3.75 per month ») would set the column's width and squeeze the plan's name.
-                if !typeSize.isAccessibilitySize {
-                    perMonthLine(alignment: .trailing)
-                }
-            }
-            .padding(16)
-            .modifier(PlanSurface(isSelected: isSelected, tint: CristalPalette.of(style.id).tintColor))
-            .overlay {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 1.5)
-            }
-        }
-        .buttonStyle(.pressable)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-        // As the bar under the plans: past this size the price per month could grow bigger than the amount billed,
-        // which is cut to one line (App Review 3.1.2(c), refusal of 2026-12-08).
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-    }
-
-    /// The amount billed and its period, « 59,99 $ /an », read « 59,99 $ par an » by VoiceOver, not « slash an ».
-    private var price: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 2) {
-            Text(product.displayPrice)
-                .font(.title2.weight(.heavy))
-                .monospacedDigit()
-                .foregroundStyle(.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                // The amount first: when the line is short, the period shrinks, never the amount billed.
-                .layoutPriority(1)
-            if let unit {
-                Text(unit)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(PremiumStore.billedAmount(of: product)))
-    }
-
-    /// The yearly plan's price per month, smaller and under the amount billed.
-    @ViewBuilder private func perMonthLine(alignment: HorizontalAlignment) -> some View {
-        if let perMonth {
-            Text(perMonth)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(alignment == .trailing ? .trailing : .leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: alignment == .trailing ? .trailing : .leading)
         }
     }
 }

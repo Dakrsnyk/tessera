@@ -53,13 +53,18 @@ struct BeforeAfterShowcase: View {
     private let screenWidth: CGFloat
     private let visibleShare: CGFloat
     private let bezel: CGFloat = 6
+    /// The small still version of the header card of the offer (PDG 2026-12-12): no label, no slider to move, no intro,
+    /// no fade nor shadow; the card cuts the phone off at its bottom.
+    private let compact: Bool
 
     /// `screenWidth`: the width of the miniature's screen, `visibleShare`: the share of its height that is shown. 218 and
     /// 75 % on the Premium page; smaller in the offer of the first launch, which must fit on one screen without a scroll
     /// (PDG 2026-12-09).
-    init(screenWidth: CGFloat = 218, visibleShare: CGFloat = 0.75) {
+    init(screenWidth: CGFloat = 218, visibleShare: CGFloat = 0.75, compact: Bool = false) {
         self.screenWidth = screenWidth
         self.visibleShare = visibleShare
+        self.compact = compact
+        _split = State(initialValue: compact ? 0.2 : 0.85)
     }
     private static let limits: ClosedRange<CGFloat> = 0.06...0.94
 
@@ -70,21 +75,25 @@ struct BeforeAfterShowcase: View {
     private var gold: Color { Color(hex: isDark ? "C9A45C" : "A8842F") }
 
     var body: some View {
-        VStack(spacing: 12) {
-            phone
-            labels
-        }
-        .frame(maxWidth: .infinity)
-        .task {
-            guard !didIntro else { return }
-            didIntro = true
-            if reduceMotion {
-                split = 0.45
-                return
+        if compact {
+            face
+        } else {
+            VStack(spacing: 12) {
+                phone
+                labels
             }
-            try? await Task.sleep(nanoseconds: 450_000_000)
-            guard !userMoved else { return }
-            withAnimation(.easeInOut(duration: 1.2)) { split = 0.28 }
+            .frame(maxWidth: .infinity)
+            .task {
+                guard !didIntro else { return }
+                didIntro = true
+                if reduceMotion {
+                    split = 0.45
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 450_000_000)
+                guard !userMoved else { return }
+                withAnimation(.easeInOut(duration: 1.2)) { split = 0.28 }
+            }
         }
     }
 
@@ -108,11 +117,11 @@ struct BeforeAfterShowcase: View {
             .overlay { frameShape.strokeBorder(Color.white.opacity(0.16), lineWidth: 1) }
             .mask {
                 LinearGradient(
-                    stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.74), .init(color: .clear, location: 1)],
+                    stops: [.init(color: .black, location: 0), .init(color: .black, location: compact ? 0.999 : 0.74), .init(color: .clear, location: 1)],
                     startPoint: .top, endPoint: .bottom
                 )
             }
-            .shadow(color: .black.opacity(isDark ? 0.5 : 0.25), radius: 18, y: 10)
+            .shadow(color: .black.opacity(compact ? 0 : (isDark ? 0.5 : 0.25)), radius: 18, y: 10)
             .accessibilityHidden(true)
     }
 
@@ -132,12 +141,12 @@ struct BeforeAfterShowcase: View {
                 .shadow(color: .black.opacity(0.4), radius: 4)
                 .offset(x: screenWidth * split - 1)
             Image(systemName: "arrow.left.and.right")
-                .font(.system(size: 11, weight: .heavy))
+                .font(.system(size: compact ? 7 : 11, weight: .heavy))
                 .foregroundStyle(Color.black)
-                .frame(width: 30, height: 30)
+                .frame(width: compact ? 18 : 30, height: compact ? 18 : 30)
                 .background(Color.white, in: Circle())
                 .shadow(color: .black.opacity(0.35), radius: 5, y: 2)
-                .offset(x: screenWidth * split - 15, y: screenHeight / 2 - 15)
+                .offset(x: screenWidth * split - (compact ? 9 : 15), y: screenHeight / 2 - (compact ? 9 : 15))
         }
         .frame(width: screenWidth, height: screenHeight, alignment: .topLeading)
         .clipShape(screenShape)

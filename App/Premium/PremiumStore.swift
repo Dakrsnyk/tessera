@@ -294,14 +294,14 @@ final class PremiumStore {
 
 /// Shared by the paywall and the offer at the end of the first launch.
 extension PremiumStore {
-    /// What will be charged, and when, before the purchase is confirmed. With a trial, the amount billed comes first and
-    /// the sentence says that it is charged by itself when the trial ends (App Review 3.1.2(c), refusal of 2026-12-08).
+    /// What will be charged, and when, before the purchase is confirmed. With a trial, the short sentence of the « modèle A »
+    /// (PDG 2026-12-12): « Gratuit 7 jours, puis 59,99 $ par an. Renouvellement automatique, sauf annulation… »; the
+    /// amount billed is in it, after the trial (App Review 3.1.2(c), refusal of 2026-12-08).
     func purchaseTerms(for product: Product) -> String {
         if let days = trialDays(for: product), product.subscription != nil {
             let regular = Self.billedAmount(of: product)
             let trial = Fmt.plural(days, tr("jour"), tr("jours"))
-            let period = product.id == PremiumConfiguration.yearlyID ? tr("chaque année") : tr("chaque mois")
-            return tr("\(regular), débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (\(trial)), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique \(period) au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.")
+            return tr("Gratuit \(trial), puis \(regular). Renouvellement automatique, sauf annulation au moins 24 h avant la fin de l'essai (Réglages › Abonnements).")
         }
         switch product.id {
         case PremiumConfiguration.yearlyID:

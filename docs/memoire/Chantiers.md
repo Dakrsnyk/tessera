@@ -6,10 +6,25 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-12 : nouvelle offre avec essai sur le bouton (modèles en attente du PDG)
+- Demande du PDG (photos MyFitnessPal et de notre page Premium) : le bouton principal dit « Commencer l'essai gratuit de 7 jours », le texte sous le bouton est plus court, et les plans et le comparatif se voient dès le premier écran. Sur la page Premium actuelle, la barre d'achat cache les deux plans, et le tableau Gratuit / Premium est tout en bas.
+- 4 modèles envoyés le 2026-12-12 (`docs/design/2026-12-12-paywall-essai/`, source `gen.py`) :
+  - A : copie de MyFitnessPal, bouton sur une ligne ;
+  - B : tableau Gratuit / Premium ;
+  - C : Avant / Après en grand ;
+  - D : frise « Comment marche l'essai ».
+- B, C et D ont « puis 59,99 $ par an » en gras sous le texte du bouton.
+- Risque Apple : refus pour un bouton « Try for Free » vu sur les forums Apple (motif 3.1.2(c), même que le nôtre du 2026-12-08). Aucun cas vérifié n'a été trouvé d'un bouton qui nomme l'essai accepté après un tel refus. Le montant facturé (30 pt) reste le plus gros prix de l'écran.
+- 2026-12-12 : le PDG choisit **A** et demande l'envoi puis la soumission automatique. Code (pièces `Offer*` partagées dans `OnboardingOffer.swift`, `BilledLine` supprimée), version **1.0.3** (la 1.0.2 est en vente depuis le 12 déc. 03 h 38 UTC), soumission automatique par la CI (`[soumettre]`, `scripts/signing/submit_for_review.py`) : App Store Connect web demandait une reconnexion. Captures de contrôle par `[unit]`.
+- Même jour : vidéos de 18 h (s7-fonds-1-styles-1, déplacée au 14 déc. 13 h) retirées des 4 studios ; « planning » est maintenant au 12 déc. 18 h dans le calendrier.
+
 ## 2026-12-10 : version 1.0.2, bouton « Code promo »
 - Demande du PDG : un endroit pour entrer un code promo au moment de l'achat. « Code promo » ouvre la feuille d'Apple (`offerCodeRedemption`) : dans l'offre de bienvenue, sur la ligne Restaurer · Code promo · Conditions · Confidentialité (l'offre tient toujours sur un écran) ; dans la page Premium, à côté de « Restaurer mes achats ». Un code qui donne Premium ferme l'offre comme un achat (`PremiumStore.premiumAfterOfferCode`).
 - Le code ARDANE30 était refusé par l'App Store lui-même (saisie et lien) le 2026-12-10 : le bouton ne règle pas ça ; vérifier l'offre dans App Store Connect (statut, date de début, pays, éligibilité) ou attendre quelques heures après sa création.
 - Build public à soumettre seulement après l'acceptation de la 1.0.1 (build 765), accord du PDG.
+- 2026-12-10 (après-midi) : **la 1.0.1 est acceptée et publiée** (sortie automatique ; App Store Connect affiche « 1.0.1 Prête pour la distribution »). La 1.0.2 (build 767) peut donc être soumise, avec l'accord du PDG ; le rapport du run 768 montre 0 test en échec.
+- 2026-12-11 (11 h 30) : le PDG ne voyait pas « Code promo » : son iPhone avait la 1.0.1 de l'App Store (captures du run 768 : le bouton est bien dans le 767). **Version 1.0.2 préparée dans App Store Connect avec l'accord du PDG, NON soumise** : build 767, Nouveautés en anglais (Canada) et en français (seules langues de la fiche), publication automatique après validation comme la 1.0.1. Reste au PDG : « Ajouter pour vérification » puis « Soumettre ». Offre vue en lecture : « -15 % LAUNCH » (nom seulement : la remise réelle dépend du pays) sur le Premium MENSUEL seulement, pendant 3 mois : Canada 6,99 → 4,99 $ CA (−28,6 %), États-Unis 4,99 → 3,99 $ (−20 %), zone euro 5,99 → 3,99 € (−33 %), Royaume-Uni −20 %, Japon −25 %, aucune remise au Danemark, en Égypte, au Rwanda et en Turquie ; code personnalisé ARDANE30 (expire le 31 janv. 2027, 25 000), nouveaux et anciens abonnés (un abonné en cours ne peut pas l'utiliser), 0 code Sandbox : dans TestFlight il faut un code Sandbox.
+- 2026-12-11 (12 h 15) : **ARDANE30 donne −30 % partout et la 1.0.2 est soumise à Apple** (PDG : « fait en sorte que ce code corresponde à -30 pour-cent partout. Une fois fait soumet à Apple »). Nouvelle offre « -30 % ARDANE30 » sur le Premium mensuel : 3 mois, nouveaux + anciens abonnés, renouvellement automatique, 175 pays, prix réglés pays par pays au plus près de 70 % du prix normal (172 pays à ±0,5 point ; de −28,9 % à Hong Kong, où il n'y a que des dollars entiers, à −30,8 % au Danemark et au Pakistan) : Canada 4,89 $ CA, États-Unis 3,49 $, zone euro 4,19 €, Royaume-Uni 3,49 £, Japon 560 ¥, Brésil 20,90 R$. Code ARDANE30 retiré de « -15 % LAUNCH » (Apple désactive alors toute l'ancienne offre, sans retour ; ceux qui l'ont déjà utilisée gardent leur prix) puis recréé sur la nouvelle : 25 000, fin le 31 janv. 2027 ; coupure d'environ 2 minutes. 1.0.2 (build 767) « En attente de vérification », sortie automatique après validation. Avis d'App Store Connect à traiter avant le 31 janv. 2027 : évaluation de sécurité et déclaration AIGC pour la Chine continentale (Conformité de l'app).
 
 ## 2026-12-09 (soir) : version 1.0.1, offre de bienvenue refaite
 - Le PDG trouvait l'écran d'achat mal disposé (aperçu énorme, barre du bas qui prenait 40 % de l'écran, essai invisible). 3 maquettes jugées « règles d'Apple » et design ; « épuré » retenue et validée par le PDG : `docs/design/2026-12-09-paywall-epure/`.
@@ -48,6 +63,9 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 - App Information : catégories Productivity + Lifestyle, EULA standard d'Apple, Content Rights « Yes » (Open Food Facts, USDA, CoinGecko, Frankfurter, SEC EDGAR).
 - Blocage levé : « Part XX of the Income Tax Act » (Business › Agreements › Compliance › Add Info, pas de services personnels).
 - Les captures se déposent par le menu « Header and Search Results ⌄ » → « App Previews and Screenshots » (nouvelle mise en page d'App Store Connect).
+- **Constat du 2026-12-10 (vu dans App Store Connect, lecture seule, et sur la fiche publique)** : les images corrigées du 3 déc. (`pub/Ardane_AppStore_Design/25_Correction_2026-12-03/`, widget Tâches) ne sont jamais parties. La 1.0 en ligne et la 1.0.1 en vérification montrent encore « Today's top 3 » (widget retiré) sur la capture 1 et l'en-tête. Le sous-titre anglais en ligne est « Mini-apps & custom widgets ». **Décision du PDG le même jour : on garde ces images**, car un client y voit simplement des tâches à faire. Rien à remplacer.
+
+  Les images d'en-tête et de recherche ne s'affichent que sous iOS 27 et plus. Dans la recherche, une app déjà téléchargée s'affiche sans images (ligne réduite).
 - Suite : réponse d'Apple (24-48 h) ; en cas de refus, corriger puis renvoyer un `[testflight]`. Description : « achat unique » à retirer s'il n'existe pas.
 
 ## 2026-10-11 : passage à l'app Claude Desktop sur le PC Windows de l'utilisateur

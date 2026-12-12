@@ -7286,6 +7286,53 @@
         }
       }
     },
+    "%@ styles, fonds d'écran, polices, couleurs": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Stile, Hintergrundbilder, Schriften, Farben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ styles, wallpapers, fonts, colors"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ estilos, fondos de pantalla, fuentes, colores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ styles, fonds d'écran, polices, couleurs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ stili, sfondi, font, colori"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@スタイル、壁紙、フォント、カラー"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ estilos, papéis de parede, fontes, cores"
+          }
+        }
+      }
+    },
     "%@ suivis cette semaine, dont %@ dans ta cible. Belle constance !": {
       "extractionState": "manual",
       "localizations": {
@@ -10670,147 +10717,6 @@
         }
       }
     },
-    "%@, débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (%@), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique %@ au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, die am Ende der kostenlosen Testphase (%2$@) automatisch über deinen Apple-Account abgebucht werden, sofern du nicht mindestens 24 Stunden vor ihrem Ende kündigst. Verlängert sich automatisch %3$@ zum selben Preis, jederzeit kündbar. Die kostenlose Testphase gilt nur einmal pro Apple-Account."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, charged automatically to your Apple Account at the end of the free trial (%2$@), unless you cancel at least 24 hours before it ends. Renews automatically %3$@ at the same price; cancel anytime. The free trial applies once per Apple Account."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, que se cobran automáticamente en tu cuenta de Apple al terminar la prueba gratuita (%2$@), salvo que la canceles al menos 24 h antes de que termine. Renovación automática %3$@ al mismo precio, cancelable en cualquier momento. La prueba gratuita solo se aplica una vez por cuenta de Apple."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, débités automatiquement sur ton compte Apple à la fin de l'essai gratuit (%@), sauf annulation au moins 24 h avant sa fin. Renouvellement automatique %@ au même prix, annulable à tout moment. L'essai gratuit ne vaut qu'une fois par compte Apple."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, addebitati automaticamente sul tuo account Apple alla fine della prova gratuita (%2$@), salvo disdetta almeno 24 ore prima della sua fine. Rinnovo automatico %3$@ allo stesso prezzo, annullabile in qualsiasi momento. La prova gratuita vale una sola volta per account Apple."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無料トライアル（%2$@間）の終了時に、%1$@がApple Accountに自動で請求されます（終了の24時間前までに解約した場合を除く）。その後も%3$@同じ価格で自動更新され、いつでも解約できます。無料トライアルはApple Account 1つにつき1回限りです。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, cobrados automaticamente na sua conta Apple ao fim do teste grátis (%2$@), a menos que você cancele pelo menos 24 h antes do fim. Renovação automática %3$@ pelo mesmo preço, cancelável a qualquer momento. O teste grátis vale uma única vez por conta Apple."
-          }
-        }
-      }
-    },
-    "%@, facturés après l'essai gratuit de %@ jours": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, abgebucht nach der kostenlosen Testphase von %2$@ Tagen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, billed after the %2$@-day free trial"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, que se cobran tras la prueba gratuita de %2$@ días"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, facturés après l'essai gratuit de %@ jours"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, addebitati dopo la prova gratuita di %2$@ giorni"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@（%2$@日間の無料トライアル終了後に請求）"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, cobrados após o teste grátis de %2$@ dias"
-          }
-        }
-      }
-    },
-    "%@, une seule fois, sans abonnement": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, einmalig, ohne Abo"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, once, no subscription"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, una sola vez, sin suscripción"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, une seule fois, sans abonnement"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, una sola volta, senza abbonamento"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@、1回限り、サブスクなし"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, uma única vez, sem assinatura"
-          }
-        }
-      }
-    },
     "%@, vers le %@": {
       "extractionState": "manual",
       "localizations": {
@@ -11559,100 +11465,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "/%@ treinos"
-          }
-        }
-      }
-    },
-    "/an": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/Jahr"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/year"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/año"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/an"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/anno"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/年"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/ano"
-          }
-        }
-      }
-    },
-    "/mois": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/Monat"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/month"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/mes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/mois"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/mese"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/月"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "/mês"
           }
         }
       }
@@ -77410,6 +77222,53 @@
         }
       }
     },
+    "Commencer l'essai gratuit de %@ jours": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte deine %@-tägige Gratis-Testphase"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start your %@-day free trial"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza tu prueba gratuita de %@ días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer l'essai gratuit de %@ jours"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia la prova gratuita di %@ giorni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@日間の無料トライアルを始める"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar o teste grátis de %@ dias"
+          }
+        }
+      }
+    },
     "Commencer la séance": {
       "extractionState": "manual",
       "localizations": {
@@ -88639,6 +88498,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Criar %@ widgets separados"
+          }
+        }
+      }
+    },
+    "Créer sans limite": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle ohne Grenzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create without limits"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea sin límites"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer sans limite"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea senza limiti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制限なしで作成"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crie sem limites"
           }
         }
       }
@@ -131409,6 +131315,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grátis"
+          }
+        }
+      }
+    },
+    "Gratuit %@, puis %@. Renouvellement automatique, sauf annulation au moins 24 h avant la fin de l'essai (Réglages › Abonnements).": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis für %@, danach %@. Verlängert sich automatisch, sofern nicht mindestens 24 Std. vor Ende der Testphase gekündigt wird (Einstellungen › Abos)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free for %@, then %@. Renews automatically unless canceled at least 24 hours before the trial ends (Settings › Subscriptions)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis %@, luego %@. Se renueva automáticamente, salvo cancelación al menos 24 h antes del fin de la prueba (Ajustes › Suscripciones)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit %@, puis %@. Renouvellement automatique, sauf annulation au moins 24 h avant la fin de l'essai (Réglages › Abonnements)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis per %@, poi %@. Rinnovo automatico, salvo disdetta almeno 24 ore prima della fine della prova (Impostazioni › Abbonamenti)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@間無料、その後%@。トライアル終了の24時間前までに解約しない限り自動更新されます(設定 › サブスクリプション)。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grátis por %@, depois %@. Renovação automática, a menos que seja cancelada pelo menos 24 h antes do fim do teste (Ajustes › Assinaturas)."
           }
         }
       }
@@ -219867,6 +219820,53 @@
         }
       }
     },
+    "Premium t'aide à :": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium hilft dir dabei:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium helps you:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium te ayuda a:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium t'aide à :"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium ti aiuta a:"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premiumでできること:"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Premium ajuda você a:"
+          }
+        }
+      }
+    },
     "Prendre du muscle": {
       "extractionState": "manual",
       "localizations": {
@@ -235026,53 +235026,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurer les achats"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ripristina acquisti"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入を復元"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurar compras"
-          }
-        }
-      }
-    },
-    "Restaurer mes achats": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Käufe wiederherstellen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restore purchases"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurar compras"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurer mes achats"
           }
         },
         "it": {
@@ -258313,6 +258266,53 @@
         }
       }
     },
+    "Statistiques détaillées, analyses de plat illimitées": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detaillierte Statistiken, unbegrenzte Mahlzeitenanalysen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detailed statistics, unlimited meal analyses"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estadísticas detalladas, análisis de platos ilimitados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiques détaillées, analyses de plat illimitées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiche dettagliate, analisi dei piatti illimitate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細な統計、料理の分析も無制限"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estatísticas detalhadas, análises de prato ilimitadas"
+          }
+        }
+      }
+    },
     "Statut « à payer », « prévu » ou « en attente » dans le fichier.": {
       "extractionState": "manual",
       "localizations": {
@@ -259954,6 +259954,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seguir empresas"
+          }
+        }
+      }
+    },
+    "Suivre tes progrès": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verfolge deine Fortschritte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track your progress"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue tu progreso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre tes progrès"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui i tuoi progressi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進捗を記録"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acompanhe seu progresso"
           }
         }
       }
@@ -281672,49 +281719,49 @@
         }
       }
     },
-    "Ton écran d'accueil, à ton image": {
+    "Ton écran d'accueil, à ton image : widgets illimités, %@ styles et fonds d'écran.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Home-Bildschirm, dein Stil"
+            "value": "Dein Home-Bildschirm, ganz nach deinem Stil: unbegrenzte Widgets, %@ Stile und Hintergrundbilder."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your Home Screen, your way"
+            "value": "Your Home Screen, your way: unlimited widgets, %@ styles and wallpapers."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu pantalla de inicio, a tu manera"
+            "value": "Tu pantalla de inicio, a tu estilo: widgets ilimitados, %@ estilos y fondos de pantalla."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ton écran d'accueil, à ton image"
+            "value": "Ton écran d'accueil, à ton image : widgets illimités, %@ styles et fonds d'écran."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua schermata Home, a modo tuo"
+            "value": "La tua schermata Home, a modo tuo: widget illimitati, %@ stili e sfondi."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ホーム画面を、自分らしく"
+            "value": "ホーム画面を、あなたらしく。ウィジェット無制限、%@スタイル、壁紙。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua Tela de Início, do seu jeito"
+            "value": "Sua Tela de Início, do seu jeito: widgets ilimitados, %@ estilos e papéis de parede."
           }
         }
       }
@@ -285381,6 +285428,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Programa completo"
+          }
+        }
+      }
+    },
+    "Tout personnaliser": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles anpassen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Customize everything"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personaliza todo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout personnaliser"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizza tutto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてをカスタマイズ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalize tudo"
           }
         }
       }
@@ -303997,49 +304091,49 @@
         }
       }
     },
-    "Widgets illimités · %@ styles · fonds d'écran · statistiques": {
+    "Widgets illimités, tous les types de widgets": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unbegrenzte Widgets · %@ Stile · Hintergrundbilder · Statistiken"
+            "value": "Unbegrenzte Widgets, alle Widget-Typen"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlimited widgets · %@ styles · wallpapers · stats"
+            "value": "Unlimited widgets, every type of widget"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widgets ilimitados · %@ estilos · fondos de pantalla · estadísticas"
+            "value": "Widgets ilimitados, todos los tipos de widgets"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widgets illimités · %@ styles · fonds d'écran · statistiques"
+            "value": "Widgets illimités, tous les types de widgets"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widget illimitati · %@ stili · sfondi · statistiche"
+            "value": "Widget illimitati, tutti i tipi di widget"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ウィジェット無制限 · %@種類のスタイル · 壁紙 · 統計"
+            "value": "ウィジェット無制限、すべての種類のウィジェット"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widgets ilimitados · %@ estilos · papéis de parede · estatísticas"
+            "value": "Widgets ilimitados, todos os tipos de widgets"
           }
         }
       }
@@ -307189,100 +307283,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "esta semana"
-          }
-        }
-      }
-    },
-    "chaque année": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "jedes Jahr"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "every year"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cada año"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "chaque année"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ogni anno"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "毎年"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "a cada ano"
-          }
-        }
-      }
-    },
-    "chaque mois": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "jeden Monat"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "every month"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cada mes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "chaque mois"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ogni mese"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "毎月"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "a cada mês"
           }
         }
       }
