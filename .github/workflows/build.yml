@@ -85,6 +85,9 @@ jobs:
       # Only »: Apple never lets that build reach the App Store or external testers.
       TESTFLIGHT: ${{ contains(github.event.head_commit.message, '[testflight]') || contains(github.event.head_commit.message, '[interne]') }}
       INTERNE: ${{ contains(github.event.head_commit.message, '[interne]') }}
+      # [soumettre] with [testflight] (PDG 2026-12-12): once App Store Connect has processed the build, the App Store
+      # version of MARKETING_VERSION (created if needed) takes it and goes to App Review (scripts/signing/submit_for_review.py).
+      SOUMETTRE: ${{ contains(github.event.head_commit.message, '[soumettre]') && !contains(github.event.head_commit.message, '[interne]') }}
       BOTH_TESTFLIGHT_TAGS: ${{ contains(github.event.head_commit.message, '[interne]') && contains(github.event.head_commit.message, '[testflight]') }}
     steps:
       # Pinned by commit (v4.4.0, what @v4 ran). The token is not left in .git/config: the only pushes
@@ -372,6 +375,12 @@ jobs:
           if [ "$INTERNE" = "true" ]; then
             /usr/libexec/PlistBuddy -c 'Print :testFlightInternalTestingOnly' build/ExportOptions.plist | grep -q true
             python3 scripts/signing/check_internal_build.py "$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8" "$ASC_KEY_ID" "$ASC_ISSUER_ID" com.dakrsnyk.ardane ${{ github.run_number }} | tee -a testflight.txt
+          fi
+          # [soumettre]: the public build goes to App Review as soon as it is processed (never an [interne] one).
+          if [ "$SOUMETTRE" = "true" ] && [ "$INTERNE" != "true" ]; then
+            # The version of the build just sent, read in the archive (not in the project file).
+            VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+            python3 -u scripts/signing/submit_for_review.py "$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8" "$ASC_KEY_ID" "$ASC_ISSUER_ID" com.dakrsnyk.ardane ${{ github.run_number }} "$VERSION" | tee -a testflight.txt
           fi
 
       - name: Remove the signing keychain

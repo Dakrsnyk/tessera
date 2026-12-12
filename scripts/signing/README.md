@@ -54,3 +54,7 @@ Le dossier `~/ardane-signing` contient la clé privée du certificat de distribu
 4. Dans GitHub › Settings › Actions › General : « Allow actions created by GitHub » et « Require actions to be pinned to a full-length commit SHA » ; dans Settings › Rules : un ruleset sur `main` qui interdit la suppression et le « force push ».
 
 Le mot de passe du `.p12` n'apparaît plus sur une ligne de commande : `openssl` le lit dans l'environnement.
+
+## Soumission automatique ([soumettre], 2026-12-12)
+
+Avec `[testflight] [soumettre]`, l'étape d'envoi attend que le build soit traité (45 min au plus), puis `submit_for_review.py` prend la version App Store du numéro du build (la crée au besoin ; s'arrête si une version d'un autre numéro est en préparation), écrit les Nouveautés, attache le build et l'envoie à la vérification. Même clé API que le contrôle « Internal Only » ; elle doit avoir le rôle App Manager ou Admin. Rien n'est soumis si une autre version est en attente, en cours de vérification ou acceptée mais pas encore en vente. Rien non plus si une soumission ouverte contient autre chose. Le résultat est dans les lignes `submit:` de `testflight.txt` ; code 1 ou 2 = finir à la main dans App Store Connect.
