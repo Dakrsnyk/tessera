@@ -2495,3 +2495,7 @@ widget e6-timetable-l-douce kind=timetable family=large scale=3 theme=light sche
 widget e6-timetable-l-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
 widget e6-timetable-m-harmonie kind=timetable family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=harmonie render=snapshot
 only e6-timetable-l-harmonie e6-timetable-l-douce e6-timetable-l-ocean e6-timetable-m-harmonie
+
+# Exam week : horaire moyen en palette océan (choix du PDG, 2026-12-13)
+widget e6-timetable-m-ocean kind=timetable family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
+only e6-timetable-m-ocean
