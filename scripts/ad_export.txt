@@ -2480,3 +2480,9 @@ only d27-bl-a0 d27-bl-a1 d27-bl-b0 d27-bl-b1 d27-bl-c0 d27-bl-c1 d27-qe-s0 d27-q
 # Day 27 : l'essence en Transport (catégorie 3, pas 2 = Restaurants)
 widget d27-bl-c1t kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1300@6|38@3
 only d27-bl-c1t
+# --- Pub « Exam week » (2026-12-14) : widget Tâches, révisions, 0 à 3 cochées (la cochée descend, barrée)
+widget e6-tasks-m-0 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot
+widget e6-tasks-m-1 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=1
+widget e6-tasks-m-2 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=2
+widget e6-tasks-m-3 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=3
+only e6-tasks-m-0 e6-tasks-m-1 e6-tasks-m-2 e6-tasks-m-3
