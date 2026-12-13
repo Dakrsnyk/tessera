@@ -438,6 +438,10 @@ struct StudentState: Codable, Hashable {
         // The « planning » Home Screen in other color harmonies (HomeSetupCatalog.planningHarmonies).
         case "ocean": ["3366FF": "2F6FA8", "D6409F": "3FA7C4", "F2A33A": "2E8C8C", "1E9E75": "4F86C6"]
         case "sand": ["3366FF": "B5652F", "D6409F": "D08A4E", "F2A33A": "A9744F", "1E9E75": "C9955E"]
+        // Harmonious schedules (PDG, 2026-12-13: the course colors of the schedule must be cohesive): four distinct hues at
+        // the same muted saturation and lightness, white text readable on each.
+        case "harmonie": ["3366FF": "3E6A8A", "D6409F": "8A5A84", "F2A33A": "C0714A", "1E9E75": "5E8C6A"]
+        case "harmonieDouce": ["3366FF": "5B7DB1", "D6409F": "A8739A", "F2A33A": "C99257", "1E9E75": "6E9E86"]
         default: nil
         }
     }

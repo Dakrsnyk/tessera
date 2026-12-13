@@ -2489,3 +2489,9 @@ only e6-tasks-m-0 e6-tasks-m-1 e6-tasks-m-2 e6-tasks-m-3
 # --- Pub « Exam week » : grand widget Weekly Schedule rempli (15 cours), semaine du 14 au 20 déc.
 widget e6-timetable-l kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 render=snapshot
 only e6-timetable-l
+# --- Pub « Exam week » : horaire aux couleurs harmonieuses (demande du PDG du 2026-12-13), trois propositions
+widget e6-timetable-l-harmonie kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=harmonie render=snapshot
+widget e6-timetable-l-douce kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=harmonieDouce render=snapshot
+widget e6-timetable-l-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
+widget e6-timetable-m-harmonie kind=timetable family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=harmonie render=snapshot
+only e6-timetable-l-harmonie e6-timetable-l-douce e6-timetable-l-ocean e6-timetable-m-harmonie
