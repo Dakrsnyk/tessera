@@ -2486,3 +2486,6 @@ widget e6-tasks-m-1 kind=tasks family=medium scale=3 theme=light scheme=light da
 widget e6-tasks-m-2 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=2
 widget e6-tasks-m-3 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=3
 only e6-tasks-m-0 e6-tasks-m-1 e6-tasks-m-2 e6-tasks-m-3
+# --- Pub « Exam week » : grand widget Weekly Schedule rempli (15 cours), semaine du 14 au 20 déc.
+widget e6-timetable-l kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 render=snapshot
+only e6-timetable-l
