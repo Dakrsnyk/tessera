@@ -2477,3 +2477,6 @@ widget d27-bl-c1 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark da
 widget d27-qe-s0 kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-27 time=18:40
 widget d27-qe-s1 kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=38@2
 only d27-bl-a0 d27-bl-a1 d27-bl-b0 d27-bl-b1 d27-bl-c0 d27-bl-c1 d27-qe-s0 d27-qe-s1
+# Day 27 : l'essence en Transport (catégorie 3, pas 2 = Restaurants)
+widget d27-bl-c1t kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1300@6|38@3
+only d27-bl-c1t
