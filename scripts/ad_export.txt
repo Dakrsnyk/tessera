@@ -2467,3 +2467,13 @@ widget p11-summary-m-3-minimal kind=aiSummary family=medium scale=3 look=minimal
 widget p11-tasks-m-3-minimal kind=tasks family=medium scale=3 look=minimal scheme=light date=2026-12-23 time=13:00 tasks=Call%20the%20dentist|Buy%20groceries|Send%20the%20report food=burrito:234 clock=12 render=snapshot done=2
 widget p11-cal-s-minimal kind=caloriesLeft family=small scale=4 look=minimal scheme=light date=2026-12-23 time=13:00 tasks=Call%20the%20dentist|Buy%20groceries|Send%20the%20report food=burrito:234 clock=12 render=snapshot
 only p11-summary-m p11-summary-m-2 p11-summary-m-3 p11-tasks-m p11-tasks-m-2 p11-tasks-m-3 p11-cal-s p11-summary-m-3-brume p11-tasks-m-3-brume p11-cal-s-brume p11-summary-m-3-zen p11-tasks-m-3-zen p11-cal-s-zen p11-summary-m-3-encre p11-tasks-m-3-encre p11-cal-s-encre p11-summary-m-3-dark p11-tasks-m-3-dark p11-cal-s-dark p11-summary-m-3-minimal p11-tasks-m-3-minimal p11-cal-s-minimal
+# --- Pub « Day 27 » (2026-12-14) : Reste du mois au 27, trois niveaux de dépenses déjà faites (A 900, B 1100, C 1300), avant / après l'essence (38 $, Transport)
+widget d27-bl-a0 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=900@6
+widget d27-bl-a1 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=900@6|38@2
+widget d27-bl-b0 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1100@6
+widget d27-bl-b1 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1100@6|38@2
+widget d27-bl-c0 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1300@6
+widget d27-bl-c1 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1300@6|38@2
+widget d27-qe-s0 kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-27 time=18:40
+widget d27-qe-s1 kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=38@2
+only d27-bl-a0 d27-bl-a1 d27-bl-b0 d27-bl-b1 d27-bl-c0 d27-bl-c1 d27-qe-s0 d27-qe-s1
