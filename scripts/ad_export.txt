@@ -2499,3 +2499,22 @@ only e6-timetable-l-harmonie e6-timetable-l-douce e6-timetable-l-ocean e6-timeta
 # Exam week : horaire moyen en palette océan (choix du PDG, 2026-12-13)
 widget e6-timetable-m-ocean kind=timetable family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
 only e6-timetable-m-ocean
+
+# Pub « Principale Express v11 » (2026-12-14 19:00) : même accueil sombre avant/après, Studio sans cadenas, 3 styles candidats (PDG, 2026-12-13)
+widget x11-tasks-s-dark-0 kind=tasks family=small scale=4 theme=dark scheme=dark date=2026-12-14 time=19:00 tasks=Buy%20milk|Gym%20bag|Pay%20rent render=snapshot
+widget x11-tasks-s-dark-1 kind=tasks family=small scale=4 theme=dark scheme=dark date=2026-12-14 time=19:00 tasks=Buy%20milk|Gym%20bag|Pay%20rent done=1 render=snapshot
+widget x11-cal-m-dark-0 kind=caloriesLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-14 time=19:00 render=snapshot
+widget x11-cal-m-dark-1 kind=caloriesLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-14 time=19:00 meal=photo render=snapshot
+widget x11-habits-m-dark-0 kind=habits family=medium scale=3 theme=dark scheme=dark date=2026-12-14 time=19:00 todo=2 render=snapshot
+widget x11-habits-m-dark-1 kind=habits family=medium scale=3 theme=dark scheme=dark date=2026-12-14 time=19:00 todo=1 render=snapshot
+widget x11-tasks-s-coquette-ruban-1 kind=tasks family=small scale=4 look=coquette-ruban date=2026-12-14 time=19:00 tasks=Buy%20milk|Gym%20bag|Pay%20rent done=1 render=snapshot
+widget x11-cal-m-coquette-ruban-1 kind=caloriesLeft family=medium scale=3 look=coquette-ruban date=2026-12-14 time=19:00 meal=photo render=snapshot
+widget x11-habits-m-coquette-ruban-1 kind=habits family=medium scale=3 look=coquette-ruban date=2026-12-14 time=19:00 todo=1 render=snapshot
+widget x11-tasks-s-jeu-arcade-1 kind=tasks family=small scale=4 look=jeu-arcade date=2026-12-14 time=19:00 tasks=Buy%20milk|Gym%20bag|Pay%20rent done=1 render=snapshot
+widget x11-cal-m-jeu-arcade-1 kind=caloriesLeft family=medium scale=3 look=jeu-arcade date=2026-12-14 time=19:00 meal=photo render=snapshot
+widget x11-habits-m-jeu-arcade-1 kind=habits family=medium scale=3 look=jeu-arcade date=2026-12-14 time=19:00 todo=1 render=snapshot
+widget x11-tasks-s-sp-stade-1 kind=tasks family=small scale=4 look=sp-stade date=2026-12-14 time=19:00 tasks=Buy%20milk|Gym%20bag|Pay%20rent done=1 render=snapshot
+widget x11-cal-m-sp-stade-1 kind=caloriesLeft family=medium scale=3 look=sp-stade date=2026-12-14 time=19:00 meal=photo render=snapshot
+widget x11-habits-m-sp-stade-1 kind=habits family=medium scale=3 look=sp-stade date=2026-12-14 time=19:00 todo=1 render=snapshot
+styles x11-studio kind=caloriesLeft family=medium cols=1 ids=coquette-ruban,jeu-arcade,sp-stade scale=3 nolock=1 date=2026-12-14 time=19:00 meal=photo
+only x11-tasks-s-dark-0 x11-tasks-s-dark-1 x11-cal-m-dark-0 x11-cal-m-dark-1 x11-habits-m-dark-0 x11-habits-m-dark-1 x11-tasks-s-coquette-ruban-1 x11-cal-m-coquette-ruban-1 x11-habits-m-coquette-ruban-1 x11-tasks-s-jeu-arcade-1 x11-cal-m-jeu-arcade-1 x11-habits-m-jeu-arcade-1 x11-tasks-s-sp-stade-1 x11-cal-m-sp-stade-1 x11-habits-m-sp-stade-1 x11-studio

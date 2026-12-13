@@ -15,6 +15,7 @@ import WidgetKit
 ///   the widget as `WidgetPreview` draws it in the app, transparent around its rounded shape.
 /// - `styles <name> [page=1] [per=20] kind= [family=small|medium|large] [scale=]`: a page of the style library as
 ///   the Studio's Style tab shows it (one picture; a page past the end writes no file and says so).
+///   `[ids=a,b] [cols=1] [nolock=1] [date= time= meal=photo]`: chosen styles; nolock=1 as a subscriber sees them (ads).
 /// - `setupwidgets <name> setup= [wall=] [scale=]`: every widget of a Store setup as the setup draws it
 ///   (`<name>-<index>.png`, then the Lock Screen ones), and `<name>.json` (index, kind, family, place).
 /// - `home <name> setup= [wall=]`, `lock <name> setup= [wall=]`, `wall <name> wall=`: the Store's screens
@@ -214,6 +215,13 @@ enum AdExport {
     }
 
     private static func widget(_ job: AdJob) async throws -> AdOutcome {
+        try applyDate(job)
+        defer { MK.nowOverride = nil }
+        return try await widgetPicture(job)
+    }
+
+    /// date=YYYY-MM-DD [time=HH:MM]: the demo clock of a `widget` or `styles` job (MK.nowOverride; the caller clears it).
+    private static func applyDate(_ job: AdJob) throws {
         // date=YYYY-MM-DD (ads, 2026-11-29): the widget as it is on that day at 9:41 (a schedule shows that week's dates).
         if let raw = job.string("date") {
             let parser = DateFormatter()
@@ -232,7 +240,9 @@ enum AdExport {
             MK.nowOverride = Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: day) ?? day
         }
         if job.string("time") != nil, job.string("date") == nil { throw AdFailure("time= needs date=") }
-        defer { MK.nowOverride = nil }
+    }
+
+    private static func widgetPicture(_ job: AdJob) async throws -> AdOutcome {
         let familyText = job.string("family") ?? "small"
         guard let widgetFamily = family(familyText) else { throw AdFailure("unknown family « \(familyText) »") }
         let widgetDesign = try design(job)
@@ -421,22 +431,36 @@ enum AdExport {
         let pages = (source.count + per - 1) / per
         guard page <= pages else { return AdOutcome(files: 0, note: "no page \(page): \(pages) pages of \(per) styles") }
         let looks = Array(source.dropFirst((page - 1) * per).prefix(per))
+        // nolock=1 (ads, 2026-12-13): the board as a subscriber sees it, no lock, no technical title, each style's summary;
+        // with date= time= meal=photo, the same demo data as the `widget` pieces of the same ad.
+        let forAd = job.string("nolock") == "1"
+        try applyDate(job)
+        defer { MK.nowOverride = nil }
+        func payload(_ design: WidgetDesign) -> WidgetPayload {
+            var payload = MK.payload(design)
+            if let meal = job.string("meal"), meal == "photo" || meal == "barcode" {
+                _ = NutritionScreenshotStage.demoRecap(photo: meal == "photo").commit(into: &payload.domains.nutrition, meal: MealType.current(at: MK.now), at: MK.now)
+            }
+            return payload
+        }
         // `cols=1` for medium widgets at their real width.
         let cols = max(1, job.int("cols", 2))
         let boardWidth: CGFloat = cols == 1 ? 370 : 402, margin: CGFloat = 16, gap: CGFloat = 10
         let columnWidth = (boardWidth - 2 * margin - gap * CGFloat(cols - 1)) / CGFloat(cols)
         let rows = stride(from: 0, to: looks.count, by: cols).map { Array(looks[$0..<min($0 + cols, looks.count)]) }
         let board = VStack(alignment: .leading, spacing: 14) {
-            Text("\(raw) · \(familyText) · page \(page)/\(pages)")
-                .font(.headline)
+            if !forAd {
+                Text("\(raw) · \(familyText) · page \(page)/\(pages)")
+                    .font(.headline)
+            }
             ForEach(rows.indices, id: \.self) { row in
                 HStack(alignment: .top, spacing: gap) {
                     ForEach(rows[row]) { look in
                         let design = look.applied(to: WidgetDesign(kind: kind, format: format))
                         StudioPreviewTile(
-                            design: design, family: widgetFamily, payload: MK.payload(design),
-                            title: look.name, subtitle: chosen.isEmpty ? look.summary : look.id, isSelected: false,
-                            showsLock: look.isPremium, width: columnWidth - 6
+                            design: design, family: widgetFamily, payload: payload(design),
+                            title: look.name, subtitle: chosen.isEmpty || forAd ? look.summary : look.id, isSelected: false,
+                            showsLock: look.isPremium && !forAd, width: columnWidth - 6
                         )
                         .frame(width: columnWidth)
                     }
