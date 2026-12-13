@@ -2532,3 +2532,10 @@ widget x11-habits-m-carbon-1 kind=habits family=medium scale=3 theme=carbon sche
 styles x11-studio-graphite kind=caloriesLeft family=medium cols=1 ids=coquette-ruban,jeu-arcade,prime-graphite scale=3 nolock=1 date=2026-12-14 time=19:00 meal=photo
 styles x11-studio-carbone kind=caloriesLeft family=medium cols=1 ids=coquette-ruban,jeu-arcade,brut-carbone scale=3 nolock=1 date=2026-12-14 time=19:00 meal=photo
 only x11-tasks-s-prime-graphite-1 x11-cal-m-prime-graphite-1 x11-habits-m-prime-graphite-1 x11-tasks-s-brut-carbone-1 x11-cal-m-brut-carbone-1 x11-habits-m-brut-carbone-1 x11-tasks-s-carbon-1 x11-cal-m-carbon-1 x11-habits-m-carbon-1 x11-studio-graphite x11-studio-carbone
+# --- Pub 14 h v4 (2026-12-13) : accueil fond Chrono Clouds (n° 150) + widgets carbone (n° 60), 4 moyens : Nutrition, Volume, Planning, Habitudes ---
+widget p14-cal-m-carbon-0 kind=caloriesLeft family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 render=snapshot
+widget p14-cal-m-carbon-1 kind=caloriesLeft family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 meal=photo render=snapshot
+widget p14-vol-m-carbon kind=weeklyVolume family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-14 time=9:41 fitness=full render=snapshot
+widget p14-upnext-m-carbon kind=upNext family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 render=snapshot
+widget p14-habits-m-carbon kind=habits family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 todo=1 render=snapshot
+only p14-cal-m-carbon-0 p14-cal-m-carbon-1 p14-vol-m-carbon p14-upnext-m-carbon p14-habits-m-carbon
