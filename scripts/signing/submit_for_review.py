@@ -22,10 +22,8 @@ import urllib.parse
 from check_internal_build import call, token
 
 WHATS_NEW = {
-    "fr": "Nouveau : une offre Premium plus claire. Les deux formules côte à côte, ce que Premium débloque en un coup "
-          "d'œil, et l'essai gratuit de 7 jours directement sur le bouton.",
-    "en": "New: a clearer Premium offer. Both plans side by side, what Premium unlocks at a glance, and the 7-day free "
-          "trial right on the button.",
+    "fr": "Améliorations et corrections. Nouvelle présentation de l'app sur l'App Store.",
+    "en": "Improvements and fixes. A fresh new look for the app on the App Store.",
 }
 # States of a version that can still take a build and be submitted.
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
