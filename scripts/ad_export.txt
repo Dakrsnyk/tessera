@@ -2543,3 +2543,7 @@ only p14-cal-m-carbon-0 p14-cal-m-carbon-1 p14-vol-m-carbon p14-upnext-m-carbon 
 widget p14-timetable-l-carbon kind=timetable family=large scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 courses=ocean render=snapshot
 widget p14-today-m-carbon kind=todaysWorkout family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-14 time=9:41 fitness=full render=snapshot
 only p14-timetable-l-carbon p14-today-m-carbon
+
+# --- Couverture Instagram n° 6 (2026-12-13) : grand horaire clair, cours océan ---
+widget ig-timetable-l-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
+only ig-timetable-l-ocean
