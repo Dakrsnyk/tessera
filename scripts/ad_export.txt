@@ -2575,3 +2575,12 @@ widget q4-habits-m-carbon kind=habits family=medium scale=3 theme=carbon scheme=
 widget q4-tasks-m-carbon kind=tasks family=medium scale=3 theme=carbon scheme=dark tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back render=snapshot
 widget q4-caloriesLeft-s-carbon kind=caloriesLeft family=small scale=4 theme=carbon scheme=dark render=snapshot
 only q4-habits-m-carbon q4-tasks-m-carbon q4-caloriesLeft-s-carbon
+# --- Pub « Before customizing / vs after » à la mikeevx (PDG, 2026-12-15) : écran verrouillé Ardane sur le fond chrome noir
+# (Planning et Calories en rectangle, séance en cours en Live Activity), puis l'accueil chrome et sa page 2 avec l'horaire en grand.
+widget mk-timetable-l-chrome kind=timetable family=large scale=3 look=chrome-liquide courses=mono date=2026-12-14 time=9:41
+widget mk-lock-timetable-rect kind=timetable family=rect scale=4 date=2026-12-14 time=9:41 courses=mono
+widget mk-lock-cal-rect kind=caloriesLeft family=rect scale=4 date=2026-12-14 time=9:41
+widget mk-lock-pro-circ kind=proteinLeft family=circular scale=4 date=2026-12-14 time=9:41
+live mk-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3
+live mk-live-rest from=90 to=82 set=3 sets=4 done=2 total=14 restTotal=90 bg=real scheme=dark scale=3
+only mk-timetable-l-chrome mk-lock-timetable-rect mk-lock-cal-rect mk-lock-pro-circ mk-live-ready mk-live-rest
