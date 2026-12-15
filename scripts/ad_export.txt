@@ -2547,3 +2547,21 @@ only p14-timetable-l-carbon p14-today-m-carbon
 # --- Couverture Instagram n° 6 (2026-12-13) : grand horaire clair, cours océan ---
 widget ig-timetable-l-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
 only ig-timetable-l-ocean
+
+# --- Pub « vitrine » (PDG, 2026-12-14) : accueils réels par usage (gros widget, apps groupées, widget complémentaire) ; widgets combinés du Studio ---
+widget vt-upNext-s-carbon kind=upNext family=small scale=4 theme=carbon scheme=dark date=2026-12-14 time=9:41 render=snapshot
+widget vt-duo-calprot-chrome-liquide kind=caloriesLeft parts=caloriesLeft+proteinLeft family=medium scale=3 look=chrome-liquide date=2026-12-14 time=9:41
+widget vt-todaysWorkout-m-chrome-liquide kind=todaysWorkout family=medium scale=3 look=chrome-liquide date=2026-12-14 time=9:41
+widget vt-duo-money-nat-ocean kind=budgetLeft parts=budgetLeft+savingsGoal family=medium scale=3 look=nat-ocean date=2026-12-14 time=9:41
+widget vt-spending-m-nat-ocean kind=spendingByCategory family=medium scale=3 look=nat-ocean date=2026-12-14 time=9:41
+widget vt-habits-l-prime-carte-noire kind=habits family=large scale=3 look=prime-carte-noire date=2026-12-14 time=9:41
+widget vt-habitStreak-s-prime-carte-noire kind=habitStreak family=small scale=4 look=prime-carte-noire date=2026-12-14 time=9:41
+widget vt-duo-gym-rouge-a-levres kind=nextSet parts=nextSet+personalRecords family=medium scale=3 look=rouge-a-levres date=2026-12-14 time=9:41
+widget vt-volume-m-rouge-a-levres kind=weeklyVolume family=medium scale=3 look=rouge-a-levres date=2026-12-14 time=9:41
+widget vt-duo-day-riche-bordeaux-or kind=budgetLeft parts=budgetLeft+caloriesLeft family=medium scale=3 look=riche-bordeaux-or date=2026-12-14 time=9:41
+widget vt-upNext-m-riche-bordeaux-or kind=upNext family=medium scale=3 look=riche-bordeaux-or date=2026-12-14 time=9:41
+widget vt-timetable-l-mini-suisse kind=timetable family=large scale=3 look=mini-suisse courses=ocean date=2026-12-14 time=9:41
+widget vt-upNext-s-mini-suisse kind=upNext family=small scale=4 look=mini-suisse date=2026-12-14 time=9:41
+widget vt-duo-focus-verre-fume kind=upNext parts=upNext+tasks family=medium scale=3 look=verre-fume date=2026-12-14 time=9:41
+widget vt-habits-m-verre-fume kind=habits family=medium scale=3 look=verre-fume date=2026-12-14 time=9:41
+only vt-upNext-s-carbon vt-duo-calprot-chrome-liquide vt-todaysWorkout-m-chrome-liquide vt-duo-money-nat-ocean vt-spending-m-nat-ocean vt-habits-l-prime-carte-noire vt-habitStreak-s-prime-carte-noire vt-duo-gym-rouge-a-levres vt-volume-m-rouge-a-levres vt-duo-day-riche-bordeaux-or vt-upNext-m-riche-bordeaux-or vt-timetable-l-mini-suisse vt-upNext-s-mini-suisse vt-duo-focus-verre-fume vt-habits-m-verre-fume
