@@ -2565,3 +2565,6 @@ widget vt-upNext-s-mini-suisse kind=upNext family=small scale=4 look=mini-suisse
 widget vt-duo-focus-verre-fume kind=upNext parts=upNext+tasks family=medium scale=3 look=verre-fume date=2026-12-14 time=9:41
 widget vt-habits-m-verre-fume kind=habits family=medium scale=3 look=verre-fume date=2026-12-14 time=9:41
 only vt-upNext-s-carbon vt-duo-calprot-chrome-liquide vt-todaysWorkout-m-chrome-liquide vt-duo-money-nat-ocean vt-spending-m-nat-ocean vt-habits-l-prime-carte-noire vt-habitStreak-s-prime-carte-noire vt-duo-gym-rouge-a-levres vt-volume-m-rouge-a-levres vt-duo-day-riche-bordeaux-or vt-upNext-m-riche-bordeaux-or vt-timetable-l-mini-suisse vt-upNext-s-mini-suisse vt-duo-focus-verre-fume vt-habits-m-verre-fume
+# Swiss Study : l'horaire « mini-suisse » sort presque vide ; horaire clair, cours océan (comme la couverture n° 6)
+widget vt-timetable-l-light-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=9:41 courses=ocean render=snapshot
+only vt-timetable-l-light-ocean
