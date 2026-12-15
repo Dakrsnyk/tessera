@@ -2584,3 +2584,7 @@ widget mk-lock-pro-circ kind=proteinLeft family=circular scale=4 date=2026-12-14
 live mk-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3
 live mk-live-rest from=90 to=82 set=3 sets=4 done=2 total=14 restTotal=90 bg=real scheme=dark scale=3
 only mk-timetable-l-chrome mk-lock-timetable-rect mk-lock-cal-rect mk-lock-pro-circ mk-live-ready mk-live-rest
+# Règle du PDG (2026-12-15) : l'horaire seulement en grand, jamais scindé (chiffre à gauche, petite grille à droite) ; deux essais pleine largeur.
+widget mk-timetable-l-chrome-graph kind=timetable family=large scale=3 look=chrome-liquide courses=mono layout=graph date=2026-12-14 time=9:41
+widget mk-timetable-l-chrome-vertical kind=timetable family=large scale=3 look=chrome-liquide courses=mono layout=vertical date=2026-12-14 time=9:41
+only mk-timetable-l-chrome-graph mk-timetable-l-chrome-vertical
