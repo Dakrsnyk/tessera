@@ -516,3 +516,13 @@ p11-tasks-list app-planning-tasks -screenshotTasks Call%20the%20dentist|Buy%20gr
 p11-tasks-list-2 app-planning-tasks -screenshotTasks Call%20the%20dentist|Buy%20groceries|Send%20the%20report -screenshotTasksFilter today -screenshotTasksDone 1 -screenshotAppearance light
 p11-tasks-list-3 app-planning-tasks -screenshotTasks Call%20the%20dentist|Buy%20groceries|Send%20the%20report -screenshotTasksFilter today -screenshotTasksDone 2 -screenshotAppearance light
 only p11-tasks-list p11-tasks-list-2 p11-tasks-list-3
+
+# Pub « 4 plans » (PDG, 2026-12-14) : la création et le Studio de « How to get this Home Screen », en sombre (accueil Chrono Clouds),
+# le style final étant le thème Carbon de cet accueil (widget Habitudes moyen, mêmes habitudes : -screenshotLights 1)
+q4-create spaces -screenshotLights 1 -screenshotAppearance dark
+q4-creator creator-habits -screenshotCreatorFormat medium -screenshotCreatorKinds habits -screenshotLights 1 -screenshotAppearance dark
+q4-studio-plain studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme dark -screenshotLights 1 -screenshotAppearance dark
+q4-studio-aura-matcha studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook aura-matcha -screenshotLights 1 -screenshotAppearance dark
+q4-studio-ballet-rose studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook ballet-rose -screenshotLights 1 -screenshotAppearance dark
+q4-studio-carbon studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme carbon -screenshotLights 1 -screenshotAppearance dark
+only q4-create q4-creator q4-studio-plain q4-studio-aura-matcha q4-studio-ballet-rose q4-studio-carbon
