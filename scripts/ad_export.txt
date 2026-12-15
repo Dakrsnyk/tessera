@@ -2568,3 +2568,10 @@ only vt-upNext-s-carbon vt-duo-calprot-chrome-liquide vt-todaysWorkout-m-chrome-
 # Swiss Study : l'horaire « mini-suisse » sort presque vide ; horaire clair, cours océan (comme la couverture n° 6)
 widget vt-timetable-l-light-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=9:41 courses=ocean render=snapshot
 only vt-timetable-l-light-ocean
+
+# --- Pub « 4 plans » (PDG, 2026-12-14) : la création de « How to get this Home Screen » refaite sur l'accueil Chrono Clouds
+# (fond nuages, thème Carbon sombre), avec les mêmes widgets et les mêmes données (Habitudes moyen, Calories petit, Tâches moyen) ---
+widget q4-habits-m-carbon kind=habits family=medium scale=3 theme=carbon scheme=dark date=2026-12-13 lights=full render=snapshot
+widget q4-tasks-m-carbon kind=tasks family=medium scale=3 theme=carbon scheme=dark tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back render=snapshot
+widget q4-caloriesLeft-s-carbon kind=caloriesLeft family=small scale=4 theme=carbon scheme=dark render=snapshot
+only q4-habits-m-carbon q4-tasks-m-carbon q4-caloriesLeft-s-carbon
