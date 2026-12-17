@@ -199,6 +199,25 @@ enum AdExport {
             guard let layout = LayoutKind(rawValue: raw) else { throw AdFailure("unknown layout « \(raw) »") }
             design.style.layout = layout
         }
+        // border=<BorderKind>[:HEX[:width[:opacity]]] (2026-12-17): the Studio's « Bordure » option (kind, color, thickness,
+        // opacity), after the style, e.g. border=glow:FF2D2D:1.5:0.9 for a thin red edge.
+        if let spec = job.string("border") {
+            let parts = spec.split(separator: ":").map(String.init)
+            guard let kind = BorderKind(rawValue: parts[0]) else { throw AdFailure("unknown border « \(parts[0]) »") }
+            design.style.border = kind
+            if parts.count > 1 {
+                guard isHex(parts[1]) else { throw AdFailure("border color « \(parts[1]) » is not a 6-digit hex color") }
+                design.style.borderHex = parts[1].uppercased()
+            }
+            if parts.count > 2 {
+                guard let width = Double(parts[2]), (0.5...8).contains(width) else { throw AdFailure("border width « \(parts[2]) »: 0.5 to 8") }
+                design.style.borderWidth = width
+            }
+            if parts.count > 3 {
+                guard let opacity = Double(parts[3]), (0...1).contains(opacity) else { throw AdFailure("border opacity « \(parts[3]) »: 0 to 1") }
+                design.style.borderOpacity = opacity
+            }
+        }
         // hide=footnote|caption… (2026-12-07): the Studio's hidden parts (« footnote » takes away the note naming the price provider).
         if let parts = job.string("hide") {
             design.style.hidden.formUnion(parts.split(separator: "|").map(String.init))
@@ -372,6 +391,21 @@ enum AdExport {
             if state == "running" {
                 return try await focusCountdown(job, design: widgetDesign, family: widgetFamily, payload: payload)
             }
+        }
+        // mode=clear|tinted [tint=HEX] [glass=HEX] (2026-12-17): the widget as iOS draws it on a Home Screen set to « Clair » or
+        // « Teinté » (Customize › Clear / Tinted): content in one tint keeping its opacity, the widget's background replaced by
+        // the system's glass (a translucent plate with a fine light edge; the wallpaper behind it is blurred at compositing).
+        if let mode = job.string("mode") {
+            guard mode == "clear" || mode == "tinted", !widgetFamily.isAccessory else { throw AdFailure("mode « \(mode) »: clear or tinted, Home Screen sizes only") }
+            let tintHex = job.string("tint") ?? (mode == "tinted" ? "FF3B30" : "FFFFFF")
+            let glassHex = job.string("glass") ?? (mode == "tinted" ? tintHex : "FFFFFF")
+            guard isHex(tintHex), isHex(glassHex) else { throw AdFailure("tint / glass: 6-digit hex colors") }
+            let view = MonochromeWidget(design: widgetDesign, family: widgetFamily, payload: payload, date: MK.now,
+                                        tint: Color(hex: tintHex), glass: Color(hex: glassHex), isTinted: mode == "tinted")
+                .environment(\.colorScheme, .dark)
+            let (drawn, renderer) = await picture(view, width: size.width, height: size.height, scale: job.scale(defaultScale(widgetFamily)), snapshot: false)
+            try save(drawn, "\(job.name).png")
+            return AdOutcome(files: 1, note: renderer + " (\(mode))")
         }
         let view = WidgetPreview(
             design: widgetDesign, family: widgetFamily, payload: payload, width: size.width, date: MK.now,
@@ -1116,6 +1150,44 @@ struct AdFailure: Error {
 
     init(_ reason: String) {
         self.reason = reason
+    }
+}
+/// A widget as iOS draws it on a Home Screen set to « Clair » or « Teinté » (ads only): the content without colors
+/// (`forcesMonochromeRendering`), multiplied by the tint, on a translucent glass plate with a fine light edge. The plate
+/// keeps transparency, so the wallpaper (blurred) shows through it when the ad composes the Home Screen.
+private struct MonochromeWidget: View {
+    let design: WidgetDesign
+    let family: WidgetFamily
+    let payload: WidgetPayload
+    let date: Date
+    let tint: Color
+    let glass: Color
+    let isTinted: Bool
+
+    var body: some View {
+        let size = WidgetMetrics.size(family)
+        let shape = RoundedRectangle(cornerRadius: WidgetMetrics.cornerRadius, style: .continuous)
+        WidgetCanvas(design: design, family: family, date: date, payload: payload, isPremium: true, isInteractive: false)
+            .environment(\.forcesMonochromeRendering, true)
+            .frame(width: size.width, height: size.height)
+            .containerShape(shape)
+            .colorMultiply(tint)
+            .fontDesign(nil)
+            .background {
+                ZStack {
+                    shape.fill(Color.black.opacity(isTinted ? 0.42 : 0.18))
+                    shape.fill(glass.opacity(isTinted ? 0.10 : 0.14))
+                    // The light the glass catches on its upper edge.
+                    shape.fill(LinearGradient(colors: [Color.white.opacity(0.10), .clear], startPoint: .top, endPoint: .center))
+                }
+            }
+            .clipShape(shape)
+            .overlay {
+                shape.strokeBorder(
+                    LinearGradient(colors: [glass.opacity(0.85), glass.opacity(0.25), glass.opacity(0.6)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    lineWidth: 1
+                )
+            }
     }
 }
 #endif

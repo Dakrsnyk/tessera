@@ -2695,3 +2695,25 @@ widget p8-al-s-data kind=allocation family=small scale=4 theme=light accent=2F8F
 widget p8-al-s-progress kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=progress
 widget p8-al-s-graph kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=graph
 only p8-al-s-list p8-al-s-data p8-al-s-progress p8-al-s-graph
+
+# --- Pub « Symbiote » (2026-12-17) : widgets sport en verre sombre, liseré rouge (référence du PDG), et modes iOS Clair / Teinté.
+# a) couleur : thème Carbone, accent rouge, bordure « glow » fine rouge
+widget sy-nextSet-s-glow kind=nextSet family=small scale=4 theme=carbon accent=E5262B scheme=dark border=glow:FF2D2D:1.5:0.9
+widget sy-records-s-glow kind=personalRecords family=small scale=4 theme=carbon accent=E5262B scheme=dark border=glow:FF2D2D:1.5:0.9
+widget sy-streak-s-glow kind=trainingStreak family=small scale=4 theme=carbon accent=E5262B scheme=dark border=glow:FF2D2D:1.5:0.9
+widget sy-volume-m-glow kind=weeklyVolume family=medium scale=3 theme=carbon accent=E5262B scheme=dark border=glow:FF2D2D:1.5:0.9
+# b) verre liquide, accent rouge, bordure pleine très fine
+widget sy-nextSet-s-lg kind=nextSet family=small scale=4 theme=liquidGlass accent=E5262B scheme=dark border=solid:FF3B30:1:0.8
+widget sy-records-s-lg kind=personalRecords family=small scale=4 theme=liquidGlass accent=E5262B scheme=dark border=solid:FF3B30:1:0.8
+widget sy-streak-s-lg kind=trainingStreak family=small scale=4 theme=liquidGlass accent=E5262B scheme=dark border=solid:FF3B30:1:0.8
+widget sy-volume-m-lg kind=weeklyVolume family=medium scale=3 theme=liquidGlass accent=E5262B scheme=dark border=solid:FF3B30:1:0.8
+# c) écran d'accueil iOS en « Teinté » rouge
+widget sy-nextSet-s-tinted kind=nextSet family=small scale=4 theme=carbon scheme=dark mode=tinted tint=FF3B30
+widget sy-records-s-tinted kind=personalRecords family=small scale=4 theme=carbon scheme=dark mode=tinted tint=FF3B30
+widget sy-streak-s-tinted kind=trainingStreak family=small scale=4 theme=carbon scheme=dark mode=tinted tint=FF3B30
+widget sy-volume-m-tinted kind=weeklyVolume family=medium scale=3 theme=carbon scheme=dark mode=tinted tint=FF3B30
+# d) écran d'accueil iOS en « Clair »
+widget sy-nextSet-s-clear kind=nextSet family=small scale=4 theme=carbon scheme=dark mode=clear
+widget sy-records-s-clear kind=personalRecords family=small scale=4 theme=carbon scheme=dark mode=clear
+widget sy-streak-s-clear kind=trainingStreak family=small scale=4 theme=carbon scheme=dark mode=clear
+widget sy-volume-m-clear kind=weeklyVolume family=medium scale=3 theme=carbon scheme=dark mode=clear

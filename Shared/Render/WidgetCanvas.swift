@@ -18,7 +18,7 @@ struct WidgetCanvas: View {
 
     var body: some View {
         // In « Clair » and « Teinté », iOS keeps only the opacity of each element: the style follows.
-        let style = ResolvedStyle(design: design).rendered(for: renderingMode)
+        let style = ResolvedStyle(design: design).rendered(for: forcesMonochrome ? .accented : renderingMode)
         let context = RenderContext(
             design: design, style: style, family: family, date: date,
             payload: payload, isInteractive: isInteractive
@@ -94,6 +94,7 @@ struct WidgetCanvas: View {
 
     @Environment(\.colorScheme) private var currentScheme
     @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.forcesMonochromeRendering) private var forcesMonochrome
 }
 
 struct KindContentView: View {

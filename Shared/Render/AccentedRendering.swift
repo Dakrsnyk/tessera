@@ -62,6 +62,19 @@ enum AccentedStyle {
     }
 }
 
+/// Draws a widget as iOS does in « Clair » and « Teinté », outside WidgetKit (whose rendering mode can't be set):
+/// the ad export's `mode=clear|tinted` (2026-12-17). Off everywhere else, so the widgets themselves never change.
+private struct ForcesMonochromeKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var forcesMonochromeRendering: Bool {
+        get { self[ForcesMonochromeKey.self] }
+        set { self[ForcesMonochromeKey.self] = newValue }
+    }
+}
+
 extension ResolvedStyle {
     /// The style as iOS draws it in `mode`: as designed in full color; without colors, white in an opacity
     /// hierarchy (all iOS keeps), lightly filled panels, no shadow (it would turn into a white halo) and
