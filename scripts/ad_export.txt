@@ -2687,3 +2687,11 @@ widget p9-al-s-aquarium kind=allocation family=small scale=4 look=aquarium date=
 widget p9-wl-m-aquarium kind=watchlist family=medium scale=3 look=aquarium date=2026-12-22 time=13:00 invest=1 hide=footnote
 widget p9-wl-m-2-aquarium kind=watchlist family=medium scale=3 look=aquarium date=2026-12-22 time=13:01 invest=2 hide=footnote
 only p9-pf-s-aquarium p9-al-s-aquarium p9-wl-m-aquarium p9-wl-m-2-aquarium
+
+# --- 2026-12-17 : pub « My 2026 portfolio » v1 : Répartition (petit) qui montre toute la répartition (Crypto, ETF, Actions, Liquidités)
+# au lieu de la seule ligne Crypto ; même thème que p8-al-s (Light, couleur de Finances, portefeuille fictif). Trois mises en page à comparer.
+widget p8-al-s-list kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=list
+widget p8-al-s-data kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=data
+widget p8-al-s-progress kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=progress
+widget p8-al-s-graph kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=graph
+only p8-al-s-list p8-al-s-data p8-al-s-progress p8-al-s-graph
