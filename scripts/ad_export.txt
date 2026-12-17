@@ -2674,3 +2674,8 @@ widget p17-spendingByCategory-m-prime-carte-noire kind=spendingByCategory family
 widget p17-caloriesLeft-s-eau-claire kind=caloriesLeft family=small scale=4 look=eau-claire
 widget p17-caloriesLeft-s-y2k-soda-citron kind=caloriesLeft family=small scale=4 look=y2k-soda-citron
 only p17-spendingByCategory-m-neon-halo-bleu p17-caloriesLeft-s-bulle-savon p17-spendingByCategory-m-prisme p17-spendingByCategory-m-prime-carte-noire p17-caloriesLeft-s-eau-claire p17-caloriesLeft-s-y2k-soda-citron
+
+# --- 2026-12-17 : pub Which one is yours? v6, écran verrouillé vert (fond P24) : séance de musculation en cours en Live Activity, couleur Pistache
+live wo-live-ready-pistachio state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3 style=pistachio
+live wo-live-rest-pistachio from=90 to=88 set=3 sets=4 done=2 total=14 restTotal=90 bg=real scheme=dark scale=3 style=pistachio
+only wo-live-ready-pistachio wo-live-rest-pistachio
