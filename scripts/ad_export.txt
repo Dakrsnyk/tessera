@@ -2717,3 +2717,4 @@ widget sy-nextSet-s-clear kind=nextSet family=small scale=4 theme=carbon scheme=
 widget sy-records-s-clear kind=personalRecords family=small scale=4 theme=carbon scheme=dark mode=clear
 widget sy-streak-s-clear kind=trainingStreak family=small scale=4 theme=carbon scheme=dark mode=clear
 widget sy-volume-m-clear kind=weeklyVolume family=medium scale=3 theme=carbon scheme=dark mode=clear
+only sy-nextSet-s-glow sy-records-s-glow sy-streak-s-glow sy-volume-m-glow sy-nextSet-s-lg sy-records-s-lg sy-streak-s-lg sy-volume-m-lg sy-nextSet-s-tinted sy-records-s-tinted sy-streak-s-tinted sy-volume-m-tinted sy-nextSet-s-clear sy-records-s-clear sy-streak-s-clear sy-volume-m-clear
