@@ -2679,3 +2679,11 @@ only p17-spendingByCategory-m-neon-halo-bleu p17-caloriesLeft-s-bulle-savon p17-
 live wo-live-ready-pistachio state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3 style=pistachio
 live wo-live-rest-pistachio from=90 to=88 set=3 sets=4 done=2 total=14 restTotal=90 bg=real scheme=dark scale=3 style=pistachio
 only wo-live-ready-pistachio wo-live-rest-pistachio
+
+# --- 2026-12-17 : pub « My 2026 portfolio » v2 (c1219-1300) : mêmes widgets Finances que p8 (portefeuille fictif, cours fixes),
+# dans le style « aquarium » assorti au fond vert aurore pro-07 de l'accueil Ardane de la pub ---
+widget p9-pf-s-aquarium kind=portfolio family=small scale=4 look=aquarium date=2026-12-22 time=13:00 invest=1
+widget p9-al-s-aquarium kind=allocation family=small scale=4 look=aquarium date=2026-12-22 time=13:00 invest=1
+widget p9-wl-m-aquarium kind=watchlist family=medium scale=3 look=aquarium date=2026-12-22 time=13:00 invest=1 hide=footnote
+widget p9-wl-m-2-aquarium kind=watchlist family=medium scale=3 look=aquarium date=2026-12-22 time=13:01 invest=2 hide=footnote
+only p9-pf-s-aquarium p9-al-s-aquarium p9-wl-m-aquarium p9-wl-m-2-aquarium
