@@ -2588,3 +2588,7 @@ only mk-timetable-l-chrome mk-lock-timetable-rect mk-lock-cal-rect mk-lock-pro-c
 widget mk-timetable-l-chrome-graph kind=timetable family=large scale=3 look=chrome-liquide courses=mono layout=graph date=2026-12-14 time=9:41
 widget mk-timetable-l-chrome-vertical kind=timetable family=large scale=3 look=chrome-liquide courses=mono layout=vertical date=2026-12-14 time=9:41
 only mk-timetable-l-chrome-graph mk-timetable-l-chrome-vertical
+
+# --- Pub « Which one is yours? » (2026-12-16) : Habitudes en Ballet rose, comme Dépenses du mois de l'accueil Nuages pastel ---
+widget w16-habits-m-look-ballet-rose kind=habits family=medium scale=3 look=ballet-rose
+only w16-habits-m-look-ballet-rose
