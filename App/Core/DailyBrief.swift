@@ -469,7 +469,7 @@ enum DailyBrief {
                 name: active.routineName,
                 exercises: active.exercises.map(\.name),
                 totalSets: active.totalSets,
-                stage: .inProgress(exercise: exercise.name, set: active.setIndex + 1, sets: exercise.sets, reps: exercise.reps, weight: exercise.weight, restEndsAt: active.restEndsAt)
+                stage: .inProgress(exercise: exercise.name, set: active.setIndex + 1, sets: exercise.sets, reps: exercise.isCardio ? 0 : exercise.reps, weight: exercise.isCardio ? 0 : exercise.weight, restEndsAt: active.restEndsAt)
             )
         }
         if let done = FitnessMath.sessions(state).last(where: { DateMath.isSameDay($0.start, now) && $0.isFinished }) {

@@ -52,7 +52,8 @@ enum WorkoutLiveActivity {
     static func content(for state: FitnessState, now: Date = Date(), unitSystem: UnitSystem = .metric) -> (WorkoutActivityAttributes, WorkoutActivityAttributes.ContentState)? {
         // A session left idle (see `WorkoutSession.idleLimit`) is not in progress: no Live Activity for it.
         guard let session = state.active, !session.isFinished, !session.isIdle(at: now), let exercise = session.currentExercise else { return nil }
-        let load = exercise.weight > 0
+        let load = exercise.isCardio ? exercise.cardioPlan.summary(in: unitSystem)
+            : exercise.weight > 0
             ? tr("\(exercise.reps) × \(Units.loadText(kilograms: exercise.weight, in: unitSystem))")
             : tr("\(exercise.reps) répétitions")
         var content = WorkoutActivityAttributes.ContentState(

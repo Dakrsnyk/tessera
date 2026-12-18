@@ -9,6 +9,8 @@ struct FitnessSessionPage: View {
     @Environment(\.dismiss) private var dismiss
     @State private var reps = 10
     @State private var weight: Double = 0
+    /// What the cardio set shown holds (duration, distance…), when the exercise is cardio.
+    @State private var cardio = CardioEntry()
     @State private var info: ExerciseInfo?
     @State private var editingSet: SetLog?
     @State private var picking = false
@@ -169,7 +171,13 @@ struct FitnessSessionPage: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(palette.fitnessText)
                         Text(exercise.name).font(.title2.weight(.bold))
-                        if let last, let best = last.best {
+                        if exercise.isCardio {
+                            if let before = last?.sets.last?.cardio {
+                                Text(tr("La dernière fois : \(before.summary(in: model.settings.unitSystem))"))
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } else if let last, let best = last.best {
                             Text(tr("La dernière fois : \(Units.loadText(kilograms: best.weight, in: model.settings.unitSystem)) × \(best.reps)"))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
@@ -187,6 +195,9 @@ struct FitnessSessionPage: View {
                         .accessibilityIdentifier("session-info")
                     }
                 }
+                if exercise.isCardio {
+                    cardioAdjusters(kind: exercise.cardioKind)
+                } else {
                 HStack(spacing: 12) {
                     adjuster(title: tr("Répétitions"), value: "\(reps)") {
                         reps = max(1, reps - 1)
@@ -198,6 +209,7 @@ struct FitnessSessionPage: View {
                     } plus: {
                         weight = Units.steppedLoad(kilograms: weight, direction: 1, in: model.settings.unitSystem)
                     }
+                }
                 }
                 if let rest = session.restEndsAt {
                     // Redrawn every second: at zero the countdown gives way to « Prêt » instead of staying at 0:00.
@@ -415,20 +427,77 @@ struct FitnessSessionPage: View {
     private func load(_ exercise: ExerciseTemplate) {
         reps = exercise.reps
         weight = exercise.weight
+        cardio = exercise.cardioPlan
+    }
+
+    /// Duration and distance (and by machine the incline, floors, level) of a cardio set, with the pace worked out.
+    private func cardioAdjusters(kind: CardioKind?) -> some View {
+        let system = model.settings.unitSystem
+        let distanceStep = system == .imperial ? 0.1 * CardioEntry.kmPerMile : 0.1
+        return VStack(spacing: 12) {
+            HStack(spacing: 12) {
+                adjuster(title: tr("Durée"), value: tr("\(Int(safely: cardio.minutes)) min")) {
+                    cardio.minutes = max(0, cardio.minutes - 1)
+                } plus: {
+                    cardio.minutes = min(600, cardio.minutes + 1)
+                }
+                adjuster(title: tr("Distance"), value: CardioEntry.distanceText(km: cardio.km, in: system)) {
+                    cardio.km = max(0, ((cardio.km - distanceStep) * 100).rounded() / 100)
+                } plus: {
+                    cardio.km = min(1000, ((cardio.km + distanceStep) * 100).rounded() / 100)
+                }
+            }
+            if let kind, kind.usesIncline || kind.usesFloors || kind.usesLevel {
+                HStack(spacing: 12) {
+                    if kind.usesIncline {
+                        adjuster(title: tr("Inclinaison"), value: "\(CardioEntry.num(cardio.incline)) %") {
+                            cardio.incline = max(0, cardio.incline - 0.5)
+                        } plus: {
+                            cardio.incline = min(40, cardio.incline + 0.5)
+                        }
+                    }
+                    if kind.usesFloors {
+                        adjuster(title: tr("Étages"), value: "\(cardio.floors)") {
+                            cardio.floors = max(0, cardio.floors - 1)
+                        } plus: {
+                            cardio.floors = min(1000, cardio.floors + 1)
+                        }
+                    }
+                    if kind.usesLevel {
+                        adjuster(title: tr("Niveau"), value: "\(cardio.level)") {
+                            cardio.level = max(0, cardio.level - 1)
+                        } plus: {
+                            cardio.level = min(50, cardio.level + 1)
+                        }
+                    }
+                }
+            }
+            if let pace = cardio.paceText(in: system) {
+                Text(tr("Allure : \(pace)"))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+            }
+        }
     }
 
     private func completeSet() {
         let doneReps = reps
         let doneWeight = weight
+        let doneCardio = cardio
         var accepted = false
         model.update(\.fitness) { state in
-            guard var session = state.active, session.currentExercise != nil else { return }
-            _ = session.completeSet(at: Date(), reps: doneReps, weight: doneWeight)
+            guard var session = state.active, let current = session.currentExercise else { return }
+            _ = session.completeSet(at: Date(), reps: doneReps, weight: doneWeight, cardio: current.isCardio ? doneCardio : nil)
             accepted = true
             // What was really lifted becomes the plan for the next sets of this exercise.
             if session.setIndex > 0, session.exercises.indices.contains(session.exerciseIndex) {
-                session.exercises[session.exerciseIndex].reps = doneReps
-                session.exercises[session.exerciseIndex].weight = doneWeight
+                if current.isCardio {
+                    session.exercises[session.exerciseIndex].cardioPlan = doneCardio
+                } else {
+                    session.exercises[session.exerciseIndex].reps = doneReps
+                    session.exercises[session.exerciseIndex].weight = doneWeight
+                }
             }
             state.active = session
             if let id = session.sets.last?.exerciseID { state.noteUsed(id) }
@@ -493,7 +562,7 @@ struct FitnessSessionPage: View {
                             Button {
                                 editingSet = set
                             } label: {
-                                Text(set.weight > 0 ? "\(Units.loadNumber(kilograms: set.weight, in: model.settings.unitSystem)) × \(set.reps)" : tr("\(set.reps) reps"))
+                                Text(set.cardio?.summary(in: model.settings.unitSystem) ?? (set.weight > 0 ? "\(Units.loadNumber(kilograms: set.weight, in: model.settings.unitSystem)) × \(set.reps)" : tr("\(set.reps) reps")))
                                     .font(.caption.weight(.semibold))
                                     .monospacedDigit()
                                     .padding(.horizontal, 10)
@@ -578,6 +647,13 @@ struct SessionExerciseForm: View {
     @State private var reps = 10
     @State private var weight: Double = 0
     @State private var rest = 90
+    /// « Musculation » or « Cardio »: nil follows what the name says (tapis, vélo…), a tap on the picker fixes it.
+    @State private var cardioChoice: Bool?
+    @State private var cardioPlan = CardioEntry(minutes: 20)
+
+    private var isCardio: Bool {
+        cardioChoice ?? (CardioKind.detect(name: name, exerciseID: recognized?.id) != nil)
+    }
 
     var body: some View {
         let mine = model.fitness.customExercises
@@ -621,11 +697,25 @@ struct SessionExerciseForm: View {
                     }
                 }
             }
-            Section(tr("Séries")) {
-                Stepper(tr("Séries : \(sets)"), value: $sets, in: 1...12)
-                Stepper(tr("Répétitions : \(reps)"), value: $reps, in: 1...100)
-                NumberRow(title: tr("Charge"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)
-                Stepper(tr("Repos : \(rest) s"), value: $rest, in: 15...600, step: 15)
+            Section {
+                Picker(tr("Type"), selection: Binding(get: { isCardio }, set: { cardioChoice = $0 })) {
+                    Text(tr("Musculation")).tag(false)
+                    Text(tr("Cardio")).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("session-exercise-type")
+            }
+            if isCardio {
+                Section(tr("Cardio")) {
+                    CardioFields(entry: $cardioPlan, kind: CardioKind.detect(name: name, exerciseID: recognized?.id))
+                }
+            } else {
+                Section(tr("Séries")) {
+                    Stepper(tr("Séries : \(sets)"), value: $sets, in: 1...12)
+                    Stepper(tr("Répétitions : \(reps)"), value: $reps, in: 1...100)
+                    NumberRow(title: tr("Charge"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)
+                    Stepper(tr("Repos : \(rest) s"), value: $rest, in: 15...600, step: 15)
+                }
             }
         }
     }
@@ -645,6 +735,7 @@ struct SessionExerciseForm: View {
 
     private func choose(_ custom: CustomExercise) {
         name = custom.name
+        if custom.type == .cardio { cardioChoice = true }
         if custom.type != .strength {
             sets = 1
             reps = 1
@@ -652,7 +743,14 @@ struct SessionExerciseForm: View {
     }
 
     private func save() {
-        onAdd(ExerciseTemplate(name: name.trimmed, sets: sets, reps: reps, weight: weight, restSeconds: rest, exerciseID: recognized?.id))
+        if isCardio {
+            // One round of duration and distance, no reps or load.
+            onAdd(ExerciseTemplate(name: name.trimmed, sets: 1, reps: 0, weight: 0, restSeconds: rest, exerciseID: recognized?.id,
+                                   cardioFlag: true, cardioPlan: cardioPlan))
+        } else {
+            onAdd(ExerciseTemplate(name: name.trimmed, sets: sets, reps: reps, weight: weight, restSeconds: rest, exerciseID: recognized?.id,
+                                   cardioFlag: cardioChoice == false ? false : nil))
+        }
         Haptics.success()
     }
 }
@@ -664,12 +762,17 @@ struct SetEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var reps = 0
     @State private var weight: Double = 0
+    @State private var cardio = CardioEntry()
 
     var body: some View {
-        SheetForm(title: set.exercise, canSave: reps > 0, onSave: save) {
+        SheetForm(title: set.exercise, canSave: set.cardio != nil ? cardio.minutes > 0 || cardio.km > 0 : reps > 0, onSave: save) {
             Section {
-                Stepper(tr("Répétitions : \(reps)"), value: $reps, in: 1...100)
-                NumberRow(title: tr("Charge"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)
+                if set.cardio != nil {
+                    CardioFields(entry: $cardio, kind: CardioKind.detect(name: set.exercise, exerciseID: set.exerciseID))
+                } else {
+                    Stepper(tr("Répétitions : \(reps)"), value: $reps, in: 1...100)
+                    NumberRow(title: tr("Charge"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)
+                }
             }
             Section {
                 Button(role: .destructive) {
@@ -687,6 +790,7 @@ struct SetEditor: View {
         .onAppear {
             reps = set.reps
             weight = set.weight
+            cardio = set.cardio ?? CardioEntry()
         }
     }
 
@@ -694,15 +798,21 @@ struct SetEditor: View {
         let id = set.id
         let newReps = reps
         let newWeight = weight
+        let newCardio = cardio
+        let isCardio = set.cardio != nil
         model.update(\.fitness) { state in
             if let index = state.active?.sets.firstIndex(where: { $0.id == id }) {
+                if isCardio { state.active?.sets[index].cardio = newCardio } else {
                 state.active?.sets[index].reps = newReps
                 state.active?.sets[index].weight = newWeight
+                }
             }
             for sessionIndex in state.history.indices {
                 if let index = state.history[sessionIndex].sets.firstIndex(where: { $0.id == id }) {
+                    if isCardio { state.history[sessionIndex].sets[index].cardio = newCardio } else {
                     state.history[sessionIndex].sets[index].reps = newReps
                     state.history[sessionIndex].sets[index].weight = newWeight
+                    }
                 }
             }
         }
@@ -725,5 +835,37 @@ enum RestAlertOffer {
 
     static func markMade(defaults: UserDefaults = .standard) {
         defaults.set(true, forKey: key)
+    }
+}
+
+/// The fields of a cardio set or plan inside a form: duration, distance (km or mi by the app's units), and by machine
+/// the incline, floors, level, then the calories; the pace is worked out from duration and distance.
+struct CardioFields: View {
+    @Binding var entry: CardioEntry
+    let kind: CardioKind?
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let system = model.settings.unitSystem
+        Group {
+            Stepper(tr("Durée : \(Int(safely: entry.minutes)) min"), value: $entry.minutes, in: 0...600, step: 1)
+            NumberRow(title: tr("Distance"),
+                      value: Binding(get: { (CardioEntry.distanceValue(km: entry.km, in: system) * 100).rounded() / 100 },
+                                     set: { entry.km = max(0, CardioEntry.km(fromTyped: $0, in: system)) }),
+                      unit: CardioEntry.distanceUnit(system))
+            if kind?.usesIncline == true {
+                NumberRow(title: tr("Inclinaison"), value: $entry.incline, unit: "%")
+            }
+            if kind?.usesFloors == true {
+                Stepper(tr("Étages : \(entry.floors)"), value: $entry.floors, in: 0...1000)
+            }
+            if kind?.usesLevel == true {
+                Stepper(tr("Niveau : \(entry.level)"), value: $entry.level, in: 0...50)
+            }
+            Stepper(tr("Calories : \(entry.calories) kcal"), value: $entry.calories, in: 0...5000, step: 10)
+            if let pace = entry.paceText(in: system) {
+                Text(tr("Allure : \(pace)")).foregroundStyle(.secondary)
+            }
+        }
     }
 }

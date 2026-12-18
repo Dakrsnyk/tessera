@@ -34,16 +34,17 @@ struct StudiesTimetablePage: View {
         MiniAppScroll {
             if state.slots.isEmpty {
                 EmptyStateView(symbol: "calendar.day.timeline.left", title: tr("Ton horaire"),
-                               message: tr("Cours, travail, rendez-vous… Ajoute ce qui revient chaque semaine ou ce qui arrive une seule fois : ta semaine s'organise ici et dans le widget Horaire."),
-                               actionTitle: tr("Ajouter un événement")) {
+                               message: tr("Cours, travail, rendez-vous… Ajoute ce qui revient chaque semaine ou ce qui arrive une seule fois : ta semaine s'organise ici et dans le widget Horaire."))
+                .tint(style.cristal.strong(Studies.accentHex))
+                MiniAddButton(label: tr("Ajouter un événement"), colorHex: Studies.accentHex) {
                     sheet = .slotOn(Studies.newSlot(state), day)
                 }
-                .tint(style.cristal.strong(Studies.accentHex))
+                .accessibilityIdentifier("timetable-add")
             } else {
                 weekSwitcher(week)
                 TimetableGrid(state: state, week: week, selected: $weekday) { sheet = .slotOn($0.base, $0.start) }
                 dayList(state: state, day: day)
-                MiniActionButton(title: tr("Ajouter un événement"), symbol: "plus", colorHex: Studies.accentHex, isProminent: false) {
+                MiniAddButton(label: tr("Ajouter un événement"), colorHex: Studies.accentHex) {
                     var slot = Studies.newSlot(state)
                     slot.weekday = weekday
                     sheet = .slotOn(slot, day)
@@ -622,15 +623,8 @@ struct StudiesCoursePage: View {
             VStack(spacing: 0) {
                 rows()
                 Divider()
-                Button(action: onAdd) {
-                    Label(add, systemImage: "plus.circle.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(style.cristal.strong(Studies.accentHex))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 12)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.pressable)
+                MiniAddButton(label: add, colorHex: Studies.accentHex, alignment: .leading, action: onAdd)
+                    .padding(.vertical, 8)
             }
             .padding(.horizontal, 14)
             .cristalPanel(radius: 20)
@@ -651,10 +645,6 @@ struct StudiesExamsPage: View {
         let upcoming = StudentMath.upcomingExams(state, at: now)
         let past = StudentMath.pastExams(state, at: now)
         MiniAppScroll {
-            MiniActionButton(title: tr("Nouvel examen"), symbol: "plus", colorHex: Studies.accentHex) {
-                sheet = .exam(Studies.newExam(state))
-            }
-            .accessibilityIdentifier("exams-new")
             if upcoming.isEmpty && past.isEmpty {
                 Text(tr("Aucun examen noté. Ajoute-les dès que tu connais les dates : le compte à rebours et le temps révisé s'affichent ici."))
                     .font(.subheadline)
@@ -673,6 +663,10 @@ struct StudiesExamsPage: View {
                 list(tr("Passés"), past, state: state, now: now)
                     .opacity(0.7)
             }
+            MiniAddButton(label: tr("Nouvel examen"), colorHex: Studies.accentHex, alignment: .leading) {
+                sheet = .exam(Studies.newExam(state))
+            }
+            .accessibilityIdentifier("exams-new")
         }
         .navigationTitle(tr("Examens"))
         .navigationBarTitleDisplayMode(.large)
@@ -715,14 +709,17 @@ struct StudiesAssignmentsPage: View {
         let groups = StudentMath.assignmentGroups(state, at: now)
         let done = state.assignments.filter(\.isDone).sorted { $0.due > $1.due }
         List {
-            Section {
-                Button { sheet = .assignment(Studies.newAssignment(state)) } label: { Label(tr("Nouveau devoir"), systemImage: "plus") }
-                    .accessibilityIdentifier("assignments-new")
-            }
             section(tr("En retard"), groups.late, state: state, now: now)
             section(tr("Cette semaine"), groups.thisWeek, state: state, now: now)
             section(tr("Plus tard"), groups.later, state: state, now: now)
             section(tr("Rendus"), Array(done.prefix(20)), state: state, now: now)
+            Section {
+                MiniAddButton(label: tr("Nouveau devoir"), colorHex: Studies.accentHex, alignment: .leading) {
+                    sheet = .assignment(Studies.newAssignment(state))
+                }
+                .accessibilityIdentifier("assignments-new")
+            }
+            .listRowBackground(Color.clear)
         }
         .styledList()
         .tint(style.cristal.strong(Studies.accentHex))
@@ -771,10 +768,6 @@ struct StudiesGradesPage: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("grades-overall")
             }
-            MiniActionButton(title: tr("Nouvelle note"), symbol: "plus", colorHex: Studies.accentHex) {
-                sheet = .grade(Studies.newGrade(state))
-            }
-            .accessibilityIdentifier("grades-new")
             if state.grades.isEmpty {
                 Text(tr("Aucune note pour l'instant. Chaque note compte pour un pourcentage de son cours : Ardane en tire la moyenne du cours, puis ta moyenne générale."))
                     .font(.subheadline)
@@ -814,6 +807,10 @@ struct StudiesGradesPage: View {
                     }
                 }
             }
+            MiniAddButton(label: tr("Nouvelle note"), colorHex: Studies.accentHex, alignment: .leading) {
+                sheet = .grade(Studies.newGrade(state))
+            }
+            .accessibilityIdentifier("grades-new")
         }
         .navigationTitle(tr("Notes"))
         .navigationBarTitleDisplayMode(.large)
@@ -1016,15 +1013,10 @@ struct StudiesRevisionPage: View {
                     }
                     MiniDivider()
                 }
-                Button { sheet = .card(Flashcard(deck: openDeck ?? decks.first?.name ?? tr("Général"), front: "", back: "")) } label: {
-                    Label(tr("Nouvelle fiche"), systemImage: "plus.circle.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(style.cristal.strong(accentHex))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 12)
-                        .contentShape(Rectangle())
+                MiniAddButton(label: tr("Nouvelle fiche"), colorHex: accentHex, alignment: .leading) {
+                    sheet = .card(Flashcard(deck: openDeck ?? decks.first?.name ?? tr("Général"), front: "", back: ""))
                 }
-                .buttonStyle(.pressable)
+                .padding(.vertical, 8)
                 .accessibilityIdentifier("cards-new")
             }
             Text(tr("Répétition espacée : une fiche sue revient dans 1, 2, 4, 8 puis 16 jours ; une fiche ratée revient dans 10 minutes."))

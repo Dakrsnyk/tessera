@@ -174,16 +174,13 @@ struct StudiesDeadlinesPage: View {
                     .foregroundStyle(.secondary)
                     .card(padding: 14)
             }
-            HStack(spacing: 10) {
-                MiniActionButton(title: tr("Nouvel examen"), symbol: "plus", colorHex: Studies.accentHex, isProminent: false) {
-                    sheet = .exam(Studies.newExam(state))
-                }
-                .accessibilityIdentifier("deadlines-new-exam")
-                MiniActionButton(title: tr("Nouveau devoir"), symbol: "plus", colorHex: Studies.accentHex, isProminent: false) {
-                    sheet = .assignment(Studies.newAssignment(state))
-                }
-                .accessibilityIdentifier("deadlines-new-assignment")
+            MiniAddMenu(label: tr("Ajouter"), colorHex: Studies.accentHex) {
+                Button { sheet = .exam(Studies.newExam(state)) } label: { Label(tr("Nouvel examen"), systemImage: "pencil.and.list.clipboard") }
+                    .accessibilityIdentifier("deadlines-new-exam")
+                Button { sheet = .assignment(Studies.newAssignment(state)) } label: { Label(tr("Nouveau devoir"), systemImage: "doc.text") }
+                    .accessibilityIdentifier("deadlines-new-assignment")
             }
+            .accessibilityIdentifier("deadlines-add")
             // The existing page of the exams (countdown, passed ones, delete by long press).
             MiniRowsCard {
                 NavigationLink(value: HomeRoute.page(.studiesExams)) {

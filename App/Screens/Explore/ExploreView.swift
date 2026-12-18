@@ -68,7 +68,7 @@ struct ExploreView: View {
             switch self {
             case .featured: tr("La sélection de la semaine : un écran, un style et des widgets à découvrir.")
             case .screens: tr("Des écrans d'accueil complets : widgets et fond d'écran assortis.")
-            case .wallpapers: tr("Des fonds d'écran dessinés pour Ardane : mer, noir et blanc, dégradés, nuit, forêt et cosmos.")
+            case .wallpapers: tr("Des fonds d'écran créés pour Ardane : mer, noir et blanc, dégradés, nuit, forêt et matières.")
             case .widgets: tr("Un widget à la fois, rangé par thème : temps, santé, argent…")
             case .combos: tr("Plusieurs widgets réunis en un seul, prêts à poser.")
             case .packs: tr("Des ensembles de widgets pour un usage : études, sport, voyage…")

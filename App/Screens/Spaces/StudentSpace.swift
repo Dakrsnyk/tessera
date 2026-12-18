@@ -251,7 +251,8 @@ struct SlotEditor: View {
 
     /// Only what an exception can hold changed (title, times, place, color), not the type, the course or the day.
     private var changesOnlyThisKind: Bool {
-        guard isOccurrence, slot.kind == opening.kind, slot.courseID == opening.courseID, slot.weekday == opening.weekday, slot.extraWeekdays == opening.extraWeekdays else { return false }
+        guard isOccurrence, slot.kind == opening.kind, slot.courseID == opening.courseID, slot.weekday == opening.weekday, slot.extraWeekdays == opening.extraWeekdays,
+              slot.periodStart == opening.periodStart, slot.periodEnd == opening.periodEnd else { return false }
         return slot.title != opening.title || slot.startMinute != opening.startMinute || slot.endMinute != opening.endMinute
             || slot.room != opening.room || slot.colorHex != opening.colorHex
     }
@@ -300,6 +301,8 @@ struct SlotEditor: View {
                     Text(tr("Répéter"))
                     WeekdayPills(days: repeatDays)
                 }
+                // From which day to which day it comes back (a term); « Toujours » without one.
+                PeriodRow(start: $slot.periodStart, end: $slot.periodEnd, anchor: day ?? Date())
             }
             MinuteTimePicker(title: tr("Début"), minutes: Binding(get: { slot.startMinute }, set: { start in
                 // The duration stays when the start moves.
@@ -443,6 +446,8 @@ struct SlotEditor: View {
             saved.courseID = slot.courseID
             saved.weekday = slot.weekday
             saved.extraWeekdays = slot.date == nil ? slot.extraWeekdays : []
+            saved.periodStart = slot.date == nil ? slot.periodStart : nil
+            saved.periodEnd = slot.date == nil ? slot.periodEnd : nil
             saved.date = slot.date
             if slot.title != opening.title { saved.title = slot.title }
             if slot.startMinute != opening.startMinute { saved.startMinute = slot.startMinute }

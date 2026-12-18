@@ -1,0 +1,23 @@
+{
+ "Des fonds d'écran créés pour Ardane : mer, noir et blanc, dégradés, nuit, forêt et matières.": "Ardaneのために作った壁紙：海、モノクロ、グラデーション、夜、森、質感。",
+ "Matières": "質感",
+ "La dernière fois : %@": "前回：%@",
+ "Inclinaison": "傾斜",
+ "Allure : %@": "ペース：%@",
+ "Durée : %@ min": "時間：%@分",
+ "Étages : %@": "階数：%@",
+ "Niveau : %@": "レベル：%@",
+ "Calories : %@ kcal": "カロリー：%@ kcal",
+ "Toujours (sans date de début ni de fin)": "常に（開始日・終了日なし）",
+ "Touche le premier jour, puis le dernier.": "最初の日をタップし、次に最後の日をタップします。",
+ "Touche maintenant le dernier jour (ou garde « sans fin »).": "最後の日をタップしてください（または「終了なし」のまま）。",
+ "Toute la période est surlignée en bleu. Touche un autre jour pour recommencer.": "期間全体が青で表示されます。別の日をタップするとやり直せます。",
+ "Sans fin": "終了なし",
+ "Dès maintenant": "今から",
+ "mi": "mi",
+ "%@ étages": "%@階",
+ "niveau %@": "レベル%@",
+ "À partir du %@": "%@から",
+ "Jusqu'au %@": "%@まで",
+ "Toujours": "常に"
+}

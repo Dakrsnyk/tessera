@@ -314,6 +314,7 @@ struct FitnessAppView: View {
     /// « 10 × 60 kg »: what the set shown asks for (« Corps » for no load).
     private func runningPlan(_ active: WorkoutSession) -> String? {
         guard let exercise = active.currentExercise else { return nil }
+        if exercise.isCardio { return exercise.cardioPlan.summary(in: model.settings.unitSystem) }
         let load = exercise.weight > 0 ? Units.loadText(kilograms: exercise.weight, in: model.settings.unitSystem) : tr("Corps")
         return "\(exercise.reps) × \(load)"
     }
@@ -667,6 +668,7 @@ extension CristalPalette {
 enum FitnessPlan {
     /// "4 × 8 · 80 kg"
     static func setText(_ exercise: ExerciseTemplate, system: UnitSystem = .metric) -> String {
+        if exercise.isCardio { return exercise.cardioPlan.summary(in: system) }
         let load = exercise.weight > 0 ? tr(" · \(Units.loadText(kilograms: exercise.weight, in: system))") : ""
         return "\(exercise.sets) × \(exercise.reps)\(load)"
     }

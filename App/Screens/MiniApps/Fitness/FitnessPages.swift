@@ -228,7 +228,7 @@ struct FitnessSessionDetailPage: View {
                                 editingSet = set
                             } label: {
                                 HStack {
-                                    Text(set.weight > 0 ? tr("\(Units.loadText(kilograms: set.weight, in: model.settings.unitSystem)) × \(set.reps)") : tr("\(set.reps) répétitions"))
+                                    Text(set.cardio?.summary(in: model.settings.unitSystem) ?? (set.weight > 0 ? tr("\(Units.loadText(kilograms: set.weight, in: model.settings.unitSystem)) × \(set.reps)") : tr("\(set.reps) répétitions")))
                                         .foregroundStyle(Color.primary)
                                         .monospacedDigit()
                                     Spacer()

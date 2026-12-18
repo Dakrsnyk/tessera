@@ -445,6 +445,60 @@ struct MiniActionButton: View {
     }
 }
 
+/// A small round « + » to add an item (empty list, or end of a list to chain several additions).
+/// The label stays for VoiceOver only.
+struct MiniAddButton: View {
+    let label: String
+    let colorHex: String
+    var alignment: Alignment = .center
+    let action: () -> Void
+    @State private var tapGuard = TapGuard()
+    @Environment(\.appStyle) private var style
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let palette = CristalPalette.of(style.id)
+        let strong = palette.strongHex(colorHex)
+        let fill = scheme == .dark ? strong.dark : strong.light
+        Button { tapGuard.run(action) } label: {
+            Image(systemName: "plus")
+                .font(.headline.weight(.bold))
+                .foregroundStyle(Color.readableInk(on: fill))
+                .frame(width: 44, height: 44)
+                .background(Color(hex: fill), in: Circle())
+        }
+        .buttonStyle(.pressable)
+        .frame(maxWidth: .infinity, alignment: alignment)
+        .accessibilityLabel(Text(label))
+    }
+}
+
+/// The same small « + », opening a menu when there is more than one thing to add (an exam or an assignment).
+struct MiniAddMenu<Items: View>: View {
+    let label: String
+    let colorHex: String
+    var alignment: Alignment = .center
+    @ViewBuilder let items: () -> Items
+    @Environment(\.appStyle) private var style
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let strong = CristalPalette.of(style.id).strongHex(colorHex)
+        let fill = scheme == .dark ? strong.dark : strong.light
+        Menu {
+            items()
+        } label: {
+            Image(systemName: "plus")
+                .font(.headline.weight(.bold))
+                .foregroundStyle(Color.readableInk(on: fill))
+                .frame(width: 44, height: 44)
+                .background(Color(hex: fill), in: Circle())
+        }
+        .frame(maxWidth: .infinity, alignment: alignment)
+        .accessibilityLabel(Text(label))
+    }
+}
+
 /// A figure with its label, for the stat grids of the mini-apps.
 struct MiniStat: View {
     let title: String

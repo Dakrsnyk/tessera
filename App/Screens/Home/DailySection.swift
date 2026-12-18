@@ -851,7 +851,8 @@ private struct WorkoutDayTile: View {
                 Text(exercise)
                     .font(.headline)
                     .lineLimit(1)
-                Text(tr("Série \(set)/\(sets) · \(reps) × \(weight > 0 ? Units.loadText(kilograms: weight, in: model.settings.unitSystem) : tr("poids du corps"))"))
+                // A cardio exercise (reps 0): no « 0 × », only the set.
+                Text(reps == 0 ? tr("Série \(set)/\(sets)") : tr("Série \(set)/\(sets) · \(reps) × \(weight > 0 ? Units.loadText(kilograms: weight, in: model.settings.unitSystem) : tr("poids du corps"))"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 // The rest: counting down with a pause button, or paused with a button to start again.

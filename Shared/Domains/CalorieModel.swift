@@ -23,6 +23,8 @@ enum CalorieModel {
     static let loadedSetMET = 5.0
     /// Bodyweight exercises, moderate effort (≈ 3.8).
     static let bodyweightSetMET = 3.8
+    /// Cardio (running, cycling, machines), moderate effort (≈ 7.0).
+    static let cardioMET = 7.0
     /// Resting between sets: standing, changing the weights, walking to the next machine (≈ 2.0, above sitting still).
     static let restMET = 2.0
 
@@ -56,13 +58,16 @@ enum CalorieModel {
 
     /// Seconds of work of a set: about 3.5 s per repetition plus the set up, from 25 s to 90 s.
     static func workSeconds(of set: SetLog) -> Double {
+        // Cardio: the minutes done (from 25 s, at most 3 h: a figure typed wrong never counts a day).
+        if let cardio = set.cardio { return min(3 * 3600, max(minWorkSeconds, cardio.minutes * 60)) }
         let raw = Double(max(0, set.reps)) * secondsPerRep + setupSeconds
         return min(maxWorkSeconds, max(minWorkSeconds, raw))
     }
 
     /// The intensity of a set: with a load 5.0, at bodyweight 3.8.
     static func met(of set: SetLog) -> Double {
-        set.weight > 0 ? loadedSetMET : bodyweightSetMET
+        if set.cardio != nil { return cardioMET }
+        return set.weight > 0 ? loadedSetMET : bodyweightSetMET
     }
 
     /// How a session splits into work and rest, and the energy above rest it costs.

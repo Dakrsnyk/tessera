@@ -120,8 +120,12 @@ struct ClassSlot: Codable, Hashable, Identifiable {
     var overrides: [String: ClassOverride] = [:]
     /// Never saved: the title of the exception applied by `resolved(on:)`, shown instead of the course's name.
     var titleOverride: String = ""
+    /// The first and last days (« yyyy-MM-dd ») of a weekly entry: a term, a semester. nil = no limit on that
+    /// side (always, as before 2026-12-18: data saved earlier reads exactly as it did).
+    var periodStart: String?
+    var periodEnd: String?
 
-    enum CodingKeys: String, CodingKey { case id, courseID, weekday, extraWeekdays, startMinute, endMinute, room, kind, title, date, skippedDays, colorHex, overrides }
+    enum CodingKeys: String, CodingKey { case id, courseID, weekday, extraWeekdays, startMinute, endMinute, room, kind, title, date, skippedDays, colorHex, overrides, periodStart, periodEnd }
 
     init(courseID: UUID?, weekday: Int, startMinute: Int, endMinute: Int, room: String = "", kind: ScheduleKind = .course, title: String = "", date: Date? = nil) {
         self.courseID = courseID
@@ -150,13 +154,42 @@ struct ClassSlot: Codable, Hashable, Identifiable {
         skippedDays = try c.decodeIfPresent([String].self, forKey: .skippedDays) ?? []
         colorHex = (try? c.decodeIfPresent(String.self, forKey: .colorHex)) ?? nil
         overrides = (try? c.decodeIfPresent([String: ClassOverride].self, forKey: .overrides)) ?? [:]
+        periodStart = ClassSlot.validDayKey((try? c.decodeIfPresent(String.self, forKey: .periodStart)) ?? nil)
+        periodEnd = ClassSlot.validDayKey((try? c.decodeIfPresent(String.self, forKey: .periodEnd)) ?? nil)
+    }
+
+    /// A day key that really is a date, or nil.
+    private static func validDayKey(_ key: String?) -> String? {
+        guard let key, DateMath.date(fromKey: key) != nil else { return nil }
+        return key
     }
 
     /// Whether the entry falls on the day: on its date when it happens once, on its weekday otherwise
-    /// (a day it was cancelled included).
+    /// (a day it was cancelled included), inside its period when it has one.
     func falls(on day: Date) -> Bool {
         if let date { return DateMath.isSameDay(date, day) }
-        return WeekdayRepeat.occurs(on: day, weekdays: weekdays)
+        return isInPeriod(day) && WeekdayRepeat.occurs(on: day, weekdays: weekdays)
+    }
+
+    /// Whether the day is inside the period of a weekly entry (always true without a period). Day keys
+    /// « yyyy-MM-dd » compare in calendar order.
+    func isInPeriod(_ day: Date) -> Bool {
+        let key = DateMath.dayKey(day)
+        if let periodStart, key < periodStart { return false }
+        if let periodEnd, key > periodEnd { return false }
+        return true
+    }
+
+    /// The period as read: « Toujours », « Du 6 janv. au 24 avr. », « À partir du 6 janv. », « Jusqu'au 24 avr. ».
+    var periodText: String {
+        let start = periodStart.flatMap(DateMath.date(fromKey:))
+        let end = periodEnd.flatMap(DateMath.date(fromKey:))
+        switch (start, end) {
+        case let (start?, end?): return tr("Du \(Fmt.shortDay(start)) au \(Fmt.shortDay(end))")
+        case let (start?, nil): return tr("À partir du \(Fmt.shortDay(start))")
+        case let (nil, end?): return tr("Jusqu'au \(Fmt.shortDay(end))")
+        default: return tr("Toujours")
+        }
     }
 
     /// Every ISO weekday of a weekly entry, Monday first: `weekday` and the days added to it.

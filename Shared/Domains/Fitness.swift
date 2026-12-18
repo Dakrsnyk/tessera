@@ -12,9 +12,16 @@ struct ExerciseTemplate: Codable, Hashable, Identifiable {
     /// "3-1-1-0": seconds down, pause, up, pause.
     var tempo: String = ""
     var notes: String = ""
+    /// The type chosen by hand: true cardio, false strength, nil deduced from the exercise (`CardioKind.detect`).
+    var cardioFlag: Bool?
+    /// What a cardio exercise asks for (duration, distance, incline…): reps and load are not used.
+    var cardioPlan = CardioEntry()
 
     init(id: UUID = UUID(), name: String, sets: Int, reps: Int, weight: Double, restSeconds: Int = 90,
-         exerciseID: String? = nil, tempo: String = "", notes: String = "") {
+         exerciseID: String? = nil, tempo: String = "", notes: String = "",
+         cardioFlag: Bool? = nil, cardioPlan: CardioEntry = CardioEntry()) {
+        self.cardioFlag = cardioFlag
+        self.cardioPlan = cardioPlan
         self.id = id
         self.name = name
         self.sets = sets
@@ -26,7 +33,7 @@ struct ExerciseTemplate: Codable, Hashable, Identifiable {
         self.notes = notes
     }
 
-    enum CodingKeys: String, CodingKey { case id, name, sets, reps, weight, restSeconds, exerciseID, tempo, notes }
+    enum CodingKeys: String, CodingKey { case id, name, sets, reps, weight, restSeconds, exerciseID, tempo, notes, cardioFlag, cardioPlan }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -39,7 +46,13 @@ struct ExerciseTemplate: Codable, Hashable, Identifiable {
         exerciseID = c.optional(.exerciseID)
         tempo = c.value(.tempo, "")
         notes = c.value(.notes, "")
+        cardioFlag = c.optional(.cardioFlag)
+        cardioPlan = c.value(.cardioPlan, CardioEntry())
     }
+
+    /// Cardio (duration, distance…) rather than strength (sets × reps × load).
+    var isCardio: Bool { cardioFlag ?? (cardioKind != nil) }
+    var cardioKind: CardioKind? { CardioKind.detect(name: name, exerciseID: exerciseID) }
 
     /// The library entry: the one chosen, else the one the name matches.
     var info: ExerciseInfo? {
@@ -92,6 +105,8 @@ struct SetLog: Codable, Hashable, Identifiable {
     var weight: Double
     var date: Date
     var exerciseID: String?
+    /// A cardio set (duration, distance…): its reps and load are 0, so it adds no volume and no record.
+    var cardio: CardioEntry?
 
     var volume: Double { Double(reps) * weight }
 }
@@ -170,9 +185,13 @@ struct WorkoutSession: Codable, Hashable, Identifiable {
 
     /// Logs the current set as done and moves to the next one; returns the rest to take.
     /// The reps and weight actually done can differ from the plan.
-    mutating func completeSet(at date: Date, reps: Int? = nil, weight: Double? = nil) -> Int? {
+    mutating func completeSet(at date: Date, reps: Int? = nil, weight: Double? = nil, cardio: CardioEntry? = nil) -> Int? {
         guard let exercise = currentExercise else { return nil }
-        sets.append(SetLog(exercise: exercise.name, reps: reps ?? exercise.reps, weight: weight ?? exercise.weight, date: date, exerciseID: exercise.exerciseID))
+        if exercise.isCardio {
+            sets.append(SetLog(exercise: exercise.name, reps: 0, weight: 0, date: date, exerciseID: exercise.exerciseID, cardio: cardio ?? exercise.cardioPlan))
+        } else {
+            sets.append(SetLog(exercise: exercise.name, reps: reps ?? exercise.reps, weight: weight ?? exercise.weight, date: date, exerciseID: exercise.exerciseID))
+        }
         setIndex += 1
         if setIndex >= exercise.sets {
             setIndex = 0
@@ -679,8 +698,16 @@ enum FitnessMath {
         let last = history(of: exercise, state).last
         let strength = exercise.type == .strength
         let top = last?.sets.max { $0.weight < $1.weight }
-        return ExerciseTemplate(name: exercise.name, sets: strength ? max(1, min(6, last?.sets.count ?? 3)) : 1,
-                                reps: strength ? (top?.reps ?? 10) : 1, weight: top?.weight ?? 0, exerciseID: exercise.id)
+        var template = ExerciseTemplate(name: exercise.name, sets: strength ? max(1, min(6, last?.sets.count ?? 3)) : 1,
+                                        reps: strength ? (top?.reps ?? 10) : 1, weight: top?.weight ?? 0, exerciseID: exercise.id)
+        if template.isCardio {
+            // Duration and distance, no reps or load: the last time's figures, else 20 minutes.
+            template.sets = 1
+            template.reps = 0
+            template.weight = 0
+            template.cardioPlan = last?.sets.last?.cardio ?? CardioEntry(minutes: 20)
+        }
+        return template
     }
 
     static func history(of exercise: ExerciseInfo, _ state: FitnessState) -> [ExerciseSession] {

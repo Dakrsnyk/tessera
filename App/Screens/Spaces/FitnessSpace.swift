@@ -234,9 +234,21 @@ struct RoutineEditor: View {
                             }
                         }
                     }
+                    Picker(tr("Type"), selection: Binding(get: { exercise.isCardio }, set: { isCardio in
+                        exercise.cardioFlag = isCardio
+                        if isCardio { exercise.sets = 1; exercise.reps = 0; exercise.weight = 0 } else if exercise.reps == 0 { exercise.reps = 10 }
+                    })) {
+                        Text(tr("Musculation")).tag(false)
+                        Text(tr("Cardio")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    if exercise.isCardio {
+                        CardioFields(entry: $exercise.cardioPlan, kind: exercise.cardioKind)
+                    } else {
                     Stepper(tr("Séries : \(exercise.sets)"), value: $exercise.sets, in: 1...12)
                     Stepper(tr("Répétitions : \(exercise.reps)"), value: $exercise.reps, in: 1...50)
                     NumberRow(title: tr("Charge"), value: $exercise.weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)
+                    }
                     Stepper(tr("Repos : \(exercise.restSeconds) s"), value: $exercise.restSeconds, in: 15...600, step: 15)
                     TextField(tr("Tempo (ex. 3-1-1-0)"), text: $exercise.tempo)
                     TextField(tr("Notes", context: "text"), text: $exercise.notes)

@@ -169,7 +169,7 @@ struct StudiesAppView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            MiniActionButton(title: tr("Ajouter un cours"), symbol: "plus", colorHex: accentHex) {
+            MiniAddButton(label: tr("Ajouter un cours"), colorHex: accentHex) {
                 sheet = .course(Course(name: ""))
             }
             .accessibilityIdentifier("studies-add-course")
@@ -308,10 +308,10 @@ struct StudiesAppView: View {
                     }
                     MiniDivider()
                 }
-                Button { sheet = .course(Course(name: "")) } label: {
-                    MiniRow(symbol: "plus", colorHex: accentHex, title: tr("Ajouter un cours"), showsChevron: false)
+                MiniAddButton(label: tr("Ajouter un cours"), colorHex: accentHex, alignment: .leading) {
+                    sheet = .course(Course(name: ""))
                 }
-                .buttonStyle(.pressable)
+                .padding(.vertical, 8)
                 .accessibilityIdentifier("studies-add-course")
             }
         }

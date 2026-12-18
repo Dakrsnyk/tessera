@@ -13,7 +13,7 @@ import SwiftUI
 
 /// The moods of the collection.
 enum WallpaperCategory: String, CaseIterable, Identifiable {
-    case sea, mono, soft, night, forest, cosmos
+    case sea, mono, soft, night, forest, texture, cosmos
     var id: String { rawValue }
 
     var title: String {
@@ -23,6 +23,7 @@ enum WallpaperCategory: String, CaseIterable, Identifiable {
         case .soft: tr("Dégradés doux")
         case .night: tr("Nuit et orage")
         case .forest: tr("Forêt et brume")
+        case .texture: tr("Matières")
         case .cosmos: tr("Cosmos")
         }
     }
@@ -34,6 +35,7 @@ enum WallpaperCategory: String, CaseIterable, Identifiable {
         case .soft: "sun.haze.fill"
         case .night: "cloud.bolt.rain.fill"
         case .forest: "tree.fill"
+        case .texture: "square.stack.3d.up.fill"
         case .cosmos: "sparkles"
         }
     }
@@ -108,6 +110,77 @@ enum WallpaperCatalog {
         add(.forest, .photo("wp-photo-mousse-foret-1"), ["707758", "39371F"])
         add(.forest, .photo("wp-photo-foret-brume-1"), ["626F70", "49534D"])
         add(.forest, .photo("wp-photo-foret-noire-or-1"), ["121F16", "1D2115"])
+        // 2026-12-18 : 69 nouveaux fonds (lot Kaggle SDXL du 16 déc. et lot Higgsfield du 15 déc.), nouvelle ambiance Matières.
+        // Provenance : docs/design/2026-12-18-fonds-photo/README.md.
+        add(.sea, .photo("wp-photo-eau-turquoise-caustiques-1"), ["2FA497", "5CAA9E"], free: true)
+        add(.sea, .photo("wp-photo-eau-turquoise-caustiques-2"), ["5E9E93", "419D93"])
+        add(.sea, .photo("wp-photo-sable-ondule-dore-1"), ["926E44", "634526"], free: true)
+        add(.sea, .photo("wp-photo-sable-ondule-dore-2"), ["8C6439", "6D4B2A"])
+        add(.mono, .photo("wp-photo-origami-gris-graphite-1"), ["5D5B57", "4A4845"], free: true)
+        add(.mono, .photo("wp-photo-origami-gris-graphite-2"), ["5D5B59", "514F4E"])
+        add(.mono, .photo("wp-photo-plumes-blanches-1"), ["97928C", "918C88"], free: true)
+        add(.mono, .photo("wp-photo-plumes-blanches-2"), ["A8A4A0", "95908D"])
+        add(.mono, .photo("wp-photo-ange-marbre-1"), ["5D5D5C", "60605F"])
+        add(.mono, .photo("wp-photo-alu-froisse-1"), ["989898", "818180"])
+        add(.mono, .photo("wp-photo-chrome-noir-1"), ["1A1A19", "212120"])
+        add(.mono, .photo("wp-photo-buste-grec-1"), ["6C6C6C", "80807F"])
+        add(.soft, .photo("wp-photo-encre-aquarelle-indigo-1"), ["8493A5", "6F8196"], free: true)
+        add(.soft, .photo("wp-photo-encre-aquarelle-indigo-2"), ["647B9B", "627896"])
+        add(.soft, .photo("wp-photo-fleurs-sechees-pastel-1"), ["C2B3A0", "C5B7A3"], free: true)
+        add(.soft, .photo("wp-photo-fleurs-sechees-pastel-2"), ["CAB9A5", "C3B29C"])
+        add(.soft, .photo("wp-photo-nuage-coucher-pastel-1"), ["A47F82", "BC7872"], free: true)
+        add(.soft, .photo("wp-photo-nuage-coucher-pastel-2"), ["BD8486", "B2726C"])
+        add(.soft, .photo("wp-photo-satin-perles-1"), ["B39E97", "BFACA6"], free: true)
+        add(.soft, .photo("wp-photo-dentelle-rose-1"), ["DEBDBE", "DEBBBD"])
+        add(.soft, .photo("wp-photo-leopard-rose-1"), ["795E56", "8C746C"])
+        add(.soft, .photo("wp-photo-nacre-1"), ["C3BCC7", "B0B5B9"])
+        add(.soft, .photo("wp-photo-fourrure-lavande-1"), ["9579B6", "A087BD"])
+        add(.soft, .photo("wp-photo-pivoines-lait-1"), ["9B898D", "A6919A"], free: true)
+        add(.soft, .photo("wp-photo-rayures-ruban-1"), ["DDB4B8", "DAC1C1"])
+        add(.soft, .photo("wp-photo-verre-givre-1"), ["AEC5D7", "B6BEC7"])
+        add(.soft, .photo("wp-photo-holographique-3"), ["A9B3B6", "A8AFB1"])
+        add(.soft, .photo("wp-photo-polaroids-rose-1"), ["979597", "8F8D8C"])
+        add(.soft, .photo("wp-photo-lin-sauge-1"), ["A7B3A6", "AFB9AE"])
+        add(.soft, .photo("wp-photo-soie-leopard-rose-1"), ["775B56", "8A6C67"])
+        add(.night, .photo("wp-photo-neon-lignes-rose-1"), ["4F1E4E", "652561"], free: true)
+        add(.night, .photo("wp-photo-neon-lignes-rose-2"), ["5E2B78", "8C2B82"])
+        add(.night, .photo("wp-photo-verre-fume-1"), ["1A1A1A", "242424"])
+        add(.night, .photo("wp-photo-satin-noir-1"), ["1F1F1F", "313232"], free: true)
+        add(.night, .photo("wp-photo-mercure-etoiles-1"), ["0E1A34", "1D2D4A"], free: true)
+        add(.night, .photo("wp-photo-orage-argent-1"), ["5E5E5E", "444444"])
+        add(.night, .photo("wp-photo-sequins-argent-1"), ["707170", "848382"])
+        add(.forest, .photo("wp-photo-feuilles-monstera-ombre-1"), ["A39177", "9A886B"], free: true)
+        add(.forest, .photo("wp-photo-feuilles-monstera-ombre-2"), ["847A5D", "AA9377"])
+        add(.texture, .photo("wp-photo-bois-noyer-1"), ["594237", "412A20"], free: true)
+        add(.texture, .photo("wp-photo-bois-noyer-2"), ["5C4539", "432E23"])
+        add(.texture, .photo("wp-photo-ceramique-craquelee-1"), ["D0C5B2", "C1B49E"])
+        add(.texture, .photo("wp-photo-ceramique-craquelee-2"), ["CEC3B1", "BAAF9B"])
+        add(.texture, .photo("wp-photo-cuir-cognac-1"), ["723C21", "6C381F"], free: true)
+        add(.texture, .photo("wp-photo-cuir-cognac-2"), ["6E3B21", "68361D"])
+        add(.texture, .photo("wp-photo-glace-givre-bleu-1"), ["87A4AF", "6F858F"])
+        add(.texture, .photo("wp-photo-glace-givre-bleu-2"), ["70909D", "668B9D"])
+        add(.texture, .photo("wp-photo-marbre-noir-or-1"), ["25221F", "1E1B17"], free: true)
+        add(.texture, .photo("wp-photo-marbre-noir-or-2"), ["272422", "1C1916"])
+        add(.texture, .photo("wp-photo-papier-plisse-sauge-1"), ["687056", "656D53"])
+        add(.texture, .photo("wp-photo-papier-plisse-sauge-2"), ["71785A", "656C50"])
+        add(.texture, .photo("wp-photo-perles-nacre-1"), ["99877C", "8F7D74"], free: true)
+        add(.texture, .photo("wp-photo-perles-nacre-2"), ["8D7970", "796B64"])
+        add(.texture, .photo("wp-photo-terre-cuite-arches-1"), ["7F4A33", "996750"])
+        add(.texture, .photo("wp-photo-terre-cuite-arches-2"), ["8F5B43", "8C5D48"])
+        add(.texture, .photo("wp-photo-tweed-bleu-marine-1"), ["232733", "20242F"], free: true)
+        add(.texture, .photo("wp-photo-tweed-bleu-marine-2"), ["242934", "212630"])
+        add(.texture, .photo("wp-photo-velours-emeraude-1"), ["10281F", "183228"], free: true)
+        add(.texture, .photo("wp-photo-velours-emeraude-2"), ["10211D", "142420"])
+        add(.texture, .photo("wp-photo-verre-cannele-ambre-1"), ["8A6233", "C69457"])
+        add(.texture, .photo("wp-photo-verre-cannele-ambre-2"), ["8F745A", "B58555"])
+        add(.texture, .photo("wp-photo-argent-liquide-1"), ["9FA1A4", "9EA0A3"])
+        add(.texture, .photo("wp-photo-bordeaux-or-1"), ["340B0F", "380F12"])
+        add(.texture, .photo("wp-photo-marbre-or-1"), ["DBDCDA", "D8D9D7"])
+        add(.texture, .photo("wp-photo-velours-emeraude-3"), ["12221B", "0E2820"])
+        add(.texture, .photo("wp-photo-champagne-or-1"), ["918375", "827669"])
+        add(.texture, .photo("wp-photo-vernis-cerise-1"), ["592123", "501919"])
+        add(.texture, .photo("wp-photo-daim-chocolat-1"), ["472416", "4A2516"])
+        add(.texture, .photo("wp-photo-ceramique-noire-or-1"), ["413D35", "3C3830"])
         return list
     }()
 

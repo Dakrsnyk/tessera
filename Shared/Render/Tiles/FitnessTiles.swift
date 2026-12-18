@@ -30,13 +30,15 @@ enum FitnessTiles {
     /// "4 × 8 · 60 kg" or "3 × 12".
     /// The load is saved in kg and shown in the chosen unit ("60 kg" / "132,3 lb").
     static func setsText(_ exercise: ExerciseTemplate, system: UnitSystem = .metric) -> String {
+        if exercise.isCardio { return exercise.cardioPlan.summary(in: system) }
         let base = "\(exercise.sets) × \(exercise.reps)"
         guard exercise.weight > 0 else { return base }
         return tr("\(base) · \(Units.loadText(kilograms: exercise.weight, in: system))")
     }
 
     static func setText(_ exercise: ExerciseTemplate, system: UnitSystem = .metric) -> String {
-        exercise.weight > 0 ? tr("\(exercise.reps) × \(Units.loadText(kilograms: exercise.weight, in: system))") : tr("\(exercise.reps) répétitions")
+        if exercise.isCardio { return exercise.cardioPlan.summary(in: system) }
+        return exercise.weight > 0 ? tr("\(exercise.reps) × \(Units.loadText(kilograms: exercise.weight, in: system))") : tr("\(exercise.reps) répétitions")
     }
 
     /// The small back arrow next to « Série faite »: takes back the last set (also just after the set
