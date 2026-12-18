@@ -21,5 +21,11 @@ Ouverte le 2026-12-15. Façon de travailler, demandée par le PDG : je note d'ab
 - Pareil pour les autres exercices de cardio : vélo, Stairmaster (escalier), etc. Chaque appareil a ses unités : temps, mètres / km, étages ou marches, niveau, selon l'appareil.
 - Le PDG lui a annoncé la fonction « dans une mise à jour dans 2 jours » (vers le 2026-12-18).
 
-## À préciser avec le PDG avant de coder
-- 1 : quels écrans exactement (Planning, Horaire de la semaine, matières des Études…) ? Par défaut : tous les écrans où l'on ajoute quelque chose.
+### 4. Nouveaux fonds d'écran — 2026-12-18
+- 69 fonds ajoutés (lots du 15 et du 16 déc.), nouvelle ambiance « Matières » : `docs/design/2026-12-18-fonds-photo/README.md`.
+
+## État (2026-12-18)
+- Fait : demandes 1 à 4 (commits d0c923ac et 08c59a07 ; CI 799 compile, CI 800 : 400 tests logiques, 0 échec).
+- « + » : écrans Études (cours, horaire, examens, devoirs, notes, fiches, échéances). Le Planning (tâches) garde son champ d'ajout rapide.
+- Version 1.1.0 envoyée sur TestFlight et soumise à Apple (`[testflight] [soumettre]`) sur le « go » du PDG du 2026-12-18.
+- Pas encore vu sur iPhone : séance « Tapis de course », calendrier de période.
