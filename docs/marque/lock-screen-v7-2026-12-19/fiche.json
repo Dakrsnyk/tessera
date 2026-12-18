@@ -1,0 +1,46 @@
+{
+ "id": "lock-screen-v7",
+ "calendrier": "c1217-0900-2",
+ "titre": "Your lock screen just tells time? (v7)",
+ "concept": "Un écran verrouillé banal (fond iOS de base) contre celui d'Ardane : scan du petit-déjeuner, Live Activity d'entraînement « Set done », devoirs et minuteur d'étude, chacun en un toucher depuis l'écran verrouillé.",
+ "accroche": "Your lock screen just tells time?",
+ "pourquoi": [
+  {
+   "raison": "Question courte qui pique l'amour-propre : le spectateur compare aussitôt avec son propre écran verrouillé.",
+   "source": "regles-pubs.md",
+   "detail": "accroche courte, question puis preuve"
+  },
+  {
+   "raison": "Les trois usages montrés (scan, entraînement, devoirs) sont ceux que le PDG a demandés pour cette pub.",
+   "source": "production-en-cours.md",
+   "detail": "demande du PDG du 6 déc."
+  },
+  {
+   "raison": "Le téléphone « sans Ardane » porte un fond façon Apple, pour que la comparaison paraisse honnête et non un écran gris tronqué.",
+   "source": "regles-pubs.md",
+   "detail": "§ 4, PDG 18 déc."
+  },
+  {
+   "raison": "Seulement de vrais widgets et Live Activities exportés par l'app, aucune mention de Premium.",
+   "source": "regles-pubs.md",
+   "detail": "règles widgets réels et Premium"
+  }
+ ],
+ "versions": [
+  {
+   "v": 7,
+   "fichier": "pub-lock-screen-v7.mp4",
+   "date": "2026-12-18",
+   "note": "validée par le PDG, publiée par lui le 18 déc. (Instagram 7 h 37, TikTok 7 h 41)"
+  }
+ ],
+ "cover": "cover-lock-screen-v7.png",
+ "legendes": {
+  "tiktok": "Your lock screen just tells time? Mine scans breakfast, runs my workout and times my homework. One tap from the Lock Screen. Free on the App Store.\n#lockscreen #iphonetips #widgets #iphone #productivity",
+  "youtube": "Titre : Your lock screen just tells time? 🔒\nDescription :\nScan a barcode, tap Set done, finish your study timer: one tap from the Lock Screen. Real Ardane widgets and Live Activities.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#lockscreen #iphonetips #widgets #shorts",
+  "instagram": "Your lock screen just tells time? 🔒\nMine scans breakfast, runs my workout and times my homework, one tap each.\nAll real Ardane widgets. App Store link on our profile.\n#lockscreen #iphonetips #widgets #iphone #productivity",
+  "facebook": "Your lock screen just tells time? 🔒\nMine scans breakfast, runs my workout and times my homework, one tap each.\nAll real Ardane widgets. https://apps.apple.com/app/id6823033158\n#lockscreen #iphonetips #widgets #iphone #productivity"
+ },
+ "etat": "publiee",
+ "maj": "2026-12-18"
+}

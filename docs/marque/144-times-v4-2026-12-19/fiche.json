@@ -1,0 +1,63 @@
+{
+ "id": "144-times-v4",
+ "calendrier": "c1214-1300-2",
+ "titre": "You'll check this 144 times today. (v4)",
+ "concept": "Un seul écran d'accueil réglé une fois, regardé du matin à la nuit : à chaque coup d'œil (#1 à #144) les widgets Tâches, Habitudes et Calories ont avancé seuls ; la lumière passe du matin au soir puis à la nuit.",
+ "accroche": "You'll check this 144 times today.",
+ "pourquoi": [
+  {
+   "raison": "Un chiffre précis et personnel (144 fois) crée la surprise et fait regarder son propre téléphone.",
+   "source": "regles-pubs.md",
+   "detail": "accroche chiffrée, courte"
+  },
+  {
+   "raison": "Accroche ramenée à 6 mots et lisible d'un coup, contre 9 dans la v3.",
+   "source": "lecons-validations.md",
+   "detail": "textes courts validés"
+  },
+  {
+   "raison": "Accueil aéré (1 moyen + 2 petits) sur un fond travaillé (mousse de forêt) au lieu d'un accueil chargé sur un salon beige.",
+   "source": "regles-pubs.md",
+   "detail": "accueils aérés, fonds travaillés"
+  },
+  {
+   "raison": "Un plan différent à chaque coup d'œil (3/4, gros plans, rotation) pour ne pas répéter les plans des autres pubs.",
+   "source": "regles-pubs.md",
+   "detail": "varier les plans"
+  },
+  {
+   "raison": "Plus de pastille « With Premium » ni d'écran noir entier ; vrais widgets datés du samedi 19 déc.",
+   "source": "regles-pubs.md",
+   "detail": "aucune mention de Premium"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "texte": "You'll look at this screen 144 times today.",
+   "raison": "v3 : trop longue pour la première seconde."
+  }
+ ],
+ "versions": [
+  {
+   "v": 3,
+   "fichier": "",
+   "date": "2026-12-14",
+   "note": "validation retirée le 17 déc. (anciennes règles : Premium, accueil chargé) ; archivée au QG dans _archives-variantes/pub-c1214-1300-2-v3.mp4"
+  },
+  {
+   "v": 4,
+   "fichier": "pub-144-times-v4.mp4",
+   "date": "2026-12-18",
+   "note": "remise aux règles actuelles, en attente du verdict du PDG"
+  }
+ ],
+ "cover": "cover-144-times-v4.png",
+ "legendes": {
+  "tiktok": "You'll check your phone 144 times today. Make every look count: one Home Screen, set once, that keeps up with your day. Free on the App Store.\n#homescreen #iphonetips #widgets #iphone #thatgirl",
+  "youtube": "Titre : You'll check this 144 times today 📱\nDescription :\nOne Home Screen, set once: tasks, habits and calories update on their own all day. Real Ardane widgets.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #iphonetips #widgets #shorts",
+  "instagram": "You'll check this 144 times today. 📱\nSet it once, and every look shows where your day stands: tasks, habits, calories.\nAll real Ardane widgets. App Store link on our profile.\n#homescreen #iphonetips #widgets #iphone #thatgirl",
+  "facebook": "You'll check this 144 times today. 📱\nSet it once, and every look shows where your day stands: tasks, habits, calories.\nAll real Ardane widgets. https://apps.apple.com/app/id6823033158\n#homescreen #iphonetips #widgets #iphone #thatgirl"
+ },
+ "etat": "en_production",
+ "maj": "2026-12-18"
+}
