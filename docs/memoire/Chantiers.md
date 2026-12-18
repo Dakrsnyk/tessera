@@ -6,6 +6,11 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-18 : version 1.1.0 soumise à Apple
+- Demandes du PDG du 15 au 18 déc. (`Mise-a-jour-1.1.md`) : petit « + » d'ajout (Études), période début/fin des événements répétés (calendrier, période en bleu), exercices de cardio dans Fitness (promis le 16 déc. à un utilisateur italien pour « dans 2 jours »), 69 nouveaux fonds d'écran et ambiance « Matières ».
+- Runs 799 (compile), 800 (400 tests logiques, 0 échec), 801 : build 801 envoyé sur TestFlight, version 1.1.0 créée et soumise, « En attente de vérification ». Le commit 370e730b (seulement des .md) n'avait lancé aucun run : relancé par 0fe99ea2.
+- Reste au PDG : essayer sur iPhone une séance « Tapis de course » et le calendrier de période.
+
 ## 2026-12-12 : nouvelle offre avec essai sur le bouton (modèles en attente du PDG)
 - Demande du PDG (photos MyFitnessPal et de notre page Premium) : le bouton principal dit « Commencer l'essai gratuit de 7 jours », le texte sous le bouton est plus court, et les plans et le comparatif se voient dès le premier écran. Sur la page Premium actuelle, la barre d'achat cache les deux plans, et le tableau Gratuit / Premium est tout en bas.
 - 4 modèles envoyés le 2026-12-12 (`docs/design/2026-12-12-paywall-essai/`, source `gen.py`) :
