@@ -2733,3 +2733,16 @@ live p7-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark 
 live p7-live-rest from=120 to=112 set=4 sets=4 done=3 total=14 restTotal=120 bg=real scheme=dark scale=3
 study p7-study course=Chemistry color=8B5CF6 elapsed=1500 week=240 goal=600 bg=real scheme=dark scale=3
 only p7-lock p7-lk-nc-rect p7-lk-tt-rect p7-lk-asg-rect p7-lk-asg-rect-1 p7-lk-pro-circ-0 p7-lk-pro-circ-1 p7-lk-cal-rect-0 p7-lk-cal-rect-1 p7-live-ready p7-live-rest p7-study
+
+# --- 2026-12-18 : « 144 times today » v4 (remise aux règles de c1214-1300-2, samedi 19 déc.) : accueil aéré 1 moyen + 2 petits, style Matcha sur fond mousse-foret-1.
+widget g4-tasks-0-m kind=tasks family=medium scale=3 look=aura-matcha date=2026-12-19 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=0
+widget g4-tasks-1-m kind=tasks family=medium scale=3 look=aura-matcha date=2026-12-19 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=1
+widget g4-tasks-2-m kind=tasks family=medium scale=3 look=aura-matcha date=2026-12-19 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=2
+widget g4-tasks-3-m kind=tasks family=medium scale=3 look=aura-matcha date=2026-12-19 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=3
+widget g4-habits-3-s kind=habits family=small scale=4 look=aura-matcha date=2026-12-19 lights=full todo=3
+widget g4-habits-2-s kind=habits family=small scale=4 look=aura-matcha date=2026-12-19 lights=full todo=2
+widget g4-habits-1-s kind=habits family=small scale=4 look=aura-matcha date=2026-12-19 lights=full todo=1
+widget g4-habits-0-s kind=habits family=small scale=4 look=aura-matcha date=2026-12-19 lights=full
+widget g4-cal-0-s kind=caloriesLeft family=small scale=4 look=aura-matcha date=2026-12-19 render=snapshot
+widget g4-cal-1-s kind=caloriesLeft family=small scale=4 look=aura-matcha date=2026-12-19 meal=photo render=snapshot
+only g4-tasks-0-m g4-tasks-1-m g4-tasks-2-m g4-tasks-3-m g4-habits-3-s g4-habits-2-s g4-habits-1-s g4-habits-0-s g4-cal-0-s g4-cal-1-s
