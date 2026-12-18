@@ -2718,3 +2718,18 @@ widget sy-records-s-clear kind=personalRecords family=small scale=4 theme=carbon
 widget sy-streak-s-clear kind=trainingStreak family=small scale=4 theme=carbon scheme=dark mode=clear
 widget sy-volume-m-clear kind=weeklyVolume family=medium scale=3 theme=carbon scheme=dark mode=clear
 only sy-nextSet-s-glow sy-records-s-glow sy-streak-s-glow sy-volume-m-glow sy-nextSet-s-lg sy-records-s-lg sy-streak-s-lg sy-volume-m-lg sy-nextSet-s-tinted sy-records-s-tinted sy-streak-s-tinted sy-volume-m-tinted sy-nextSet-s-clear sy-records-s-clear sy-streak-s-clear sy-volume-m-clear
+
+# --- 2026-12-18 : « Your lock screen » v7 (remise aux règles, publication samedi 19 déc. 9 h) : mêmes pièces que P3, datées du samedi 19.
+lock p7-lock setup=graphite scale=3 date=2026-12-19
+widget p7-lk-nc-rect kind=nextClass family=rect scale=3 date=2026-12-19
+widget p7-lk-tt-rect kind=timetable family=rect scale=3 date=2026-12-19
+widget p7-lk-asg-rect kind=assignments family=rect scale=3 date=2026-12-19
+widget p7-lk-asg-rect-1 kind=assignments family=rect scale=3 date=2026-12-19 done=1
+widget p7-lk-pro-circ-0 kind=proteinLeft family=circular scale=3 date=2026-12-19
+widget p7-lk-pro-circ-1 kind=proteinLeft family=circular scale=3 date=2026-12-19 meal=barcode
+widget p7-lk-cal-rect-0 kind=caloriesLeft family=rect scale=3 date=2026-12-19
+widget p7-lk-cal-rect-1 kind=caloriesLeft family=rect scale=3 date=2026-12-19 meal=barcode
+live p7-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3
+live p7-live-rest from=120 to=112 set=4 sets=4 done=3 total=14 restTotal=120 bg=real scheme=dark scale=3
+study p7-study course=Chemistry color=8B5CF6 elapsed=1500 week=240 goal=600 bg=real scheme=dark scale=3
+only p7-lock p7-lk-nc-rect p7-lk-tt-rect p7-lk-asg-rect p7-lk-asg-rect-1 p7-lk-pro-circ-0 p7-lk-pro-circ-1 p7-lk-cal-rect-0 p7-lk-cal-rect-1 p7-live-ready p7-live-rest p7-study
