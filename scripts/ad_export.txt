@@ -2746,3 +2746,21 @@ widget g4-habits-0-s kind=habits family=small scale=4 look=aura-matcha date=2026
 widget g4-cal-0-s kind=caloriesLeft family=small scale=4 look=aura-matcha date=2026-12-19 render=snapshot
 widget g4-cal-1-s kind=caloriesLeft family=small scale=4 look=aura-matcha date=2026-12-19 meal=photo render=snapshot
 only g4-tasks-0-m g4-tasks-1-m g4-tasks-2-m g4-tasks-3-m g4-habits-3-s g4-habits-2-s g4-habits-1-s g4-habits-0-s g4-cal-0-s g4-cal-1-s
+
+# Thèmes de l'avant-après du 18 déc. (5 accueils proposés au PDG : 1 moyen + 2 petits par thème)
+widget aa-t1-0-m kind=habits family=medium scale=3 look=luxe-soleil date=2026-12-30 clock=12
+widget aa-t1-1-s kind=countdown family=small scale=4 look=luxe-soleil date=2026-12-30 clock=12
+widget aa-t1-2-s kind=budgetLeft family=small scale=4 look=luxe-soleil date=2026-12-30 clock=12
+widget aa-t2-0-m kind=tasks family=medium scale=3 look=riche-bordeaux-or date=2026-12-20 clock=12 tasks=Wrap%20the%20gifts%20for%20Mom|Order%20the%20Christmas%20cake|Call%20Grandma|Pick%20up%20the%20tree
+widget aa-t2-1-s kind=countdown family=small scale=4 look=riche-bordeaux-or date=2026-12-20 clock=12
+widget aa-t2-2-s kind=budgetLeft family=small scale=4 look=riche-bordeaux-or date=2026-12-20 clock=12
+widget aa-t3-0-m kind=assignments family=medium scale=3 look=ill-carnet date=2027-01-11 clock=12
+widget aa-t3-1-s kind=nextExam family=small scale=4 look=ill-carnet date=2027-01-11 clock=12
+widget aa-t3-2-s kind=focus family=small scale=4 look=ill-carnet date=2027-01-11 clock=12
+widget aa-t4-0-m kind=habits family=medium scale=3 look=ballet-rose date=2026-12-20 clock=12
+widget aa-t4-1-s kind=caloriesLeft family=small scale=4 look=ballet-rose date=2026-12-20 clock=12
+widget aa-t4-2-s kind=trainingStreak family=small scale=4 look=ballet-rose date=2026-12-20 clock=12
+widget aa-t5-0-m kind=spendingByCategory family=medium scale=3 look=riche-marbre date=2026-12-20 clock=12
+widget aa-t5-1-s kind=savingsGoal family=small scale=4 look=riche-marbre date=2026-12-20 clock=12
+widget aa-t5-2-s kind=budgetLeft family=small scale=4 look=riche-marbre date=2026-12-20 clock=12
+only aa-t1-0-m aa-t1-1-s aa-t1-2-s aa-t2-0-m aa-t2-1-s aa-t2-2-s aa-t3-0-m aa-t3-1-s aa-t3-2-s aa-t4-0-m aa-t4-1-s aa-t4-2-s aa-t5-0-m aa-t5-1-s aa-t5-2-s
