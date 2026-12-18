@@ -13,6 +13,7 @@ Règles :
 - Pas de Mac : tu ne peux ni compiler ni lancer les tests. Vérifie par lecture et avec `python3 scripts/check_swift.py`. Ne dis jamais « testé » pour du code non compilé.
 - `Shared/` est compilé aussi dans l'extension widget : pas d'API réservée à l'app (UIKit au premier plan, etc.) sans crochet posé par l'app.
 - Décodage tolérant pour toute donnée sauvegardée (`c.value(...)` / `c.optional(...)`). Ne casse pas l'existant.
+- GROSSE MISE À JOUR EN COURS (PDG, depuis le 2026-12-15, rappel de l'audit du 18 déc.) : code + `[check]` seulement ; aucun `[testflight]`, `[interne]` ni `[soumettre]`, aucun envoi à Apple, tant que le PDG ne le demande pas dans la conversation. Les captures `[adkit-img]` restent permises.
 - Jamais de commit, de push, de tag CI ni de changement du déverrouillage Premium DEBUG.
 
 Rapport final (court, structuré) :
