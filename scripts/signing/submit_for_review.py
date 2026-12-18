@@ -22,8 +22,18 @@ import urllib.parse
 from check_internal_build import call, token
 
 WHATS_NEW = {
-    "fr": "Améliorations et corrections. Nouvelle présentation de l'app sur l'App Store.",
-    "en": "Improvements and fixes. A fresh new look for the app on the App Store.",
+    "fr": "Nouveautés de la 1.1 :\n"
+          "• Cardio dans Fitness : tapis de course, course, vélo, Stairmaster, rameur et elliptique se notent en durée, distance, inclinaison, étages ou niveau, sans séries ni kg.\n"
+          "• Événements répétés : choisis le premier et le dernier jour dans un calendrier, la période est surlignée en bleu.\n"
+          "• Ajout plus rapide : un petit « + » pour ajouter un cours, un événement, un examen ou un devoir, et en enchaîner plusieurs.\n"
+          "• 69 nouveaux fonds d'écran et une nouvelle ambiance « Matières ».\n"
+          "• Améliorations et corrections.",
+    "en": "What's new in 1.1:\n"
+          "• Cardio in Fitness: log treadmill, running, bike, Stairmaster, rower and elliptical with duration, distance, incline, floors or level, no sets or kg.\n"
+          "• Repeating events: pick the first and last day in a calendar, the whole period is highlighted in blue.\n"
+          "• Faster adding: a small \"+\" to add a class, event, exam or assignment, and add several in a row.\n"
+          "• 69 new wallpapers and a new \"Textures\" mood.\n"
+          "• Improvements and fixes.",
 }
 # States of a version that can still take a build and be submitted.
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}

@@ -167,7 +167,7 @@ struct FitnessSessionPage: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(tr("Série \(session.setIndex + 1) sur \(exercise.sets)"))
+                        Text(tr("Série \(session.setIndex + 1) sur \(exercise.plannedSets)"))
                             .font(.caption.weight(.bold))
                             .foregroundStyle(palette.fitnessText)
                         Text(exercise.name).font(.title2.weight(.bold))

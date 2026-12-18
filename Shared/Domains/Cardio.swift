@@ -121,6 +121,7 @@ struct CardioEntry: Codable, Hashable {
         if floors > 0 { parts.append(tr("\(floors) étages")) }
         if level > 0 { parts.append(tr("niveau \(level)")) }
         if calories > 0 { parts.append(tr("\(calories) kcal")) }
-        return parts.joined(separator: " · ")
+        // An old routine whose exercise became cardio by its name has no figures yet: never an empty text.
+        return parts.isEmpty ? tr("Cardio") : parts.joined(separator: " · ")
     }
 }

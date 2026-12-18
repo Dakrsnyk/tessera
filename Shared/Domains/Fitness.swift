@@ -53,6 +53,8 @@ struct ExerciseTemplate: Codable, Hashable, Identifiable {
     /// Cardio (duration, distance…) rather than strength (sets × reps × load).
     var isCardio: Bool { cardioFlag ?? (cardioKind != nil) }
     var cardioKind: CardioKind? { CardioKind.detect(name: name, exerciseID: exerciseID) }
+    /// The sets really done: one for cardio (a duration and a distance), whatever `sets` still holds.
+    var plannedSets: Int { isCardio ? 1 : sets }
 
     /// The library entry: the one chosen, else the one the name matches.
     var info: ExerciseInfo? {
@@ -181,7 +183,7 @@ struct WorkoutSession: Codable, Hashable, Identifiable {
     var isCatchUp: Bool { catchUpFor != nil }
     var currentExercise: ExerciseTemplate? { exercises[safe: exerciseIndex] }
     var volume: Double { sets.reduce(0) { $0 + Double($1.reps) * $1.weight } }
-    var totalSets: Int { exercises.reduce(0) { $0 + $1.sets } }
+    var totalSets: Int { exercises.reduce(0) { $0 + $1.plannedSets } }
 
     /// Logs the current set as done and moves to the next one; returns the rest to take.
     /// The reps and weight actually done can differ from the plan.
@@ -193,7 +195,7 @@ struct WorkoutSession: Codable, Hashable, Identifiable {
             sets.append(SetLog(exercise: exercise.name, reps: reps ?? exercise.reps, weight: weight ?? exercise.weight, date: date, exerciseID: exercise.exerciseID))
         }
         setIndex += 1
-        if setIndex >= exercise.sets {
+        if setIndex >= exercise.plannedSets {
             setIndex = 0
             exerciseIndex += 1
         }
@@ -266,7 +268,7 @@ extension WorkoutSession {
         guard !isFinished, let exercise = currentExercise else { return false }
         skipped.append(SkippedSet(exerciseIndex: exerciseIndex, setIndex: setIndex, afterSets: sets.count, date: date))
         setIndex += 1
-        if setIndex >= exercise.sets {
+        if setIndex >= exercise.plannedSets {
             setIndex = 0
             exerciseIndex += 1
         }

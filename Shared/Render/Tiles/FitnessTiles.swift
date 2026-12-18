@@ -95,7 +95,7 @@ enum FitnessTiles {
             tile.headerButton = TileButton(title: tr("Commencer"), symbol: "play.fill", action: .startWorkout)
         }
         if let active, let exercise = active.currentExercise {
-            tile.detail = tr("\(exercise.name) · série \(active.setIndex + 1)/\(exercise.sets)")
+            tile.detail = tr("\(exercise.name) · série \(active.setIndex + 1)/\(exercise.plannedSets)")
         }
         tile.inline = tr("\(tile.value) · \(totalSets) séries")
         return tile
@@ -120,7 +120,7 @@ enum FitnessTiles {
         var tile = Tile(title: tr("Prochaine série"), symbol: "arrow.forward.circle.fill")
         tile.value = setText(exercise, system: system)
         let setNumber = (active?.setIndex ?? 0) + 1
-        tile.caption = tr("\(exercise.name) · série \(setNumber)/\(exercise.sets)")
+        tile.caption = tr("\(exercise.name) · série \(setNumber)/\(exercise.plannedSets)")
         if let rest = active?.restEndsAt, rest > now {
             let start = active?.sets.last?.date ?? now
             tile.visual = .timer(min(start, now), rest)
@@ -137,7 +137,7 @@ enum FitnessTiles {
             tile.rows = Array(all.dropFirst(start).prefix(limit))
         }
         tile.inline = "\(exercise.name) : \(setText(exercise, system: system))"
-        tile.shortValue = "\(setNumber)/\(exercise.sets)"
+        tile.shortValue = "\(setNumber)/\(exercise.plannedSets)"
         return tile
     }
 

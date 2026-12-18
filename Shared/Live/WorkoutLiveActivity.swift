@@ -59,7 +59,7 @@ enum WorkoutLiveActivity {
         var content = WorkoutActivityAttributes.ContentState(
             exercise: exercise.name,
             setNumber: session.setIndex + 1,
-            sets: exercise.sets,
+            sets: exercise.plannedSets,
             load: load,
             doneSets: session.sets.count,
             totalSets: session.totalSets
