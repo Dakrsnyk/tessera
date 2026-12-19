@@ -1,0 +1,65 @@
+{
+ "id": "before-after-table",
+ "calendrier": null,
+ "titre": "Before customizing my iPhone… vs after (table graphite)",
+ "concept": "Deux iPhone à plat sur une table en bois graphite : à gauche l'accueil iOS de base sur le fond officiel iPhone 17 Pro, à droite le thème 5 (marbre noir et or) qui s'allume. Gros plans sur les widgets, deuxième accroche « Want more setups? », puis les thèmes 2, 7, 15 et 9, un par plan, avec un flash à chaque changement.",
+ "accroche": "Before 🤮 / After 🤩",
+ "pourquoi": [
+  {
+   "raison": "Les transformations d'accueil avant / après sont ce qui marche le mieux (Which one is yours? : plus de 1 000 vues sur Instagram, 5 enregistrements).",
+   "source": "production-en-cours.md",
+   "detail": "chiffres du 17 déc."
+  },
+  {
+   "raison": "Même intro que le premier Before / After, mais côte à côte, l'ancien à gauche et le nouveau à droite, comme demandé par le PDG.",
+   "source": "chat",
+   "detail": "PDG, 18 déc."
+  },
+  {
+   "raison": "Les thèmes et leur ordre (5, 2, 7, 15, 9) ont été choisis par le PDG sur la planche v2.",
+   "source": "regles-pubs.md",
+   "detail": "direction artistique validée le 18 déc."
+  },
+  {
+   "raison": "La deuxième accroche relance l'attention au milieu de la vidéo, avant les autres accueils.",
+   "source": "chat",
+   "detail": "demande du PDG"
+  },
+  {
+   "raison": "iPhone à plat sur une table en bois graphite (pas de lévitation, pas le T16), avec un vrai fond Apple récent pour le « before ».",
+   "source": "regles-pubs.md",
+   "detail": "règles avant-après du 18 déc."
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-before-after-table-v1-1080p.mp4",
+   "date": "2026-12-18",
+   "note": "18,3 s, muette, 10 images Higgsfield (7,5 crédits) + vrais accueils incrustés ; en attente de l'avis du PDG"
+  },
+  {
+   "v": 2,
+   "fichier": "ardane-before-after-table-v2-1080p.mp4",
+   "date": "2026-12-19",
+   "note": "retouche du PDG : phrase « Before customizing my iPhone… vs after » retirée, 🤮 sur Before et 🤩 sur After ; rien d'autre changé"
+  },
+  {
+   "v": 3,
+   "fichier": "ardane-before-after-table-v3-1080p.mp4",
+   "date": "2026-12-19",
+   "note": "retouches du PDG : intro sans mouvement de caméra ; écrans verrouillés, gauche déverrouillé puis droite sur Ardane ; émojis Apple 🤮 🤩 (images) ; reflet de vitre sur tous les plans ; 18,8 s"
+  }
+ ],
+ "cover": "cover-before-after-table.png",
+ "legendes": {
+  "tiktok": "Before customizing my iPhone… vs after 📱 Which setup is yours? Made with Ardane, free on the App Store.\n#homescreen #iphonecustomization #widgets #aesthetic #beforeafter #iphonesetup",
+  "instagram": "Before customizing my iPhone… vs after 🖤✨ Which one would you pick? Made with Ardane. App Store link on our profile.\n#homescreen #iphonecustomization #widgets #aesthetic #beforeafter",
+  "youtube": "Titre : Before customizing my iPhone vs after 📱\nDescription :\n5 Home Screen setups made with real Ardane widgets.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts",
+  "facebook": "Before customizing my iPhone… vs after 📱 5 setups, real widgets. Download Ardane: https://apps.apple.com/app/id6823033158"
+ },
+ "statut": "validee",
+ "ia": "Plans d'iPhone générés par IA (Higgsfield) : étiquette IA obligatoire à la publication.",
+ "version": "v3",
+ "validation": "v3 validée par le PDG le 2026-12-19 ; cover Before 🤮 / After 🤩 (émojis Apple) ; attend « Valider pour publication »"
+}
