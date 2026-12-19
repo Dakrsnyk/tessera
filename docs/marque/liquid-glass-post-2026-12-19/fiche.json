@@ -1,0 +1,16 @@
+{
+ "id": "liquid-glass-post",
+ "type": "post individuel Instagram (1080 x 1350)",
+ "demande": "PDG, 2026-12-19 : idée n° 2 « The liquid glass setup »",
+ "inspiration": "tammy72378 DhF9SZ7sdXq (iOS 27.3, widgets en verre, 86 partages en 1 jour)",
+ "statut": "4 variantes proposées, en attente du choix du PDG",
+ "variantes": {
+  "holo": "fond holographique 2, widgets Liquid clair (liquid-ios) : Up next, Trip to Japan, Meditate",
+  "holo-depoli": "fond holographique 3, widgets Verre dépoli : dépenses du mois, calories, focus",
+  "ambre": "fond verre cannelé ambre, widgets Verre teinté ambre : tâches, budget, Meditate",
+  "eau": "fond eau turquoise, widgets Brume (aura-brume) : Up next, Trip to Japan, calories"
+ },
+ "widgets": "vrais exports [adkit-img] fe0d7057, lg-<style>-<type>, datés du 20 déc. (72 pièces, copiées dans film/public/banque-widgets)",
+ "sources": "~/ardane-tools/film/src/campaign/liquidglass/index.tsx (accueils), identite.py gabarit iphone (posts p-lg-*)",
+ "legende": "The liquid glass setup 🫧 Glass widgets, a soft wallpaper, everything you need at a glance. Save it for your next setup.\nMade with Ardane. Download Ardane: App Store link on our profile.\n#homescreen #liquidglass #ios27 #widgets #iphonesetup #aesthetic"
+}
