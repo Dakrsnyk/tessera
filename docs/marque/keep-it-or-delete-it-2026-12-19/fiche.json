@@ -1,0 +1,39 @@
+{
+ "id": "keep-it-or-delete-it",
+ "titre": "Keep it or delete it? (tri de l'accueil en trois bacs)",
+ "concept": "Un accueil iPhone en mode modification est trié dans trois bacs : Keep, Widget it, Delete. Fitness et Wallet hésitent au-dessus de Delete, puis deviennent de vrais widgets Ardane. Le bac Delete tombe, l'accueil se recompose en style Givre.",
+ "accroche": "Keep it or delete it?",
+ "pourquoi": [
+  {
+   "raison": "Un reel de classement en colonnes a 79 000 J'aime : on reste pour voir où va l'élément suivant.",
+   "source": "inspiration-instagram.md n° 22",
+   "detail": "enregistré par le PDG"
+  },
+  {
+   "raison": "Une question dès la première image tient mieux (nos meilleures durées de visionnage).",
+   "source": "observation-releves.md",
+   "detail": "analyse du 15 déc."
+  },
+  {
+   "raison": "Format jamais fait chez nous, décor et musique neufs.",
+   "source": "lecons-validations.md",
+   "detail": "« varier les plans », 17 déc."
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-keep-it-or-delete-it-v1-1080p.mp4",
+   "date": "2026-12-19",
+   "note": "brouillon, 16,3 s, 60 i/s, 0 crédit ; vrais widgets Givre (Séance du jour, Dépenses par catégorie) ; musique funk-business-as-usual-loop-624640 (Pixabay, 119 BPM)"
+  }
+ ],
+ "cover": "cover-keep-it-or-delete-it.png",
+ "legendes": {
+  "instagram": "Keep it or delete it? Tell me what you'd delete first.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "tiktok": "Keep it or delete it? Tell me what you'd delete first.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "facebook": "Keep it or delete it? Tell me what you'd delete first.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Keep it or delete it? iPhone Home Screen cleanup\nDescription :\nWhat would you delete first?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "brouillon v1 envoyé, en attente de l'avis du PDG"
+}
