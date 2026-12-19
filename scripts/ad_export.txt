@@ -3301,3 +3301,55 @@ widget mm-tint-rose-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=
 widget mm-tint-rose-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
 widget mm-tint-rose-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
 only mm-default-upNext-m mm-default-spendingByCategory-m mm-default-tasks-m mm-default-savingsGoal-s mm-default-budgetLeft-s mm-default-caloriesLeft-s mm-default-habitStreak-s mm-default-focus-s mm-dark-upNext-m mm-dark-spendingByCategory-m mm-dark-tasks-m mm-dark-savingsGoal-s mm-dark-budgetLeft-s mm-dark-caloriesLeft-s mm-dark-habitStreak-s mm-dark-focus-s mm-clear-upNext-m mm-clear-spendingByCategory-m mm-clear-tasks-m mm-clear-savingsGoal-s mm-clear-budgetLeft-s mm-clear-caloriesLeft-s mm-clear-habitStreak-s mm-clear-focus-s mm-tint-or-upNext-m mm-tint-or-spendingByCategory-m mm-tint-or-tasks-m mm-tint-or-savingsGoal-s mm-tint-or-budgetLeft-s mm-tint-or-caloriesLeft-s mm-tint-or-habitStreak-s mm-tint-or-focus-s mm-tint-bleu-upNext-m mm-tint-bleu-spendingByCategory-m mm-tint-bleu-tasks-m mm-tint-bleu-savingsGoal-s mm-tint-bleu-budgetLeft-s mm-tint-bleu-caloriesLeft-s mm-tint-bleu-habitStreak-s mm-tint-bleu-focus-s mm-tint-rose-upNext-m mm-tint-rose-spendingByCategory-m mm-tint-rose-tasks-m mm-tint-rose-savingsGoal-s mm-tint-rose-budgetLeft-s mm-tint-rose-caloriesLeft-s mm-tint-rose-habitStreak-s mm-tint-rose-focus-s
+
+# --- Vidéo « Color is overrated. » (19 déc.) : les mêmes widgets en couleur, en noir et en blanc ---
+widget nb-noir-habits-m kind=habits family=medium scale=3 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
+widget nb-noir-tasks-m kind=tasks family=medium scale=3 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
+widget nb-noir-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
+widget nb-noir-savingsGoal-s kind=savingsGoal family=small scale=4 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
+widget nb-noir-budgetLeft-s kind=budgetLeft family=small scale=4 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
+widget nb-noir-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
+widget nb-noir-habitStreak-s kind=habitStreak family=small scale=4 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
+widget nb-pur-habits-m kind=habits family=medium scale=3 look=mini-noir-pur scheme=dark date=2026-12-21 clock=12
+widget nb-pur-tasks-m kind=tasks family=medium scale=3 look=mini-noir-pur scheme=dark date=2026-12-21 clock=12
+widget nb-pur-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=mini-noir-pur scheme=dark date=2026-12-21 clock=12
+widget nb-pur-savingsGoal-s kind=savingsGoal family=small scale=4 look=mini-noir-pur scheme=dark date=2026-12-21 clock=12
+widget nb-pur-budgetLeft-s kind=budgetLeft family=small scale=4 look=mini-noir-pur scheme=dark date=2026-12-21 clock=12
+widget nb-pur-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=mini-noir-pur scheme=dark date=2026-12-21 clock=12
+widget nb-pur-habitStreak-s kind=habitStreak family=small scale=4 look=mini-noir-pur scheme=dark date=2026-12-21 clock=12
+widget nb-blanc-habits-m kind=habits family=medium scale=3 look=mini-blanc-pur scheme=light date=2026-12-21 clock=12
+widget nb-blanc-tasks-m kind=tasks family=medium scale=3 look=mini-blanc-pur scheme=light date=2026-12-21 clock=12
+widget nb-blanc-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=mini-blanc-pur scheme=light date=2026-12-21 clock=12
+widget nb-blanc-savingsGoal-s kind=savingsGoal family=small scale=4 look=mini-blanc-pur scheme=light date=2026-12-21 clock=12
+widget nb-blanc-budgetLeft-s kind=budgetLeft family=small scale=4 look=mini-blanc-pur scheme=light date=2026-12-21 clock=12
+widget nb-blanc-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=mini-blanc-pur scheme=light date=2026-12-21 clock=12
+widget nb-blanc-habitStreak-s kind=habitStreak family=small scale=4 look=mini-blanc-pur scheme=light date=2026-12-21 clock=12
+widget nb-cb-habits-m kind=habits family=medium scale=3 theme=dark accent=FFFFFF scheme=dark date=2026-12-21 clock=12
+widget nb-cb-tasks-m kind=tasks family=medium scale=3 theme=dark accent=FFFFFF scheme=dark date=2026-12-21 clock=12
+widget nb-cb-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=dark accent=FFFFFF scheme=dark date=2026-12-21 clock=12
+widget nb-cb-savingsGoal-s kind=savingsGoal family=small scale=4 theme=dark accent=FFFFFF scheme=dark date=2026-12-21 clock=12
+widget nb-cb-budgetLeft-s kind=budgetLeft family=small scale=4 theme=dark accent=FFFFFF scheme=dark date=2026-12-21 clock=12
+widget nb-cb-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=dark accent=FFFFFF scheme=dark date=2026-12-21 clock=12
+widget nb-cb-habitStreak-s kind=habitStreak family=small scale=4 theme=dark accent=FFFFFF scheme=dark date=2026-12-21 clock=12
+widget nb-aurora-habits-m kind=habits family=medium scale=3 theme=aurora scheme=dark date=2026-12-21 clock=12
+widget nb-aurora-tasks-m kind=tasks family=medium scale=3 theme=aurora scheme=dark date=2026-12-21 clock=12
+widget nb-aurora-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=aurora scheme=dark date=2026-12-21 clock=12
+widget nb-aurora-savingsGoal-s kind=savingsGoal family=small scale=4 theme=aurora scheme=dark date=2026-12-21 clock=12
+widget nb-aurora-budgetLeft-s kind=budgetLeft family=small scale=4 theme=aurora scheme=dark date=2026-12-21 clock=12
+widget nb-aurora-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=aurora scheme=dark date=2026-12-21 clock=12
+widget nb-aurora-habitStreak-s kind=habitStreak family=small scale=4 theme=aurora scheme=dark date=2026-12-21 clock=12
+widget nb-synth-habits-m kind=habits family=medium scale=3 theme=synthwave scheme=dark date=2026-12-21 clock=12
+widget nb-synth-tasks-m kind=tasks family=medium scale=3 theme=synthwave scheme=dark date=2026-12-21 clock=12
+widget nb-synth-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=synthwave scheme=dark date=2026-12-21 clock=12
+widget nb-synth-savingsGoal-s kind=savingsGoal family=small scale=4 theme=synthwave scheme=dark date=2026-12-21 clock=12
+widget nb-synth-budgetLeft-s kind=budgetLeft family=small scale=4 theme=synthwave scheme=dark date=2026-12-21 clock=12
+widget nb-synth-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=synthwave scheme=dark date=2026-12-21 clock=12
+widget nb-synth-habitStreak-s kind=habitStreak family=small scale=4 theme=synthwave scheme=dark date=2026-12-21 clock=12
+widget nb-aube-habits-m kind=habits family=medium scale=3 look=aura-aube date=2026-12-21 clock=12
+widget nb-aube-tasks-m kind=tasks family=medium scale=3 look=aura-aube date=2026-12-21 clock=12
+widget nb-aube-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=aura-aube date=2026-12-21 clock=12
+widget nb-aube-savingsGoal-s kind=savingsGoal family=small scale=4 look=aura-aube date=2026-12-21 clock=12
+widget nb-aube-budgetLeft-s kind=budgetLeft family=small scale=4 look=aura-aube date=2026-12-21 clock=12
+widget nb-aube-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=aura-aube date=2026-12-21 clock=12
+widget nb-aube-habitStreak-s kind=habitStreak family=small scale=4 look=aura-aube date=2026-12-21 clock=12
+only nb-noir-habits-m nb-noir-tasks-m nb-noir-spendingByCategory-m nb-noir-savingsGoal-s nb-noir-budgetLeft-s nb-noir-caloriesLeft-s nb-noir-habitStreak-s nb-pur-habits-m nb-pur-tasks-m nb-pur-spendingByCategory-m nb-pur-savingsGoal-s nb-pur-budgetLeft-s nb-pur-caloriesLeft-s nb-pur-habitStreak-s nb-blanc-habits-m nb-blanc-tasks-m nb-blanc-spendingByCategory-m nb-blanc-savingsGoal-s nb-blanc-budgetLeft-s nb-blanc-caloriesLeft-s nb-blanc-habitStreak-s nb-cb-habits-m nb-cb-tasks-m nb-cb-spendingByCategory-m nb-cb-savingsGoal-s nb-cb-budgetLeft-s nb-cb-caloriesLeft-s nb-cb-habitStreak-s nb-aurora-habits-m nb-aurora-tasks-m nb-aurora-spendingByCategory-m nb-aurora-savingsGoal-s nb-aurora-budgetLeft-s nb-aurora-caloriesLeft-s nb-aurora-habitStreak-s nb-synth-habits-m nb-synth-tasks-m nb-synth-spendingByCategory-m nb-synth-savingsGoal-s nb-synth-budgetLeft-s nb-synth-caloriesLeft-s nb-synth-habitStreak-s nb-aube-habits-m nb-aube-tasks-m nb-aube-spendingByCategory-m nb-aube-savingsGoal-s nb-aube-budgetLeft-s nb-aube-caloriesLeft-s nb-aube-habitStreak-s
