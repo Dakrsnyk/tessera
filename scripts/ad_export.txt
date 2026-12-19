@@ -3250,3 +3250,54 @@ widget md-tint-lilas-budgetLeft-s kind=budgetLeft family=small scale=4 look=rich
 widget md-tint-lilas-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=riche-marbre scheme=dark mode=tinted tint=B79CFF date=2026-12-20 clock=12
 widget md-tint-lilas-habitStreak-s kind=habitStreak family=small scale=4 look=riche-marbre scheme=dark mode=tinted tint=B79CFF date=2026-12-20 clock=12
 only md-clear-upNext-m md-clear-spendingByCategory-m md-clear-savingsGoal-s md-clear-budgetLeft-s md-clear-caloriesLeft-s md-clear-habitStreak-s md-tint-or-upNext-m md-tint-or-spendingByCategory-m md-tint-or-savingsGoal-s md-tint-or-budgetLeft-s md-tint-or-caloriesLeft-s md-tint-or-habitStreak-s md-tint-bleu-upNext-m md-tint-bleu-spendingByCategory-m md-tint-bleu-savingsGoal-s md-tint-bleu-budgetLeft-s md-tint-bleu-caloriesLeft-s md-tint-bleu-habitStreak-s md-tint-rose-upNext-m md-tint-rose-spendingByCategory-m md-tint-rose-savingsGoal-s md-tint-rose-budgetLeft-s md-tint-rose-caloriesLeft-s md-tint-rose-habitStreak-s md-tint-lilas-upNext-m md-tint-lilas-spendingByCategory-m md-tint-lilas-savingsGoal-s md-tint-lilas-budgetLeft-s md-tint-lilas-caloriesLeft-s md-tint-lilas-habitStreak-s
+
+# --- Post « Default, dark, clear or tinted? » v2 : thème Minimal (suit clair / sombre), accent or, mêmes widgets dans les 4 apparences ---
+widget mm-default-upNext-m kind=upNext family=medium scale=3 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-default-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-default-tasks-m kind=tasks family=medium scale=3 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-default-savingsGoal-s kind=savingsGoal family=small scale=4 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-default-budgetLeft-s kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-default-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-default-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-default-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
+widget mm-dark-upNext-m kind=upNext family=medium scale=3 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-dark-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-dark-tasks-m kind=tasks family=medium scale=3 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-dark-savingsGoal-s kind=savingsGoal family=small scale=4 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-dark-budgetLeft-s kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-dark-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-dark-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-dark-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=dark date=2026-12-20 clock=12
+widget mm-clear-upNext-m kind=upNext family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-clear-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-clear-tasks-m kind=tasks family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-clear-savingsGoal-s kind=savingsGoal family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-clear-budgetLeft-s kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-clear-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-clear-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-clear-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-20 clock=12
+widget mm-tint-or-upNext-m kind=upNext family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-or-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-or-tasks-m kind=tasks family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-or-savingsGoal-s kind=savingsGoal family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-or-budgetLeft-s kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-or-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-or-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-or-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=D4AF37 date=2026-12-20 clock=12
+widget mm-tint-bleu-upNext-m kind=upNext family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-bleu-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-bleu-tasks-m kind=tasks family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-bleu-savingsGoal-s kind=savingsGoal family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-bleu-budgetLeft-s kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-bleu-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-bleu-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-bleu-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=64D2FF date=2026-12-20 clock=12
+widget mm-tint-rose-upNext-m kind=upNext family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+widget mm-tint-rose-spendingByCategory-m kind=spendingByCategory family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+widget mm-tint-rose-tasks-m kind=tasks family=medium scale=3 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+widget mm-tint-rose-savingsGoal-s kind=savingsGoal family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+widget mm-tint-rose-budgetLeft-s kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+widget mm-tint-rose-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+widget mm-tint-rose-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+widget mm-tint-rose-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
+only mm-default-upNext-m mm-default-spendingByCategory-m mm-default-tasks-m mm-default-savingsGoal-s mm-default-budgetLeft-s mm-default-caloriesLeft-s mm-default-habitStreak-s mm-default-focus-s mm-dark-upNext-m mm-dark-spendingByCategory-m mm-dark-tasks-m mm-dark-savingsGoal-s mm-dark-budgetLeft-s mm-dark-caloriesLeft-s mm-dark-habitStreak-s mm-dark-focus-s mm-clear-upNext-m mm-clear-spendingByCategory-m mm-clear-tasks-m mm-clear-savingsGoal-s mm-clear-budgetLeft-s mm-clear-caloriesLeft-s mm-clear-habitStreak-s mm-clear-focus-s mm-tint-or-upNext-m mm-tint-or-spendingByCategory-m mm-tint-or-tasks-m mm-tint-or-savingsGoal-s mm-tint-or-budgetLeft-s mm-tint-or-caloriesLeft-s mm-tint-or-habitStreak-s mm-tint-or-focus-s mm-tint-bleu-upNext-m mm-tint-bleu-spendingByCategory-m mm-tint-bleu-tasks-m mm-tint-bleu-savingsGoal-s mm-tint-bleu-budgetLeft-s mm-tint-bleu-caloriesLeft-s mm-tint-bleu-habitStreak-s mm-tint-bleu-focus-s mm-tint-rose-upNext-m mm-tint-rose-spendingByCategory-m mm-tint-rose-tasks-m mm-tint-rose-savingsGoal-s mm-tint-rose-budgetLeft-s mm-tint-rose-caloriesLeft-s mm-tint-rose-habitStreak-s mm-tint-rose-focus-s
