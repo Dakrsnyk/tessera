@@ -1,0 +1,11 @@
+{
+ "id": "modes-ios-post",
+ "type": "post individuel Instagram (1080 x 1350)",
+ "demande": "PDG, 2026-12-19 : montrer les apparences d'iOS (par défaut, sombre, clair, teinté), pas un style « verre »",
+ "statut": "2 mises en page proposées, en attente du choix du PDG",
+ "variantes": {"A": "4 iPhone entiers côte à côte, « Comment your number. »", "B": "grille 2 x 2, gros plan sur le widget Tâches"},
+ "widgets": "vrais exports [adkit-img] d10e532d, mm-<mode>-<type>, thème Minimal (suit clair / sombre), accent C9A227, teinte 64D2FF, datés du 20 déc.",
+ "imitation": "verre d'iOS, fond assombri et icônes Apple en Sombre / Clair / Teinté : refaits par nous, pas des captures d'iOS",
+ "sources": "~/ardane-tools/film/src/campaign/modes/index.tsx ; ardane-hq/workspace/marketing/identite/modes_ios.py",
+ "legende": "Default, dark, clear or tinted? Your Ardane widgets follow your iPhone's look. Comment 1, 2, 3 or 4.\nDownload Ardane: App Store link on our profile.\n#homescreen #liquidglass #widgets #iphonecustomization #iphonesetup"
+}
