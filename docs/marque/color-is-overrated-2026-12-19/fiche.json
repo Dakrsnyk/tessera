@@ -1,0 +1,38 @@
+{
+ "id": "color-is-overrated",
+ "titre": "Color is overrated. (accueil couleur vers noir et blanc)",
+ "concept": "iPhone à plat sur une table mi-marbre blanc, mi-marbre noir. Une vague vide l'accueil de ses couleurs, puis le tutoriel en 3 étapes (Wallpaper, Widgets, Icons), puis deux iPhone, un noir et un blanc : « Black or white? ».",
+ "accroche": "Color is overrated.",
+ "pourquoi": [
+  {
+   "raison": "Un reel d'accueil noir et blanc avec tutoriel a eu 1 738 enregistrements en 5 jours.",
+   "source": "inspiration-instagram.md n° 25",
+   "detail": "enregistré par le PDG"
+  },
+  {
+   "raison": "Which one is yours? : 1 276 vues naturelles, notre meilleure vidéo sans promotion.",
+   "source": "observation-releves.md",
+   "detail": "relevé du 17 déc."
+  },
+  {
+   "raison": "Plans neufs (table marbre, gros plans inclinés) : règle « varier les plans ».",
+   "source": "lecons-validations.md",
+   "detail": "17 déc."
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-color-is-overrated-v1-1080p.mp4",
+   "date": "2026-12-19",
+   "note": "brouillon, 16,1 s, 60 i/s, 0 crédit ; vrais widgets (Black Card, Pure White, Synthwave), icônes et téléphone recréés ; musique beats-stylish-582113 (Pixabay)"
+  }
+ ],
+ "cover": "cover-color-is-overrated.png",
+ "legendes": {
+  "instagram": "Color is overrated. Save this for your next setup. Black or white?\nDownload Ardane: App Store link on our profile.\n#homescreen #blackandwhite #widgets #iphonecustomization #iphonesetup",
+  "tiktok": "Color is overrated. Save this for your next setup. Black or white?\n#homescreen #blackandwhite #widgets #iphonecustomization #iphonesetup",
+  "youtube": "Titre : Color is overrated. Black & white iPhone setup\nDescription :\n3 steps: wallpaper, widgets, icons.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "brouillon v1 envoyé, en attente de l'avis du PDG"
+}
