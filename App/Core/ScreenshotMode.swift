@@ -424,6 +424,8 @@ enum ScreenshotMode {
                 case "combos": .combos
                 case "packs": .packs
                 case "collections": .collections
+                // "store-icons", "store-wallpapers"…: the page a shortcut of the Store opens.
+                case _ where ExploreView.StoreAisle(rawValue: name) != nil: .aisle(name)
                 default: name.hasPrefix("collection-") ? .collection(String(name.dropFirst(11))) : nil
                 }
                 if name.hasPrefix("category-") {
