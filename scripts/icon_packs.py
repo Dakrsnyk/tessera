@@ -231,7 +231,7 @@ def export():
             show = ["phone", "message", "camera", "photos", "music", "calendar", "weather", "heart", "pin", "mail", "bag", "gear"]
             cover = (f'<div style="width:240px;height:320px;background:url({tex(p["wall"])}) center/cover;display:grid;grid-template-columns:repeat(3,56px);'
                      'justify-content:center;align-content:center;gap:16px 18px">' + "".join(icon(pk, k, keys.index(k), 56) for k in show) + "</div>")
-            shot(cover, f"{t}/c.png", 240, 320, 3)
+            shot(cover, f"{t}/c.png", 240, 320, 2)
             with Image.open(f"{t}/c.png") as im: add_image(root, f"iconpack-{pk}", im)
 
 
