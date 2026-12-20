@@ -58,7 +58,7 @@ struct WeeklySetupHero: View {
     let onOpen: () -> Void
 
     private var ink: Color { setup.ink }
-    private var scrim: Color { setup.wallpaper.isLight ? .white : .black }
+    private var scrim: Color { setup.isLight ? .white : .black }
 
     var body: some View {
         Button(action: onOpen) {
@@ -85,10 +85,10 @@ struct WeeklySetupHero: View {
                     HStack(spacing: 8) {
                         Text(tr("Installer"))
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(setup.wallpaper.isLight ? Color.white : Color.black)
+                            .foregroundStyle(setup.isLight ? Color.white : Color.black)
                             .padding(.horizontal, 18)
                             .padding(.vertical, 9)
-                            .background(setup.wallpaper.isLight ? Color(hex: setup.wallpaper.darkInk) : Color.white, in: Capsule())
+                            .background(setup.isLight ? Color(hex: setup.darkInk) : Color.white, in: Capsule())
                         if setup.isPremium && !isPremiumUser {
                             PremiumBadge(compact: true)
                         }
@@ -118,7 +118,7 @@ struct WeeklySetupHero: View {
     private var wallpaper: some View {
         GeometryReader { geo in
             let scale = max(geo.size.width / SetupScreen.size.width, geo.size.height / SetupScreen.size.height)
-            SetupWallpaperView(wallpaper: setup.wallpaper)
+            SetupBackdrop(setup: setup)
                 .scaleEffect(scale)
                 .frame(width: geo.size.width, height: geo.size.height)
         }
@@ -210,7 +210,7 @@ struct PackCard: View {
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
                     // In a shelf, the style only (every pack holds six widgets, as the heading says).
-                    Text(width == nil ? tr("\(pack.kinds.count) widgets · \(ThemeCatalog.theme(pack.themeID).name)") : tr("Style \(ThemeCatalog.theme(pack.themeID).name)"))
+                    Text(width == nil ? tr("\(pack.kinds.count) widgets · \(pack.styleName)") : tr("Style \(pack.styleName)"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

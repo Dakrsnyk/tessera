@@ -787,6 +787,7 @@ struct WidgetStudio: View {
                         .background(.screenFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
                     .buttonStyle(.pressable)
+                    StudioWallpaperPicker { importWallpaper($0) }
                     if case .photo = design.background {
                         StudioSlider(title: tr("Voile pour la lisibilité"), value: Binding(
                             get: { design.style.veil ?? 0.28 },
@@ -1207,6 +1208,25 @@ struct WidgetStudio: View {
         onClose()
     }
 
+    /// A wallpaper of the collection behind the widget: its middle, square, kept like a photo of the person's own.
+    private func importWallpaper(_ wallpaper: StoreWallpaper) {
+        guard case let .photo(asset) = wallpaper.style, !isImportingPhoto else { return }
+        isImportingPhoto = true
+        let target = index
+        Task {
+            defer { isImportingPhoto = false }
+            guard let name = await Task.detached(priority: .userInitiated, operation: { () -> String? in
+                guard let picture = UIImage(named: asset)?.cgImage else { return nil }
+                let side = min(picture.width, picture.height)
+                let middle = CGRect(x: (picture.width - side) / 2, y: (picture.height - side) / 2, width: side, height: side)
+                guard let square = picture.cropping(to: middle) else { return nil }
+                return ImageStore.save(UIImage(cgImage: square))
+            }).value else { return }
+            photos.imported.append(name)
+            if designs.indices.contains(target) { designs[target].background = .photo(name) }
+        }
+    }
+
     private func importPhoto(_ item: PhotosPickerItem?) {
         guard let item else { return }
         isImportingPhoto = true
@@ -1273,6 +1293,45 @@ private extension WidgetDesign {
     var photoName: String? {
         if case let .photo(name) = background { return name }
         return nil
+    }
+}
+
+/// The wallpapers of the Store as backgrounds of the widget, by mood (PDG, 2026-12-20).
+private struct StudioWallpaperPicker: View {
+    let pick: (StoreWallpaper) -> Void
+    @State private var category: WallpaperCategory = WallpaperCatalog.categories.first ?? .sea
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(tr("Fonds d'écran d'Ardane"))
+                .font(.subheadline.weight(.semibold))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(WallpaperCatalog.categories) { item in
+                        FilterChip(title: item.title, symbol: item.symbol, isSelected: category == item) {
+                            withAnimation(.snappy) { category = item }
+                        }
+                    }
+                }
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 10) {
+                    ForEach(WallpaperCatalog.wallpapers(in: category)) { wallpaper in
+                        Button {
+                            Haptics.tap()
+                            pick(wallpaper)
+                        } label: {
+                            WallpaperPreview(wallpaper: wallpaper)
+                                .frame(width: 64)
+                        }
+                        .buttonStyle(.pressable)
+                        .accessibilityLabel(Text(wallpaper.name))
+                        .accessibilityIdentifier("studio-wallpaper-\(wallpaper.id)")
+                    }
+                }
+            }
+            .frame(height: 140)
+        }
     }
 }
 

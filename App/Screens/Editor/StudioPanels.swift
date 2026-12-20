@@ -187,6 +187,10 @@ struct StudioStylePanel: View {
         } else {
             LazyVStack(alignment: .leading, spacing: 20) {
                 row(title: tr("Originaux"), detail: tr("gratuits"), looks: StyleCatalog.originals.filter(filter.includes), family: nil)
+                // The styles that suit this widget's mini-app, its families turn by turn (2026-12-20).
+                row(title: tr("Pour ce widget"), detail: design.kind.category.title,
+                    looks: Array(StoreLooks.looks(for: design.kind.category).filter(filter.includes).prefix(16)), family: nil,
+                    isSuggested: true)
                 ForEach(StyleCatalog.families) { family in
                     let looks = StyleCatalog.looks(in: family.id).filter(filter.includes)
                     row(title: family.name, detail: Fmt.plural(looks.count, tr("style"), tr("styles")), looks: looks, family: family.id)
@@ -213,7 +217,8 @@ struct StudioStylePanel: View {
         .padding(.horizontal, -20)
     }
 
-    @ViewBuilder private func row(title: String, detail: String, looks: [StyleLook], family: String?) -> some View {
+    @ViewBuilder private func row(title: String, detail: String, looks: [StyleLook], family: String?,
+                                  isSuggested: Bool = false) -> some View {
         if !looks.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -230,7 +235,7 @@ struct StudioStylePanel: View {
                 }
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: 10) {
-                        ForEach(looks) { tile($0) }
+                        ForEach(looks) { tile($0, isSuggested: isSuggested) }
                     }
                     // Room above and below for the borders, glows and selection ring of the previews.
                     .padding(.vertical, 8)
@@ -268,7 +273,8 @@ struct StudioStylePanel: View {
         }
     }
 
-    private func tile(_ look: StyleLook) -> some View {
+    /// `isSuggested`: the style is also in its family's row, its identifier must differ.
+    private func tile(_ look: StyleLook, isSuggested: Bool = false) -> some View {
         let isSelected = look.matches(design)
         return Button {
             Haptics.tap()
@@ -285,7 +291,7 @@ struct StudioStylePanel: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(look.isPremium && !model.isPremium ? "\(look.name), Premium" : look.name))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityIdentifier("style-\(look.id)")
+        .accessibilityIdentifier(isSuggested ? "style-suggested-\(look.id)" : "style-\(look.id)")
     }
 
     /// A style picked at random among those the filter shows.

@@ -114,9 +114,18 @@ struct SetupAppIcon: View {
     let app: SetupApp
     let style: SetupIconStyle
     var size: CGFloat = 62
+    /// The pictures of this pack instead of the drawn tiles.
+    var pack: IconPack?
 
     var body: some View {
-        if app == .tessera, case .solid = style {
+        if let pack, let symbol = app.packSymbol, let picture = IconPackThumbs.image(pack.picture(symbol)) {
+            Image(uiImage: picture)
+                .resizable()
+                .interpolation(.high)
+                .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
+                .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
+        } else if app == .tessera, case .solid = style {
             tesseraIcon
         } else if app == .tessera, case .gradient = style {
             tesseraIcon
@@ -176,11 +185,11 @@ struct SetupHomeScreen: View {
     let setup: HomeSetup
 
     private var ink: Color { setup.ink }
-    private var isLight: Bool { setup.wallpaper.isLight }
+    private var isLight: Bool { setup.isLight }
 
     var body: some View {
         ZStack(alignment: .top) {
-            SetupWallpaperView(wallpaper: setup.wallpaper)
+            SetupBackdrop(setup: setup)
             VStack(spacing: 14) {
                 ForEach(Array(setup.rows.enumerated()), id: \.offset) { pair in
                     row(pair.element)
@@ -197,7 +206,7 @@ struct SetupHomeScreen: View {
                 .background((isLight ? Color.black.opacity(0.08) : Color.white.opacity(0.2)), in: Capsule())
                 HStack(spacing: 0) {
                     ForEach(setup.dock, id: \.self) { app in
-                        SetupAppIcon(app: app, style: setup.icons)
+                        SetupAppIcon(app: app, style: setup.icons, pack: setup.pack)
                             .frame(width: 95)
                     }
                 }
@@ -273,7 +282,7 @@ struct SetupHomeScreen: View {
 
     private func appCell(_ app: SetupApp) -> some View {
         VStack(spacing: 5) {
-            SetupAppIcon(app: app, style: setup.icons)
+            SetupAppIcon(app: app, style: setup.icons, pack: setup.pack)
             label(app.name)
         }
     }
@@ -292,11 +301,11 @@ struct SetupLockScreen: View {
     let setup: HomeSetup
 
     private var ink: Color { setup.ink }
-    private var isLight: Bool { setup.wallpaper.isLight }
+    private var isLight: Bool { setup.isLight }
 
     var body: some View {
         ZStack(alignment: .top) {
-            SetupWallpaperView(wallpaper: setup.wallpaper)
+            SetupBackdrop(setup: setup)
             if !isLight {
                 LinearGradient(colors: [Color.black.opacity(0.28), .clear], startPoint: .top, endPoint: .center)
             }
@@ -784,13 +793,13 @@ struct HomeSetupSheet: View {
 
     private var wallpaperSection: some View {
         HStack(alignment: .center, spacing: 14) {
-            SetupWallpaperView(wallpaper: setup.wallpaper)
+            SetupBackdrop(setup: setup)
                 .scaleEffect(64 / SetupScreen.size.width, anchor: .topLeading)
                 .frame(width: 64, height: 64 * SetupScreen.size.height / SetupScreen.size.width, alignment: .topLeading)
                 .clipShape(SetupScreenShape())
                 .overlay { SetupScreenShape().stroke(Color.primary.opacity(0.1), lineWidth: 1) }
             VStack(alignment: .leading, spacing: 4) {
-                Text(tr("Fond d'écran · \(setup.wallpaper.title)"))
+                Text(tr("Fond d'écran · \(setup.wallpaperTitle)"))
                     .font(.subheadline.weight(.semibold))
                 Text(wallpaperMessage)
                     .font(.footnote)
@@ -812,7 +821,7 @@ struct HomeSetupSheet: View {
         .card(padding: 14)
     }
 
-    private var iconPack: IconPack { IconPack.matching(setup.wallpaper) }
+    private var iconPack: IconPack { setup.matchingPack }
 
     /// The icon pack that goes with the screen: opens its icons.
     private var iconsSection: some View {
@@ -892,7 +901,7 @@ struct HomeSetupSheet: View {
                 wallpaperState = .denied
                 return
             }
-            let renderer = ImageRenderer(content: SetupWallpaperView(wallpaper: setup.wallpaper))
+            let renderer = ImageRenderer(content: SetupBackdrop(setup: setup, isFull: true))
             renderer.scale = 3
             guard let image = renderer.uiImage else {
                 wallpaperState = .failed

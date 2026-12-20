@@ -86,7 +86,22 @@ enum StoreShowcase {
         }
     }
 
-    static let collections: [StoreCollection] = [
+    static let collections: [StoreCollection] = drawnCollections.map(dressed)
+
+    /// Each widget in a style of its mini-app, a different one for every widget (2026-12-20). The sets about a style or a
+    /// color keep theirs, and the first widget of each set its own.
+    private static func dressed(_ collection: StoreCollection) -> StoreCollection {
+        guard !["styles", "colors", "minimal"].contains(collection.id) else { return collection }
+        let items = collection.items.enumerated().map { index, item -> ShowcaseItem in
+            guard index > 0, item.look == nil,
+                  let look = StoreLooks.look(for: item.widget.kind.category, at: index + collection.id.utf8.count) else { return item }
+            return ShowcaseItem(widget: item.widget, title: item.title, subtitle: look.name, look: look)
+        }
+        return StoreCollection(id: collection.id, title: collection.title, subtitle: collection.subtitle, symbol: collection.symbol,
+                               colorHex: collection.colorHex, categories: collection.categories, items: items)
+    }
+
+    private static let drawnCollections: [StoreCollection] = [
         StoreCollection(id: "sport", title: tr("Pour les sportifs"), subtitle: tr("Séance, séries, repos et calories."),
                         symbol: "figure.strengthtraining.traditional", colorHex: "E5484D", categories: [.fitness, .nutrition], items: [
             item(.nextSet, .systemSmall, .dark, "FF6B57"),

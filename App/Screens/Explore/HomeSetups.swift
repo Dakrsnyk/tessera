@@ -14,6 +14,12 @@ struct HomeSetup: Identifiable {
     let rows: [SetupRow]
     let dock: [SetupApp]
     let lock: SetupLock
+    /// A « photo » wallpaper of the collection (`WallpaperCatalog`); nil: the drawn `wallpaper`.
+    var photo: String?
+    /// The color of the labels on a light photo (nil: a dark photo, white labels).
+    var photoInk: String?
+    /// The pack the icons come from (`IconPack`); nil: the drawn `icons`.
+    var pack: IconPack?
 
     /// Every widget of the setup, Home Screen first, one per kind.
     var widgets: [SetupWidget] {
@@ -31,10 +37,22 @@ struct HomeSetup: Identifiable {
 
     func designs() -> [WidgetDesign] { widgets.map { $0.makeDesign() } }
 
-    var isPremium: Bool { designs().contains(where: \.usesPremiumFeatures) }
+    var isPremium: Bool {
+        designs().contains(where: \.usesPremiumFeatures) || pack?.isPremium == true
+            || WallpaperCatalog.all.contains { $0.isPremium && $0.style == .photo(photo ?? "") }
+    }
+
+    var isLight: Bool { photo == nil ? wallpaper.isLight : photoInk != nil }
+    var darkInk: String { photo == nil ? wallpaper.darkInk : photoInk ?? "1C1C1E" }
+    var wallpaperTitle: String {
+        guard let photo else { return wallpaper.title }
+        return WallpaperCatalog.all.first { $0.style == .photo(photo) }?.name ?? name
+    }
+    /// The icon pack that goes with the screen.
+    var matchingPack: IconPack { pack ?? IconPack.matching(wallpaper) }
 
     /// Colors of the text drawn on the wallpaper (icon labels, clock, status bar).
-    var ink: Color { wallpaper.isLight ? Color(hex: wallpaper.darkInk) : .white }
+    var ink: Color { isLight ? Color(hex: darkInk) : .white }
 }
 
 enum SetupTag: String, CaseIterable, Identifiable {
@@ -65,6 +83,8 @@ struct SetupWidget {
     let theme: ThemeID
     let accent: String
     var template: String?
+    /// A style of the Studio over the whole widget (`StyleCatalog`); never on the Lock Screen, which iOS draws in its colors.
+    var look: String?
 
     func makeDesign() -> WidgetDesign {
         var design = template.flatMap { TemplateCatalog.template($0) }.map { $0.makeDesign() }
@@ -76,6 +96,7 @@ struct SetupWidget {
         design.accentHex = accent
         design.background = .theme
         design.font = .theme
+        if !family.isAccessory, let look = look.flatMap({ StyleCatalog.look($0) }) { return look.applied(to: design) }
         return design
     }
 }
@@ -218,7 +239,9 @@ enum HomeSetupCatalog {
         SetupWidget(kind: kind, family: .accessoryInline, theme: .minimal, accent: Palette.defaultAccent)
     }
 
-    static let all: [HomeSetup] = [
+    /// The Home Screens of before the 2026-12-20, drawn in code: no longer in the Store (`all`, HomeSetupCollection.swift),
+    /// kept for the ads made with them (`AdExport`).
+    static let classics: [HomeSetup] = [
         HomeSetup(
             id: "creme", name: tr("Crème"), tagline: tr("Des tons chauds et l'essentiel de la journée, sans bruit."),
             tags: [.light, .minimal], wallpaper: .cream,

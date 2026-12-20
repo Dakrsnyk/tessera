@@ -229,6 +229,8 @@ struct TemplateCard: View {
     var isPremiumUser: Bool
     /// Small by default, medium for widgets that have no small size.
     var family: WidgetFamily?
+    /// A style of the Studio over the template's own (the Store's « Tout voir », 2026-12-20).
+    var look: StyleLook?
 
     private var resolvedFamily: WidgetFamily {
         family ?? (template.kind.families.contains(.systemSmall) ? .systemSmall : .systemMedium)
@@ -239,7 +241,8 @@ struct TemplateCard: View {
     }
 
     var body: some View {
-        let design = template.makeDesign()
+        let base = template.makeDesign()
+        let design = look?.applied(to: base) ?? base
         VStack(alignment: .leading, spacing: 8) {
             WidgetPreview(design: design, family: resolvedFamily, payload: SamplePayload.make(for: design), width: cardWidth)
             HStack(spacing: 6) {
@@ -258,7 +261,7 @@ struct TemplateCard: View {
                 if template.kind.isInteractive {
                     InteractiveBadge()
                 }
-                if template.isPremium && !isPremiumUser {
+                if (template.isPremium || look?.isPremium == true) && !isPremiumUser {
                     PremiumBadge(compact: true)
                 }
             }

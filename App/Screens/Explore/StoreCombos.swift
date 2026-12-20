@@ -16,6 +16,8 @@ struct StoreCombo: Identifiable {
     let parts: [Part]
     let theme: ThemeID
     let accent: String
+    /// A style of the Studio over the whole widget; nil: `theme` and `accent`.
+    var lookID: String?
 
     var comboParts: [ComboPart] {
         parts.map { part in
@@ -34,7 +36,7 @@ struct StoreCombo: Identifiable {
         let comboParts = comboParts
         var options = DesignOptions()
         options.parts = comboParts
-        return WidgetDesign(
+        let design = WidgetDesign(
             name: name,
             kind: comboParts[0].kind,
             themeID: theme,
@@ -42,6 +44,7 @@ struct StoreCombo: Identifiable {
             options: options,
             format: ComboLayout.format(comboParts)
         )
+        return lookID.flatMap { StyleCatalog.look($0) }?.applied(to: design) ?? design
     }
 
     var isPremium: Bool { makeDesign().usesPremiumFeatures }
@@ -69,8 +72,22 @@ enum StoreComboCatalog {
 
     static let all: [StoreCombo] = mediums + larges
 
+    /// Every combination in a style that suits its mini-app (2026-12-20); the first free one of each mini-app stays free.
+    private static func dressed(_ combos: [StoreCombo], from start: Int) -> [StoreCombo] {
+        var free = Set<WidgetCategory>()
+        var counts: [WidgetCategory: Int] = [:]
+        return combos.map { combo in
+            if !combo.isPremium, free.insert(combo.category).inserted { return combo }
+            let index = counts[combo.category, default: 0]
+            counts[combo.category] = index + 1
+            var copy = combo
+            copy.lookID = StoreLooks.look(for: combo.category, at: start + index)?.id
+            return copy
+        }
+    }
+
     /// Two small widgets side by side, in a medium widget.
-    static let mediums: [StoreCombo] = (firstMediums + moreMediums).filter(\.isOffered)
+    static let mediums: [StoreCombo] = dressed((firstMediums + moreMediums).filter(\.isOffered), from: 0)
 
     private static let firstMediums: [StoreCombo] = [
         combo("jour-annee", tr("Jour et année"), tr("Où en est ta journée, et ton année."), .minimal, "2F8F7A",
@@ -180,7 +197,7 @@ enum StoreComboCatalog {
     ]
 
     /// Four small widgets, two medium ones, or one medium and two small, in a large widget.
-    static let larges: [StoreCombo] = (firstLarges + moreLarges).filter(\.isOffered)
+    static let larges: [StoreCombo] = dressed((firstLarges + moreLarges).filter(\.isOffered), from: 7)
 
     private static let firstLarges: [StoreCombo] = [
         combo("le-temps", tr("Le temps qui passe"), tr("L'heure, le mois, l'année et les vacances."), .minimal, "F2A33A",

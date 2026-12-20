@@ -250,38 +250,41 @@ struct ExploreView: View {
     /// What the shortcuts open, the most looked for first.
     private static let shortcutAisles: [StoreAisle] = [.widgets, .screens, .icons, .wallpapers, .styles, .themes, .packs, .combos]
 
-    /// Straight to a category (PDG, 2026-12-20): widgets, Home Screens, icons, wallpapers, themes…, each on its own page.
+    /// Straight to a category (PDG, 2026-12-20), compacted the same day: one line of capsules that scrolls sideways.
     private var shortcuts: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 4), spacing: 14) {
-            ForEach(Self.shortcutAisles) { aisle in
-                Button { open(aisle) } label: {
-                    VStack(spacing: 7) {
-                        Image(systemName: aisle.symbol)
-                            .font(.system(size: 21, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 54, height: 54)
-                            .background(Color(hex: aisle.colorHex), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        Text(aisle.title)
-                            .font(.caption.weight(.semibold))
-                            .multilineTextAlignment(.center)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Self.shortcutAisles) { aisle in
+                    Button { open(aisle) } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: aisle.symbol)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 28, height: 28)
+                                .background(Color(hex: aisle.colorHex), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            Text(aisle.title)
+                                .font(.subheadline.weight(.semibold))
+                                .lineLimit(1)
+                        }
+                        .padding(.leading, 8)
+                        .padding(.trailing, 14)
+                        .frame(minHeight: 44)
+                        .background(.cardFill, in: Capsule())
+                        .contentShape(Capsule())
                     }
-                    .frame(maxWidth: .infinity)
-                    .contentShape(Rectangle())
+                    .buttonStyle(.pressable)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(aisle.title))
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityIdentifier("store-go-\(aisle.rawValue)")
                 }
-                .buttonStyle(.pressable)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(aisle.title))
-                .accessibilityAddTraits(.isButton)
-                .accessibilityIdentifier("store-go-\(aisle.rawValue)")
+            }
+            .padding(.horizontal, 20)
+            // What the tutorial lights up on « Le Store ».
+            .background {
+                Color.clear.tutorialTarget(.storeAisles, radius: 20)
             }
         }
-        // What the tutorial lights up on « Le Store ».
-        .background {
-            Color.clear.tutorialTarget(.storeAisles, radius: 20)
-        }
-        .padding(.horizontal, 20)
     }
 
     /// The page of a category: its own when it has one, else the aisle alone.
@@ -526,47 +529,15 @@ struct ExploreView: View {
         }
     }
 
-    /// A style of every family on two rows, the style of the week first: a tap opens the Studio on a demonstration
-    /// widget in that style (Premium ones are tried there, then offered by the Studio as for any Premium widget).
+    /// Every style by family, with the filters of the Studio (PDG, 2026-12-20): a tap opens the Studio on a widget in that
+    /// style (Premium ones are tried there, then offered by the Studio as for any Premium widget).
     private var styleRows: some View {
-        let weekly = StoreEdition.style()
-        let looks = [weekly] + StoreShowcase.allStyles.compactMap(\.look).filter { $0.id != weekly.id }
-        return VStack(alignment: .leading, spacing: 8) {
-            Text(tr("Touche un style pour l'essayer sur un widget."))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 20)
-            ScrollView(.horizontal, showsIndicators: false) {
-                LazyHGrid(rows: [GridItem(.fixed(124), spacing: 14), GridItem(.fixed(124))], alignment: .top, spacing: 12) {
-                    ForEach(looks) { look in
-                        let design = StoreShowcase.styleItem(look).makeDesign()
-                        Button {
-                            openStyle(look)
-                        } label: {
-                            VStack(spacing: 5) {
-                                WidgetPreview(design: design, family: .systemSmall, payload: SamplePayload.make(for: design), width: 86)
-                                    .overlay(alignment: .topTrailing) {
-                                        if look.isPremium && !model.isPremium { PremiumBadge(compact: true).padding(4) }
-                                    }
-                                Text(look.name)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(1)
-                            }
-                            .frame(width: 96)
-                        }
-                        .buttonStyle(.pressable)
-                        .accessibilityLabel(Text(tr("Style \(look.name)\(look.isPremium && !model.isPremium ? tr(", Premium") : "")")))
-                    }
-                }
-                .padding(.horizontal, 20)
-            }
-        }
+        StoreStylesSection(isPremiumUser: model.isPremium, open: openStyle)
     }
 
     /// The Studio on the demonstration widget, in this style, on its « Style » tool.
     private func openStyle(_ look: StyleLook) {
-        router.openEditor(StoreShowcase.styleItem(look).makeDesign(), isNew: true, section: StudioSection.style.rawValue)
+        router.openEditor(StoreLooks.sample(look), isNew: true, section: StudioSection.style.rawValue)
     }
 
     /// Six chosen widgets from six different categories, chosen by the team: there are no download
@@ -634,7 +605,7 @@ struct ExploreView: View {
 
     private var templateResults: [WidgetTemplate] {
         TemplateCatalog.search(query).filter { template in
-            guard access.allows(isPremium: template.isPremium) else { return false }
+            guard access.allows(isPremium: template.isPremium || StoreLooks.look(for: template)?.isPremium == true) else { return false }
             if let themeFilter, template.themeID != themeFilter { return false }
             if let category = router.exploreCategory, template.kind.category != category { return false }
             return true
@@ -749,10 +720,12 @@ struct ExploreView: View {
     }
 
     private func templateButton(_ template: WidgetTemplate, width: CGFloat?, family: WidgetFamily? = nil) -> some View {
-        Button {
-            router.openEditor(template.makeDesign(), isNew: true)
+        let look = StoreLooks.look(for: template)
+        return Button {
+            let design = template.makeDesign()
+            router.openEditor(look?.applied(to: design) ?? design, isNew: true)
         } label: {
-            TemplateCard(template: template, width: width, isPremiumUser: model.isPremium, family: family)
+            TemplateCard(template: template, width: width, isPremiumUser: model.isPremium, family: family, look: look)
         }
         .buttonStyle(.pressable)
     }

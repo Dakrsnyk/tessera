@@ -552,7 +552,8 @@ enum AdExport {
     /// row by `+`, each `kind.family`), in `theme=` and `accent=`, else the style of the setup's first widget.
     /// The film's hero Home Screen: real widgets on a real setup, drawn by the Store's own Home Screen.
     private static func storeSetup(_ job: AdJob) throws -> HomeSetup {
-        guard let id = job.string("setup"), let base = HomeSetupCatalog.setup(id) ?? HomeSetupCatalog.adOnly.first(where: { $0.id == id }) else {
+        guard let id = job.string("setup"), let base = HomeSetupCatalog.classics.first(where: { $0.id == id })
+            ?? HomeSetupCatalog.adOnly.first(where: { $0.id == id }) ?? HomeSetupCatalog.setup(id) else {
             throw AdFailure("unknown setup « \(job.string("setup") ?? "") »")
         }
         var wallpaper = base.wallpaper
@@ -584,7 +585,8 @@ enum AdExport {
         if job.string("wall") == nil && job.string("rows") == nil { return base }
         return HomeSetup(
             id: base.id, name: base.name, tagline: base.tagline, tags: base.tags, wallpaper: wallpaper,
-            icons: base.icons, rows: rows, dock: base.dock, lock: base.lock
+            icons: base.icons, rows: rows, dock: base.dock, lock: base.lock,
+            photo: job.string("wall") == nil ? base.photo : nil, photoInk: base.photoInk, pack: base.pack
         )
     }
 
@@ -611,7 +613,7 @@ enum AdExport {
         var placed: [(widget: SetupWidget, place: String)] = setup.rows.flatMap(\.widgets).map { (widget: $0, place: "home") }
         placed += setup.lock.widgets.map { (widget: $0, place: "lock") }
         if let inline = setup.lock.inline { placed.append((widget: inline, place: "lock-inline")) }
-        let scheme: ColorScheme = setup.wallpaper.isLight ? .light : .dark
+        let scheme: ColorScheme = setup.isLight ? .light : .dark
         var entries: [[String: Any]] = []
         var failures: [String] = []
         for (index, item) in placed.enumerated() {
@@ -624,7 +626,7 @@ enum AdExport {
                 design: widgetDesign, family: widget.family,
                 payload: SamplePayload.make(for: widgetDesign, now: SetupScreen.now),
                 width: size.width, date: SetupScreen.now,
-                lockInk: isLock ? setup.ink : .white, lockInkIsDark: isLock && setup.wallpaper.isLight
+                lockInk: isLock ? setup.ink : .white, lockInkIsDark: isLock && setup.isLight
             )
             .environment(\.colorScheme, scheme)
             let file = "\(job.name)-\(index).png"
@@ -645,7 +647,7 @@ enum AdExport {
         }
         try writeJSON([
             "setup": setup.id, "wallpaper": setup.wallpaper.rawValue, "widgets": entries,
-            "shadow": "Home Screen widgets: black \(setup.wallpaper.isLight ? 8 : 20) %, radius 8 pt, y 3 pt (not in the PNG)",
+            "shadow": "Home Screen widgets: black \(setup.isLight ? 8 : 20) %, radius 8 pt, y 3 pt (not in the PNG)",
         ], "\(job.name).json")
         return AdOutcome(files: entries.count + 1, note: failures.isEmpty ? "ok" : "not drawn: \(failures.joined(separator: ", "))")
     }
@@ -673,7 +675,7 @@ enum AdExport {
             try autoreleasepool {
                 let view = SetupAppIcon(app: item.app, style: setup.icons, size: side)
                     .padding(margin)
-                    .environment(\.colorScheme, setup.wallpaper.isLight ? .light : .dark)
+                    .environment(\.colorScheme, setup.isLight ? .light : .dark)
                 try save(image(view, width: side + margin * 2, height: side + margin * 2, scale: scale), file)
             }
             entries.append(["index": index, "file": file, "name": item.app.name, "symbol": item.app.symbol, "place": item.place])

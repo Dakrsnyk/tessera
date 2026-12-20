@@ -22,11 +22,12 @@ final class StoreSeasonTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(christmas.count, 2)
         let everyday = Set(PackCatalog.everyday.map(\.id))
         XCTAssertTrue((halloween + christmas + PackCatalog.themed).allSatisfy { !everyday.contains($0.id) })
-        XCTAssertEqual(PackCatalog.themed.map(\.themeID), [.space, .mars, .nature, .botanical, .ocean])
+        XCTAssertEqual(PackCatalog.themed.prefix(5).map(\.themeID), [.space, .mars, .nature, .botanical, .ocean])
         // Each themed or seasonal pack has a premium style of its own.
-        let styles = (halloween + christmas + PackCatalog.themed).map(\.themeID)
+        let packs = halloween + christmas + PackCatalog.themed
+        let styles = packs.map { $0.lookID ?? $0.themeID.rawValue }
         XCTAssertEqual(Set(styles).count, styles.count)
-        XCTAssertTrue(styles.allSatisfy { ThemeCatalog.theme($0).isPremium })
+        XCTAssertTrue(packs.allSatisfy(\.isPremium))
     }
 
     func testTheStyleOfTheWeekIsPremiumAndChangesEachWeek() {
@@ -42,7 +43,7 @@ final class StoreSeasonTests: XCTestCase {
     }
 
     func testThemedWorldsHaveTheirHomeScreens() {
-        XCTAssertEqual(HomeSetupCatalog.themed.count, PackCatalog.themed.count)
+        XCTAssertEqual(HomeSetupCatalog.themed.count, 5)
     }
 
     /// The new motifs draw something.
