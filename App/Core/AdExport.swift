@@ -867,7 +867,7 @@ enum AdExport {
     /// A SwiftUI view drawn by ImageRenderer (as HomeSetupSheet saves its wallpaper), `scale` pixels per point,
     /// transparent where nothing is drawn. Without a height, the view takes its own.
     private static func image<V: View>(_ view: V, width: CGFloat, height: CGFloat?, scale: CGFloat, opaque: Bool = false) -> UIImage? {
-        let renderer = ImageRenderer(content: view)
+        let renderer = ImageRenderer(content: view.environment(\.drawsPackIconsNow, true))
         renderer.proposedSize = ProposedViewSize(width: width, height: height)
         renderer.scale = scale
         renderer.isOpaque = opaque

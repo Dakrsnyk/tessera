@@ -116,15 +116,30 @@ struct SetupAppIcon: View {
     var size: CGFloat = 62
     /// The pictures of this pack instead of the drawn tiles.
     var pack: IconPack?
+    @Environment(\.drawsPackIconsNow) private var drawsNow
+    @State private var loaded: UIImage?
 
     var body: some View {
-        if let pack, let symbol = app.packSymbol, let picture = IconPackThumbs.image(pack.picture(symbol)) {
-            Image(uiImage: picture)
-                .resizable()
-                .interpolation(.high)
-                .frame(width: size, height: size)
-                .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
-                .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
+        if let pack, let symbol = app.packSymbol {
+            let name = pack.picture(symbol)
+            // On screen the icon is decoded away from the main thread; in a picture (ImageRenderer) at once.
+            let picture = loaded ?? IconPackThumbs.cached(name) ?? (drawsNow ? IconPackThumbs.image(name) : nil)
+            Group {
+                if let picture {
+                    Image(uiImage: picture)
+                        .resizable()
+                        .interpolation(.high)
+                } else {
+                    Color.white.opacity(0.18)
+                }
+            }
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
+            .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
+            .task(id: name) {
+                guard picture == nil else { return }
+                loaded = await IconPackThumbs.load(name)
+            }
         } else if app == .tessera, case .solid = style {
             tesseraIcon
         } else if app == .tessera, case .gradient = style {
@@ -422,6 +437,9 @@ struct SetupStillPicture: View {
             // Spread the drawings out and skip those of cards already scrolled past.
             try? await Task.sleep(for: .milliseconds(20 + key.utf8.count % 8 * 12))
             guard !Task.isCancelled else { return }
+            // The icons of its pack decoded away from the main thread first: the drawing below then finds them ready.
+            await IconPackThumbs.preload(setup)
+            guard !Task.isCancelled else { return }
             picture = SetupPictures.picture(for: setup, scheme: scheme, scale: displayScale, key: key)
         }
     }
@@ -446,6 +464,7 @@ enum SetupPictures {
         let view = SetupScreenshot(setup: setup, page: .home)
             .frame(width: width, height: width * SetupScreen.size.height / SetupScreen.size.width)
             .environment(\.colorScheme, scheme)
+            .environment(\.drawsPackIconsNow, true)
         let renderer = ImageRenderer(content: view)
         renderer.scale = min(scale, 3)
         guard let image = renderer.uiImage else { return nil }

@@ -76,6 +76,8 @@ struct ArdaneApp: App {
                         RestChime.shared.follow(model.fitness)
                         // The exercise names (900 exercises, 7 languages) are indexed away from the screen.
                         Task.detached(priority: .utility) { ExerciseMatcher.warmUp() }
+                        // The Store's catalogs (504 styles, 50 Home Screens, dressed packs) built before it is opened.
+                        Task.detached(priority: .utility) { StoreWarmUp.run() }
                         // A study timer stopped or cancelled from the Lock Screen while the app was closed.
                         Task { await StudyLiveActivity.sync(model.student) }
                         Task { await premium.refreshEntitlements() }

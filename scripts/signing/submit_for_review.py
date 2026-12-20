@@ -25,11 +25,13 @@ WHATS_NEW = {
     "fr": "Nouveautés de la 1.2 :\n"
           "• Packs d'icônes : 40 packs de 40 icônes originales pour habiller tes apps (clairs, sombres, métal, nature, matières, couleurs vives). 10 packs sont gratuits.\n"
           "• Un guide pas à pas pour poser tes icônes avec Raccourcis, et des icônes assorties à chaque écran d'accueil.\n"
+          "• Store et Studio aux nouveaux styles : 50 écrans d'accueil sur des fonds photo, des styles rangés par familles, et les fonds d'écran d'Ardane directement dans le Studio.\n"
           "• Store plus rapide à parcourir : des raccourcis en haut mènent directement aux widgets, écrans d'accueil, icônes, fonds d'écran, styles et packs.\n"
           "• Améliorations et corrections.",
     "en": "What's new in 1.2:\n"
           "• Icon packs: 40 packs of 40 original icons to dress up your apps (light, dark, metal, nature, textures, bright colors). 10 packs are free.\n"
           "• A step-by-step guide to add your icons with Shortcuts, and icons that match every Home Screen.\n"
+          "• Store and Studio in the new styles: 50 Home Screens on photo wallpapers, styles sorted into families, and Ardane's wallpapers right in the Studio.\n"
           "• A faster Store: shortcuts at the top take you straight to widgets, Home Screens, icons, wallpapers, styles and packs.\n"
           "• Improvements and fixes.",
 }

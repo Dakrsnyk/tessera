@@ -244,21 +244,59 @@ struct SetupBackdrop: View {
 }
 
 /// The icons of the packs at the size of a Home Screen, kept small: the pictures are 512 px, a page shows twelve.
-@MainActor
+/// Decoded away from the screen (PDG, 2026-12-20: the Store froze about 2 s when opened, twenty 512 px icons per
+/// Home Screen were decoded on the main thread). NSCache and UIImage(named:) are safe from any thread.
 enum IconPackThumbs {
-    private static let cache: NSCache<NSString, UIImage> = {
+    nonisolated(unsafe) private static let cache: NSCache<NSString, UIImage> = {
         let cache = NSCache<NSString, UIImage>()
         cache.totalCostLimit = 24 * 1024 * 1024
         return cache
     }()
 
+    static func cached(_ name: String) -> UIImage? { cache.object(forKey: name as NSString) }
+
+    /// Decodes now, on the calling thread: for the pictures drawn by ImageRenderer, which can't wait.
     static func image(_ name: String) -> UIImage? {
-        if let known = cache.object(forKey: name as NSString) { return known }
+        if let known = cached(name) { return known }
         let side: CGFloat = 186
         guard let full = UIImage(named: name) else { return nil }
         let small = full.preparingThumbnail(of: CGSize(width: side, height: side)) ?? full
         cache.setObject(small, forKey: name as NSString, cost: Int(side * side * 4))
         return small
+    }
+
+    /// Decodes away from the main thread.
+    static func load(_ name: String) async -> UIImage? {
+        if let known = cached(name) { return known }
+        return await Task.detached(priority: .userInitiated) { image(name) }.value
+    }
+
+    /// Every icon of a Home Screen's pack, decoded away from the main thread before the screen is drawn.
+    static func preload(_ setup: HomeSetup) async {
+        guard let pack = setup.pack else { return }
+        let apps = setup.dock + setup.rows.flatMap { row -> [SetupApp] in
+            switch row {
+            case .widgets: []
+            case let .widgetAndApps(_, apps, _): apps
+            case let .apps(apps): apps
+            }
+        }
+        let names = Set(apps.compactMap { $0.packSymbol.map(pack.picture) })
+        let missing = names.filter { cached($0) == nil }
+        guard !missing.isEmpty else { return }
+        await Task.detached(priority: .userInitiated) { for name in missing { _ = image(name) } }.value
+    }
+}
+
+/// True where the view is drawn into a picture (ImageRenderer): the pack icons are then decoded at once.
+private struct PackIconsNowKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var drawsPackIconsNow: Bool {
+        get { self[PackIconsNowKey.self] }
+        set { self[PackIconsNowKey.self] = newValue }
     }
 }
 

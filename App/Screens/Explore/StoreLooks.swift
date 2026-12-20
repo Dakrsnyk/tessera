@@ -243,3 +243,20 @@ struct StoreStylesSection: View {
         .accessibilityIdentifier("store-style-\(look.id)")
     }
 }
+
+// MARK: - Warm-up
+
+/// The catalogs of the Store built away from the screen when the app starts (PDG, 2026-12-20: the Store froze about
+/// 2 s when opened): the 504 styles, the styles of the ready-made widgets, the 50 Home Screens, the dressed packs,
+/// combos and collections. Each is a `static let`, built once whichever thread asks first.
+enum StoreWarmUp {
+    static func run() {
+        _ = StyleCatalog.all.count
+        _ = StyleCatalog.looks(in: "aura").count
+        if let first = TemplateCatalog.all.first { _ = StoreLooks.look(for: first) }
+        _ = HomeSetupCatalog.all.count
+        _ = PackCatalog.all.count
+        _ = StoreComboCatalog.all.count
+        _ = StoreShowcase.collections.count
+    }
+}
