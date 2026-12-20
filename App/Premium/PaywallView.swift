@@ -203,7 +203,7 @@ struct PaywallView: View {
             .padding(.bottom, 8)
             comparisonRow(tr("Types de widgets"), free: "\(WidgetKind.freeKinds.count)", premium: "\(WidgetKind.offered.count)")
             comparisonRow(tr("Couleurs de l'app"), free: "1", premium: "\(AppStyleID.allCases.count)")
-            comparisonRow(tr("Icônes"), free: "1", premium: "\(AppIconChoice.all.count)")
+            comparisonRow(tr("Icône de l'app"), free: "1", premium: "\(AppIconChoice.all.count)")
             comparisonRow(tr("Styles"), free: "\(StyleCatalog.freeIDs.count)", premium: "\(StyleCatalog.all.count)")
             comparisonRow(tr("Widgets enregistrés"), free: "\(AppModel.freeDesignLimit)", premium: "∞")
             comparisonRow(tr("Photos et citations"), free: "∞", premium: "∞")
@@ -215,6 +215,7 @@ struct PaywallView: View {
             comparisonRow(tr("Couleurs"), free: "\(Palette.freeAccents.count)", premium: "∞")
             comparisonRow(tr("Fonds et polices"), free: "—", premium: "✓")
             comparisonRow(tr("Fonds d'écran"), free: "\(WallpaperCatalog.all.filter { !$0.isPremium }.count)", premium: "\(WallpaperCatalog.all.count)")
+            comparisonRow(tr("Packs d'icônes"), free: "\(IconPack.allCases.filter { !$0.isPremium }.count)", premium: "\(IconPack.allCases.count)")
             comparisonRow(tr("Imports (horaire, CSV, Stripe)"), free: "—", premium: "✓")
         }
         .offerPanel(palette, padding: 18)

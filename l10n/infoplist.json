@@ -36,13 +36,13 @@
   "ja": "ArdaneはiPhoneの動きセンサーで歩数・距離・階数を読み取り、「マイデイ」とフィットネスに使います。データがiPhoneの外に出ることはありません。"
  },
  "NSPhotoLibraryAddUsageDescription": {
-  "fr": "Ardane enregistre dans Photos les fonds d'écran que tu choisis dans le Store.",
-  "en": "Ardane saves the wallpapers you pick in the Store to Photos.",
-  "es": "Ardane guarda en Fotos los fondos de pantalla que eliges en la Tienda.",
-  "de": "Ardane speichert die Hintergrundbilder, die du im Store auswählst, in Fotos.",
-  "it": "Ardane salva in Foto gli sfondi che scegli nello Store.",
-  "pt-BR": "O Ardane salva no Fotos os papéis de parede que você escolhe na Loja.",
-  "ja": "Ardaneはストアで選んだ壁紙を写真に保存します。"
+  "fr": "Ardane enregistre dans Photos les fonds d'écran et les icônes que tu choisis dans le Store.",
+  "en": "Ardane saves the wallpapers and icons you pick in the Store to Photos.",
+  "es": "Ardane guarda en Fotos los fondos de pantalla y los iconos que eliges en la Tienda.",
+  "de": "Ardane speichert die Hintergrundbilder und Symbole, die du im Store auswählst, in Fotos.",
+  "it": "Ardane salva in Foto gli sfondi e le icone che scegli nello Store.",
+  "pt-BR": "O Ardane salva no Fotos os papéis de parede e os ícones que você escolhe na Loja.",
+  "ja": "Ardaneはストアで選んだ壁紙とアイコンを写真に保存します。"
  },
  "CFBundleDisplayName": {
   "fr": "Ardane",

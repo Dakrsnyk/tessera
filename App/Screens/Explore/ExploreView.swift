@@ -20,13 +20,14 @@ struct ExploreView: View {
     /// The aisles of the Store, from the week's picks to the styles. The wallpapers come last but one, just
     /// above the styles (PDG, 2026-11-16: they are not the heart of Ardane).
     enum StoreAisle: String, CaseIterable, Identifiable {
-        case featured, screens, widgets, combos, packs, themes, wallpapers, styles
+        case featured, screens, widgets, combos, packs, themes, icons, wallpapers, styles
         var id: String { rawValue }
 
         var title: String {
             switch self {
             case .featured: tr("À la une")
             case .screens: tr("Écrans d'accueil")
+            case .icons: tr("Packs d'icônes")
             case .wallpapers: tr("Fonds d'écran")
             case .widgets: tr("Widgets")
             case .combos: tr("Combinés")
@@ -40,6 +41,7 @@ struct ExploreView: View {
             switch self {
             case .featured: "star.fill"
             case .screens: "iphone"
+            case .icons: "app.gift.fill"
             case .wallpapers: "photo.fill"
             case .widgets: "square.grid.2x2.fill"
             case .combos: "square.split.2x2.fill"
@@ -54,6 +56,7 @@ struct ExploreView: View {
             switch self {
             case .featured: "F2A33A"
             case .screens: "3366FF"
+            case .icons: "B5532C"
             case .wallpapers: "0F9BB0"
             case .widgets: "2F8F7A"
             case .combos: "6D4AE8"
@@ -68,6 +71,7 @@ struct ExploreView: View {
             switch self {
             case .featured: tr("La sélection de la semaine : un écran, un style et des widgets à découvrir.")
             case .screens: tr("Des écrans d'accueil complets : widgets et fond d'écran assortis.")
+            case .icons: tr("Des icônes assorties pour habiller tes apps, à poser avec Raccourcis.")
             case .wallpapers: tr("Des fonds d'écran créés pour Ardane : mer, noir et blanc, dégradés, nuit, forêt et matières.")
             case .widgets: tr("Un widget à la fois, rangé par thème : temps, santé, argent…")
             case .combos: tr("Plusieurs widgets réunis en un seul, prêts à poser.")
@@ -212,7 +216,7 @@ struct ExploreView: View {
     /// Every aisle, one under the other: a header in the aisle's colour, then two scrolling rows
     /// (one for the Home Screens, which are big).
     /// The Store's home (PDG, 2026-11-26): the showcase, the needs, every mini-app with its mosaics of widgets, the
-    /// Home Screens and the wallpapers (no rayons any more).
+    /// Home Screens, the icon packs and the wallpapers (no rayons any more).
     private func magazine(_ proxy: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 34) {
             VStack(alignment: .leading, spacing: 26) {
@@ -228,6 +232,10 @@ struct ExploreView: View {
             VStack(alignment: .leading, spacing: 16) {
                 AisleHeader(aisle: .screens, action: seeAll(.screens))
                 setupsRow
+            }
+            VStack(alignment: .leading, spacing: 16) {
+                AisleHeader(aisle: .icons, action: nil)
+                IconPackStoreSection()
             }
             VStack(alignment: .leading, spacing: 16) {
                 AisleHeader(aisle: .wallpapers, action: nil)
@@ -299,7 +307,7 @@ struct ExploreView: View {
         case .screens: return { router.storePath.append(.setups) }
         case .combos: return { router.storePath.append(.combos) }
         case .packs: return { router.storePath.append(.packs) }
-        case .featured, .wallpapers, .widgets, .themes, .styles: return nil
+        case .featured, .icons, .wallpapers, .widgets, .themes, .styles: return nil
         }
     }
 
@@ -307,6 +315,7 @@ struct ExploreView: View {
         switch item {
         case .featured: featuredRows
         case .screens: setupsRow
+        case .icons: IconPackStoreSection()
         case .wallpapers: WallpaperStoreSection()
         case .widgets: widgetRows
         case .combos: comboRows

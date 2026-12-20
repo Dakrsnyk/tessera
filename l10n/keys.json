@@ -113,7 +113,7 @@
  "%@ (limite de la version gratuite)": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:670: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
+   "App/Screens/Explore/HomeSetupViews.swift:672: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
   ]
  },
  "%@ (max.)": {
@@ -211,7 +211,7 @@
  "%@ : gratuit %@, Premium %@": {
   "placeholders": 3,
   "uses": [
-   "App/Premium/PaywallView.swift:236: .accessibilityLabel(Text(tr(\"\\(title) : gratuit \\(free), Premium \\(premium)\")))"
+   "App/Premium/PaywallView.swift:237: .accessibilityLabel(Text(tr(\"\\(title) : gratuit \\(free), Premium \\(premium)\")))"
   ]
  },
  "%@ L · %@/L · %@ km%@": {
@@ -680,6 +680,18 @@
   "placeholders": 2,
   "uses": [
    "App/Screens/MiniApps/Studies/StudiesApp.swift:401: detail: tr(\"\\(TF.decimal(ProductivityMath.focusMinutes(model.productivity, weekOf: now) / 60, 1)) h sur \\(TF.int(model.productivity.weeklyFocusGoalHours)) h cette semaine\"))"
+  ]
+ },
+ "%@ icônes": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:158: Text(tr(\"\\(IconPackSymbol.allCases.count) icônes\"))"
+  ]
+ },
+ "%@ icônes pour habiller tes apps dans le même esprit.": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Explore/HomeSetupViews.swift:829: Text(tr(\"\\(IconPackSymbol.allCases.count) icônes pour habiller tes apps dans le même esprit.\"))"
   ]
  },
  "%@ j": {
@@ -1153,7 +1165,7 @@
  "%@ widgets inclus": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:749: SectionHeader(title: tr(\"\\(setup.widgets.count) widgets inclus\"))"
+   "App/Screens/Explore/HomeSetupViews.swift:754: SectionHeader(title: tr(\"\\(setup.widgets.count) widgets inclus\"))"
   ]
  },
  "%@ widgets · %@": {
@@ -1324,8 +1336,8 @@
  "%@ · série %@/%@": {
   "placeholders": 3,
   "uses": [
-   "Shared/Render/Tiles/FitnessTiles.swift:98: tile.detail = tr(\"\\(exercise.name) · série \\(active.setIndex + 1)/\\(exercise.sets)\")",
-   "Shared/Render/Tiles/FitnessTiles.swift:123: tile.caption = tr(\"\\(exercise.name) · série \\(setNumber)/\\(exercise.sets)\")"
+   "Shared/Render/Tiles/FitnessTiles.swift:98: tile.detail = tr(\"\\(exercise.name) · série \\(active.setIndex + 1)/\\(exercise.plannedSets)\")",
+   "Shared/Render/Tiles/FitnessTiles.swift:123: tile.caption = tr(\"\\(exercise.name) · série \\(setNumber)/\\(exercise.plannedSets)\")"
   ]
  },
  "%@ · série de %@ j": {
@@ -1346,7 +1358,7 @@
  "%@ × %@ kg": {
   "placeholders": 2,
   "uses": [
-   "App/Core/AdExport.swift:701: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
+   "App/Core/AdExport.swift:735: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
    "App/Core/MarketingShots.swift:138: load: tr(\"\\(8) × \\(60) kg\"),"
   ]
  },
@@ -1540,10 +1552,10 @@
  ", Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:504: .accessibilityLabel(Text(tr(\"Style \\(look.name)\\(look.isPremium && !model.isPremium ? tr(\", Premium\") : \"\")\")))",
-   "App/Screens/Explore/ExploreView.swift:783: .accessibilityLabel(Text(tr(\"Style \\(theme.name)\\(showsLock ? tr(\", Premium\") : \"\")\")))",
-   "App/Screens/Explore/StoreMiniAppMosaic.swift:101: .accessibilityLabel(Text(verbatim: pick.name + (locked ? tr(\", Premium\") : \"\")))",
-   "App/Screens/Explore/WallpaperCollection.swift:69: var spokenName: String { name + (isPremium ? tr(\", Premium\") : \"\") }"
+   "App/Screens/Explore/ExploreView.swift:513: .accessibilityLabel(Text(tr(\"Style \\(look.name)\\(look.isPremium && !model.isPremium ? tr(\", Premium\") : \"\")\")))",
+   "App/Screens/Explore/ExploreView.swift:792: .accessibilityLabel(Text(tr(\"Style \\(theme.name)\\(showsLock ? tr(\", Premium\") : \"\")\")))",
+   "App/Screens/Explore/IconPacks.swift:166: .accessibilityLabel(Text(\"\\(tr(\"Pack d'icônes\")) \\(pack.name)\\(pack.isPremium ? tr(\", Premium\") : \"\")\"))",
+   "App/Screens/Explore/StoreMiniAppMosaic.swift:101: .accessibilityLabel(Text(verbatim: pick.name + (locked ? tr(\", Premium\") : \"\")))"
   ]
  },
  ", et ton objectif de protéines est atteint.": {
@@ -2270,7 +2282,7 @@
  "Aa": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:758: Text(tr(\"Aa\"))",
+   "App/Screens/Explore/ExploreView.swift:767: Text(tr(\"Aa\"))",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:747: Text(\"Aa\")"
   ]
  },
@@ -2674,6 +2686,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesApplePay.swift:245: Text(isOn ? tr(\"Activé\") : tr(\"Sans raccourci à créer\"))"
+  ]
+ },
+ "Actualités": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:43: case .news: tr(\"Actualités\")"
   ]
  },
  "Actuel": {
@@ -3175,7 +3193,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/HomeSetupViews.swift:524: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
-   "App/Screens/Explore/HomeSetupViews.swift:712: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
+   "App/Screens/Explore/HomeSetupViews.swift:717: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:482: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/MyWidgets/MyWidgetsView.swift:307: .accessibilityLabel(Text(design.isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))"
   ]
@@ -3201,7 +3219,7 @@
  "Ajouter les %@ widgets": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:721: return tr(\"Ajouter les \\(setup.widgets.count) widgets\")"
+   "App/Screens/Explore/HomeSetupViews.swift:726: return tr(\"Ajouter les \\(setup.widgets.count) widgets\")"
   ]
  },
  "Ajouter les événements de mon calendrier": {
@@ -3788,6 +3806,12 @@
    "Shared/Model/StyleLibraryData.swift:3443: list.append(StyleLook(id: \"sirop-vitre\", name: tr(\"Sirop en verre\"), summary: tr(\"Ambre translucide, coins doux, chiffres ronds\"), family: \"verre\", themeID: .dark, accentHex: \"FFA43A\", background: .gr"
   ]
  },
+ "Amis": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:24: case .people: tr(\"Amis\")"
+  ]
+ },
  "Amortis avec les mains près du sol.": {
   "placeholders": 0,
   "uses": [
@@ -4142,7 +4166,8 @@
  "Appareil photo": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Editor/HomeScreenPreview.swift:33: FakeApp(name: tr(\"Appareil photo\"), symbol: \"camera.fill\"),"
+   "App/Screens/Editor/HomeScreenPreview.swift:33: FakeApp(name: tr(\"Appareil photo\"), symbol: \"camera.fill\"),",
+   "App/Screens/Explore/IconPacks.swift:25: case .camera: tr(\"Appareil photo\")"
   ]
  },
  "Apparence": {
@@ -4155,6 +4180,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/StudioPanels.swift:520: StudioGroup(title: tr(\"Apparence du graphique\")) {"
+  ]
+ },
+ "Appel vidéo": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:23: case .video: tr(\"Appel vidéo\")"
   ]
  },
  "Appeler le comptable": {
@@ -4382,7 +4413,8 @@
  "Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:812: case .denied: tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")",
+   "App/Screens/Explore/HomeSetupViews.swift:850: case .denied: tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")",
+   "App/Screens/Explore/IconPacks.swift:372: case .denied: tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")",
    "App/Screens/Explore/WallpaperCollection.swift:412: case .denied: return tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")"
   ]
  },
@@ -4743,6 +4775,12 @@
    "Shared/Domains/ExerciseLibrary.swift:766: aka: [\"abducteurs\", \"abduction\"], cues: [tr(\"Assis, écarte les jambes contre la résistance, reviens lentement.\")]),"
   ]
  },
+ "Assistant": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:58: case .spark: tr(\"Assistant\")"
+  ]
+ },
  "Assomption": {
   "placeholders": 0,
   "uses": [
@@ -5079,7 +5117,7 @@
  "Aucun résultat": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:625: title: tr(\"Aucun résultat\"),"
+   "App/Screens/Explore/ExploreView.swift:634: title: tr(\"Aucun résultat\"),"
   ]
  },
  "Aucun résultat. Essaie un autre nom ou saisis le placement à la main.": {
@@ -5413,7 +5451,7 @@
  "Aussi pour l'écran verrouillé : %@.": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:770: Text(tr(\"Aussi pour l'écran verrouillé : \\(setup.lockOnlyWidgets.map { $0.kind.title }.joined(separator: \", \")).\"))"
+   "App/Screens/Explore/HomeSetupViews.swift:775: Text(tr(\"Aussi pour l'écran verrouillé : \\(setup.lockOnlyWidgets.map { $0.kind.title }.joined(separator: \", \")).\"))"
   ]
  },
  "Australie": {
@@ -5766,6 +5804,12 @@
    "Shared/Model/StyleLibraryData.swift:7919: list.append(StyleLook(id: \"retro-walkman\", name: tr(\"Baladeur\"), summary: tr(\"Gris métal, boutons jaunes, plein relief\"), family: \"retro\", themeID: .light, accentHex: \"FFB400\", background: .gradient, "
   ]
  },
+ "Balados": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:31: case .mic: tr(\"Balados\")"
+  ]
+ },
  "Balaie une règle vers la gauche pour la supprimer. Les dépenses déjà notées ne changent pas.": {
   "placeholders": 0,
   "uses": [
@@ -5900,6 +5944,12 @@
    "Shared/Model/WorldCities.swift:43: WorldCity(id: \"Asia/Bangkok\", name: tr(\"Bangkok\"), country: tr(\"Thaïlande\")),"
   ]
  },
+ "Banque": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:46: case .bank: tr(\"Banque\")"
+  ]
+ },
  "Banquise": {
   "placeholders": 0,
   "uses": [
@@ -6029,7 +6079,7 @@
  "Bas du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:1021: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
+   "App/Core/AdExport.swift:1055: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "Shared/Data/SampleData.swift:144: let lower = Routine(name: tr(\"Bas du corps\"), exercises: ["
   ]
  },
@@ -6318,8 +6368,8 @@
   "uses": [
    "App/Premium/OnboardingOffer.swift:154: message = tr(\"Bienvenue dans Ardane Premium !\")",
    "App/Premium/OnboardingOffer.swift:162: message = tr(\"Bienvenue dans Ardane Premium !\")",
-   "App/Premium/PaywallView.swift:290: message = tr(\"Bienvenue dans Ardane Premium !\")",
-   "App/Premium/PaywallView.swift:335: message = tr(\"Bienvenue dans Ardane Premium !\")"
+   "App/Premium/PaywallView.swift:291: message = tr(\"Bienvenue dans Ardane Premium !\")",
+   "App/Premium/PaywallView.swift:336: message = tr(\"Bienvenue dans Ardane Premium !\")"
   ]
  },
  "Bilan": {
@@ -6969,6 +7019,12 @@
    "Shared/Model/StyleLibraryData.swift:1882: list.append(StyleLook(id: \"riche-bordeaux-or\", name: tr(\"Bordeaux et Or\"), summary: tr(\"Bordeaux plat, gros filet d'or, Bodoni\"), family: \"riche\", themeID: .dark, accentHex: \"E0B95A\", background: .col"
   ]
  },
+ "Bordeaux et or": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:82: case .burgundy: tr(\"Bordeaux et or\")"
+  ]
+ },
  "Bordeaux plat, gros filet d'or, Bodoni": {
   "placeholders": 0,
   "uses": [
@@ -7055,6 +7111,18 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:1192: list.append(StyleLook(id: \"prime-bourse\", name: tr(\"Bourse\"), summary: tr(\"Vert sur noir, ticker dense, pointillés\"), family: \"prime\", themeID: .dark, accentHex: \"3FD07A\", background: .gradient, font:"
+  ]
+ },
+ "Bourse [app]": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:47: case .chart: tr(\"Bourse\", context: \"app\")"
+  ]
+ },
+ "Boutique": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:44: case .bag: tr(\"Boutique\")"
   ]
  },
  "Boutons": {
@@ -7921,6 +7989,12 @@
    "App/Screens/Profile/NutritionTargetsCard.swift:31: Text(tr(\"Calcul automatique\")).font(.subheadline.weight(.semibold))"
   ]
  },
+ "Calculatrice": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:48: case .calculator: tr(\"Calculatrice\")"
+  ]
+ },
  "Calcule tes besoins du jour": {
   "placeholders": 0,
   "uses": [
@@ -8283,6 +8357,7 @@
  "Carbone": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:79: case .carbon: tr(\"Carbone\")",
    "Shared/Model/StyleLibraryData.swift:9499: list.append(StyleLook(id: \"brut-carbone\", name: tr(\"Carbone\"), summary: tr(\"Noir mat, biseau rétro, balayage de lignes\"), family: \"brutal\", themeID: .dark, accentHex: \"7CFF6B\", background: .color(\"1C1",
    "Shared/Theme/Theme.swift:425: id: .carbon, name: tr(\"Carbone\"), tagline: tr(\"Fibre sombre et relief\"), isPremium: true,"
   ]
@@ -9278,7 +9353,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:107: ProgressView(tr(\"Chargement des offres…\"))",
-   "App/Premium/PaywallView.swift:242: ProgressView(tr(\"Chargement des offres…\"))"
+   "App/Premium/PaywallView.swift:243: ProgressView(tr(\"Chargement des offres…\"))"
   ]
  },
  "Chargement des états financiers…": {
@@ -9754,7 +9829,7 @@
  "Choisis un widget ou sauvegarde son style": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:242: Text(tr(\"Choisis un widget ou sauvegarde son style\"))"
+   "App/Screens/Explore/ExploreView.swift:250: Text(tr(\"Choisis un widget ou sauvegarde son style\"))"
   ]
  },
  "Choisis un widget ou sauvegarde son style.": {
@@ -9868,6 +9943,7 @@
  "Chrome liquide": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:80: case .chrome: tr(\"Chrome liquide\")",
    "Shared/Model/StyleLibraryData.swift:2415: list.append(StyleLook(id: \"chrome-liquide\", name: tr(\"Chrome liquide\"), summary: tr(\"Reflets chromés fluides, capsule brillante\"), family: \"chrome\", themeID: .dark, accentHex: \"9FD3FF\", background: .g"
   ]
  },
@@ -10291,7 +10367,7 @@
  "Combinaisons": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:659: MagazineHeader(title: tr(\"Combinaisons\"), subtitle: Fmt.plural(combos.count, tr(\"combinaison\"), tr(\"combinaisons\")))",
+   "App/Screens/Explore/ExploreView.swift:668: MagazineHeader(title: tr(\"Combinaisons\"), subtitle: Fmt.plural(combos.count, tr(\"combinaison\"), tr(\"combinaisons\")))",
    "App/Screens/Explore/StoreCombos.swift:339: .navigationTitle(tr(\"Combinaisons\"))"
   ]
  },
@@ -10305,7 +10381,7 @@
  "Combinés": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:32: case .combos: tr(\"Combinés\")"
+   "App/Screens/Explore/ExploreView.swift:33: case .combos: tr(\"Combinés\")"
   ]
  },
  "Commandes": {
@@ -10619,7 +10695,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:535: Button { openURL(PremiumConfiguration.termsURL) } label: { linkLabel(tr(\"Conditions\")) }",
-   "App/Premium/PaywallView.swift:323: Button(tr(\"Conditions\")) { openURL(PremiumConfiguration.termsURL) }"
+   "App/Premium/PaywallView.swift:324: Button(tr(\"Conditions\")) { openURL(PremiumConfiguration.termsURL) }"
   ]
  },
  "Conditions d'utilisation": {
@@ -10639,7 +10715,7 @@
   "uses": [
    "App/Core/MarketingShots.swift:932: MarketingHeadline(eyebrow: tr(\"Confidentialité\"), title: tr(\"Tes données\\nrestent à toi.\"), subtitle: tr(\"Sans compte, sans pub, sans suivi.\"))",
    "App/Premium/OnboardingOffer.swift:537: Button { openURL(PremiumConfiguration.privacyURL) } label: { linkLabel(tr(\"Confidentialité\")) }",
-   "App/Premium/PaywallView.swift:324: Button(tr(\"Confidentialité\")) { openURL(PremiumConfiguration.privacyURL) }",
+   "App/Premium/PaywallView.swift:325: Button(tr(\"Confidentialité\")) { openURL(PremiumConfiguration.privacyURL) }",
    "App/Screens/Profile/ProfileView.swift:204: Label(tr(\"Confidentialité\"), systemImage: \"hand.raised\")"
   ]
  },
@@ -11305,6 +11381,12 @@
   "uses": [
    "Shared/Data/PayloadLoader.swift:133: TaskItem(title: tr(\"Courir 5 km\"), isDone: true, completedAt: now),",
    "Shared/Data/SampleData.swift:35: TaskItem(title: tr(\"Courir 5 km\"), isDone: true, completedAt: now, due: DateMath.startOfDay(now)),"
+  ]
+ },
+ "Courriel": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:22: case .mail: tr(\"Courriel\")"
   ]
  },
  "Courrier tapé, pointillés, chiffres mono": {
@@ -12184,8 +12266,14 @@
  "Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:814: case .saved: tr(\"Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».\")",
+   "App/Screens/Explore/HomeSetupViews.swift:852: case .saved: tr(\"Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».\")",
    "App/Screens/Explore/WallpaperCollection.swift:414: case .saved: return tr(\"Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».\")"
+  ]
+ },
+ "Dans Raccourcis, l'app d'Apple, crée un raccourci avec l'action « Ouvrir l'app » et choisis l'app": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:306: AddStepRow(number: 2, symbol: \"plus\", text: tr(\"Dans Raccourcis, l'app d'Apple, crée un raccourci avec l'action « Ouvrir l'app » et choisis l'app\"))"
   ]
  },
  "Dans ce widget": {
@@ -12877,7 +12965,7 @@
  "Des ensembles de widgets pour un usage : études, sport, voyage…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:74: case .packs: tr(\"Des ensembles de widgets pour un usage : études, sport, voyage…\")"
+   "App/Screens/Explore/ExploreView.swift:78: case .packs: tr(\"Des ensembles de widgets pour un usage : études, sport, voyage…\")"
   ]
  },
  "Des fiches à réviser.": {
@@ -12889,13 +12977,19 @@
  "Des fonds d'écran créés pour Ardane : mer, noir et blanc, dégradés, nuit, forêt et matières.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:71: case .wallpapers: tr(\"Des fonds d'écran créés pour Ardane : mer, noir et blanc, dégradés, nuit, forêt et matières.\")"
+   "App/Screens/Explore/ExploreView.swift:75: case .wallpapers: tr(\"Des fonds d'écran créés pour Ardane : mer, noir et blanc, dégradés, nuit, forêt et matières.\")"
   ]
  },
  "Des habitudes à suivre": {
   "placeholders": 0,
   "uses": [
    "App/Screens/Profile/ProfileTopics.swift:832: QuestionCard(title: tr(\"Des habitudes à suivre\"), detail: tr(\"Touche celles qui te parlent : elles arrivent dans Habitudes.\")) {"
+  ]
+ },
+ "Des icônes assorties pour habiller tes apps, à poser avec Raccourcis.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/ExploreView.swift:74: case .icons: tr(\"Des icônes assorties pour habiller tes apps, à poser avec Raccourcis.\")"
   ]
  },
  "Des idées pour la suite de ta journée": {
@@ -12975,7 +13069,7 @@
  "Des écrans d'accueil complets : widgets et fond d'écran assortis.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:70: case .screens: tr(\"Des écrans d'accueil complets : widgets et fond d'écran assortis.\")"
+   "App/Screens/Explore/ExploreView.swift:73: case .screens: tr(\"Des écrans d'accueil complets : widgets et fond d'écran assortis.\")"
   ]
  },
  "Des épaules jusqu'aux bras tendus, charge au-dessus du milieu du pied.": {
@@ -13333,6 +13427,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:7544: list.append(StyleLook(id: \"retro-disco\", name: tr(\"Disco\"), summary: tr(\"Boule à facettes, violet profond, Futura\"), family: \"retro\", themeID: .dark, accentHex: \"FF4FD8\", background: .gradient, font: "
+  ]
+ },
+ "Discussion": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:21: case .chat: tr(\"Discussion\")"
   ]
  },
  "Dispersion arc-en-ciel, bord dégradé, données": {
@@ -13841,8 +13941,9 @@
  "Débloquer avec Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:833: Text(needsPremium ? tr(\"Débloquer avec Premium\") : tr(\"Personnaliser et ajouter\"))",
-   "App/Screens/Explore/HomeSetupViews.swift:720: if needsPremium { return tr(\"Débloquer avec Premium\") }",
+   "App/Screens/Explore/ExploreView.swift:842: Text(needsPremium ? tr(\"Débloquer avec Premium\") : tr(\"Personnaliser et ajouter\"))",
+   "App/Screens/Explore/HomeSetupViews.swift:725: if needsPremium { return tr(\"Débloquer avec Premium\") }",
+   "App/Screens/Explore/IconPacks.swift:358: if needsPremium { return tr(\"Débloquer avec Premium\") }",
    "App/Screens/Explore/WallpaperCollection.swift:401: if needsPremium { return tr(\"Débloquer avec Premium\") }"
   ]
  },
@@ -14605,7 +14706,7 @@
  "Développé couché": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:698: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
+   "App/Core/AdExport.swift:732: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
    "App/Core/MarketingShots.swift:135: exercise: tr(\"Développé couché\"),",
    "App/Screens/Spaces/LockScreenCreator.swift:121: exercise: tr(\"Développé couché\"), setNumber: 3, sets: 4, load: tr(\"8 × 60 kg\"),",
    "Shared/Data/SampleData.swift:139: ExerciseTemplate(name: tr(\"Développé couché\"), sets: 4, reps: 8, weight: 60, restSeconds: 120),"
@@ -15125,6 +15226,12 @@
    "Shared/Model/StyleLibraryData.swift:11383: list.append(StyleLook(id: \"sp-endurance\", name: tr(\"Endurance\"), summary: tr(\"Aube orange, longue ligne, minimal\"), family: \"sport\", themeID: .dark, accentHex: \"FFD6B0\", background: .gradient, font: ."
   ]
  },
+ "Enregistre tes icônes dans Photos avec le bouton en bas": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:305: AddStepRow(number: 1, symbol: \"square.and.arrow.down\", text: tr(\"Enregistre tes icônes dans Photos avec le bouton en bas\"))"
+  ]
+ },
  "Enregistrer": {
   "placeholders": 0,
   "uses": [
@@ -15132,6 +15239,12 @@
    "App/Screens/Content/MoneyView.swift:173: Button(tr(\"Enregistrer\"), action: save)",
    "App/Screens/Editor/EditorView.swift:904: if !isNew { return tr(\"Enregistrer\") }",
    "App/Screens/Editor/StudioPanels.swift:691: Text(tr(\"Enregistrer\")).foregroundStyle(.onAccent)"
+  ]
+ },
+ "Enregistrer %@ dans Photos": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:362: return tr(\"Enregistrer \\(count) dans Photos\")"
   ]
  },
  "Enregistrer ce look": {
@@ -15150,7 +15263,8 @@
  "Enregistrer dans Photos": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:797: Label(wallpaperState == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\"),",
+   "App/Screens/Explore/HomeSetupViews.swift:802: Label(wallpaperState == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\"),",
+   "App/Screens/Explore/IconPacks.swift:360: if selection.isEmpty { return tr(\"Enregistrer dans Photos\") }",
    "App/Screens/Explore/WallpaperCollection.swift:402: return state == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\")"
   ]
  },
@@ -15201,7 +15315,8 @@
  "Enregistré dans Photos": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:797: Label(wallpaperState == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\"),",
+   "App/Screens/Explore/HomeSetupViews.swift:802: Label(wallpaperState == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\"),",
+   "App/Screens/Explore/IconPacks.swift:359: if state == .saved { return tr(\"Enregistré dans Photos\") }",
    "App/Screens/Explore/WallpaperCollection.swift:402: return state == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\")"
   ]
  },
@@ -15375,7 +15490,7 @@
  "Essaie un autre mot, ou retire un filtre.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:626: message: tr(\"Essaie un autre mot, ou retire un filtre.\"),"
+   "App/Screens/Explore/ExploreView.swift:635: message: tr(\"Essaie un autre mot, ou retire un filtre.\"),"
   ]
  },
  "Essayer avec un exemple": {
@@ -16308,7 +16423,8 @@
  "Fichiers": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetups.swift:135: static let files = SetupApp(name: tr(\"Fichiers\"), symbol: \"folder.fill\")"
+   "App/Screens/Explore/HomeSetups.swift:135: static let files = SetupApp(name: tr(\"Fichiers\"), symbol: \"folder.fill\")",
+   "App/Screens/Explore/IconPacks.swift:40: case .folder: tr(\"Fichiers\")"
   ]
  },
  "Filet de porc cuit": {
@@ -16577,7 +16693,7 @@
  "Fond d'écran · %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:788: Text(tr(\"Fond d'écran · \\(setup.wallpaper.title)\"))"
+   "App/Screens/Explore/HomeSetupViews.swift:793: Text(tr(\"Fond d'écran · \\(setup.wallpaper.title)\"))"
   ]
  },
  "Fond lin, initiale suggérée par un cercle d'or": {
@@ -16602,7 +16718,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/PaywallView.swift:217: comparisonRow(tr(\"Fonds d'écran\"), free: \"\\(WallpaperCatalog.all.filter { !$0.isPremium }.count)\", premium: \"\\(WallpaperCatalog.all.count)\")",
-   "App/Screens/Explore/ExploreView.swift:30: case .wallpapers: tr(\"Fonds d'écran\")"
+   "App/Screens/Explore/ExploreView.swift:31: case .wallpapers: tr(\"Fonds d'écran\")"
   ]
  },
  "Fonds et polices": {
@@ -16874,7 +16990,7 @@
  "Full body": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:1021: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
+   "App/Core/AdExport.swift:1055: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "Shared/Data/SampleData.swift:149: let full = Routine(name: tr(\"Full body\"), exercises: [",
    "Shared/Domains/ExerciseLibrary.swift:51: case .fullBody: tr(\"Full body\")"
   ]
@@ -17634,7 +17750,7 @@
  "Gratuits": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:87: case .free: tr(\"Gratuits\")",
+   "App/Screens/Explore/ExploreView.swift:91: case .free: tr(\"Gratuits\")",
    "Shared/Model/StyleLibrary.swift:84: case .free: tr(\"Gratuits\")"
   ]
  },
@@ -17891,6 +18007,12 @@
    "Shared/Model/StyleLibraryData.swift:5228: list.append(StyleLook(id: \"jeu-hud\", name: tr(\"HUD de jeu\"), summary: tr(\"Coins tronqués, barres fines, cyan sur noir\"), family: \"gaming\", themeID: .dark, accentHex: \"19E3FF\", background: .color(\"060B"
   ]
  },
+ "Habille tes apps dans le style de ton écran : %@ packs de %@ icônes, à enregistrer dans Photos.": {
+  "placeholders": 2,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:394: detail: tr(\"Habille tes apps dans le style de ton écran : \\(IconPack.allCases.count) packs de \\(IconPackSymbol.allCases.count) icônes, à enregistrer dans Photos.\"),"
+  ]
+ },
  "Habitude": {
   "placeholders": 0,
   "uses": [
@@ -18131,8 +18253,8 @@
  "Haut du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:688: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
-   "App/Core/AdExport.swift:1021: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
+   "App/Core/AdExport.swift:722: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
+   "App/Core/AdExport.swift:1055: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "App/Core/MarketingShots.swift:133: WorkoutActivityAttributes(routineName: tr(\"Haut du corps\")),",
    "App/Screens/Spaces/LockScreenCreator.swift:119: let attributes = WorkoutActivityAttributes(routineName: tr(\"Haut du corps\"))"
   ]
@@ -18449,6 +18571,7 @@
   "uses": [
    "App/Screens/Editor/HomeScreenPreview.swift:36: FakeApp(name: tr(\"Horloge\"), symbol: \"clock.fill\"),",
    "App/Screens/Explore/HomeSetups.swift:125: static let clock = SetupApp(name: tr(\"Horloge\"), symbol: \"clock.fill\")",
+   "App/Screens/Explore/IconPacks.swift:33: case .clock: tr(\"Horloge\")",
    "Shared/Model/KindCatalog.swift:118: KindInfo(kind: .clock, title: tr(\"Horloge\"), summary: tr(\"L'heure et la date, sans rien de plus.\"), category: .time, symbol: \"clock\", isPremium: false, families: SM, keywords: [\"heure\", \"time\", \"minim"
   ]
  },
@@ -18578,6 +18701,7 @@
  "Icône de l'app": {
   "placeholders": 0,
   "uses": [
+   "App/Premium/PaywallView.swift:206: comparisonRow(tr(\"Icône de l'app\"), free: \"1\", premium: \"\\(AppIconChoice.all.count)\")",
    "App/Screens/Profile/AppIconPicker.swift:44: .navigationTitle(tr(\"Icône de l'app\"))",
    "App/Screens/Profile/AppIconPicker.swift:47: .alert(tr(\"Icône de l'app\"), isPresented: $failed) {",
    "App/Screens/Profile/ProfileView.swift:106: Label(tr(\"Icône de l'app\"), systemImage: \"app.badge\")"
@@ -18592,8 +18716,13 @@
  "Icônes": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:206: comparisonRow(tr(\"Icônes\"), free: \"1\", premium: \"\\(AppIconChoice.all.count)\")",
    "App/Screens/Editor/StudioPanels.swift:405: StudioColorRow(title: tr(\"Icônes\"), hex: $design.style.iconHex, fallback: style.icon)"
+  ]
+ },
+ "Icônes assorties · %@": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/Explore/HomeSetupViews.swift:827: Text(tr(\"Icônes assorties · \\(iconPack.name)\"))"
   ]
  },
  "Idées": {
@@ -18845,7 +18974,7 @@
  "Imports (horaire, CSV, Stripe)": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:218: comparisonRow(tr(\"Imports (horaire, CSV, Stripe)\"), free: \"—\", premium: \"✓\")"
+   "App/Premium/PaywallView.swift:219: comparisonRow(tr(\"Imports (horaire, CSV, Stripe)\"), free: \"—\", premium: \"✓\")"
   ]
  },
  "Impossible d'obtenir les taux de la BCE. Vérifie ta connexion, puis réessaie.": {
@@ -19364,6 +19493,12 @@
    "Shared/Domains/WeekdayRepeat.swift:41: case 4: tr(\"Jeudi\")"
   ]
  },
+ "Jeux": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:57: case .game: tr(\"Jeux\")"
+  ]
+ },
  "Joaillerie": {
   "placeholders": 0,
   "uses": [
@@ -19835,7 +19970,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:148: message = tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")",
-   "App/Premium/PaywallView.swift:284: message = tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")",
+   "App/Premium/PaywallView.swift:285: message = tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")",
    "App/Premium/PremiumStore.swift:183: case .failed: tr(\"L'App Store n'a pas pu être joint. Vérifie ta connexion, puis réessaie.\")"
   ]
  },
@@ -20084,7 +20219,7 @@
  "L'image n'a pas pu être enregistrée. Réessaie.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:813: case .failed: tr(\"L'image n'a pas pu être enregistrée. Réessaie.\")",
+   "App/Screens/Explore/HomeSetupViews.swift:851: case .failed: tr(\"L'image n'a pas pu être enregistrée. Réessaie.\")",
    "App/Screens/Explore/WallpaperCollection.swift:413: case .failed: return tr(\"L'image n'a pas pu être enregistrée. Réessaie.\")"
   ]
  },
@@ -20431,7 +20566,7 @@
  "La sélection de la semaine : un écran, un style et des widgets à découvrir.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:69: case .featured: tr(\"La sélection de la semaine : un écran, un style et des widgets à découvrir.\")"
+   "App/Screens/Explore/ExploreView.swift:72: case .featured: tr(\"La sélection de la semaine : un écran, un style et des widgets à découvrir.\")"
   ]
  },
  "La série en cours d'une habitude et ses 30 derniers jours.": {
@@ -21112,7 +21247,7 @@
  "Le même widget dans chaque style : choisis l'allure qui te plaît.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:76: case .styles: tr(\"Le même widget dans chaque style : choisis l'allure qui te plaît.\")"
+   "App/Screens/Explore/ExploreView.swift:80: case .styles: tr(\"Le même widget dans chaque style : choisis l'allure qui te plaît.\")"
   ]
  },
  "Le nom": {
@@ -21426,13 +21561,13 @@
  "Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonnement dans les réglages de ton compte App Store. L'essai gratuit s'applique une seule fois par compte ; s'il n'est pas annulé au moins 24 h avant sa fin, l'abonnement est débité au prix normal.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:317: ? tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
+   "App/Premium/PaywallView.swift:318: ? tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
   ]
  },
  "Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonnement dans les réglages de ton compte App Store. L'essai gratuit s'applique une seule fois par compte ; s'il n'est pas annulé au moins 24 h avant sa fin, l'abonnement est débité au prix normal. L'achat à vie est un paiement unique, sans renouvellement.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:318: : tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
+   "App/Premium/PaywallView.swift:319: : tr(\"Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période en cours. Le paiement est débité sur ton compte Apple. Tu peux gérer ou annuler l'abonne"
   ]
  },
  "Les achats ne sont pas autorisés sur cet appareil.": {
@@ -21570,7 +21705,7 @@
  "Les fonds d'écran Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:843: title: tr(\"Les fonds d'écran Premium\"),",
+   "App/Screens/Explore/HomeSetupViews.swift:881: title: tr(\"Les fonds d'écran Premium\"),",
    "App/Screens/Explore/WallpaperCollection.swift:426: title: tr(\"Les fonds d'écran Premium\"),"
   ]
  },
@@ -21615,6 +21750,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/StoreMagazine.swift:529: case .halloween: tr(\"Les héros de la nuit\")"
+  ]
+ },
+ "Les icônes n'ont pas pu être enregistrées. Réessaie.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:373: case .failed: tr(\"Les icônes n'ont pas pu être enregistrées. Réessaie.\")"
   ]
  },
  "Les jambes battent en petits mouvements rapides.": {
@@ -21725,6 +21866,12 @@
    "Shared/Domains/ExerciseLibrary.swift:424: range: tr(\"Les omoplates décollent, le bas du dos reste au sol.\"),"
   ]
  },
+ "Les packs d'icônes Premium": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:393: title: tr(\"Les packs d'icônes Premium\"),"
+  ]
+ },
  "Les photos": {
   "placeholders": 0,
   "uses": [
@@ -21746,7 +21893,7 @@
  "Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:844: detail: tr(\"Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.\"),",
+   "App/Screens/Explore/HomeSetupViews.swift:882: detail: tr(\"Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.\"),",
    "App/Screens/Explore/WallpaperCollection.swift:427: detail: tr(\"Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.\"),"
   ]
  },
@@ -21760,6 +21907,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Nutrition/ScanRecapView.swift:319: Text(tr(\"Les portions estimées d'après une photo ne sont pas des mesures : ajuste-les.\"))"
+  ]
+ },
+ "Les poser sur ton écran d'accueil": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:301: Text(tr(\"Les poser sur ton écran d'accueil\"))"
   ]
  },
  "Les rappels ci-dessous partent une fois les notifications autorisées.": {
@@ -21861,7 +22014,7 @@
  "Les widgets marqués « Exemple » montrent des données d'exemple. Tu donneras les tiennes dans le Studio, widget par widget.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:816: Label(tr(\"Les widgets marqués « Exemple » montrent des données d'exemple. Tu donneras les tiennes dans le Studio, widget par widget.\"), systemImage: \"sparkles\")"
+   "App/Screens/Explore/ExploreView.swift:825: Label(tr(\"Les widgets marqués « Exemple » montrent des données d'exemple. Tu donneras les tiennes dans le Studio, widget par widget.\"), systemImage: \"sparkles\")"
   ]
  },
  "Les widgets qui l'affichent reviendront au modèle par défaut.": {
@@ -21885,7 +22038,7 @@
  "Les écrans d'accueil assortis": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:455: shelfRow(tr(\"Les écrans d'accueil assortis\")) {"
+   "App/Screens/Explore/ExploreView.swift:464: shelfRow(tr(\"Les écrans d'accueil assortis\")) {"
   ]
  },
  "Les épaules restent au-dessus des pieds.": {
@@ -22086,7 +22239,7 @@
  "Liquidités": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:1057: Holding(id: id(\"05\"), kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_250, costBasis: 1_250),",
+   "App/Core/AdExport.swift:1091: Holding(id: id(\"05\"), kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_250, costBasis: 1_250),",
    "App/Screens/Spaces/HoldingEditor.swift:433: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
    "App/Screens/Spaces/HoldingEditor.swift:434: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
    "App/Screens/Spaces/HoldingEditor.swift:684: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }"
@@ -22184,7 +22337,8 @@
  "Livres": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetups.swift:127: static let books = SetupApp(name: tr(\"Livres\"), symbol: \"book.fill\")"
+   "App/Screens/Explore/HomeSetups.swift:127: static let books = SetupApp(name: tr(\"Livres\"), symbol: \"book.fill\")",
+   "App/Screens/Explore/IconPacks.swift:42: case .book: tr(\"Livres\")"
   ]
  },
  "Logement": {
@@ -22782,6 +22936,7 @@
  "Maison": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:54: case .home: tr(\"Maison\")",
    "Shared/Domains/Budget.swift:154: case .housing: tr(\"Maison\")",
    "Shared/Domains/Budget.swift:272: BudgetCategory(id: BudgetState.fixedID(5), name: tr(\"Maison\"), symbol: \"house\", colorHex: \"B7791F\", monthlyLimit: 150),"
   ]
@@ -23117,6 +23272,7 @@
  "Matcha": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:78: case .matcha: tr(\"Matcha\")",
    "Shared/Model/StyleLibraryData.swift:196: list.append(StyleLook(id: \"aura-matcha\", name: tr(\"Matcha\"), summary: tr(\"Vert sauge brumeux, feuilles, forme ronde\"), family: \"aura\", themeID: .dark, accentHex: \"7FB88A\", background: .gradient, font:"
   ]
  },
@@ -23278,7 +23434,7 @@
  "Merci ! Tous les widgets et tous les styles sont débloqués.": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:271: Text(tr(\"Merci ! Tous les widgets et tous les styles sont débloqués.\"))"
+   "App/Premium/PaywallView.swift:272: Text(tr(\"Merci ! Tous les widgets et tous les styles sont débloqués.\"))"
   ]
  },
  "Merci pour ton soutien": {
@@ -23539,7 +23695,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/HomeScreenPreview.swift:44: FakeApp(name: tr(\"Messages\"), symbol: \"message.fill\"),",
-   "App/Screens/Explore/HomeSetups.swift:117: static let messages = SetupApp(name: tr(\"Messages\"), symbol: \"message.fill\")"
+   "App/Screens/Explore/HomeSetups.swift:117: static let messages = SetupApp(name: tr(\"Messages\"), symbol: \"message.fill\")",
+   "App/Screens/Explore/IconPacks.swift:20: case .message: tr(\"Messages\")"
   ]
  },
  "Mets-toi en position d'étirement.": {
@@ -24096,6 +24253,12 @@
    "Shared/Model/StyleLibraryData.swift:1145: list.append(StyleLook(id: \"prime-monolithe\", name: tr(\"Monolithe\"), summary: tr(\"Noir absolu, rien d'autre qu'un grand chiffre\"), family: \"prime\", themeID: .dark, accentHex: \"FFFFFF\", background: .col"
   ]
  },
+ "Montage [video]": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:27: case .clapper: tr(\"Montage\", context: \"video\")"
+  ]
+ },
  "Montagne": {
   "placeholders": 0,
   "uses": [
@@ -24300,6 +24463,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:8228: list.append(StyleLook(id: \"neon-motel\", name: tr(\"Motel route 66\"), summary: tr(\"Flèche rouge, VACANCY en capitales\"), family: \"neon\", themeID: .dark, accentHex: \"FF2D2D\", background: .color(\"0B0A12\")"
+  ]
+ },
+ "Mots de passe": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:56: case .lock: tr(\"Mots de passe\")"
   ]
  },
  "Mountain climbers": {
@@ -24542,7 +24711,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/HomeScreenPreview.swift:46: FakeApp(name: tr(\"Musique\"), symbol: \"music.note\")",
-   "App/Screens/Explore/HomeSetups.swift:119: static let music = SetupApp(name: tr(\"Musique\"), symbol: \"music.note\")"
+   "App/Screens/Explore/HomeSetups.swift:119: static let music = SetupApp(name: tr(\"Musique\"), symbol: \"music.note\")",
+   "App/Screens/Explore/IconPacks.swift:29: case .music: tr(\"Musique\")"
   ]
  },
  "Musée": {
@@ -24629,7 +24799,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/HomeScreenPreview.swift:35: FakeApp(name: tr(\"Météo\"), symbol: \"cloud.sun.fill\"),",
-   "App/Screens/Explore/HomeSetups.swift:128: static let weather = SetupApp(name: tr(\"Météo\"), symbol: \"cloud.sun.fill\")"
+   "App/Screens/Explore/HomeSetups.swift:128: static let weather = SetupApp(name: tr(\"Météo\"), symbol: \"cloud.sun.fill\")",
+   "App/Screens/Explore/IconPacks.swift:34: case .weather: tr(\"Météo\")"
   ]
  },
  "Même heure": {
@@ -24689,6 +24860,12 @@
    "Shared/Model/Packs.swift:106: WidgetPack(id: \"nature\", name: tr(\"Nature\"), tagline: tr(\"Habitudes, lune et calendrier, au cœur de la forêt.\"), symbol: \"tree.fill\",",
    "Shared/Model/StyleLibrary.swift:122: StyleFamily(id: \"nature\", name: tr(\"Nature\")),",
    "Shared/Theme/Theme.swift:570: id: .nature, name: tr(\"Nature\"), tagline: tr(\"Forêt profonde, feuillage et lumière verte\"), isPremium: true,"
+  ]
+ },
+ "Navigateur": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:36: case .globe: tr(\"Navigateur\")"
   ]
  },
  "Neige": {
@@ -25357,7 +25534,8 @@
  "Notes [app]": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetups.swift:123: static let notes = SetupApp(name: tr(\"Notes\", context: \"app\"), symbol: \"note.text\")"
+   "App/Screens/Explore/HomeSetups.swift:123: static let notes = SetupApp(name: tr(\"Notes\", context: \"app\"), symbol: \"note.text\")",
+   "App/Screens/Explore/IconPacks.swift:38: case .notes: tr(\"Notes\", context: \"app\")"
   ]
  },
  "Notes [text]": {
@@ -25687,6 +25865,12 @@
    "Shared/Domains/Life.swift:144: Holiday(name: tr(\"Noël\"), date: make(year, 12, 25)),",
    "Shared/Domains/Life.swift:159: Holiday(name: tr(\"Noël\"), date: make(year, 12, 25)),",
    "Shared/Theme/Theme.swift:668: id: .christmas, name: tr(\"Noël\"), tagline: tr(\"Vert sapin, rouge et fils d'or\"), isPremium: true,"
+  ]
+ },
+ "Nuage": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:41: case .cloud: tr(\"Nuage\")"
   ]
  },
  "Nuage doux": {
@@ -26205,7 +26389,7 @@
    "App/Screens/Explore/HomeSetups.swift:188: case .ocean: tr(\"Océan\")",
    "App/Screens/Explore/HomeSetups.swift:368: id: \"ocean\", name: tr(\"Océan\"), tagline: tr(\"L'eau, le ciel et tes habitudes, en bleu profond.\"),",
    "App/Screens/Explore/HomeSetups.swift:531: (\"planning-ocean\", tr(\"Océan\"), .ocean, \"12304A\", \"8FD3F4\", \"4AA3D8\", 1),",
-   "Shared/Model/Packs.swift:110: WidgetPack(id: \"water\", name: tr(\"Océan\"), tagline: tr(\"Lune, heure et progression, au fil des vagues.\"), symbol: \"water.waves\","
+   "App/Screens/Explore/IconPacks.swift:84: case .ocean: tr(\"Océan\")"
   ]
  },
  "Océan profond": {
@@ -26610,6 +26794,12 @@
    "Shared/Domains/ExerciseTechniques.swift:53: [tr(\"Ouvre les bras vers l'arrière en arc de cercle.\"), tr(\"Va jusqu'aux bras dans l'alignement des épaules.\"), tr(\"Reviens lentement devant.\")],"
   ]
  },
+ "Ouvre les détails du raccourci (bouton i), puis ajoute-le à l'écran d'accueil": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:307: AddStepRow(number: 3, symbol: \"info.circle\", text: tr(\"Ouvre les détails du raccourci (bouton i), puis ajoute-le à l'écran d'accueil\"))"
+  ]
+ },
  "Ouvrir": {
   "placeholders": 0,
   "uses": [
@@ -26619,6 +26809,7 @@
  "Ouvrir Raccourcis": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:313: Label(tr(\"Ouvrir Raccourcis\"), systemImage: \"arrow.up.forward.app\")",
    "App/Screens/MiniApps/Finances/FinancesApplePay.swift:182: MiniActionButton(title: tr(\"Ouvrir Raccourcis\"), symbol: \"arrow.up.forward.app\", colorHex: accentHex) {"
   ]
  },
@@ -26705,18 +26896,31 @@
    "App/Screens/Explore/StoreMagazine.swift:235: .accessibilityLabel(Text(tr(\"Pack \\(pack.name), \\(pack.kinds.count) widgets. \\(pack.tagline)\")))"
   ]
  },
+ "Pack d'icônes": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:166: .accessibilityLabel(Text(\"\\(tr(\"Pack d'icônes\")) \\(pack.name)\\(pack.isPremium ? tr(\", Premium\") : \"\")\"))"
+  ]
+ },
  "Packs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:33: case .packs: tr(\"Packs\")",
-   "App/Screens/Explore/ExploreView.swift:665: MagazineHeader(title: tr(\"Packs\"), subtitle: Fmt.plural(packs.count, tr(\"pack\"), tr(\"packs\")))",
+   "App/Screens/Explore/ExploreView.swift:34: case .packs: tr(\"Packs\")",
+   "App/Screens/Explore/ExploreView.swift:674: MagazineHeader(title: tr(\"Packs\"), subtitle: Fmt.plural(packs.count, tr(\"pack\"), tr(\"packs\")))",
    "App/Screens/Explore/StoreMagazine.swift:454: .navigationTitle(tr(\"Packs\"))"
+  ]
+ },
+ "Packs d'icônes": {
+  "placeholders": 0,
+  "uses": [
+   "App/Premium/PaywallView.swift:218: comparisonRow(tr(\"Packs d'icônes\"), free: \"\\(IconPack.allCases.filter { !$0.isPremium }.count)\", premium: \"\\(IconPack.allCases.count)\")",
+   "App/Screens/Explore/ExploreView.swift:30: case .icons: tr(\"Packs d'icônes\")"
   ]
  },
  "Packs thématiques": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:34: case .themes: tr(\"Packs thématiques\")"
+   "App/Screens/Explore/ExploreView.swift:35: case .themes: tr(\"Packs thématiques\")"
   ]
  },
  "Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…": {
@@ -26759,6 +26963,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:343: MiniSectionTitle(title: tr(\"Pages\"))"
+  ]
+ },
+ "Paiement": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:45: case .card: tr(\"Paiement\")"
   ]
  },
  "Paiement en ligne": {
@@ -26908,6 +27118,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/Packs.swift:90: WidgetPack(id: \"retro\", name: tr(\"Rétro\"), tagline: tr(\"Papier chaud et typo ronde, pour tous les jours.\"), symbol: \"camera.macro\","
+  ]
+ },
+ "Papier crème": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:77: case .cream: tr(\"Papier crème\")"
   ]
  },
  "Papier crème et encre": {
@@ -27678,7 +27894,7 @@
  "Personnaliser et ajouter": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:833: Text(needsPremium ? tr(\"Débloquer avec Premium\") : tr(\"Personnaliser et ajouter\"))"
+   "App/Screens/Explore/ExploreView.swift:842: Text(needsPremium ? tr(\"Débloquer avec Premium\") : tr(\"Personnaliser et ajouter\"))"
   ]
  },
  "Personnaliser le widget": {
@@ -27884,8 +28100,8 @@
   "uses": [
    "App/Screens/Editor/HomeScreenPreview.swift:32: FakeApp(name: tr(\"Photos\"), symbol: \"photo.on.rectangle.angled\"),",
    "App/Screens/Explore/HomeSetups.swift:120: static let photos = SetupApp(name: tr(\"Photos\"), symbol: \"photo.on.rectangle.angled\")",
-   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:25: MiniActionButton(title: tr(\"Photos\"), symbol: \"photo.on.rectangle.angled\", colorHex: accentHex) {",
-   "App/Screens/Spaces/CreateFlow.swift:251: Button(tr(\"Photos\")) { startPhotoQuote(.photos) }"
+   "App/Screens/Explore/IconPacks.swift:26: case .photos: tr(\"Photos\")",
+   "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:25: MiniActionButton(title: tr(\"Photos\"), symbol: \"photo.on.rectangle.angled\", colorHex: accentHex) {"
   ]
  },
  "Photos et citations": {
@@ -28146,7 +28362,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/HomeScreenPreview.swift:34: FakeApp(name: tr(\"Plans\"), symbol: \"map.fill\"),",
-   "App/Screens/Explore/HomeSetups.swift:122: static let maps = SetupApp(name: tr(\"Plans\"), symbol: \"map.fill\")"
+   "App/Screens/Explore/HomeSetups.swift:122: static let maps = SetupApp(name: tr(\"Plans\"), symbol: \"map.fill\")",
+   "App/Screens/Explore/IconPacks.swift:35: case .pin: tr(\"Plans\")"
   ]
  },
  "Plaque rivetée": {
@@ -28519,7 +28736,7 @@
  "Plusieurs widgets réunis en un seul, prêts à poser.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:73: case .combos: tr(\"Plusieurs widgets réunis en un seul, prêts à poser.\")"
+   "App/Screens/Explore/ExploreView.swift:77: case .combos: tr(\"Plusieurs widgets réunis en un seul, prêts à poser.\")"
   ]
  },
  "Pneus d'hiver": {
@@ -30710,6 +30927,12 @@
    "App/Screens/Profile/ProfileView.swift:280: Button(tr(\"Recharger les widgets\")) { WidgetCenter.shared.reloadAllTimelines() }"
   ]
  },
+ "Recherche": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:37: case .search: tr(\"Recherche\")"
+  ]
+ },
  "Recherche du prix à cette date…": {
   "placeholders": 0,
   "uses": [
@@ -31281,9 +31504,9 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:90: case .meals: tr(\"Repas\")",
+   "App/Screens/Explore/IconPacks.swift:51: case .food: tr(\"Repas\")",
    "App/Screens/Home/DailySection.swift:426: DailyPager(id: \"nutrition\", titles: [tr(\"Aujourd'hui\"), tr(\"Repas\"), tr(\"7 jours\")]) { page in",
-   "App/Screens/MiniApps/Nutrition/NutritionApp.swift:127: MiniSectionTitle(title: tr(\"Repas\"))",
-   "App/Screens/MiniApps/Nutrition/NutritionPages.swift:203: Picker(tr(\"Repas\"), selection: $meal) {"
+   "App/Screens/MiniApps/Nutrition/NutritionApp.swift:127: MiniSectionTitle(title: tr(\"Repas\"))"
   ]
  },
  "Repas du jour": {
@@ -31735,7 +31958,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/HomeSetupViews.swift:524: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
-   "App/Screens/Explore/HomeSetupViews.swift:712: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
+   "App/Screens/Explore/HomeSetupViews.swift:717: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:482: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/MiniApps/Photos/PhotosHybrid.swift:84: Label(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Favori\"), systemImage: isFavorite ? \"heart.slash\" : \"heart\")"
   ]
@@ -32818,7 +33041,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:116: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
-   "App/Premium/PaywallView.swift:254: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
+   "App/Premium/PaywallView.swift:255: Button(tr(\"Réessayer\")) { Task { await store.loadProducts() } }",
    "App/Screens/MiniApps/Business/BusinessSources.swift:360: Button(tr(\"Réessayer\")) { attempt += 1 }",
    "App/Screens/MiniApps/Nutrition/FoodScanView.swift:181: prominentButton(tr(\"Réessayer\")) {"
   ]
@@ -32840,7 +33063,8 @@
   "uses": [
    "App/Screens/Content/MoneyView.swift:37: Section(tr(\"Réglages\")) {",
    "App/Screens/Editor/HomeScreenPreview.swift:39: FakeApp(name: tr(\"Réglages\"), symbol: \"gearshape.fill\")",
-   "App/Screens/Explore/HomeSetups.swift:124: static let settings = SetupApp(name: tr(\"Réglages\"), symbol: \"gearshape.fill\")"
+   "App/Screens/Explore/HomeSetups.swift:124: static let settings = SetupApp(name: tr(\"Réglages\"), symbol: \"gearshape.fill\")",
+   "App/Screens/Explore/IconPacks.swift:55: case .gear: tr(\"Réglages\")"
   ]
  },
  "Réglages communs": {
@@ -33443,6 +33667,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/HomeSetups.swift:130: static let health = SetupApp(name: tr(\"Santé\"), symbol: \"heart.fill\")",
+   "App/Screens/Explore/IconPacks.swift:49: case .heart: tr(\"Santé\")",
    "App/Screens/Profile/ProfileTopics.swift:588: private static let expenseChoices = [tr(\"Logement\"), tr(\"Épicerie\"), tr(\"Transport\"), tr(\"Restaurants\"), tr(\"Loisirs\"), tr(\"Abonnements\"), tr(\"Santé\"), tr(\"Shopping\"), tr(\"Voyages\")]",
    "Shared/Domains/Budget.swift:159: case .health: tr(\"Santé\")"
   ]
@@ -33464,6 +33689,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Domains/FoodDatabase.swift:143: f(\"sardines\", tr(\"Sardines en conserve\"), 208, 25, 0, 11, 0, 90, tr(\"1 boîte\"), s: 0, sf: 1.5, na: 307, chol: 142),"
+  ]
+ },
+ "Satin rose": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:81: case .satin: tr(\"Satin rose\")"
   ]
  },
  "Sauce ?": {
@@ -34553,9 +34784,9 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:750: MarketingShowcase(eyebrow: tr(\"Sport\"), title: tr(\"Chaque série\\ncompte.\"), subtitle: tr(\"Séances, repos, records et progrès.\")) {",
+   "App/Screens/Explore/IconPacks.swift:50: case .dumbbell: tr(\"Sport\")",
    "App/Screens/Home/DailySection.swift:920: case .rest: tr(\"Sport\")",
-   "Shared/Data/PayloadLoader.swift:143: Habit(name: tr(\"Sport\"), symbol: \"figure.run\", colorHex: \"FF6B57\", completedDays: days[1]),",
-   "Shared/Data/SampleData.swift:44: Habit(name: tr(\"Sport\"), symbol: \"figure.run\", colorHex: \"FF6B57\", completedDays: keys([1, 2, 4, 6, 8, 9, 11, 13, 15, 16, 18, 20, 23, 25, 27])),"
+   "Shared/Data/PayloadLoader.swift:143: Habit(name: tr(\"Sport\"), symbol: \"figure.run\", colorHex: \"FF6B57\", completedDays: days[1]),"
   ]
  },
  "Sportif": {
@@ -34735,7 +34966,7 @@
    "App/ArdaneApp.swift:326: .tabItem { Label(tr(\"Store\"), systemImage: \"bag\") }",
    "App/Core/MarketingShots.swift:642: MarketingHeadline(eyebrow: tr(\"Store\"), title: tr(\"\\(HomeSetupCatalog.all.count) écrans prêts\\nà installer.\"), subtitle: tr(\"Fond, widgets et icônes assortis, en un geste.\"))",
    "App/Core/MarketingShots.swift:817: MarketingShowcase(eyebrow: tr(\"Store\"), title: tr(\"Des styles\\npour tout.\"), subtitle: tr(\"Packs, collections, fonds d'écran.\")) {",
-   "App/Screens/Explore/ExploreView.swift:135: .navigationTitle(tr(\"Store\"))"
+   "App/Screens/Explore/ExploreView.swift:139: .navigationTitle(tr(\"Store\"))"
   ]
  },
  "Stream": {
@@ -34790,8 +35021,8 @@
  "Style %@%@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:504: .accessibilityLabel(Text(tr(\"Style \\(look.name)\\(look.isPremium && !model.isPremium ? tr(\", Premium\") : \"\")\")))",
-   "App/Screens/Explore/ExploreView.swift:783: .accessibilityLabel(Text(tr(\"Style \\(theme.name)\\(showsLock ? tr(\", Premium\") : \"\")\")))"
+   "App/Screens/Explore/ExploreView.swift:513: .accessibilityLabel(Text(tr(\"Style \\(look.name)\\(look.isPremium && !model.isPremium ? tr(\", Premium\") : \"\")\")))",
+   "App/Screens/Explore/ExploreView.swift:792: .accessibilityLabel(Text(tr(\"Style \\(theme.name)\\(showsLock ? tr(\", Premium\") : \"\")\")))"
   ]
  },
  "Style %@, Premium": {
@@ -34816,7 +35047,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/PaywallView.swift:207: comparisonRow(tr(\"Styles\"), free: \"\\(StyleCatalog.freeIDs.count)\", premium: \"\\(StyleCatalog.all.count)\")",
-   "App/Screens/Explore/ExploreView.swift:35: case .styles: tr(\"Styles\")"
+   "App/Screens/Explore/ExploreView.swift:36: case .styles: tr(\"Styles\")"
   ]
  },
  "Styles, couleurs, photos, polices.": {
@@ -35720,7 +35951,7 @@
  "Série %@ sur %@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:170: Text(tr(\"Série \\(session.setIndex + 1) sur \\(exercise.sets)\"))"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:170: Text(tr(\"Série \\(session.setIndex + 1) sur \\(exercise.plannedSets)\"))"
   ]
  },
  "Série %@/%@": {
@@ -37477,7 +37708,7 @@
   "placeholders": 0,
   "uses": [
    "App/Premium/OnboardingOffer.swift:165: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")",
-   "App/Premium/PaywallView.swift:337: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")"
+   "App/Premium/PaywallView.swift:338: message = tr(\"Ton achat est en attente d'approbation. Premium s'activera dès qu'il sera validé.\")"
   ]
  },
  "Ton activité [business]": {
@@ -37913,10 +38144,22 @@
    "App/Screens/Spaces/TravelCarLifeSpaces.swift:410: NumberRow(title: tr(\"Total payé\"), value: $fill.total, unit: model.settings.currencyCode)"
   ]
  },
+ "Touche Ajouter, puis recommence pour chaque app": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:309: AddStepRow(number: 5, symbol: \"checkmark\", text: tr(\"Touche Ajouter, puis recommence pour chaque app\"))"
+  ]
+ },
  "Touche celles qui te parlent : elles arrivent dans Habitudes.": {
   "placeholders": 0,
   "uses": [
    "App/Screens/Profile/ProfileTopics.swift:832: QuestionCard(title: tr(\"Des habitudes à suivre\"), detail: tr(\"Touche celles qui te parlent : elles arrivent dans Habitudes.\")) {"
+  ]
+ },
+ "Touche l'icône proposée pour la remplacer par la tienne, prise dans Photos, et écris le nom de l'app": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:308: AddStepRow(number: 4, symbol: \"photo\", text: tr(\"Touche l'icône proposée pour la remplacer par la tienne, prise dans Photos, et écris le nom de l'app\"))"
   ]
  },
  "Touche le cœur sous un écran pour le retrouver ici.": {
@@ -37935,6 +38178,12 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Spaces/LockScreenCreator.swift:155: (\"slider.horizontal.3\", tr(\"Touche le widget ajouté pour choisir lequel de tes widgets Ardane il affiche.\")),"
+  ]
+ },
+ "Touche les icônes que tu veux.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:215: Text(tr(\"Touche les icônes que tu veux.\"))"
   ]
  },
  "Touche les widgets à supprimer ou à fusionner": {
@@ -38012,7 +38261,7 @@
  "Touche un style pour l'essayer sur un widget.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:480: Text(tr(\"Touche un style pour l'essayer sur un widget.\"))"
+   "App/Screens/Explore/ExploreView.swift:489: Text(tr(\"Touche un style pour l'essayer sur un widget.\"))"
   ]
  },
  "Touche un widget : le Studio s'ouvre aussitôt.": {
@@ -38171,7 +38420,7 @@
  "Tous": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:86: case .all: tr(\"Tous\")",
+   "App/Screens/Explore/ExploreView.swift:90: case .all: tr(\"Tous\")",
    "App/Screens/Explore/HomeSetupViews.swift:601: FilterChip(title: tr(\"Tous\"), isSelected: filter == .all) { filter = .all }",
    "App/Screens/Explore/WallpaperCollection.swift:225: FilterChip(title: tr(\"Tous\"), isSelected: selection == nil) {",
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:157: Button(tr(\"Tous\")) { filters.group = nil }"
@@ -38254,7 +38503,7 @@
  "Tout afficher": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:627: actionTitle: tr(\"Tout afficher\")",
+   "App/Screens/Explore/ExploreView.swift:636: actionTitle: tr(\"Tout afficher\")",
    "App/Screens/Explore/HomeSetupViews.swift:570: actionTitle: tr(\"Tout afficher\")"
   ]
  },
@@ -38285,6 +38534,7 @@
  "Tout désélectionner": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:221: Button(selectsAll ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {",
    "App/Screens/MyWidgets/MyWidgetsView.swift:107: Button(allShownSelected ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {"
   ]
  },
@@ -38372,16 +38622,17 @@
  "Tout sélectionner": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:221: Button(selectsAll ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {",
    "App/Screens/MyWidgets/MyWidgetsView.swift:107: Button(allShownSelected ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {"
   ]
  },
  "Tout voir": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:277: Text(tr(\"Tout voir\"))",
-   "App/Screens/Explore/ExploreView.swift:284: .accessibilityLabel(Text(\"\\(tr(\"Tout voir\")) : \\(category.title)\"))",
-   "App/Screens/Explore/ExploreView.swift:332: Text(tr(\"Tout voir\"))",
-   "App/Screens/Explore/ExploreView.swift:339: .accessibilityLabel(Text(\"\\(tr(\"Tout voir\")) : \\(title)\"))"
+   "App/Screens/Explore/ExploreView.swift:285: Text(tr(\"Tout voir\"))",
+   "App/Screens/Explore/ExploreView.swift:292: .accessibilityLabel(Text(\"\\(tr(\"Tout voir\")) : \\(category.title)\"))",
+   "App/Screens/Explore/ExploreView.swift:341: Text(tr(\"Tout voir\"))",
+   "App/Screens/Explore/ExploreView.swift:348: .accessibilityLabel(Text(\"\\(tr(\"Tout voir\")) : \\(title)\"))"
   ]
  },
  "Tout voir : Mes informations": {
@@ -38618,10 +38869,10 @@
  "Transport": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:52: case .car: tr(\"Transport\")",
    "App/Screens/Profile/ProfileTopics.swift:588: private static let expenseChoices = [tr(\"Logement\"), tr(\"Épicerie\"), tr(\"Transport\"), tr(\"Restaurants\"), tr(\"Loisirs\"), tr(\"Abonnements\"), tr(\"Santé\"), tr(\"Shopping\"), tr(\"Voyages\")]",
    "Shared/Domains/Budget.swift:158: case .transport: tr(\"Transport\")",
-   "Shared/Domains/Budget.swift:270: BudgetCategory(id: BudgetState.fixedID(3), name: tr(\"Transport\"), symbol: \"bus\", colorHex: \"3366FF\", monthlyLimit: 150),",
-   "Shared/Domains/Travel.swift:52: case .transport: tr(\"Transport\")"
+   "Shared/Domains/Budget.swift:270: BudgetCategory(id: BudgetState.fixedID(3), name: tr(\"Transport\"), symbol: \"bus\", colorHex: \"3366FF\", monthlyLimit: 150),"
   ]
  },
  "Trapèzes": {
@@ -38752,7 +39003,7 @@
  "Tu profites de Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Premium/PaywallView.swift:269: Text(tr(\"Tu profites de Premium\"))"
+   "App/Premium/PaywallView.swift:270: Text(tr(\"Tu profites de Premium\"))"
   ]
  },
  "Tu retrouveras tout dans Profil › Autorisations.": {
@@ -38888,7 +39139,7 @@
    "App/Components/StylePicker.swift:155: Text(tr(\"Tâches\"))",
    "App/Core/DataItems.swift:96: case .tasks: tr(\"Tâches\")",
    "App/Screens/Content/TasksView.swift:65: .navigationTitle(tr(\"Tâches\"))",
-   "App/Screens/MiniApps/Planning/PlanningApp.swift:73: MiniSectionTitle(title: tr(\"Tâches\"))"
+   "App/Screens/Explore/IconPacks.swift:39: case .tasks: tr(\"Tâches\")"
   ]
  },
  "Tâches : %@": {
@@ -38961,7 +39212,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/HomeScreenPreview.swift:43: FakeApp(name: tr(\"Téléphone\"), symbol: \"phone.fill\"),",
-   "App/Screens/Explore/HomeSetups.swift:116: static let phone = SetupApp(name: tr(\"Téléphone\"), symbol: \"phone.fill\")"
+   "App/Screens/Explore/HomeSetups.swift:116: static let phone = SetupApp(name: tr(\"Téléphone\"), symbol: \"phone.fill\")",
+   "App/Screens/Explore/IconPacks.swift:19: case .phone: tr(\"Téléphone\")"
   ]
  },
  "Téléphone et Internet": {
@@ -39202,7 +39454,7 @@
  "Un univers par pack : espace, Mars, nature, plantes et océan, avec son écran d'accueil assorti.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:75: case .themes: tr(\"Un univers par pack : espace, Mars, nature, plantes et océan, avec son écran d'accueil assorti.\")"
+   "App/Screens/Explore/ExploreView.swift:79: case .themes: tr(\"Un univers par pack : espace, Mars, nature, plantes et océan, avec son écran d'accueil assorti.\")"
   ]
  },
  "Un verre d'eau ?": {
@@ -39254,7 +39506,7 @@
  "Un widget à la fois, rangé par thème : temps, santé, argent…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:72: case .widgets: tr(\"Un widget à la fois, rangé par thème : temps, santé, argent…\")"
+   "App/Screens/Explore/ExploreView.swift:76: case .widgets: tr(\"Un widget à la fois, rangé par thème : temps, santé, argent…\")"
   ]
  },
  "Un widget,\nmille styles.": {
@@ -39940,6 +40192,7 @@
  "Verre fumé": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:83: case .smoked: tr(\"Verre fumé\")",
    "Shared/Model/StyleLibraryData.swift:3085: list.append(StyleLook(id: \"verre-fume\", name: tr(\"Verre fumé\"), summary: tr(\"Verre teinté sombre, ombre longue, horizontal\"), family: \"verre\", themeID: .dark, accentHex: \"C8D0DA\", background: .gradien"
   ]
  },
@@ -40286,6 +40539,12 @@
    "App/Screens/MiniApps/Car/CarApp.swift:376: MiniRow(symbol: \"wrench.and.screwdriver.fill\", colorHex: \"3366FF\", title: tr(\"Entretien\"), detail: tr(\"Vidange, pneus, freins…\"),"
   ]
  },
+ "Vidéos": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:28: case .play: tr(\"Vidéos\")"
+  ]
+ },
  "Vieil Argent": {
   "placeholders": 0,
   "uses": [
@@ -40507,7 +40766,7 @@
  "Voir comment les ajouter à l'écran": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:719: if installed != nil { return tr(\"Voir comment les ajouter à l'écran\") }"
+   "App/Screens/Explore/HomeSetupViews.swift:724: if installed != nil { return tr(\"Voir comment les ajouter à l'écran\") }"
   ]
  },
  "Voir des idées": {
@@ -40644,9 +40903,9 @@
   "placeholders": 0,
   "uses": [
    "App/Core/DataItems.swift:117: case .trip: tr(\"Voyage\")",
+   "App/Screens/Explore/IconPacks.swift:53: case .plane: tr(\"Voyage\")",
    "App/Screens/MiniApps/MiniApp.swift:21: case .travel: tr(\"Voyage\")",
-   "App/Screens/MiniApps/Travel/TravelApp.swift:113: .navigationTitle(tr(\"Voyage\"))",
-   "App/Screens/Spaces/TravelCarLifeSpaces.swift:143: SheetForm(title: tr(\"Voyage\"), canSave: !trip.destination.trimmed.isEmpty && trip.end >= trip.start, onSave: save) {"
+   "App/Screens/MiniApps/Travel/TravelApp.swift:113: .navigationTitle(tr(\"Voyage\"))"
   ]
  },
  "Voyage au Japon": {
@@ -40806,15 +41065,15 @@
   "placeholders": 0,
   "uses": [
    "App/Core/MarketingShots.swift:908: MarketingHeadline(eyebrow: tr(\"Widgets\"), title: tr(\"Plus de 100\\nwidgets.\"), subtitle: tr(\"Écran d'accueil et écran verrouillé.\"))",
-   "App/Screens/Explore/ExploreView.swift:31: case .widgets: tr(\"Widgets\")",
-   "App/Screens/Explore/ExploreView.swift:683: MagazineHeader(title: tr(\"Widgets\"), subtitle: Fmt.plural(templates.count, tr(\"widget\"), tr(\"widgets\")))",
+   "App/Screens/Explore/ExploreView.swift:32: case .widgets: tr(\"Widgets\")",
+   "App/Screens/Explore/ExploreView.swift:692: MagazineHeader(title: tr(\"Widgets\"), subtitle: Fmt.plural(templates.count, tr(\"widget\"), tr(\"widgets\")))",
    "App/Screens/Spaces/SpaceBuilderView.swift:273: EditorSection(title: tr(\"Widgets\"), detail: widgetsDetail) {"
   ]
  },
  "Widgets ajoutés à Mes widgets": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:670: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
+   "App/Screens/Explore/HomeSetupViews.swift:672: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
   ]
  },
  "Widgets de %@": {
@@ -41305,13 +41564,13 @@
  "combinaison": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:659: MagazineHeader(title: tr(\"Combinaisons\"), subtitle: Fmt.plural(combos.count, tr(\"combinaison\"), tr(\"combinaisons\")))"
+   "App/Screens/Explore/ExploreView.swift:668: MagazineHeader(title: tr(\"Combinaisons\"), subtitle: Fmt.plural(combos.count, tr(\"combinaison\"), tr(\"combinaisons\")))"
   ]
  },
  "combinaisons": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:659: MagazineHeader(title: tr(\"Combinaisons\"), subtitle: Fmt.plural(combos.count, tr(\"combinaison\"), tr(\"combinaisons\")))"
+   "App/Screens/Explore/ExploreView.swift:668: MagazineHeader(title: tr(\"Combinaisons\"), subtitle: Fmt.plural(combos.count, tr(\"combinaison\"), tr(\"combinaisons\")))"
   ]
  },
  "commande": {
@@ -41972,6 +42231,12 @@
    "Shared/Domains/FoodDatabase.swift:315: \"pizza\": [\"pizza\"], \"burger\": [\"hamburger\", \"burger\"], \"hotdog\": [tr(\"hot dog\")], \"nuggets\": [\"nuggets\", tr(\"pepites de poulet\")],"
   ]
  },
+ "iOS ne laisse aucune app changer les icônes des autres : c'est la méthode d'Apple, une app à la fois. Tu peux ensuite retirer l'app d'origine de l'écran d'accueil, elle reste dans la bibliothèque d'apps. Les pastilles de notification ne s'affichent pas sur ces icônes.": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:321: Text(tr(\"iOS ne laisse aucune app changer les icônes des autres : c'est la méthode d'Apple, une app à la fois. Tu peux ensuite retirer l'app d'origine de l'écran d'accueil, elle reste dans la biblioth"
+  ]
+ },
  "iOS ne laisse pas un widget montrer le fond d'écran à travers lui : une vraie transparence n'est pas possible. Ardane propose le Verre (givre et reflets dessinés), les dégradés doux et ta photo. Les apparences « Teinté » ou transparentes d'iOS (Personnaliser l'écran d'accueil) s'appliquent aussi aux widgets Ardane.": {
   "placeholders": 0,
   "uses": [
@@ -41994,6 +42259,18 @@
   "placeholders": 0,
   "uses": [
    "Shared/Domains/FoodDatabase.swift:322: \"icecream\": [\"glace\", tr(\"ice cream\")], \"candy\": [\"bonbons\", \"gummies\"], \"coffee\": [\"cafe\", \"espresso\", \"expresso\", \"coffee\"],"
+  ]
+ },
+ "icône": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:361: let count = Fmt.plural(selection.count, tr(\"icône\"), tr(\"icônes\"))"
+  ]
+ },
+ "icônes": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:361: let count = Fmt.plural(selection.count, tr(\"icône\"), tr(\"icônes\"))"
   ]
  },
  "il y a %@ h": {
@@ -42529,13 +42806,13 @@
  "pack": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:665: MagazineHeader(title: tr(\"Packs\"), subtitle: Fmt.plural(packs.count, tr(\"pack\"), tr(\"packs\")))"
+   "App/Screens/Explore/ExploreView.swift:674: MagazineHeader(title: tr(\"Packs\"), subtitle: Fmt.plural(packs.count, tr(\"pack\"), tr(\"packs\")))"
   ]
  },
  "packs": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:665: MagazineHeader(title: tr(\"Packs\"), subtitle: Fmt.plural(packs.count, tr(\"pack\"), tr(\"packs\")))"
+   "App/Screens/Explore/ExploreView.swift:674: MagazineHeader(title: tr(\"Packs\"), subtitle: Fmt.plural(packs.count, tr(\"pack\"), tr(\"packs\")))"
   ]
  },
  "pain complet": {
@@ -43544,14 +43821,14 @@
   "uses": [
    "App/Premium/PaywallContext.swift:109: detail: tr(\"\\(Fmt.plural(designs.count, tr(\"widget\"), tr(\"widgets\"))) prêts à poser d'un coup, avec leurs styles.\"),",
    "App/Premium/PaywallContext.swift:120: detail: tr(\"\\(Fmt.plural(designs.count, tr(\"widget\"), tr(\"widgets\"))) assortis, à personnaliser et ajouter ensemble.\"),",
-   "App/Screens/Explore/ExploreView.swift:683: MagazineHeader(title: tr(\"Widgets\"), subtitle: Fmt.plural(templates.count, tr(\"widget\"), tr(\"widgets\")))",
+   "App/Screens/Explore/ExploreView.swift:692: MagazineHeader(title: tr(\"Widgets\"), subtitle: Fmt.plural(templates.count, tr(\"widget\"), tr(\"widgets\")))",
    "App/Screens/Explore/StoreMagazine.swift:81: Text(tr(\"\\(Fmt.plural(setup.widgets.count, tr(\"widget\"), tr(\"widgets\"))) · fond d'écran assorti\"))"
   ]
  },
  "widget ajouté": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:670: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
+   "App/Screens/Explore/HomeSetupViews.swift:672: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
   ]
  },
  "widget photo ou citation": {
@@ -43565,14 +43842,14 @@
   "uses": [
    "App/Premium/PaywallContext.swift:109: detail: tr(\"\\(Fmt.plural(designs.count, tr(\"widget\"), tr(\"widgets\"))) prêts à poser d'un coup, avec leurs styles.\"),",
    "App/Premium/PaywallContext.swift:120: detail: tr(\"\\(Fmt.plural(designs.count, tr(\"widget\"), tr(\"widgets\"))) assortis, à personnaliser et ajouter ensemble.\"),",
-   "App/Screens/Explore/ExploreView.swift:683: MagazineHeader(title: tr(\"Widgets\"), subtitle: Fmt.plural(templates.count, tr(\"widget\"), tr(\"widgets\")))",
+   "App/Screens/Explore/ExploreView.swift:692: MagazineHeader(title: tr(\"Widgets\"), subtitle: Fmt.plural(templates.count, tr(\"widget\"), tr(\"widgets\")))",
    "App/Screens/Explore/StoreMagazine.swift:81: Text(tr(\"\\(Fmt.plural(setup.widgets.count, tr(\"widget\"), tr(\"widgets\"))) · fond d'écran assorti\"))"
   ]
  },
  "widgets ajoutés": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:670: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
+   "App/Screens/Explore/HomeSetupViews.swift:672: Label(installed == setup.widgets.count ? tr(\"Widgets ajoutés à Mes widgets\") : tr(\"\\(Fmt.plural(installed, tr(\"widget ajouté\"), tr(\"widgets ajoutés\"))) (limite de la version gratuite)\"), systemImage: "
   ]
  },
  "widgets photo ou citation": {
@@ -43786,7 +44063,7 @@
  "À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:815: default: tr(\"À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».\")",
+   "App/Screens/Explore/HomeSetupViews.swift:853: default: tr(\"À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».\")",
    "App/Screens/Explore/WallpaperCollection.swift:417: return tr(\"À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».\")"
   ]
  },
@@ -44136,10 +44413,16 @@
    "Shared/Model/StyleLibraryData.swift:577: list.append(StyleLook(id: \"aura-eclipse\", name: tr(\"Éclipse\"), summary: tr(\"Noir pur, couronne dorée, police étroite\"), family: \"aura\", themeID: .dark, accentHex: \"F2C14E\", background: .color(\"050505\""
   ]
  },
+ "Écoute": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:30: case .headphones: tr(\"Écoute\")"
+  ]
+ },
  "Écran": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:738: Picker(tr(\"Écran\"), selection: $page.animation()) {",
+   "App/Screens/Explore/HomeSetupViews.swift:743: Picker(tr(\"Écran\"), selection: $page.animation()) {",
    "Shared/Intents/FoodScannerIntent.swift:14: @Parameter(title: \"Écran\", default: .foodScanner)",
    "Shared/Intents/FoodScannerIntent.swift:30: static var typeDisplayRepresentation = TypeDisplayRepresentation(name: \"Écran\")"
   ]
@@ -44232,14 +44515,14 @@
   "uses": [
    "App/Core/MarketingShots.swift:641: MarketingHeadline(eyebrow: tr(\"Écrans d'accueil\"), title: tr(\"Ton écran\\nd'accueil,\\ndéjà stylé.\"))",
    "App/Screens/Explore/ExploreView.swift:29: case .screens: tr(\"Écrans d'accueil\")",
-   "App/Screens/Explore/ExploreView.swift:637: MagazineHeader(title: tr(\"Écrans d'accueil\"), subtitle: Fmt.plural(setups.count, tr(\"écran\"), tr(\"écrans\")))",
+   "App/Screens/Explore/ExploreView.swift:646: MagazineHeader(title: tr(\"Écrans d'accueil\"), subtitle: Fmt.plural(setups.count, tr(\"écran\"), tr(\"écrans\")))",
    "App/Screens/Explore/HomeSetupViews.swift:590: .navigationTitle(tr(\"Écrans d'accueil\"))"
   ]
  },
  "Écrans, packs, lune, bitcoin…": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:145: .searchable(text: $query, isPresented: $isSearchPresented, prompt: tr(\"Écrans, packs, lune, bitcoin…\"))"
+   "App/Screens/Explore/ExploreView.swift:149: .searchable(text: $query, isPresented: $isSearchPresented, prompt: tr(\"Écrans, packs, lune, bitcoin…\"))"
   ]
  },
  "Écris le début du nom ou le symbole, puis choisis dans la liste.": {
@@ -44690,7 +44973,7 @@
  "Étude": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:738: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
+   "App/Core/AdExport.swift:772: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:222: MiniStat(title: tr(\"Étude\"), value: Fmt.minutes(studied), detail: tr(\"sur \\(Fmt.hours(state.weeklyStudyGoalHours))\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:578: Label(state.course(state.timerCourseID)?.name ?? tr(\"Étude\"), systemImage: \"timer\")",
    "App/Screens/MiniApps/Studies/StudiesDeadlines.swift:295: Text(state.course(session.courseID)?.name ?? tr(\"Étude\"))"
@@ -44885,13 +45168,13 @@
  "écran": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:637: MagazineHeader(title: tr(\"Écrans d'accueil\"), subtitle: Fmt.plural(setups.count, tr(\"écran\"), tr(\"écrans\")))"
+   "App/Screens/Explore/ExploreView.swift:646: MagazineHeader(title: tr(\"Écrans d'accueil\"), subtitle: Fmt.plural(setups.count, tr(\"écran\"), tr(\"écrans\")))"
   ]
  },
  "écrans": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/ExploreView.swift:637: MagazineHeader(title: tr(\"Écrans d'accueil\"), subtitle: Fmt.plural(setups.count, tr(\"écran\"), tr(\"écrans\")))"
+   "App/Screens/Explore/ExploreView.swift:646: MagazineHeader(title: tr(\"Écrans d'accueil\"), subtitle: Fmt.plural(setups.count, tr(\"écran\"), tr(\"écrans\")))"
   ]
  },
  "élément": {

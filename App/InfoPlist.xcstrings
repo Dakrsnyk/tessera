@@ -289,43 +289,43 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardane speichert die Hintergrundbilder, die du im Store auswählst, in Fotos."
+            "value": "Ardane speichert die Hintergrundbilder und Symbole, die du im Store auswählst, in Fotos."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardane saves the wallpapers you pick in the Store to Photos."
+            "value": "Ardane saves the wallpapers and icons you pick in the Store to Photos."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardane guarda en Fotos los fondos de pantalla que eliges en la Tienda."
+            "value": "Ardane guarda en Fotos los fondos de pantalla y los iconos que eliges en la Tienda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardane enregistre dans Photos les fonds d'écran que tu choisis dans le Store."
+            "value": "Ardane enregistre dans Photos les fonds d'écran et les icônes que tu choisis dans le Store."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardane salva in Foto gli sfondi che scegli nello Store."
+            "value": "Ardane salva in Foto gli sfondi e le icone che scegli nello Store."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ardaneはストアで選んだ壁紙を写真に保存します。"
+            "value": "Ardaneはストアで選んだ壁紙とアイコンを写真に保存します。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Ardane salva no Fotos os papéis de parede que você escolhe na Loja."
+            "value": "O Ardane salva no Fotos os papéis de parede e os ícones que você escolhe na Loja."
           }
         }
       }

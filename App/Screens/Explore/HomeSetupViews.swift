@@ -636,6 +636,7 @@ struct HomeSetupSheet: View {
     @State private var installed: Int?
     @State private var wallpaperState: WallpaperState = .idle
     @State private var configures = false
+    @State private var showsIcons = false
     @State private var designs: [WidgetDesign] = []
 
     enum WallpaperState {
@@ -666,6 +667,7 @@ struct HomeSetupSheet: View {
                     }
                     widgetsSection
                     wallpaperSection
+                    iconsSection
                     if let installed {
                         Label(installed == setup.widgets.count ? tr("Widgets ajoutés à Mes widgets") : tr("\(Fmt.plural(installed, tr("widget ajouté"), tr("widgets ajoutés"))) (limite de la version gratuite)"), systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green)
@@ -696,6 +698,9 @@ struct HomeSetupSheet: View {
                 if !designs.isEmpty {
                     WidgetStudio(request: EditorRequest(designs: designs, isNew: true), isPushed: true) { dismiss() }
                 }
+            }
+            .navigationDestination(isPresented: $showsIcons) {
+                IconPackDetail(pack: iconPack) { dismiss() }
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -805,6 +810,39 @@ struct HomeSetupSheet: View {
             }
         }
         .card(padding: 14)
+    }
+
+    private var iconPack: IconPack { IconPack.matching(setup.wallpaper) }
+
+    /// The icon pack that goes with the screen: opens its icons.
+    private var iconsSection: some View {
+        Button { showsIcons = true } label: {
+            HStack(alignment: .center, spacing: 14) {
+                Image(iconPack.cover)
+                    .resizable()
+                    .aspectRatio(3 / 4, contentMode: .fit)
+                    .frame(width: 64)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(tr("Icônes assorties · \(iconPack.name)"))
+                        .font(.subheadline.weight(.semibold))
+                    Text(tr("\(IconPackSymbol.allCases.count) icônes pour habiller tes apps dans le même esprit."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if iconPack.isPremium && !model.isPremium { PremiumBadge(compact: true) }
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable)
+        .card(padding: 14)
+        .accessibilityIdentifier("setup-icons")
     }
 
     private var wallpaperMessage: String {
