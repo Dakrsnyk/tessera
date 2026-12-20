@@ -121,9 +121,6 @@ struct ExploreView: View {
                     }
                     .padding(.bottom, 36)
                     .tutorialScroll(step: router.tutorialStep, tab: .explore)
-                    .sheet(item: $openedSetup) { setup in
-                        HomeSetupSheet(setup: setup)
-                    }
                 }
                 .onChange(of: isFiltering) { _, _ in
                     proxy.scrollTo(Self.top, anchor: .top)
@@ -140,17 +137,21 @@ struct ExploreView: View {
             .navigationDestination(for: StorePage.self) { page in
                 destination(page)
             }
-            .sheet(item: $openedPack) { pack in
-                PackSheet(pack: pack)
-            }
-            .sheet(item: $chosenWidget) { design in
-                StoreWidgetChoice(design: design)
-            }
             .searchable(text: $query, isPresented: $isSearchPresented, prompt: tr("Écrans, packs, lune, bitcoin…"))
             .onAppear(perform: consumeRequests)
             .onChange(of: router.exploreSearchRequested) { _, _ in consumeRequests() }
             .onChange(of: router.openedSetupID) { _, _ in consumeRequests() }
             .onChange(of: router.openedPackID) { _, _ in consumeRequests() }
+        }
+        // On the stack, not on its first page: they also open from a category's own page.
+        .sheet(item: $openedSetup) { setup in
+            HomeSetupSheet(setup: setup)
+        }
+        .sheet(item: $openedPack) { pack in
+            PackSheet(pack: pack)
+        }
+        .sheet(item: $chosenWidget) { design in
+            StoreWidgetChoice(design: design)
         }
     }
 
@@ -215,10 +216,11 @@ struct ExploreView: View {
 
     /// Every aisle, one under the other: a header in the aisle's colour, then two scrolling rows
     /// (one for the Home Screens, which are big).
-    /// The Store's home (PDG, 2026-11-26): the showcase, the needs, every mini-app with its mosaics of widgets, the
+    /// The Store's home (PDG, 2026-11-26): the shortcuts to the categories, the showcase, the needs, every mini-app with its mosaics of widgets, the
     /// Home Screens, the icon packs and the wallpapers (no rayons any more).
     private func magazine(_ proxy: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 34) {
+            shortcuts
             VStack(alignment: .leading, spacing: 26) {
                 featuredRows
             }
@@ -245,6 +247,52 @@ struct ExploreView: View {
         .padding(.top, 2)
     }
 
+    /// What the shortcuts open, the most looked for first.
+    private static let shortcutAisles: [StoreAisle] = [.widgets, .screens, .icons, .wallpapers, .styles, .themes, .packs, .combos]
+
+    /// Straight to a category (PDG, 2026-12-20): widgets, Home Screens, icons, wallpapers, themes…, each on its own page.
+    private var shortcuts: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 4), spacing: 14) {
+            ForEach(Self.shortcutAisles) { aisle in
+                Button { open(aisle) } label: {
+                    VStack(spacing: 7) {
+                        Image(systemName: aisle.symbol)
+                            .font(.system(size: 21, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 54, height: 54)
+                            .background(Color(hex: aisle.colorHex), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        Text(aisle.title)
+                            .font(.caption.weight(.semibold))
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.7)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.pressable)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(aisle.title))
+                .accessibilityAddTraits(.isButton)
+                .accessibilityIdentifier("store-go-\(aisle.rawValue)")
+            }
+        }
+        // What the tutorial lights up on « Le Store ».
+        .background {
+            Color.clear.tutorialTarget(.storeAisles, radius: 20)
+        }
+        .padding(.horizontal, 20)
+    }
+
+    /// The page of a category: its own when it has one, else the aisle alone.
+    private func open(_ aisle: StoreAisle) {
+        if let action = seeAll(aisle) {
+            action()
+        } else {
+            router.storePath.append(.aisle(aisle.rawValue))
+        }
+    }
+
     /// Above the mini-apps (PDG, 2026-11-27): a widget can be taken, or only its style kept for any other widget.
     private var needsRow: some View {
         Text(tr("Choisis un widget ou sauvegarde son style"))
@@ -252,10 +300,6 @@ struct ExploreView: View {
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
             .padding(.horizontal, 20)
-            // What the tutorial lights up on « Le Store ».
-            .background {
-                Color.clear.tutorialTarget(.storeAisles, radius: 20)
-            }
     }
 
     /// Every mini-app that has widgets, the person's interests first.
@@ -280,6 +324,8 @@ struct ExploreView: View {
                 Spacer(minLength: 6)
                 Button {
                     router.exploreCategory = category
+                    // From the « Widgets » page: the filtered list is on the Store's first page.
+                    router.storePath = []
                 } label: {
                     HStack(spacing: 3) {
                         Text(tr("Tout voir"))

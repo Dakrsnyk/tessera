@@ -22,17 +22,15 @@ import urllib.parse
 from check_internal_build import call, token
 
 WHATS_NEW = {
-    "fr": "Nouveautés de la 1.1 :\n"
-          "• Cardio dans Fitness : tapis de course, course, vélo, Stairmaster, rameur et elliptique se notent en durée, distance, inclinaison, étages ou niveau, sans séries ni kg.\n"
-          "• Événements répétés : choisis le premier et le dernier jour dans un calendrier, la période est surlignée en bleu.\n"
-          "• Ajout plus rapide : un petit « + » pour ajouter un cours, un événement, un examen ou un devoir, et en enchaîner plusieurs.\n"
-          "• 69 nouveaux fonds d'écran et une nouvelle ambiance « Matières ».\n"
+    "fr": "Nouveautés de la 1.2 :\n"
+          "• Packs d'icônes : 40 packs de 40 icônes originales pour habiller tes apps (clairs, sombres, métal, nature, matières, couleurs vives). 10 packs sont gratuits.\n"
+          "• Un guide pas à pas pour poser tes icônes avec Raccourcis, et des icônes assorties à chaque écran d'accueil.\n"
+          "• Store plus rapide à parcourir : des raccourcis en haut mènent directement aux widgets, écrans d'accueil, icônes, fonds d'écran, styles et packs.\n"
           "• Améliorations et corrections.",
-    "en": "What's new in 1.1:\n"
-          "• Cardio in Fitness: log treadmill, running, bike, Stairmaster, rower and elliptical with duration, distance, incline, floors or level, no sets or kg.\n"
-          "• Repeating events: pick the first and last day in a calendar, the whole period is highlighted in blue.\n"
-          "• Faster adding: a small \"+\" to add a class, event, exam or assignment, and add several in a row.\n"
-          "• 69 new wallpapers and a new \"Textures\" mood.\n"
+    "en": "What's new in 1.2:\n"
+          "• Icon packs: 40 packs of 40 original icons to dress up your apps (light, dark, metal, nature, textures, bright colors). 10 packs are free.\n"
+          "• A step-by-step guide to add your icons with Shortcuts, and icons that match every Home Screen.\n"
+          "• A faster Store: shortcuts at the top take you straight to widgets, Home Screens, icons, wallpapers, styles and packs.\n"
           "• Improvements and fixes.",
 }
 # States of a version that can still take a build and be submitted.
