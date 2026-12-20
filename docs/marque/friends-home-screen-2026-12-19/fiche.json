@@ -1,0 +1,39 @@
+{
+ "id": "friends-home-screen",
+ "titre": "Why does your friend's Home Screen look better?",
+ "concept": "Deux iPhone à vraie vitre côte à côte : le tien (24 apps, pastilles rouges) et celui de ton ami (émeraude et or). On corrige trois défauts : trop d'apps (elles s'envolent), fond banal (une lumière le change), pas de widgets (trois vrais widgets Ardane se posent). Fin : Whose looks better now?",
+ "accroche": "Why does your friend's Home Screen look better?",
+ "pourquoi": [
+  {
+   "raison": "Un reel « Yours / Friend's » sur l'iPhone a fait 302 000 vues.",
+   "source": "inspiration-instagram.md n° 23",
+   "detail": "enregistré par le PDG"
+  },
+  {
+   "raison": "Une question complète dès la première image tient mieux.",
+   "source": "observation-releves.md",
+   "detail": "analyse du 15 déc."
+  },
+  {
+   "raison": "iPhone réaliste à vraie vitre, plans de côté.",
+   "source": "regles-pubs.md",
+   "detail": "directive du PDG, 19 déc."
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-friends-home-screen-v1-1080p.mp4",
+   "date": "2026-12-19",
+   "note": "brouillon, 15,7 s, 60 i/s, 0 crédit ; widgets riche-ambre et riche-emeraude-or ; musique fashion-diva-house-614889 (Pixabay, 120 BPM)"
+  }
+ ],
+ "cover": "cover-friends-home-screen.png",
+ "legendes": {
+  "instagram": "Why does your friend's Home Screen look better? Yours or theirs: whose wins now?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "tiktok": "Why does your friend's Home Screen look better? Yours or theirs: whose wins now?\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "facebook": "Why does your friend's Home Screen look better? Yours or theirs: whose wins now?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Why does your friend's Home Screen look better?\nDescription :\nYours or theirs: whose wins now?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 envoyée au PDG, en attente de validation"
+}
