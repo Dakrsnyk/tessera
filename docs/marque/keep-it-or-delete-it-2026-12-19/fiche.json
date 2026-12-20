@@ -38,15 +38,27 @@
    "fichier": "ardane-keep-it-or-delete-it-v3-pack-1080p.mp4",
    "date": "2026-12-20",
    "note": "demande du PDG : une fois les deux widgets posés, les 12 icônes se retournent une par une en pack Ardane « Terre cuite », gardé jusqu'à la fin (page 2 comprise) ; 19,8 s, 0 crédit ; pour Instagram et TikTok"
+  },
+  {
+   "v": 4,
+   "fichier": "ardane-keep-it-or-delete-it-v4-sans-pack-1080p.mp4",
+   "date": "2026-12-20",
+   "note": "demande du PDG : Tips et Stocks remplacent Contacts et Files dans le bac Delete ; sans pack d'icônes, 17,8 s"
+  },
+  {
+   "v": 4,
+   "fichier": "ardane-keep-it-or-delete-it-v4-pack-1080p.mp4",
+   "date": "2026-12-20",
+   "note": "demande du PDG : Tips et Stocks remplacent Contacts et Files dans le bac Delete ; avec pack « Terre cuite », 19,8 s ; à garder pour la sortie de l'app 1.2.0"
   }
  ],
- "cover": "cover-keep-it-or-delete-it-v2.png",
+ "cover": "cover-keep-it-or-delete-it-v4.png",
  "legendes": {
   "instagram": "Keep it or delete it? Tell me what you'd delete first.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "tiktok": "Keep it or delete it? Tell me what you'd delete first.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "facebook": "Keep it or delete it? Tell me what you'd delete first.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone",
   "youtube": "Titre : Keep it or delete it? iPhone Home Screen cleanup\nDescription :\nWhat would you delete first?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v2 validée par le PDG le 19 déc. ; YouTube programmé pour le 20 déc. 8 h (https://youtube.com/shorts/dIs_xyibXO8) ; Facebook programmé pour le 20 déc. 8 h ; Instagram et TikTok par le PDG ; v3 avec pack d'icônes livrée le 20 déc., avis du PDG attendu ; les packs d'icônes arrivent avec l'app 1.2.0, pas encore publique au 20 déc.",
+ "statut": "v2 validée par le PDG le 19 déc. ; YouTube programmé pour le 20 déc. 8 h (https://youtube.com/shorts/dIs_xyibXO8) ; Facebook programmé pour le 20 déc. 8 h ; Instagram et TikTok par le PDG ; v3 avec pack d'icônes livrée le 20 déc., avis du PDG attendu ; les packs d'icônes arrivent avec l'app 1.2.0, pas encore publique au 20 déc. ; v4 (deux variantes) livrée le 20 déc. pour Instagram et TikTok ; YouTube et Facebook gardent la v2",
  "calendrier": "keep-it-or-delete-it"
 }
