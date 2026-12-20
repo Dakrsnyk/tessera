@@ -1,0 +1,46 @@
+{
+ "id": "gym-phone",
+ "titre": "Your gym phone vs mine",
+ "concept": "Deux iPhone à vraie vitre, à plat sur un sol de salle. À gauche, une note sans fin où l'on cherche son poids ; à droite, l'accueil Ardane : Prochaine série, Repos et Régularité en Graphite. Une touche sur « Set done » et le repos démarre sur place (2:00, 1:59…).",
+ "accroche": "What's your next set?",
+ "pourquoi": [
+  {
+   "raison": "Nos 4 meilleures rétentions TikTok à 3 s font toutes comparer deux choses.",
+   "source": "diagnostic-profils-2026-12-19.md",
+   "detail": "36, 31, 28 et 22 %, médiane 13 %"
+  },
+  {
+   "raison": "Le fitness montré seul ne gardait que 12 % des gens à 3 s.",
+   "source": "diagnostic-profils-2026-12-19.md",
+   "detail": "on teste si la comparaison change ça"
+  },
+  {
+   "raison": "iPhone réaliste à vraie vitre, plans de côté.",
+   "source": "regles-pubs.md",
+   "detail": "directive du PDG, 19 déc."
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "What did you lift last time?",
+   "raison": "le widget montre la prochaine série, pas la dernière séance"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-gym-phone-v1-1080p.mp4",
+   "telephone": "ardane-gym-phone-v1-telephone.mp4",
+   "date": "2026-12-19",
+   "note": "14,8 s, 60 i/s, 0 crédit ; widgets gy-graphite (prime-graphite) ; musique hip-hop-603536 (Pixabay, 100 BPM)"
+  }
+ ],
+ "cover": "cover-gym-phone.png",
+ "legendes": {
+  "instagram": "What's your next set? Your gym phone vs mine. Which one trains with you?\nDownload Ardane: App Store link on our profile.\n#gymtok #homescreen #widgets #iphone #workout",
+  "tiktok": "What's your next set? Your gym phone vs mine. Which one trains with you?\n#gymtok #homescreen #widgets #iphone #workout",
+  "facebook": "What's your next set? Your gym phone vs mine. Which one trains with you?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #workout",
+  "youtube": "Titre : Your gym phone vs mine: iPhone workout widgets\nDescription :\nWhat's your next set? Your gym phone vs mine. Which one trains with you?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #workout #shorts"
+ },
+ "statut": "v1 envoyée au PDG le 19 déc. ; en attente de son avis, rien de programmé"
+}
