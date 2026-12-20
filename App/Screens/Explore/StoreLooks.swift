@@ -248,7 +248,7 @@ struct StoreStylesSection: View {
 
 /// The catalogs of the Store built away from the screen when the app starts (PDG, 2026-12-20: the Store froze about
 /// 2 s when opened): the 504 styles, the styles of the ready-made widgets, the 50 Home Screens, the dressed packs,
-/// combos and collections. Each is a `static let`, built once whichever thread asks first.
+/// combos and collections. Each is a `static let`, built once, whichever thread asks first.
 enum StoreWarmUp {
     static func run() {
         _ = StyleCatalog.all.count
