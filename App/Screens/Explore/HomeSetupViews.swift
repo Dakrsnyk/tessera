@@ -823,6 +823,7 @@ struct HomeSetupSheet: View {
                     .aspectRatio(3 / 4, contentMode: .fit)
                     .frame(width: 64)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(tr("Icônes assorties · \(iconPack.name)"))
                         .font(.subheadline.weight(.semibold))
