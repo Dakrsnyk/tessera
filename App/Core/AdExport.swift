@@ -407,6 +407,9 @@ enum AdExport {
             try save(drawn, "\(job.name).png")
             return AdOutcome(files: 1, note: renderer + " (\(mode))")
         }
+        if job.string("setsdone") != nil {
+            return try await restCountdown(job, design: widgetDesign, family: widgetFamily, payload: payload)
+        }
         let view = WidgetPreview(
             design: widgetDesign, family: widgetFamily, payload: payload, width: size.width, date: MK.now,
             lockInk: ink.map { Color(hex: $0) } ?? .white, lockInkIsDark: ink.map { isDarkInk($0) } ?? false
@@ -417,6 +420,37 @@ enum AdExport {
         let (drawn, renderer) = await picture(view, width: size.width, height: size.height, scale: job.scale(defaultScale(widgetFamily)), snapshot: usesSnapshot)
         try save(drawn, "\(job.name).png")
         return AdOutcome(files: 1, note: renderer)
+    }
+
+    /// `setsdone=N rest=SECONDS frames=F` with `fitness=` (ads, 2026-12-19, « Your gym phone vs mine »): the workout with N sets
+    /// done, then one picture per second of rest (2:00, 1:59…), as after a tap on « Set done »; `rest=0`: before the tap, one picture.
+    /// Drawn from the real clock like `focusCountdown`, early in a minute so that « Rest until » stays the same.
+    private static func restCountdown(_ job: AdJob, design: WidgetDesign, family: WidgetFamily, payload: WidgetPayload) async throws -> AdOutcome {
+        let size = WidgetMetrics.size(family)
+        let rest = max(job.int("rest", 0), 0), done = min(max(job.int("setsdone", 2), 0), 20)
+        let frames = rest == 0 ? 1 : min(max(job.int("frames", 8), 1), 30)
+        let second = Calendar.current.component(.second, from: Date())
+        if rest > 0, second > 25 { try await Task.sleep(nanoseconds: UInt64(62 - second) * 1_000_000_000) }
+        var renderers: Set<String> = []
+        for index in 0..<frames {
+            let now = Date()
+            var shown = payload
+            guard AdFitness.startDemoSession(job.string("fitness") ?? "upper", in: &shown.domains.fitness, now: now, setsDone: done) else {
+                throw AdFailure("fitness: upper, lower or full")
+            }
+            let end = now.addingTimeInterval(Double(max(rest - index, 0)) + 0.4)
+            shown.domains.fitness.active?.restEndsAt = rest == 0 ? nil : end
+            // The rest began with the last set: the bar starts full.
+            if rest > 0, let last = shown.domains.fitness.active?.sets.indices.last {
+                shown.domains.fitness.active?.sets[last].date = end.addingTimeInterval(-Double(rest))
+            }
+            let view = WidgetPreview(design: design, family: family, payload: shown, width: size.width, date: now)
+                .environment(\.colorScheme, job.scheme)
+            let (drawn, renderer) = await picture(view, width: size.width, height: size.height, scale: job.scale(defaultScale(family)), snapshot: true)
+            try save(drawn, frames == 1 ? "\(job.name).png" : "\(job.name)-" + String(format: "%03d", index) + ".png")
+            renderers.insert(renderer)
+        }
+        return AdOutcome(files: frames, note: renderers.sorted().joined(separator: "+"))
     }
 
     /// The system draws the countdown from the real clock, so each picture is built with the end it needs to show
@@ -1022,11 +1056,11 @@ enum AdFitness {
 
     /// False, the state left as it is, when the id or its routine is unknown.
     @discardableResult
-    static func startDemoSession(_ id: String, in state: inout FitnessState, now: Date) -> Bool {
+    static func startDemoSession(_ id: String, in state: inout FitnessState, now: Date, setsDone: Int = 3) -> Bool {
         guard let name = names[id], let routine = state.routines.first(where: { $0.name == name }) else { return false }
         state.cancelActive()
         state.startSession(routine, at: now.addingTimeInterval(-25 * 60))
-        for _ in 0..<3 { state.completeNextSet(at: now.addingTimeInterval(-60)) }
+        for _ in 0..<setsDone { state.completeNextSet(at: now.addingTimeInterval(-60)) }
         state.active?.restEndsAt = now.addingTimeInterval(75)
         return true
     }

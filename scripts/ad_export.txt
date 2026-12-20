@@ -3401,3 +3401,73 @@ widget kl-cuivre-savingsGoal-s kind=savingsGoal family=small scale=4 look=cuivre
 widget kl-cuivre-habitStreak-s kind=habitStreak family=small scale=4 look=cuivre-poli date=2026-12-21 clock=12
 widget kl-cuivre-trainingStreak-s kind=trainingStreak family=small scale=4 look=cuivre-poli date=2026-12-21 clock=12
 only kl-lave-timetable-l-peach kl-lave-timetable-l-sand kl-lave-timetable-l-mono kl-lave-timetable-l-peach-base kl-lave-todaysWorkout-m kl-lave-spendingByCategory-m kl-lave-tasks-m kl-lave-upNext-m kl-lave-savingsGoal-m kl-lave-weeklyVolume-m kl-lave-budgetLeft-s kl-lave-caloriesLeft-s kl-lave-savingsGoal-s kl-lave-habitStreak-s kl-lave-trainingStreak-s kl-braise-timetable-l-peach kl-braise-timetable-l-sand kl-braise-timetable-l-mono kl-braise-timetable-l-peach-base kl-braise-todaysWorkout-m kl-braise-spendingByCategory-m kl-braise-tasks-m kl-braise-upNext-m kl-braise-savingsGoal-m kl-braise-weeklyVolume-m kl-braise-budgetLeft-s kl-braise-caloriesLeft-s kl-braise-savingsGoal-s kl-braise-habitStreak-s kl-braise-trainingStreak-s kl-cuivre-timetable-l-peach kl-cuivre-timetable-l-sand kl-cuivre-timetable-l-mono kl-cuivre-timetable-l-peach-base kl-cuivre-todaysWorkout-m kl-cuivre-spendingByCategory-m kl-cuivre-tasks-m kl-cuivre-upNext-m kl-cuivre-savingsGoal-m kl-cuivre-weeklyVolume-m kl-cuivre-budgetLeft-s kl-cuivre-caloriesLeft-s kl-cuivre-savingsGoal-s kl-cuivre-habitStreak-s kl-cuivre-trainingStreak-s
+
+# --- Vidéo « Your gym phone vs mine » (2026-12-19) : Prochaine série et Repos avant la touche (2 séries faites, prêt) puis
+# seconde par seconde après (3 séries, 2:00 → 1:49), en 6 styles graphite / braise ; et d'autres widgets sport pour la banque ---
+widget gy-salle-nextSet-m-pret kind=nextSet family=medium scale=3 look=sp-salle fitness=upper setsdone=2 rest=0
+widget gy-salle-nextSet-m-repos kind=nextSet family=medium scale=3 look=sp-salle fitness=upper setsdone=3 rest=120 frames=12
+widget gy-salle-restTimer-s-pret kind=restTimer family=small scale=4 look=sp-salle fitness=upper setsdone=2 rest=0
+widget gy-salle-restTimer-s-repos kind=restTimer family=small scale=4 look=sp-salle fitness=upper setsdone=3 rest=120 frames=12
+widget gy-salle-trainingStreak-s kind=trainingStreak family=small scale=4 look=sp-salle date=2026-12-17 clock=12
+widget gy-salle-personalRecords-s kind=personalRecords family=small scale=4 look=sp-salle date=2026-12-17 clock=12
+widget gy-salle-caloriesBurned-s kind=caloriesBurned family=small scale=4 look=sp-salle date=2026-12-17 clock=12
+widget gy-salle-workoutMonth-s kind=workoutMonth family=small scale=4 look=sp-salle date=2026-12-17 clock=12
+widget gy-salle-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=sp-salle date=2026-12-17 clock=12
+widget gy-salle-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=sp-salle date=2026-12-17 clock=12
+widget gy-salle-personalRecords-m kind=personalRecords family=medium scale=3 look=sp-salle date=2026-12-17 clock=12
+widget gy-lave-nextSet-m-pret kind=nextSet family=medium scale=3 look=nat-lave fitness=upper setsdone=2 rest=0
+widget gy-lave-nextSet-m-repos kind=nextSet family=medium scale=3 look=nat-lave fitness=upper setsdone=3 rest=120 frames=12
+widget gy-lave-restTimer-s-pret kind=restTimer family=small scale=4 look=nat-lave fitness=upper setsdone=2 rest=0
+widget gy-lave-restTimer-s-repos kind=restTimer family=small scale=4 look=nat-lave fitness=upper setsdone=3 rest=120 frames=12
+widget gy-lave-trainingStreak-s kind=trainingStreak family=small scale=4 look=nat-lave date=2026-12-17 clock=12
+widget gy-lave-personalRecords-s kind=personalRecords family=small scale=4 look=nat-lave date=2026-12-17 clock=12
+widget gy-lave-caloriesBurned-s kind=caloriesBurned family=small scale=4 look=nat-lave date=2026-12-17 clock=12
+widget gy-lave-workoutMonth-s kind=workoutMonth family=small scale=4 look=nat-lave date=2026-12-17 clock=12
+widget gy-lave-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=nat-lave date=2026-12-17 clock=12
+widget gy-lave-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=nat-lave date=2026-12-17 clock=12
+widget gy-lave-personalRecords-m kind=personalRecords family=medium scale=3 look=nat-lave date=2026-12-17 clock=12
+widget gy-graphite-nextSet-m-pret kind=nextSet family=medium scale=3 look=prime-graphite fitness=upper setsdone=2 rest=0
+widget gy-graphite-nextSet-m-repos kind=nextSet family=medium scale=3 look=prime-graphite fitness=upper setsdone=3 rest=120 frames=12
+widget gy-graphite-restTimer-s-pret kind=restTimer family=small scale=4 look=prime-graphite fitness=upper setsdone=2 rest=0
+widget gy-graphite-restTimer-s-repos kind=restTimer family=small scale=4 look=prime-graphite fitness=upper setsdone=3 rest=120 frames=12
+widget gy-graphite-trainingStreak-s kind=trainingStreak family=small scale=4 look=prime-graphite date=2026-12-17 clock=12
+widget gy-graphite-personalRecords-s kind=personalRecords family=small scale=4 look=prime-graphite date=2026-12-17 clock=12
+widget gy-graphite-caloriesBurned-s kind=caloriesBurned family=small scale=4 look=prime-graphite date=2026-12-17 clock=12
+widget gy-graphite-workoutMonth-s kind=workoutMonth family=small scale=4 look=prime-graphite date=2026-12-17 clock=12
+widget gy-graphite-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=prime-graphite date=2026-12-17 clock=12
+widget gy-graphite-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=prime-graphite date=2026-12-17 clock=12
+widget gy-graphite-personalRecords-m kind=personalRecords family=medium scale=3 look=prime-graphite date=2026-12-17 clock=12
+widget gy-fonte-nextSet-m-pret kind=nextSet family=medium scale=3 look=fonte-noire fitness=upper setsdone=2 rest=0
+widget gy-fonte-nextSet-m-repos kind=nextSet family=medium scale=3 look=fonte-noire fitness=upper setsdone=3 rest=120 frames=12
+widget gy-fonte-restTimer-s-pret kind=restTimer family=small scale=4 look=fonte-noire fitness=upper setsdone=2 rest=0
+widget gy-fonte-restTimer-s-repos kind=restTimer family=small scale=4 look=fonte-noire fitness=upper setsdone=3 rest=120 frames=12
+widget gy-fonte-trainingStreak-s kind=trainingStreak family=small scale=4 look=fonte-noire date=2026-12-17 clock=12
+widget gy-fonte-personalRecords-s kind=personalRecords family=small scale=4 look=fonte-noire date=2026-12-17 clock=12
+widget gy-fonte-caloriesBurned-s kind=caloriesBurned family=small scale=4 look=fonte-noire date=2026-12-17 clock=12
+widget gy-fonte-workoutMonth-s kind=workoutMonth family=small scale=4 look=fonte-noire date=2026-12-17 clock=12
+widget gy-fonte-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=fonte-noire date=2026-12-17 clock=12
+widget gy-fonte-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=fonte-noire date=2026-12-17 clock=12
+widget gy-fonte-personalRecords-m kind=personalRecords family=medium scale=3 look=fonte-noire date=2026-12-17 clock=12
+widget gy-acier-nextSet-m-pret kind=nextSet family=medium scale=3 look=acier-brosse fitness=upper setsdone=2 rest=0
+widget gy-acier-nextSet-m-repos kind=nextSet family=medium scale=3 look=acier-brosse fitness=upper setsdone=3 rest=120 frames=12
+widget gy-acier-restTimer-s-pret kind=restTimer family=small scale=4 look=acier-brosse fitness=upper setsdone=2 rest=0
+widget gy-acier-restTimer-s-repos kind=restTimer family=small scale=4 look=acier-brosse fitness=upper setsdone=3 rest=120 frames=12
+widget gy-acier-trainingStreak-s kind=trainingStreak family=small scale=4 look=acier-brosse date=2026-12-17 clock=12
+widget gy-acier-personalRecords-s kind=personalRecords family=small scale=4 look=acier-brosse date=2026-12-17 clock=12
+widget gy-acier-caloriesBurned-s kind=caloriesBurned family=small scale=4 look=acier-brosse date=2026-12-17 clock=12
+widget gy-acier-workoutMonth-s kind=workoutMonth family=small scale=4 look=acier-brosse date=2026-12-17 clock=12
+widget gy-acier-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=acier-brosse date=2026-12-17 clock=12
+widget gy-acier-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=acier-brosse date=2026-12-17 clock=12
+widget gy-acier-personalRecords-m kind=personalRecords family=medium scale=3 look=acier-brosse date=2026-12-17 clock=12
+widget gy-braise-nextSet-m-pret kind=nextSet family=medium scale=3 look=aura-braise fitness=upper setsdone=2 rest=0
+widget gy-braise-nextSet-m-repos kind=nextSet family=medium scale=3 look=aura-braise fitness=upper setsdone=3 rest=120 frames=12
+widget gy-braise-restTimer-s-pret kind=restTimer family=small scale=4 look=aura-braise fitness=upper setsdone=2 rest=0
+widget gy-braise-restTimer-s-repos kind=restTimer family=small scale=4 look=aura-braise fitness=upper setsdone=3 rest=120 frames=12
+widget gy-braise-trainingStreak-s kind=trainingStreak family=small scale=4 look=aura-braise date=2026-12-17 clock=12
+widget gy-braise-personalRecords-s kind=personalRecords family=small scale=4 look=aura-braise date=2026-12-17 clock=12
+widget gy-braise-caloriesBurned-s kind=caloriesBurned family=small scale=4 look=aura-braise date=2026-12-17 clock=12
+widget gy-braise-workoutMonth-s kind=workoutMonth family=small scale=4 look=aura-braise date=2026-12-17 clock=12
+widget gy-braise-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
+widget gy-braise-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
+widget gy-braise-personalRecords-m kind=personalRecords family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
+only gy-salle-nextSet-m-pret gy-salle-nextSet-m-repos gy-salle-restTimer-s-pret gy-salle-restTimer-s-repos gy-salle-trainingStreak-s gy-salle-personalRecords-s gy-salle-caloriesBurned-s gy-salle-workoutMonth-s gy-salle-weeklyVolume-m gy-salle-todaysWorkout-m gy-salle-personalRecords-m gy-lave-nextSet-m-pret gy-lave-nextSet-m-repos gy-lave-restTimer-s-pret gy-lave-restTimer-s-repos gy-lave-trainingStreak-s gy-lave-personalRecords-s gy-lave-caloriesBurned-s gy-lave-workoutMonth-s gy-lave-weeklyVolume-m gy-lave-todaysWorkout-m gy-lave-personalRecords-m gy-graphite-nextSet-m-pret gy-graphite-nextSet-m-repos gy-graphite-restTimer-s-pret gy-graphite-restTimer-s-repos gy-graphite-trainingStreak-s gy-graphite-personalRecords-s gy-graphite-caloriesBurned-s gy-graphite-workoutMonth-s gy-graphite-weeklyVolume-m gy-graphite-todaysWorkout-m gy-graphite-personalRecords-m gy-fonte-nextSet-m-pret gy-fonte-nextSet-m-repos gy-fonte-restTimer-s-pret gy-fonte-restTimer-s-repos gy-fonte-trainingStreak-s gy-fonte-personalRecords-s gy-fonte-caloriesBurned-s gy-fonte-workoutMonth-s gy-fonte-weeklyVolume-m gy-fonte-todaysWorkout-m gy-fonte-personalRecords-m gy-acier-nextSet-m-pret gy-acier-nextSet-m-repos gy-acier-restTimer-s-pret gy-acier-restTimer-s-repos gy-acier-trainingStreak-s gy-acier-personalRecords-s gy-acier-caloriesBurned-s gy-acier-workoutMonth-s gy-acier-weeklyVolume-m gy-acier-todaysWorkout-m gy-acier-personalRecords-m gy-braise-nextSet-m-pret gy-braise-nextSet-m-repos gy-braise-restTimer-s-pret gy-braise-restTimer-s-repos gy-braise-trainingStreak-s gy-braise-personalRecords-s gy-braise-caloriesBurned-s gy-braise-workoutMonth-s gy-braise-weeklyVolume-m gy-braise-todaysWorkout-m gy-braise-personalRecords-m
