@@ -7,4 +7,5 @@
 - Installation prévue : enregistrer l'icône, puis raccourci avec l'app Raccourcis, une app à la fois, avec un guide. Pas de profil de configuration au début.
 - Validé par le PDG le 2026-12-20 (les 8 packs, prix et emplacement).
 - Fait : `App/Screens/Explore/IconPacks.swift`, images `Assets.xcassets/IconPacks` (320 icônes de 512 px et 8 aperçus, 6 Mo), rayon « Packs d'icônes » du Store, « Icônes assorties » dans la fiche d'un écran d'accueil, ligne du comparatif Premium (l'ancienne ligne « Icônes » s'appelle maintenant « Icône de l'app »), 6 langues, `Tests/IconPackTests.swift`, version 1.2.0.
+- 2026-12-20, après essai (« tout est super mais je veux beaucoup plus de packs ») : **40 packs, 10 gratuits** (au moins un par ambiance), 6 ambiances (clairs et doux, sombres, métal et luxe, nature, matières, couleurs vives) ; 1 600 icônes, 29 Mo. Nouveau pack : une ligne dans `PACKS` de `scripts/icon_packs.py`, `export`, puis un cas dans `IconPack` et `IconPackCategory.packs`.
 - À faire avant la soumission : réécrire `WHATS_NEW` dans `scripts/signing/submit_for_review.py`.

@@ -79,6 +79,9 @@ S = {
 assert len(S) == 40, len(S)
 
 # Tissage sergé : U = un fil, remplacé selon la taille de l'icône.
+# Pop : dix couleurs franches où un symbole blanc reste lisible (pas de jaune ni de vert clair).
+POP = [("#FF5A5F", "#D81E4A"), ("#FF8A3D", "#E0531A"), ("#F2A007", "#C46A00"), ("#22B573", "#0B7F55"), ("#14A9A0", "#0A7480"),
+       ("#2F9BF0", "#1560C8"), ("#5B6CF5", "#3538C4"), ("#8E5BF2", "#5F2BC0"), ("#D14BD8", "#9420A6"), ("#FF5FA2", "#D4246F")]
 CARBON = ("linear-gradient(160deg,#ffffff2e,#0000 45%,#0006),"
           "conic-gradient(from 90deg,#26282c 25%,#17181b 0 50%,#26282c 0 75%,#17181b 0) 0 0/calc(U*2) calc(U*2)")
 # mode, fond CSS ou texture, dégradé du symbole, trait, fond d'écran, ombre, couleur du texte, gratuit
@@ -91,6 +94,45 @@ PACKS = {
  "bordeaux-or": dict(name="Bordeaux et or", line=False, bg="radial-gradient(circle at 25% 15%,#8E1F33,#4A0A18 75%)", ink=["#FBE7AE", "#B9852F"], wall="bordeaux-or-1", shadow="0 2px 2px #0009", text="#F7E3B4"),
  "verre-fume": dict(name="Verre fumé", line=True, bg="linear-gradient(155deg,#ffffff55,#ffffff14 45%,#00000040),#4b5058cc", ink=["#FFFFFF", "#E7ECF2"], wall="verre-fume-1", shadow="0 1px 2px #0008", text="#fff"),
  "ocean": dict(name="Océan", line=False, tex="eau-turquoise-caustiques-1", tint="linear-gradient(160deg,#0fa3b166,#06507fcc)", ink=["#FFFFFF", "#DDF6FA"], wall="glace-givre-bleu-2", shadow="0 2px 3px #03304f99", text="#fff"),
+ # 2026-12-20, 2e lot (32 packs). mode : line, fill ou duo (corps en transparence + traits). hues : une teinte par icône.
+ # Clair et doux
+ "blanc-pur": dict(name="Blanc pur", free=True, mode="line", bg="linear-gradient(160deg,#FFFFFF,#F0F1F3)", ink=["#111214", "#2A2C30"], wall="plumes-blanches-2", shadow="none", text="#fff"),
+ "lilas": dict(name="Lilas", mode="duo", bg="linear-gradient(160deg,#EBDDF7,#C9ADE6)", ink=["#5B3A86", "#46296E"], wall="degrade-lilas-2", shadow="none", text="#3C2560"),
+ "nuage-rose": dict(name="Nuage rose", free=True, mode="fill", tex="nuage-coucher-pastel-1", tint="linear-gradient(160deg,#f0a7ad66,#d9738088)", ink=["#FFFFFF", "#FFEFEA"], wall="nuage-coucher-pastel-2", shadow="0 1px 3px #8a3540aa", text="#fff"),
+ "nacre": dict(name="Nacre", mode="line", tex="nacre-1", tint="linear-gradient(#ffffff73,#ffffff4d)", ink=["#54496B", "#3E3554"], wall="nacre-1", shadow="none", text="#3E3554"),
+ "bonbon": dict(name="Bonbon", mode="fill", hues=lambda h: (f"linear-gradient(160deg,hsl({h} 85% 90%),hsl({h} 75% 79%))", [f"hsl({h} 48% 40%)", f"hsl({h} 52% 32%)"]), wall="fleurs-sechees-pastel-1", shadow="none", text="#4A3A33"),
+ "givre": dict(name="Givre", mode="duo", tex="verre-givre-1", tint="linear-gradient(160deg,#ffffff80,#cfe2f055)", ink=["#24506F", "#173B55"], wall="glace-givre-bleu-1", shadow="none", text="#fff"),
+ # Sombre
+ "noir-pur": dict(name="Noir pur", free=True, mode="line", bg="linear-gradient(160deg,#1B1B1D,#050506)", ink=["#FFFFFF", "#E8E8EA"], wall="satin-noir-1", shadow="none", text="#fff"),
+ "ardoise": dict(name="Ardoise", free=True, mode="duo", bg="linear-gradient(160deg,#5A6673,#333C46)", ink=["#FFFFFF", "#D7DEE6"], wall="nuages-nb-1", shadow="none", text="#fff"),
+ "minuit": dict(name="Minuit", mode="line", bg="radial-gradient(circle at 25% 10%,#24386B,#0B1430 75%)", ink=["#F6DFA4", "#C9983F"], wall="tweed-bleu-marine-1", shadow="none", text="#fff"),
+ "etoiles": dict(name="Nuit étoilée", mode="fill", tex="mercure-etoiles-1", tint="linear-gradient(#0a143055,#0a143088)", ink=["#FFFFFF", "#C4D4F5"], wall="mercure-etoiles-1", shadow="0 0 5px #8fb2ff99", text="#fff"),
+ "orage-violet": dict(name="Orage violet", mode="fill", tex="orage-violet-1", tint="linear-gradient(160deg,#6b3fa066,#2a145099)", ink=["#F4E9FF", "#CDB2F2"], wall="orage-violet-1", shadow="0 1px 3px #160628", text="#fff"),
+ "satin-noir": dict(name="Satin noir", mode="fill", tex="satin-noir-1", tint="linear-gradient(#0000001a,#00000055)", ink=["#F2F2F2", "#A9ABAF"], wall="leopard-nb-1", shadow="0 2px 3px #000", text="#fff"),
+ # Métal et luxe
+ "marbre-or": dict(name="Marbre et or", mode="fill", tex="marbre-or-1", tint="linear-gradient(#ffffff80,#ffffff66)", ink=["#B98A35", "#7C5516"], wall="marbre-or-1", shadow="0 1px 0 #fffc", text="#4A3516"),
+ "marbre-noir": dict(name="Marbre noir", mode="line", tex="marbre-noir-or-1", tint="linear-gradient(#000000b8,#000000cc)", ink=["#FBE7AE", "#C9983F"], wall="marbre-noir-or-2", shadow="0 1px 3px #000", text="#fff"),
+ "champagne": dict(name="Champagne", free=True, mode="duo", bg="linear-gradient(150deg,#F7EAD6,#DDBF93 60%,#EFD9B8)", ink=["#6B4A1E", "#4E3412"], wall="champagne-or-1", shadow="none", text="#fff"),
+ "emeraude-or": dict(name="Émeraude et or", mode="fill", tex="velours-emeraude-1", tint="linear-gradient(160deg,#0b5a4066,#022a1ccc)", ink=["#FBE7AE", "#BE8C33"], wall="velours-emeraude-2", shadow="0 2px 2px #0009", text="#fff"),
+ "or-rose": dict(name="Or rose", mode="fill", bg="linear-gradient(145deg,#F9D9CC,#D99A86 45%,#F3C5B5 70%,#C98470)", ink=["#5E2A20", "#451B14"], wall="satin-perles-1", shadow="0 1px 0 #fff8", text="#4B2A24"),
+ "holographique": dict(name="Holographique", mode="fill", tex="holographique-3", tint="linear-gradient(160deg,#ff9bd655,#8fd0ff66 50%,#c7a6ff66)", ink=["#33285C", "#1F1840"], wall="holographique-2", shadow="0 1px 0 #fff9", text="#33285C"),
+ "argent-strass": dict(name="Strass argent", mode="fill", tex="sequins-argent-1", tint="linear-gradient(#20222680,#101114a6)", ink=["#FFFFFF", "#D5D9DF"], wall="sequins-argent-1", shadow="0 2px 3px #000c", text="#fff"),
+ # Nature
+ "sauge": dict(name="Sauge", free=True, mode="line", bg="linear-gradient(160deg,#A9B79C,#7F9273)", ink=["#FFFFFF", "#F3F7EE"], wall="papier-plisse-sauge-1", shadow="none", text="#fff"),
+ "foret": dict(name="Forêt", mode="fill", tex="mousse-foret-1", tint="linear-gradient(160deg,#2f4a2688,#12210fcc)", ink=["#EAF3D2", "#B9CF8E"], wall="foret-aube-2", shadow="0 1px 3px #0009", text="#fff"),
+ "terre-cuite": dict(name="Terre cuite", mode="duo", bg="linear-gradient(160deg,#D98B66,#A9502F)", ink=["#FFF3E6", "#FBDCC2"], wall="terre-cuite-arches-1", shadow="none", text="#fff"),
+ "sable-dore": dict(name="Sable doré", mode="fill", tex="sable-ondule-dore-1", tint="linear-gradient(160deg,#b9803f88,#6e4218cc)", ink=["#FFF8EA", "#FCE7C4"], wall="sable-ondule-dore-2", shadow="0 1px 3px #4a2a0ccc", text="#fff"),
+ "coucher-soleil": dict(name="Coucher de soleil", mode="fill", bg="linear-gradient(170deg,#FFC36B,#F5715C 55%,#8C3A7A)", ink=["#FFFFFF", "#FFEBDD"], wall="mer-crepuscule-1", shadow="0 1px 3px #7a203088", text="#fff"),
+ # Matières
+ "cuir-cognac": dict(name="Cuir cognac", mode="line", tex="cuir-cognac-1", tint="linear-gradient(160deg,#a85a2433,#5a2a0c80)", ink=["#FFEBD0", "#F2CB97"], wall="cuir-cognac-2", shadow="0 1px 2px #2a1004", text="#fff"),
+ "noyer": dict(name="Bois de noyer", mode="fill", tex="bois-noyer-1", tint="linear-gradient(160deg,#5a381f33,#2a160899)", ink=["#F7E6CC", "#DDB98A"], wall="bois-noyer-2", shadow="0 1px 2px #000b", text="#fff"),
+ "tweed-marine": dict(name="Tweed marine", free=True, mode="fill", tex="tweed-bleu-marine-1", tint="linear-gradient(160deg,#1f315a55,#0c1730aa)", ink=["#FFFFFF", "#D3DCEE"], wall="tweed-bleu-marine-2", shadow="0 1px 2px #000a", text="#fff"),
+ "leopard-rose": dict(name="Léopard rose", mode="fill", tex="leopard-rose-1", tint="linear-gradient(160deg,#f2a3b8aa,#d9688acc)", ink=["#FFFFFF", "#FFF0F3"], wall="soie-leopard-rose-1", shadow="0 1px 3px #7a1c3c", text="#fff"),
+ # Couleurs vives
+ "pop": dict(name="Pop", free=True, mode="fill", hues=lambda h: (f"linear-gradient(160deg,{POP[h // 36][0]},{POP[h // 36][1]})", ["#FFFFFF", "#FFFFFF"]), wall="degrade-lilas-1", shadow="0 1px 2px #0005", text="#fff"),
+ "neon-rose": dict(name="Néon rose", mode="line", bg="radial-gradient(circle at 50% 45%,#3A0F3C,#12051A 80%)", ink=["#FF9BE8", "#FF4FC8"], wall="neon-lignes-rose-1", shadow="0 0 4px #ff3fc4", text="#fff"),
+ "neon-bleu": dict(name="Néon bleu", mode="line", bg="radial-gradient(circle at 50% 45%,#07303F,#03101A 80%)", ink=["#B5FBFF", "#2FE3FF"], wall="orage-lointain-1", shadow="0 0 4px #14cfff", text="#fff"),
+ "cerise": dict(name="Cerise", mode="duo", bg="radial-gradient(circle at 28% 12%,#F0506A,#B00A2C 60%,#7C041C)", ink=["#FFFFFF", "#FFE1E6"], wall="vernis-cerise-1", shadow="none", text="#fff"),
 }
 
 
@@ -98,9 +140,14 @@ def tex(name): return (WALL / f"wp-photo-{name}.imageset/wp-photo-{name}.jpg").a
 
 
 def icon(pack, key, i, size):
-    p, (_, body, det, out) = PACKS[pack], S[key]
-    uid, sw = f"{pack}-{key}-{size}", 4.6 if p["line"] else 5.2
-    if p["line"]:
+    p, (_, body, det, out) = dict(PACKS[pack]), S[key]
+    mode = p.get("mode") or ("line" if p["line"] else "fill")
+    if "hues" in p: p["bg"], p["ink"] = p["hues"](i * 47 % 360)
+    uid, sw = f"{pack}-{key}-{size}", 5.2 if mode == "fill" else 4.6
+    if mode == "duo":
+        m = f'<g fill="#fff" fill-opacity=".34" stroke="#fff">{body}</g><g fill="none" stroke="#fff">{det}{out}</g>'
+        dot = "#fff"
+    elif mode == "line":
         m = f'<g fill="none" stroke="#fff">{body}{det}{out}</g>'
         dot = "#fff"
     else:
@@ -142,15 +189,16 @@ def sheets(folder):
     keys = list(S)
     show = ["calendar", "camera", "photos", "mail", "weather", "clock", "pin", "music", "notes", "tasks", "heart", "dumbbell",
             "bag", "card", "game", "play", "book", "plane", "gear", "lock"]
-    html = '<div style="width:1640px;padding:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 30px">'
-    for pk, p in PACKS.items():
-        cell = lambda k: f'<div class="cell" style="font-size:12px;color:{p["text"]};--ts:{"0 1px 2px #0008" if p["text"] == "#fff" else "none"}">{icon(pk, k, keys.index(k), 62)}{S[k][0]}</div>'
-        dock = "".join(icon(pk, k, keys.index(k), 62) for k in ("phone", "message", "globe", "headphones"))
-        html += (f'<div><div style="font-size:25px;font-weight:600;margin-bottom:12px">{p["name"]} <span style="font-size:16px;color:#777;font-weight:400">{tag(p)}</span></div>'
-                 f'<div style="height:760px;border-radius:46px;border:7px solid #15161a;background:url({tex(p["wall"])}) center/cover;padding:56px 18px 16px;display:flex;flex-direction:column;justify-content:space-between">'
-                 f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px 4px">{"".join(map(cell, show))}</div>'
-                 f'<div style="display:flex;justify-content:space-around;padding:13px 6px;border-radius:30px;background:#ffffff38">{dock}</div></div></div>')
-    shot(html + "</div>", folder / "apercu-8-packs.png", 1640, 1750)
+    for page in range(math.ceil(len(PACKS) / 8)):
+        html = '<div style="width:1640px;padding:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 30px">'
+        for pk, p in list(PACKS.items())[page * 8:page * 8 + 8]:
+            cell = lambda k: f'<div class="cell" style="font-size:12px;color:{p["text"]};--ts:{"0 1px 2px #0008" if p["text"] == "#fff" else "none"}">{icon(pk, k, keys.index(k), 62)}{S[k][0]}</div>'
+            dock = "".join(icon(pk, k, keys.index(k), 62) for k in ("phone", "message", "globe", "headphones"))
+            html += (f'<div><div style="font-size:25px;font-weight:600;margin-bottom:12px">{p["name"]} <span style="font-size:16px;color:#777;font-weight:400">{tag(p)}</span></div>'
+                     f'<div style="height:760px;border-radius:46px;border:7px solid #15161a;background:url({tex(p["wall"])}) center/cover;padding:56px 18px 16px;display:flex;flex-direction:column;justify-content:space-between">'
+                     f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px 4px">{"".join(map(cell, show))}</div>'
+                     f'<div style="display:flex;justify-content:space-around;padding:13px 6px;border-radius:30px;background:#ffffff38">{dock}</div></div></div>')
+        shot(html + "</div>", folder / f"apercu-packs-{page + 1}.png", 1640, 1750)
     for pk, p in PACKS.items():
         cells = "".join(f'<div class="cell" style="font-size:17px">{icon(pk, k, i, 128)}{S[k][0]}</div>' for i, k in enumerate(keys))
         shot(f'<div style="width:1400px;padding:44px"><div style="font-size:38px;font-weight:600;margin-bottom:30px">{p["name"]} <span style="font-size:22px;color:#777;font-weight:400">40 icônes, {tag(p)}</span></div>'
@@ -160,7 +208,7 @@ def sheets(folder):
 def add_image(root, name, image):
     """Une image du catalogue Xcode : carrée et pleine, c'est iOS qui arrondit les coins de l'icône posée."""
     folder = root / f"{name}.imageset"; folder.mkdir(parents=True, exist_ok=True)
-    image.save(folder / f"{name}.jpg", quality=90, optimize=True)
+    image.save(folder / f"{name}.jpg", quality=86, optimize=True)
     (folder / "Contents.json").write_text(json.dumps({"images": [{"filename": f"{name}.jpg", "idiom": "universal"}],
                                                       "info": {"author": "xcode", "version": 1}}, indent=2) + "\n", encoding="utf-8")
 

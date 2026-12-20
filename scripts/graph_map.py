@@ -226,7 +226,7 @@ MODULES = [
      "role": "L'onglet Store (Explore) : la sélection de la semaine, des écrans d'accueil complets, des widgets seuls, des packs et des combinés.",
      "features": [
          "Étape « Fonds d'écran » sous les écrans d'accueil : 43 fonds originaux dessinés en code (`WallpaperCollection.swift`, 6 ambiances : mer, noir et blanc, dégradés, nuit et orage, forêt et brume, cosmos), environ un tiers gratuits, le reste Premium ; aperçu plein écran et enregistrement dans Photos (ajout seul), paywall pour les fonds Premium ; aucune image ni ressource tierce (lot 4, 2026-10-22).",
-         "Packs d'icônes (2026-12-20, `IconPacks.swift`) : 8 packs de 40 icônes originales, 2 gratuits, juste avant les fonds d'écran et dans la fiche de chaque écran d'accueil ; enregistrement dans Photos, guide Raccourcis ; images faites par `scripts/icon_packs.py export`.",
+         "Packs d'icônes (2026-12-20, `IconPacks.swift`) : 40 packs de 40 icônes originales en 6 ambiances, 10 gratuits, juste avant les fonds d'écran et dans la fiche de chaque écran d'accueil ; enregistrement dans Photos, guide Raccourcis ; images faites par `scripts/icon_packs.py export`.",
          "23 écrans d'accueil prêts (fond, widgets, icônes et écran verrouillé assortis), 18 fonds d'écran dessinés en code.",
          "34 packs, saisons du Store (Halloween en octobre, Noël en décembre), widgets combinés, modèles.",
          "Un modèle ouvre le Studio sur une copie (`router.openEditor`).",

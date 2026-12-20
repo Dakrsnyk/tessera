@@ -685,13 +685,13 @@
  "%@ icônes": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:158: Text(tr(\"\\(IconPackSymbol.allCases.count) icônes\"))"
+   "App/Screens/Explore/IconPacks.swift:342: Text(tr(\"\\(IconPackSymbol.allCases.count) icônes\"))"
   ]
  },
  "%@ icônes pour habiller tes apps dans le même esprit.": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:829: Text(tr(\"\\(IconPackSymbol.allCases.count) icônes pour habiller tes apps dans le même esprit.\"))"
+   "App/Screens/Explore/HomeSetupViews.swift:830: Text(tr(\"\\(IconPackSymbol.allCases.count) icônes pour habiller tes apps dans le même esprit.\"))"
   ]
  },
  "%@ j": {
@@ -1554,7 +1554,7 @@
   "uses": [
    "App/Screens/Explore/ExploreView.swift:513: .accessibilityLabel(Text(tr(\"Style \\(look.name)\\(look.isPremium && !model.isPremium ? tr(\", Premium\") : \"\")\")))",
    "App/Screens/Explore/ExploreView.swift:792: .accessibilityLabel(Text(tr(\"Style \\(theme.name)\\(showsLock ? tr(\", Premium\") : \"\")\")))",
-   "App/Screens/Explore/IconPacks.swift:166: .accessibilityLabel(Text(\"\\(tr(\"Pack d'icônes\")) \\(pack.name)\\(pack.isPremium ? tr(\", Premium\") : \"\")\"))",
+   "App/Screens/Explore/IconPacks.swift:350: .accessibilityLabel(Text(\"\\(tr(\"Pack d'icônes\")) \\(pack.name)\\(pack.isPremium ? tr(\", Premium\") : \"\")\"))",
    "App/Screens/Explore/StoreMiniAppMosaic.swift:101: .accessibilityLabel(Text(verbatim: pick.name + (locked ? tr(\", Premium\") : \"\")))"
   ]
  },
@@ -4413,8 +4413,8 @@
  "Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:850: case .denied: tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")",
-   "App/Screens/Explore/IconPacks.swift:372: case .denied: tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")",
+   "App/Screens/Explore/HomeSetupViews.swift:851: case .denied: tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")",
+   "App/Screens/Explore/IconPacks.swift:556: case .denied: tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")",
    "App/Screens/Explore/WallpaperCollection.swift:412: case .denied: return tr(\"Ardane n'a pas accès à Photos. Autorise l'ajout de photos dans Réglages › Ardane › Photos.\")"
   ]
  },
@@ -4470,9 +4470,9 @@
   "placeholders": 0,
   "uses": [
    "App/Core/AppIcons.swift:32: AppIconChoice(asset: main, title: tr(\"Ardoise\")),",
+   "App/Screens/Explore/IconPacks.swift:164: case .slate: tr(\"Ardoise\")",
    "Shared/Model/StyleLibraryData.swift:881: list.append(StyleLook(id: \"prime-ardoise\", name: tr(\"Ardoise\"), summary: tr(\"Ardoise bleutée, lignes fines, progression\"), family: \"prime\", themeID: .dark, accentHex: \"9FB6CC\", background: .color(\"2A3",
-   "Shared/Theme/Palette.swift:21: AccentSwatch(name: tr(\"Ardoise\"), hex: \"6B7280\"),",
-   "Shared/Theme/Theme.swift:443: id: .chalk, name: tr(\"Ardoise\"), tagline: tr(\"Tableau noir et craie\"), isPremium: true,"
+   "Shared/Theme/Palette.swift:21: AccentSwatch(name: tr(\"Ardoise\"), hex: \"6B7280\"),"
   ]
  },
  "Ardoise bleutée, lignes fines, progression": {
@@ -6569,6 +6569,7 @@
  "Blanc pur": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:156: case .white: tr(\"Blanc pur\")",
    "Shared/Model/StyleLibraryData.swift:8772: list.append(StyleLook(id: \"mini-blanc-pur\", name: tr(\"Blanc pur\"), summary: tr(\"Blanc total, gris tendre, aucun bord\"), family: \"minimal\", themeID: .minimal, accentHex: \"111111\", background: .color(\"F"
   ]
  },
@@ -6860,6 +6861,12 @@
    "Shared/Model/StyleLibraryData.swift:8755: list.append(StyleLook(id: \"mini-scandinave\", name: tr(\"Scandinave\"), summary: tr(\"Bois clair, Gill Sans, coins doux\"), family: \"minimal\", themeID: .minimal, accentHex: \"6C8F8A\", background: .color(\"F3"
   ]
  },
+ "Bois de noyer": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:189: case .walnut: tr(\"Bois de noyer\")"
+  ]
+ },
  "Boiserie": {
   "placeholders": 0,
   "uses": [
@@ -6935,6 +6942,7 @@
  "Bonbon": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:160: case .candy: tr(\"Bonbon\")",
    "Shared/Model/StyleColors.swift:91: make(\"candy\", tr(\"Bonbon\"), background: [\"FFF0F6\"], panel: \"FFDDEA\", text: \"4A1830\", secondary: \"9A6A80\",",
    "Shared/Model/StyleLibraryData.swift:4253: list.append(StyleLook(id: \"bonbon\", name: tr(\"Bonbon\"), summary: tr(\"Papier de bonbon, rayures, emballage\"), family: \"rose\", themeID: .light, accentHex: \"FF5FA2\", background: .gradient, font: .standar"
   ]
@@ -7022,7 +7030,7 @@
  "Bordeaux et or": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:82: case .burgundy: tr(\"Bordeaux et or\")"
+   "App/Screens/Explore/IconPacks.swift:173: case .burgundy: tr(\"Bordeaux et or\")"
   ]
  },
  "Bordeaux plat, gros filet d'or, Bodoni": {
@@ -8357,7 +8365,7 @@
  "Carbone": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:79: case .carbon: tr(\"Carbone\")",
+   "App/Screens/Explore/IconPacks.swift:165: case .carbon: tr(\"Carbone\")",
    "Shared/Model/StyleLibraryData.swift:9499: list.append(StyleLook(id: \"brut-carbone\", name: tr(\"Carbone\"), summary: tr(\"Noir mat, biseau rétro, balayage de lignes\"), family: \"brutal\", themeID: .dark, accentHex: \"7CFF6B\", background: .color(\"1C1",
    "Shared/Theme/Theme.swift:425: id: .carbon, name: tr(\"Carbone\"), tagline: tr(\"Fibre sombre et relief\"), isPremium: true,"
   ]
@@ -8956,6 +8964,7 @@
  "Cerise": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:194: case .cherry: tr(\"Cerise\")",
    "Shared/Model/StyleColors.swift:109: make(\"cherry\", tr(\"Cerise\"), background: [\"2A0A12\"], panel: \"3D1420\", text: \"FFE8EC\", secondary: \"C99AA5\","
   ]
  },
@@ -9118,6 +9127,7 @@
  "Champagne": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:171: case .champagne: tr(\"Champagne\")",
    "Shared/Model/StyleLibraryData.swift:2217: list.append(StyleLook(id: \"riche-champagne\", name: tr(\"Champagne\"), summary: tr(\"Pétillant : bulles d'or pâle sur fond sombre\"), family: \"riche\", themeID: .dark, accentHex: \"E8D08C\", background: .grad"
   ]
  },
@@ -9943,7 +9953,7 @@
  "Chrome liquide": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:80: case .chrome: tr(\"Chrome liquide\")",
+   "App/Screens/Explore/IconPacks.swift:172: case .chrome: tr(\"Chrome liquide\")",
    "Shared/Model/StyleLibraryData.swift:2415: list.append(StyleLook(id: \"chrome-liquide\", name: tr(\"Chrome liquide\"), summary: tr(\"Reflets chromés fluides, capsule brillante\"), family: \"chrome\", themeID: .dark, accentHex: \"9FD3FF\", background: .g"
   ]
  },
@@ -10092,6 +10102,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibrary.swift:86: case .light: tr(\"Clairs\")"
+  ]
+ },
+ "Clairs et doux": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:70: case .light: tr(\"Clairs et doux\")"
   ]
  },
  "Classique": {
@@ -11091,6 +11107,12 @@
    "Shared/Model/StyleColors.swift:100: make(\"sunset\", tr(\"Couchant\"), background: [\"E8604C\", \"6A2C8E\"], panel: \"FFFFFF2E\", text: \"FFFFFF\", secondary: \"FFE6DA\","
   ]
  },
+ "Coucher de soleil": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:186: case .sunset: tr(\"Coucher de soleil\")"
+  ]
+ },
  "Couches de papier, ombres nettes, menthe": {
   "placeholders": 0,
   "uses": [
@@ -11336,6 +11358,7 @@
  "Couleurs vives": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:75: case .vivid: tr(\"Couleurs vives\")",
    "App/Screens/Explore/StoreShowcase.swift:166: StoreCollection(id: \"vivid\", title: tr(\"Couleurs vives\"), subtitle: tr(\"Ta couleur en plein fond.\"),",
    "Shared/Model/Packs.swift:92: WidgetPack(id: \"vivid\", name: tr(\"Couleurs vives\"), tagline: tr(\"Ta couleur en plein fond, sur six widgets.\"), symbol: \"paintpalette.fill\","
   ]
@@ -12046,6 +12069,12 @@
    "Shared/Model/StyleLibraryData.swift:1554: list.append(StyleLook(id: \"luxe-cigare\", name: tr(\"Cave à Cigares\"), summary: tr(\"Cuir brun, couture ivoire, grande ombre\"), family: \"luxe\", themeID: .dark, accentHex: \"E2C48B\", background: .color(\"2B"
   ]
  },
+ "Cuir cognac": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:188: case .leather: tr(\"Cuir cognac\")"
+  ]
+ },
  "Cuir et Bois": {
   "placeholders": 0,
   "uses": [
@@ -12266,14 +12295,14 @@
  "Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:852: case .saved: tr(\"Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».\")",
+   "App/Screens/Explore/HomeSetupViews.swift:853: case .saved: tr(\"Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».\")",
    "App/Screens/Explore/WallpaperCollection.swift:414: case .saved: return tr(\"Dans Photos, ouvre l'image, touche Partager puis « Utiliser en fond d'écran ».\")"
   ]
  },
  "Dans Raccourcis, l'app d'Apple, crée un raccourci avec l'action « Ouvrir l'app » et choisis l'app": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:306: AddStepRow(number: 2, symbol: \"plus\", text: tr(\"Dans Raccourcis, l'app d'Apple, crée un raccourci avec l'action « Ouvrir l'app » et choisis l'app\"))"
+   "App/Screens/Explore/IconPacks.swift:490: AddStepRow(number: 2, symbol: \"plus\", text: tr(\"Dans Raccourcis, l'app d'Apple, crée un raccourci avec l'action « Ouvrir l'app » et choisis l'app\"))"
   ]
  },
  "Dans ce widget": {
@@ -13943,7 +13972,7 @@
   "uses": [
    "App/Screens/Explore/ExploreView.swift:842: Text(needsPremium ? tr(\"Débloquer avec Premium\") : tr(\"Personnaliser et ajouter\"))",
    "App/Screens/Explore/HomeSetupViews.swift:725: if needsPremium { return tr(\"Débloquer avec Premium\") }",
-   "App/Screens/Explore/IconPacks.swift:358: if needsPremium { return tr(\"Débloquer avec Premium\") }",
+   "App/Screens/Explore/IconPacks.swift:542: if needsPremium { return tr(\"Débloquer avec Premium\") }",
    "App/Screens/Explore/WallpaperCollection.swift:401: if needsPremium { return tr(\"Débloquer avec Premium\") }"
   ]
  },
@@ -15229,7 +15258,7 @@
  "Enregistre tes icônes dans Photos avec le bouton en bas": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:305: AddStepRow(number: 1, symbol: \"square.and.arrow.down\", text: tr(\"Enregistre tes icônes dans Photos avec le bouton en bas\"))"
+   "App/Screens/Explore/IconPacks.swift:489: AddStepRow(number: 1, symbol: \"square.and.arrow.down\", text: tr(\"Enregistre tes icônes dans Photos avec le bouton en bas\"))"
   ]
  },
  "Enregistrer": {
@@ -15244,7 +15273,7 @@
  "Enregistrer %@ dans Photos": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:362: return tr(\"Enregistrer \\(count) dans Photos\")"
+   "App/Screens/Explore/IconPacks.swift:546: return tr(\"Enregistrer \\(count) dans Photos\")"
   ]
  },
  "Enregistrer ce look": {
@@ -15264,7 +15293,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/HomeSetupViews.swift:802: Label(wallpaperState == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\"),",
-   "App/Screens/Explore/IconPacks.swift:360: if selection.isEmpty { return tr(\"Enregistrer dans Photos\") }",
+   "App/Screens/Explore/IconPacks.swift:544: if selection.isEmpty { return tr(\"Enregistrer dans Photos\") }",
    "App/Screens/Explore/WallpaperCollection.swift:402: return state == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\")"
   ]
  },
@@ -15316,7 +15345,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/HomeSetupViews.swift:802: Label(wallpaperState == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\"),",
-   "App/Screens/Explore/IconPacks.swift:359: if state == .saved { return tr(\"Enregistré dans Photos\") }",
+   "App/Screens/Explore/IconPacks.swift:543: if state == .saved { return tr(\"Enregistré dans Photos\") }",
    "App/Screens/Explore/WallpaperCollection.swift:402: return state == .saved ? tr(\"Enregistré dans Photos\") : tr(\"Enregistrer dans Photos\")"
   ]
  },
@@ -16844,8 +16873,8 @@
   "uses": [
    "App/Screens/Explore/HomeSetups.swift:379: id: \"foret\", name: tr(\"Forêt\"), tagline: tr(\"Ton mois d'entraînement, à l'ombre des pins.\"),",
    "App/Screens/Explore/HomeSetups.swift:511: id: \"planning\", name: tr(\"Forêt\"), tagline: tr(\"Ton mois d'entraînement, à l'ombre des pins.\"),",
-   "Shared/Model/PhotoQuote.swift:76: QuotePalette(id: \"forest\", name: tr(\"Forêt\"), backgroundHex: \"2F5D50\", textHex: \"EEF5EC\"),",
-   "Shared/Model/StyleColors.swift:81: make(\"forest\", tr(\"Forêt\"), background: [\"15281C\"], panel: \"213B2A\", text: \"E8F1E4\", secondary: \"9DB59F\","
+   "App/Screens/Explore/IconPacks.swift:183: case .forest: tr(\"Forêt\")",
+   "Shared/Model/PhotoQuote.swift:76: QuotePalette(id: \"forest\", name: tr(\"Forêt\"), backgroundHex: \"2F5D50\", textHex: \"EEF5EC\"),"
   ]
  },
  "Forêt de pins": {
@@ -17494,6 +17523,7 @@
  "Givre": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:161: case .frost: tr(\"Givre\")",
    "Shared/Model/StyleLibraryData.swift:2996: list.append(StyleLook(id: \"givre\", name: tr(\"Givre\"), summary: tr(\"Cristaux de givre, bleu glacé, centré\"), family: \"verre\", themeID: .dark, accentHex: \"A5D8FF\", background: .gradient, font: .standard"
   ]
  },
@@ -18010,7 +18040,7 @@
  "Habille tes apps dans le style de ton écran : %@ packs de %@ icônes, à enregistrer dans Photos.": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:394: detail: tr(\"Habille tes apps dans le style de ton écran : \\(IconPack.allCases.count) packs de \\(IconPackSymbol.allCases.count) icônes, à enregistrer dans Photos.\"),"
+   "App/Screens/Explore/IconPacks.swift:578: detail: tr(\"Habille tes apps dans le style de ton écran : \\(IconPack.allCases.count) packs de \\(IconPackSymbol.allCases.count) icônes, à enregistrer dans Photos.\"),"
   ]
  },
  "Habitude": {
@@ -18468,6 +18498,7 @@
  "Holographique": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:178: case .holographic: tr(\"Holographique\")",
    "Shared/Model/StyleLibraryData.swift:6426: list.append(StyleLook(id: \"y2k-holo\", name: tr(\"Holographique\"), summary: tr(\"Irisé rose, menthe et lilas, fin liseré\"), family: \"y2k\", themeID: .light, accentHex: \"B26BFF\", background: .gradient, fon"
   ]
  },
@@ -18722,7 +18753,7 @@
  "Icônes assorties · %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:827: Text(tr(\"Icônes assorties · \\(iconPack.name)\"))"
+   "App/Screens/Explore/HomeSetupViews.swift:828: Text(tr(\"Icônes assorties · \\(iconPack.name)\"))"
   ]
  },
  "Idées": {
@@ -20219,7 +20250,7 @@
  "L'image n'a pas pu être enregistrée. Réessaie.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:851: case .failed: tr(\"L'image n'a pas pu être enregistrée. Réessaie.\")",
+   "App/Screens/Explore/HomeSetupViews.swift:852: case .failed: tr(\"L'image n'a pas pu être enregistrée. Réessaie.\")",
    "App/Screens/Explore/WallpaperCollection.swift:413: case .failed: return tr(\"L'image n'a pas pu être enregistrée. Réessaie.\")"
   ]
  },
@@ -21705,7 +21736,7 @@
  "Les fonds d'écran Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:881: title: tr(\"Les fonds d'écran Premium\"),",
+   "App/Screens/Explore/HomeSetupViews.swift:882: title: tr(\"Les fonds d'écran Premium\"),",
    "App/Screens/Explore/WallpaperCollection.swift:426: title: tr(\"Les fonds d'écran Premium\"),"
   ]
  },
@@ -21755,7 +21786,7 @@
  "Les icônes n'ont pas pu être enregistrées. Réessaie.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:373: case .failed: tr(\"Les icônes n'ont pas pu être enregistrées. Réessaie.\")"
+   "App/Screens/Explore/IconPacks.swift:557: case .failed: tr(\"Les icônes n'ont pas pu être enregistrées. Réessaie.\")"
   ]
  },
  "Les jambes battent en petits mouvements rapides.": {
@@ -21869,7 +21900,7 @@
  "Les packs d'icônes Premium": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:393: title: tr(\"Les packs d'icônes Premium\"),"
+   "App/Screens/Explore/IconPacks.swift:577: title: tr(\"Les packs d'icônes Premium\"),"
   ]
  },
  "Les photos": {
@@ -21893,7 +21924,7 @@
  "Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:882: detail: tr(\"Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.\"),",
+   "App/Screens/Explore/HomeSetupViews.swift:883: detail: tr(\"Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.\"),",
    "App/Screens/Explore/WallpaperCollection.swift:427: detail: tr(\"Les plus beaux fonds d'écran du Store sont dans Premium : enregistre-les dans Photos, à la taille de ton iPhone.\"),"
   ]
  },
@@ -21912,7 +21943,7 @@
  "Les poser sur ton écran d'accueil": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:301: Text(tr(\"Les poser sur ton écran d'accueil\"))"
+   "App/Screens/Explore/IconPacks.swift:485: Text(tr(\"Les poser sur ton écran d'accueil\"))"
   ]
  },
  "Les rappels ci-dessous partent une fois les notifications autorisées.": {
@@ -22157,6 +22188,7 @@
  "Lilas": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:158: case .lilac: tr(\"Lilas\")",
    "Shared/Model/PhotoQuote.swift:79: QuotePalette(id: \"lilac\", name: tr(\"Lilas\"), backgroundHex: \"DCD3F5\", textHex: \"2E2350\"),",
    "Shared/Theme/Palette.swift:18: AccentSwatch(name: tr(\"Lilas\"), hex: \"8C6CFF\"),"
   ]
@@ -22617,6 +22649,12 @@
    "Shared/Domains/Nutrition.swift:1122: case .light: tr(\"Légère (2–3 séances)\")"
   ]
  },
+ "Léopard rose": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:190: case .pinkLeopard: tr(\"Léopard rose\")"
+  ]
+ },
  "M. Gagnon": {
   "placeholders": 0,
   "uses": [
@@ -23019,6 +23057,18 @@
    "Shared/Model/StyleLibraryData.swift:10180: list.append(StyleLook(id: \"nat-marbre\", name: tr(\"Marbre blanc\"), summary: tr(\"Veines grises, Bodoni, fin liseré\"), family: \"nature\", themeID: .light, accentHex: \"8A6420\", background: .color(\"F6F5F3\")"
   ]
  },
+ "Marbre et or": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:174: case .marble: tr(\"Marbre et or\")"
+  ]
+ },
+ "Marbre noir": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:175: case .blackMarble: tr(\"Marbre noir\")"
+  ]
+ },
  "Marbre veiné, filet noir, capitales fines": {
   "placeholders": 0,
   "uses": [
@@ -23272,7 +23322,7 @@
  "Matcha": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:78: case .matcha: tr(\"Matcha\")",
+   "App/Screens/Explore/IconPacks.swift:180: case .matcha: tr(\"Matcha\")",
    "Shared/Model/StyleLibraryData.swift:196: list.append(StyleLook(id: \"aura-matcha\", name: tr(\"Matcha\"), summary: tr(\"Vert sauge brumeux, feuilles, forme ronde\"), family: \"aura\", themeID: .dark, accentHex: \"7FB88A\", background: .gradient, font:"
   ]
  },
@@ -23285,6 +23335,7 @@
  "Matières": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:74: case .texture: tr(\"Matières\")",
    "App/Screens/Explore/WallpaperCollection.swift:26: case .texture: tr(\"Matières\")"
   ]
  },
@@ -23806,6 +23857,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/HomeSetups.swift:282: id: \"minuit\", name: tr(\"Minuit\"), tagline: tr(\"Or et bleu nuit, serif et étoiles : ton agenda en élégance.\"),",
+   "App/Screens/Explore/IconPacks.swift:167: case .midnight: tr(\"Minuit\")",
    "Shared/Model/StyleColors.swift:106: make(\"midnight\", tr(\"Minuit\"), background: [\"0F172A\"], panel: \"1E293B\", text: \"E2E8F0\", secondary: \"94A3B8\","
   ]
  },
@@ -24783,6 +24835,12 @@
    "Shared/Model/StyleLibraryData.swift:6101: list.append(StyleLook(id: \"cyber-chrome-noir\", name: tr(\"Chrome noir\"), summary: tr(\"Métal brossé, reflet froid, titre sec\"), family: \"cyberpunk\", themeID: .dark, accentHex: \"C8D3DC\", background: .gra"
   ]
  },
+ "Métal et luxe": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:72: case .metal: tr(\"Métal et luxe\")"
+  ]
+ },
  "Métal poli, reflets en bande, texte sombre": {
   "placeholders": 0,
   "uses": [
@@ -24838,6 +24896,7 @@
  "Nacre": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:159: case .pearl: tr(\"Nacre\")",
    "Shared/Model/StyleLibraryData.swift:6864: list.append(StyleLook(id: \"y2k-nacre\", name: tr(\"Nacre\"), summary: tr(\"Blanc perlé, reflets rose-vert, italique net\"), family: \"y2k\", themeID: .light, accentHex: \"D58CE0\", background: .gradient, font:"
   ]
  },
@@ -24857,9 +24916,9 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Explore/HomeSetups.swift:461: id: \"nature\", name: tr(\"Nature\"), tagline: tr(\"Feuillage et lumière verte : la lune, le calendrier et tes habitudes.\"),",
+   "App/Screens/Explore/IconPacks.swift:73: case .nature: tr(\"Nature\")",
    "Shared/Model/Packs.swift:106: WidgetPack(id: \"nature\", name: tr(\"Nature\"), tagline: tr(\"Habitudes, lune et calendrier, au cœur de la forêt.\"), symbol: \"tree.fill\",",
-   "Shared/Model/StyleLibrary.swift:122: StyleFamily(id: \"nature\", name: tr(\"Nature\")),",
-   "Shared/Theme/Theme.swift:570: id: .nature, name: tr(\"Nature\"), tagline: tr(\"Forêt profonde, feuillage et lumière verte\"), isPremium: true,"
+   "Shared/Model/StyleLibrary.swift:122: StyleFamily(id: \"nature\", name: tr(\"Nature\")),"
   ]
  },
  "Navigateur": {
@@ -25073,6 +25132,7 @@
  "Noir pur": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:163: case .black: tr(\"Noir pur\")",
    "Shared/Model/StyleLibraryData.swift:8789: list.append(StyleLook(id: \"mini-noir-pur\", name: tr(\"Noir pur\"), summary: tr(\"Noir OLED, chiffres nets, gris froid\"), family: \"minimal\", themeID: .minimal, accentHex: \"FFFFFF\", background: .color(\"000"
   ]
  },
@@ -25885,6 +25945,12 @@
    "Shared/Model/StyleLibraryData.swift:4095: list.append(StyleLook(id: \"barbe-a-papa\", name: tr(\"Barbe à papa\"), summary: tr(\"Nuage filé rose et bleu, rond et dodu\"), family: \"rose\", themeID: .light, accentHex: \"FF7EB9\", background: .gradient, f"
   ]
  },
+ "Nuage rose": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:157: case .pinkCloud: tr(\"Nuage rose\")"
+  ]
+ },
  "Nuit": {
   "placeholders": 0,
   "uses": [
@@ -25958,6 +26024,7 @@
   "uses": [
    "App/Screens/Explore/HomeSetups.swift:176: case .midnight: tr(\"Nuit étoilée\")",
    "App/Screens/Explore/HomeSetups.swift:532: (\"planning-night\", tr(\"Nuit étoilée\"), .midnight, \"13203A\", \"B8C4F0\", \"8C9EFF\", 2),",
+   "App/Screens/Explore/IconPacks.swift:168: case .stars: tr(\"Nuit étoilée\")",
    "Shared/Model/StyleLibraryData.swift:10139: list.append(StyleLook(id: \"nat-nuit\", name: tr(\"Nuit étoilée\"), summary: tr(\"Ciel indigo, étoiles, lueur ténue\"), family: \"nature\", themeID: .dark, accentHex: \"FFE08A\", background: .gradient, font: .s"
   ]
  },
@@ -26043,6 +26110,12 @@
    "Shared/Model/StyleLibrary.swift:119: StyleFamily(id: \"neon\", name: tr(\"Néon\")),"
   ]
  },
+ "Néon bleu": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:193: case .neonBlue: tr(\"Néon bleu\")"
+  ]
+ },
  "Néon cyan sur nuit profonde": {
   "placeholders": 0,
   "uses": [
@@ -26077,6 +26150,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:5804: list.append(StyleLook(id: \"cyber-neon-pluie\", name: tr(\"Néon pluie\"), summary: tr(\"Rues mouillées, rose et cyan, traînées fines\"), family: \"cyberpunk\", themeID: .dark, accentHex: \"FF2A9D\", background:"
+  ]
+ },
+ "Néon rose": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:192: case .neonPink: tr(\"Néon rose\")"
   ]
  },
  "Néon rose, guirlande, ambiance chambre": {
@@ -26389,7 +26468,7 @@
    "App/Screens/Explore/HomeSetups.swift:188: case .ocean: tr(\"Océan\")",
    "App/Screens/Explore/HomeSetups.swift:368: id: \"ocean\", name: tr(\"Océan\"), tagline: tr(\"L'eau, le ciel et tes habitudes, en bleu profond.\"),",
    "App/Screens/Explore/HomeSetups.swift:531: (\"planning-ocean\", tr(\"Océan\"), .ocean, \"12304A\", \"8FD3F4\", \"4AA3D8\", 1),",
-   "App/Screens/Explore/IconPacks.swift:84: case .ocean: tr(\"Océan\")"
+   "App/Screens/Explore/IconPacks.swift:182: case .ocean: tr(\"Océan\")"
   ]
  },
  "Océan profond": {
@@ -26583,6 +26662,12 @@
    "App/Screens/Explore/HomeSetups.swift:282: id: \"minuit\", name: tr(\"Minuit\"), tagline: tr(\"Or et bleu nuit, serif et étoiles : ton agenda en élégance.\"),"
   ]
  },
+ "Or rose": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:177: case .roseGold: tr(\"Or rose\")"
+  ]
+ },
  "Or satiné, cadran centré, petites capitales": {
   "placeholders": 0,
   "uses": [
@@ -26605,6 +26690,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:10289: list.append(StyleLook(id: \"nat-orage\", name: tr(\"Orage\"), summary: tr(\"Ardoise, éclair néon, trame fine\"), family: \"nature\", themeID: .dark, accentHex: \"FFD84A\", background: .color(\"2C3440\"), font: .s"
+  ]
+ },
+ "Orage violet": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:169: case .storm: tr(\"Orage violet\")"
   ]
  },
  "Oral en équipe": {
@@ -26797,7 +26888,7 @@
  "Ouvre les détails du raccourci (bouton i), puis ajoute-le à l'écran d'accueil": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:307: AddStepRow(number: 3, symbol: \"info.circle\", text: tr(\"Ouvre les détails du raccourci (bouton i), puis ajoute-le à l'écran d'accueil\"))"
+   "App/Screens/Explore/IconPacks.swift:491: AddStepRow(number: 3, symbol: \"info.circle\", text: tr(\"Ouvre les détails du raccourci (bouton i), puis ajoute-le à l'écran d'accueil\"))"
   ]
  },
  "Ouvrir": {
@@ -26809,7 +26900,7 @@
  "Ouvrir Raccourcis": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:313: Label(tr(\"Ouvrir Raccourcis\"), systemImage: \"arrow.up.forward.app\")",
+   "App/Screens/Explore/IconPacks.swift:497: Label(tr(\"Ouvrir Raccourcis\"), systemImage: \"arrow.up.forward.app\")",
    "App/Screens/MiniApps/Finances/FinancesApplePay.swift:182: MiniActionButton(title: tr(\"Ouvrir Raccourcis\"), symbol: \"arrow.up.forward.app\", colorHex: accentHex) {"
   ]
  },
@@ -26899,7 +26990,7 @@
  "Pack d'icônes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:166: .accessibilityLabel(Text(\"\\(tr(\"Pack d'icônes\")) \\(pack.name)\\(pack.isPremium ? tr(\", Premium\") : \"\")\"))"
+   "App/Screens/Explore/IconPacks.swift:350: .accessibilityLabel(Text(\"\\(tr(\"Pack d'icônes\")) \\(pack.name)\\(pack.isPremium ? tr(\", Premium\") : \"\")\"))"
   ]
  },
  "Packs": {
@@ -27123,7 +27214,7 @@
  "Papier crème": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:77: case .cream: tr(\"Papier crème\")"
+   "App/Screens/Explore/IconPacks.swift:155: case .cream: tr(\"Papier crème\")"
   ]
  },
  "Papier crème et encre": {
@@ -28997,6 +29088,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Domains/ExerciseLibrary.swift:762: x(\"single-leg-bridge\", tr(\"Pont fessier sur une jambe\"), [.glutes], [.hamstrings], [.bodyweight], .strength, .intermediate, .bridge, aka: [\"pont une jambe\"]),"
+  ]
+ },
+ "Pop": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:191: case .pop: tr(\"Pop\")"
   ]
  },
  "Pop brutal": {
@@ -33361,6 +33458,12 @@
    "Shared/Theme/Theme.swift:514: id: .dune, name: tr(\"Dune\"), tagline: tr(\"Sable chaud, grain et serif\"), isPremium: true,"
   ]
  },
+ "Sable doré": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:185: case .sand: tr(\"Sable doré\")"
+  ]
+ },
  "Sable ratissé, lignes, silence": {
   "placeholders": 0,
   "uses": [
@@ -33691,10 +33794,16 @@
    "Shared/Domains/FoodDatabase.swift:143: f(\"sardines\", tr(\"Sardines en conserve\"), 208, 25, 0, 11, 0, 90, tr(\"1 boîte\"), s: 0, sf: 1.5, na: 307, chol: 142),"
   ]
  },
+ "Satin noir": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:170: case .blackSatin: tr(\"Satin noir\")"
+  ]
+ },
  "Satin rose": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:81: case .satin: tr(\"Satin rose\")"
+   "App/Screens/Explore/IconPacks.swift:162: case .satin: tr(\"Satin rose\")"
   ]
  },
  "Sauce ?": {
@@ -33737,6 +33846,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Domains/FoodDatabase.swift:138: f(\"hotdogsausage\", tr(\"Saucisse fumée (hot-dog)\"), 290, 10, 4, 26, 0, 45, tr(\"1 saucisse\"), s: 1.5, sf: 10, na: 1_000, chol: 50),"
+  ]
+ },
+ "Sauge": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:181: case .sage: tr(\"Sauge\")"
   ]
  },
  "Saumon cuit": {
@@ -34569,6 +34684,7 @@
  "Sombres": {
   "placeholders": 0,
   "uses": [
+   "App/Screens/Explore/IconPacks.swift:71: case .dark: tr(\"Sombres\")",
    "Shared/Model/StyleLibrary.swift:85: case .dark: tr(\"Sombres\")"
   ]
  },
@@ -34967,6 +35083,12 @@
    "App/Core/MarketingShots.swift:642: MarketingHeadline(eyebrow: tr(\"Store\"), title: tr(\"\\(HomeSetupCatalog.all.count) écrans prêts\\nà installer.\"), subtitle: tr(\"Fond, widgets et icônes assortis, en un geste.\"))",
    "App/Core/MarketingShots.swift:817: MarketingShowcase(eyebrow: tr(\"Store\"), title: tr(\"Des styles\\npour tout.\"), subtitle: tr(\"Packs, collections, fonds d'écran.\")) {",
    "App/Screens/Explore/ExploreView.swift:139: .navigationTitle(tr(\"Store\"))"
+  ]
+ },
+ "Strass argent": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:179: case .sequins: tr(\"Strass argent\")"
   ]
  },
  "Stream": {
@@ -36764,6 +36886,12 @@
    "Shared/Model/StyleLibraryData.swift:11099: list.append(StyleLook(id: \"sp-tennis\", name: tr(\"Court de tennis\"), summary: tr(\"Terre battue, lignes blanches, Georgia\"), family: \"sport\", themeID: .dark, accentHex: \"FFFFFF\", background: .color(\"B04"
   ]
  },
+ "Terre cuite": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:184: case .terracotta: tr(\"Terre cuite\")"
+  ]
+ },
  "Tes %@ analyses de plat gratuites sont utilisées. Les codes-barres et la recherche d'aliments restent toujours gratuits.": {
   "placeholders": 1,
   "uses": [
@@ -38147,7 +38275,7 @@
  "Touche Ajouter, puis recommence pour chaque app": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:309: AddStepRow(number: 5, symbol: \"checkmark\", text: tr(\"Touche Ajouter, puis recommence pour chaque app\"))"
+   "App/Screens/Explore/IconPacks.swift:493: AddStepRow(number: 5, symbol: \"checkmark\", text: tr(\"Touche Ajouter, puis recommence pour chaque app\"))"
   ]
  },
  "Touche celles qui te parlent : elles arrivent dans Habitudes.": {
@@ -38159,7 +38287,7 @@
  "Touche l'icône proposée pour la remplacer par la tienne, prise dans Photos, et écris le nom de l'app": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:308: AddStepRow(number: 4, symbol: \"photo\", text: tr(\"Touche l'icône proposée pour la remplacer par la tienne, prise dans Photos, et écris le nom de l'app\"))"
+   "App/Screens/Explore/IconPacks.swift:492: AddStepRow(number: 4, symbol: \"photo\", text: tr(\"Touche l'icône proposée pour la remplacer par la tienne, prise dans Photos, et écris le nom de l'app\"))"
   ]
  },
  "Touche le cœur sous un écran pour le retrouver ici.": {
@@ -38183,7 +38311,7 @@
  "Touche les icônes que tu veux.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:215: Text(tr(\"Touche les icônes que tu veux.\"))"
+   "App/Screens/Explore/IconPacks.swift:399: Text(tr(\"Touche les icônes que tu veux.\"))"
   ]
  },
  "Touche les widgets à supprimer ou à fusionner": {
@@ -38422,8 +38550,8 @@
   "uses": [
    "App/Screens/Explore/ExploreView.swift:90: case .all: tr(\"Tous\")",
    "App/Screens/Explore/HomeSetupViews.swift:601: FilterChip(title: tr(\"Tous\"), isSelected: filter == .all) { filter = .all }",
-   "App/Screens/Explore/WallpaperCollection.swift:225: FilterChip(title: tr(\"Tous\"), isSelected: selection == nil) {",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:157: Button(tr(\"Tous\")) { filters.group = nil }"
+   "App/Screens/Explore/IconPacks.swift:259: FilterChip(title: tr(\"Tous\"), isSelected: selection == nil) {",
+   "App/Screens/Explore/WallpaperCollection.swift:225: FilterChip(title: tr(\"Tous\"), isSelected: selection == nil) {"
   ]
  },
  "Tous les": {
@@ -38534,7 +38662,7 @@
  "Tout désélectionner": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:221: Button(selectsAll ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {",
+   "App/Screens/Explore/IconPacks.swift:405: Button(selectsAll ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {",
    "App/Screens/MyWidgets/MyWidgetsView.swift:107: Button(allShownSelected ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {"
   ]
  },
@@ -38622,7 +38750,7 @@
  "Tout sélectionner": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:221: Button(selectsAll ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {",
+   "App/Screens/Explore/IconPacks.swift:405: Button(selectsAll ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {",
    "App/Screens/MyWidgets/MyWidgetsView.swift:107: Button(allShownSelected ? tr(\"Tout désélectionner\") : tr(\"Tout sélectionner\")) {"
   ]
  },
@@ -39088,6 +39216,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:3800: list.append(StyleLook(id: \"tutu\", name: tr(\"Tutu\"), summary: tr(\"Tulle en couches, rose pâle, cartes empilées\"), family: \"girl\", themeID: .light, accentHex: \"F28DB2\", background: .gradient, font: .sta"
+  ]
+ },
+ "Tweed marine": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:187: case .tweed: tr(\"Tweed marine\")"
   ]
  },
  "Type": {
@@ -40192,7 +40326,7 @@
  "Verre fumé": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:83: case .smoked: tr(\"Verre fumé\")",
+   "App/Screens/Explore/IconPacks.swift:166: case .smoked: tr(\"Verre fumé\")",
    "Shared/Model/StyleLibraryData.swift:3085: list.append(StyleLook(id: \"verre-fume\", name: tr(\"Verre fumé\"), summary: tr(\"Verre teinté sombre, ombre longue, horizontal\"), family: \"verre\", themeID: .dark, accentHex: \"C8D0DA\", background: .gradien"
   ]
  },
@@ -42234,7 +42368,7 @@
  "iOS ne laisse aucune app changer les icônes des autres : c'est la méthode d'Apple, une app à la fois. Tu peux ensuite retirer l'app d'origine de l'écran d'accueil, elle reste dans la bibliothèque d'apps. Les pastilles de notification ne s'affichent pas sur ces icônes.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:321: Text(tr(\"iOS ne laisse aucune app changer les icônes des autres : c'est la méthode d'Apple, une app à la fois. Tu peux ensuite retirer l'app d'origine de l'écran d'accueil, elle reste dans la biblioth"
+   "App/Screens/Explore/IconPacks.swift:505: Text(tr(\"iOS ne laisse aucune app changer les icônes des autres : c'est la méthode d'Apple, une app à la fois. Tu peux ensuite retirer l'app d'origine de l'écran d'accueil, elle reste dans la biblioth"
   ]
  },
  "iOS ne laisse pas un widget montrer le fond d'écran à travers lui : une vraie transparence n'est pas possible. Ardane propose le Verre (givre et reflets dessinés), les dégradés doux et ta photo. Les apparences « Teinté » ou transparentes d'iOS (Personnaliser l'écran d'accueil) s'appliquent aussi aux widgets Ardane.": {
@@ -42264,13 +42398,13 @@
  "icône": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:361: let count = Fmt.plural(selection.count, tr(\"icône\"), tr(\"icônes\"))"
+   "App/Screens/Explore/IconPacks.swift:545: let count = Fmt.plural(selection.count, tr(\"icône\"), tr(\"icônes\"))"
   ]
  },
  "icônes": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/IconPacks.swift:361: let count = Fmt.plural(selection.count, tr(\"icône\"), tr(\"icônes\"))"
+   "App/Screens/Explore/IconPacks.swift:545: let count = Fmt.plural(selection.count, tr(\"icône\"), tr(\"icônes\"))"
   ]
  },
  "il y a %@ h": {
@@ -44063,7 +44197,7 @@
  "À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/Explore/HomeSetupViews.swift:853: default: tr(\"À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».\")",
+   "App/Screens/Explore/HomeSetupViews.swift:854: default: tr(\"À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».\")",
    "App/Screens/Explore/WallpaperCollection.swift:417: return tr(\"À la bonne taille pour ton iPhone. Ensuite, dans Photos : Partager › « Utiliser en fond d'écran ».\")"
   ]
  },
@@ -44667,6 +44801,12 @@
   "placeholders": 0,
   "uses": [
    "Shared/Model/StyleLibraryData.swift:2046: list.append(StyleLook(id: \"riche-emeraude-or\", name: tr(\"Émeraude et Or\"), summary: tr(\"Vert profond, rayures, filet d'or biseauté\"), family: \"riche\", themeID: .dark, accentHex: \"DDB85C\", background: "
+  ]
+ },
+ "Émeraude et or": {
+  "placeholders": 0,
+  "uses": [
+   "App/Screens/Explore/IconPacks.swift:176: case .emerald: tr(\"Émeraude et or\")"
   ]
  },
  "Émirats arabes unis": {

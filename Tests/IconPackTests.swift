@@ -1,11 +1,21 @@
 import XCTest
 @testable import Ardane
 
-/// The Store's icon packs: two are free, every icon of every pack is in the app.
+/// The Store's icon packs: ten are free, every icon of every pack is in the app.
 final class IconPackTests: XCTestCase {
-    func testTwoWholePacksAreFree() {
-        XCTAssertEqual(IconPack.allCases.count, 8)
-        XCTAssertEqual(IconPack.allCases.filter { !$0.isPremium }, [.cream, .matcha])
+    func testFortyPacksAndTenAreFree() {
+        XCTAssertEqual(IconPack.allCases.count, 40)
+        XCTAssertEqual(IconPack.allCases.filter { !$0.isPremium }.count, 10)
+    }
+
+    /// Every pack is in one mood only, and each mood starts with a free pack.
+    func testEveryPackHasItsMood() {
+        let packs = IconPackCategory.allCases.flatMap(\.packs)
+        XCTAssertEqual(packs.count, IconPack.allCases.count)
+        XCTAssertEqual(Set(packs), Set(IconPack.allCases))
+        for category in IconPackCategory.allCases {
+            XCTAssertEqual(category.packs.first?.isPremium, false, category.rawValue)
+        }
     }
 
     func testEveryPictureIsInTheApp() {
@@ -33,7 +43,6 @@ final class IconPackTests: XCTestCase {
     func testHomeScreensHaveAMatchingPack() {
         XCTAssertEqual(IconPack.matching(.cream), .cream)
         XCTAssertEqual(IconPack.matching(.ocean), .ocean)
-        XCTAssertEqual(IconPack.matching(.bureau), .burgundy)
-        XCTAssertEqual(Set(SetupWallpaper.allCases.map(IconPack.matching)), Set(IconPack.allCases))
+        XCTAssertEqual(IconPack.matching(.bureau), .blackMarble)
     }
 }

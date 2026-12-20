@@ -60,33 +60,145 @@ enum IconPackSymbol: String, CaseIterable, Identifiable {
     }
 }
 
+/// The moods of the packs, in the order of the Store.
+enum IconPackCategory: String, CaseIterable, Identifiable {
+    case light, dark, metal, nature, texture, vivid
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .light: tr("Clairs et doux")
+        case .dark: tr("Sombres")
+        case .metal: tr("Métal et luxe")
+        case .nature: tr("Nature")
+        case .texture: tr("Matières")
+        case .vivid: tr("Couleurs vives")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .light: "sun.max.fill"
+        case .dark: "moon.fill"
+        case .metal: "diamond.fill"
+        case .nature: "leaf.fill"
+        case .texture: "square.stack.3d.up.fill"
+        case .vivid: "paintpalette.fill"
+        }
+    }
+
+    /// The free packs first.
+    var packs: [IconPack] {
+        switch self {
+        case .light: [.cream, .white, .pinkCloud, .lilac, .pearl, .candy, .frost, .satin]
+        case .dark: [.black, .slate, .carbon, .smoked, .midnight, .stars, .storm, .blackSatin]
+        case .metal: [.champagne, .chrome, .burgundy, .marble, .blackMarble, .emerald, .roseGold, .holographic, .sequins]
+        case .nature: [.matcha, .sage, .ocean, .forest, .terracotta, .sand, .sunset]
+        case .texture: [.tweed, .leather, .walnut, .pinkLeopard]
+        case .vivid: [.pop, .neonPink, .neonBlue, .cherry]
+        }
+    }
+}
+
 /// A set of icons in one look. The raw value is in the names of its pictures (`Assets.xcassets/IconPacks`).
 enum IconPack: String, CaseIterable, Identifiable {
+    // Clairs et doux
     case cream = "papier-creme"
-    case matcha
-    case carbon = "carbone"
-    case chrome
+    case white = "blanc-pur"
+    case pinkCloud = "nuage-rose"
+    case lilac = "lilas"
+    case pearl = "nacre"
+    case candy = "bonbon"
+    case frost = "givre"
     case satin = "satin-rose"
-    case burgundy = "bordeaux-or"
+    // Sombres
+    case black = "noir-pur"
+    case slate = "ardoise"
+    case carbon = "carbone"
     case smoked = "verre-fume"
+    case midnight = "minuit"
+    case stars = "etoiles"
+    case storm = "orage-violet"
+    case blackSatin = "satin-noir"
+    // Métal et luxe
+    case champagne
+    case chrome
+    case burgundy = "bordeaux-or"
+    case marble = "marbre-or"
+    case blackMarble = "marbre-noir"
+    case emerald = "emeraude-or"
+    case roseGold = "or-rose"
+    case holographic = "holographique"
+    case sequins = "argent-strass"
+    // Nature
+    case matcha
+    case sage = "sauge"
     case ocean
+    case forest = "foret"
+    case terracotta = "terre-cuite"
+    case sand = "sable-dore"
+    case sunset = "coucher-soleil"
+    // Matières
+    case tweed = "tweed-marine"
+    case leather = "cuir-cognac"
+    case walnut = "noyer"
+    case pinkLeopard = "leopard-rose"
+    // Couleurs vives
+    case pop
+    case neonPink = "neon-rose"
+    case neonBlue = "neon-bleu"
+    case cherry = "cerise"
     var id: String { rawValue }
 
     var name: String {
         switch self {
         case .cream: tr("Papier crème")
-        case .matcha: tr("Matcha")
-        case .carbon: tr("Carbone")
-        case .chrome: tr("Chrome liquide")
+        case .white: tr("Blanc pur")
+        case .pinkCloud: tr("Nuage rose")
+        case .lilac: tr("Lilas")
+        case .pearl: tr("Nacre")
+        case .candy: tr("Bonbon")
+        case .frost: tr("Givre")
         case .satin: tr("Satin rose")
-        case .burgundy: tr("Bordeaux et or")
+        case .black: tr("Noir pur")
+        case .slate: tr("Ardoise")
+        case .carbon: tr("Carbone")
         case .smoked: tr("Verre fumé")
+        case .midnight: tr("Minuit")
+        case .stars: tr("Nuit étoilée")
+        case .storm: tr("Orage violet")
+        case .blackSatin: tr("Satin noir")
+        case .champagne: tr("Champagne")
+        case .chrome: tr("Chrome liquide")
+        case .burgundy: tr("Bordeaux et or")
+        case .marble: tr("Marbre et or")
+        case .blackMarble: tr("Marbre noir")
+        case .emerald: tr("Émeraude et or")
+        case .roseGold: tr("Or rose")
+        case .holographic: tr("Holographique")
+        case .sequins: tr("Strass argent")
+        case .matcha: tr("Matcha")
+        case .sage: tr("Sauge")
         case .ocean: tr("Océan")
+        case .forest: tr("Forêt")
+        case .terracotta: tr("Terre cuite")
+        case .sand: tr("Sable doré")
+        case .sunset: tr("Coucher de soleil")
+        case .tweed: tr("Tweed marine")
+        case .leather: tr("Cuir cognac")
+        case .walnut: tr("Bois de noyer")
+        case .pinkLeopard: tr("Léopard rose")
+        case .pop: tr("Pop")
+        case .neonPink: tr("Néon rose")
+        case .neonBlue: tr("Néon bleu")
+        case .cherry: tr("Cerise")
         }
     }
 
-    /// Two whole packs are free, the others come with Premium.
-    var isPremium: Bool { self != .cream && self != .matcha }
+    /// Ten whole packs are free, at least one per mood; the others come with Premium.
+    static let free: Set<IconPack> = [.cream, .white, .pinkCloud, .black, .slate, .champagne, .matcha, .sage, .tweed, .pop]
+
+    var isPremium: Bool { !Self.free.contains(self) }
 
     /// The pack on its wallpaper, for the Store.
     var cover: String { "iconpack-\(rawValue)" }
@@ -96,13 +208,20 @@ enum IconPack: String, CaseIterable, Identifiable {
     /// The pack that goes with a complete Home Screen, by its wallpaper.
     static func matching(_ wallpaper: SetupWallpaper) -> IconPack {
         switch wallpaper {
-        case .cream, .paper, .dunes, .seventies, .terrazzo, .bauhaus: .cream
-        case .topography, .jade, .forest: .matcha
-        case .graphite, .midnight: .carbon
-        case .synthwave: .chrome
-        case .pastel, .sunset: .satin
-        case .bureau: .burgundy
-        case .aurora, .nebula: .smoked
+        case .cream, .paper: .cream
+        case .dunes, .seventies: .terracotta
+        case .terrazzo, .bauhaus: .pop
+        case .topography: .sage
+        case .jade: .matcha
+        case .forest: .forest
+        case .graphite: .carbon
+        case .midnight: .midnight
+        case .synthwave: .neonBlue
+        case .pastel: .lilac
+        case .sunset: .sunset
+        case .bureau: .blackMarble
+        case .aurora: .smoked
+        case .nebula: .stars
         case .ocean: .ocean
         }
     }
@@ -110,24 +229,89 @@ enum IconPack: String, CaseIterable, Identifiable {
 
 // MARK: - Store section
 
-/// The « Icônes » aisle of the Store: one row of packs, each opens its icons.
+/// The « Packs d'icônes » aisle of the Store: moods as chips, a row of packs per mood (or the grid of one), each opens
+/// its icons.
 struct IconPackStoreSection: View {
+    @State private var selection: IconPackCategory?
     @State private var opened: IconPack?
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack(alignment: .top, spacing: 14) {
-                ForEach(IconPack.allCases) { pack in
-                    IconPackCard(pack: pack) { opened = pack }
-                        .frame(width: 150)
+        VStack(alignment: .leading, spacing: 20) {
+            chips
+            if let selection {
+                grid(selection)
+            } else {
+                LazyVStack(alignment: .leading, spacing: 20) {
+                    ForEach(IconPackCategory.allCases) { category in
+                        row(category)
+                    }
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 2)
         }
         .sheet(item: $opened) { pack in
             IconPackSheet(pack: pack)
         }
+    }
+
+    private var chips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                FilterChip(title: tr("Tous"), isSelected: selection == nil) {
+                    withAnimation(.snappy) { selection = nil }
+                }
+                .accessibilityIdentifier("iconpack-category-all")
+                ForEach(IconPackCategory.allCases) { category in
+                    FilterChip(title: category.title, symbol: category.symbol, isSelected: selection == category) {
+                        withAnimation(.snappy) { selection = category }
+                    }
+                    .accessibilityIdentifier("iconpack-category-\(category.rawValue)")
+                }
+            }
+            .padding(.horizontal, 20)
+        }
+    }
+
+    private func row(_ category: IconPackCategory) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(category.title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                Button {
+                    withAnimation(.snappy) { selection = category }
+                } label: {
+                    HStack(spacing: 3) {
+                        Text(tr("Tout voir"))
+                        Image(systemName: "chevron.right").font(.caption.weight(.bold))
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                }
+                .accessibilityLabel(Text("\(tr("Tout voir")) : \(category.title)"))
+            }
+            .padding(.horizontal, 20)
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(alignment: .top, spacing: 14) {
+                    ForEach(category.packs) { pack in
+                        IconPackCard(pack: pack) { opened = pack }
+                            .frame(width: 130)
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 2)
+            }
+        }
+    }
+
+    private func grid(_ category: IconPackCategory) -> some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: 2), alignment: .leading, spacing: 20) {
+            ForEach(category.packs) { pack in
+                IconPackCard(pack: pack) { opened = pack }
+            }
+        }
+        .padding(.horizontal, 20)
     }
 }
 

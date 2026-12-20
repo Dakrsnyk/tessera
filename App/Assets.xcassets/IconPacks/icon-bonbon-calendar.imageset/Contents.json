@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "icon-bonbon-calendar.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

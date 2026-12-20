@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "icon-nacre-book.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

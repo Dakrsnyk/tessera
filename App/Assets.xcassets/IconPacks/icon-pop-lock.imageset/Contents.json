@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "icon-pop-lock.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

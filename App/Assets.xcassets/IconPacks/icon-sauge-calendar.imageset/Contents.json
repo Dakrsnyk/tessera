@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "icon-sauge-calendar.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

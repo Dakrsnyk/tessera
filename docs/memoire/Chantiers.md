@@ -7,7 +7,7 @@ tags: [ardane, memoire]
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
 ## 2026-12-20 : packs d'icônes (version 1.2.0 en préparation)
-- 8 packs de 40 icônes originales dans le Store, 2 gratuits ; détail et reste à faire dans `Mise-a-jour-1.2.md`. Build interne d'abord ; envoi public et soumission seulement au « go » du PDG.
+- 40 packs de 40 icônes originales dans le Store, 10 gratuits (8 packs dans le build 816, 40 ensuite) ; détail et reste à faire dans `Mise-a-jour-1.2.md`. Build interne d'abord ; envoi public et soumission seulement au « go » du PDG.
 
 ## 2026-12-18 : version 1.1.0 soumise à Apple
 - Demandes du PDG du 15 au 18 déc. (`Mise-a-jour-1.1.md`) : petit « + » d'ajout (Études), période début/fin des événements répétés (calendrier, période en bleu), exercices de cardio dans Fitness (promis le 16 déc. à un utilisateur italien pour « dans 2 jours »), 69 nouveaux fonds d'écran et ambiance « Matières ».
