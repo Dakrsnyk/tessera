@@ -216,8 +216,8 @@ struct ExploreView: View {
 
     /// Every aisle, one under the other: a header in the aisle's colour, then two scrolling rows
     /// (one for the Home Screens, which are big).
-    /// The Store's home (PDG, 2026-11-26): the shortcuts to the categories, the showcase, the needs, every mini-app with its mosaics of widgets, the
-    /// Home Screens, the icon packs and the wallpapers (no rayons any more).
+    /// The Store's home (PDG, 2026-11-26): the shortcuts to the categories, the showcase, the needs, every
+    /// mini-app with its mosaics of widgets, the Home Screens, the icon packs and the wallpapers (no rayons any more).
     private func magazine(_ proxy: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 34) {
             shortcuts
