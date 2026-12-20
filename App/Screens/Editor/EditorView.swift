@@ -1323,9 +1323,12 @@ private struct StudioWallpaperPicker: View {
                         } label: {
                             WallpaperPreview(wallpaper: wallpaper)
                                 .frame(width: 64)
+                                .overlay(alignment: .topTrailing) {
+                                    if wallpaper.isPremium { PremiumBadge(compact: true).padding(4) }
+                                }
                         }
                         .buttonStyle(.pressable)
-                        .accessibilityLabel(Text(wallpaper.name))
+                        .accessibilityLabel(Text(wallpaper.spokenName))
                         .accessibilityIdentifier("studio-wallpaper-\(wallpaper.id)")
                     }
                 }

@@ -48,11 +48,13 @@ enum StoreLooks {
     /// The (Premium) styles that suit the mini-app, its families turn by turn.
     static func looks(for category: WidgetCategory) -> [StyleLook] { suited[category] ?? [] }
 
-    /// The style number `index` of a mini-app. The step of 5 changes family and style at each turn (four families).
+    /// The style number `index` of a mini-app. The step (5 when it can) changes family and style at each turn.
     static func look(for category: WidgetCategory, at index: Int) -> StyleLook? {
         let looks = looks(for: category)
         guard !looks.isEmpty else { return nil }
-        return looks[(index * 5) % looks.count]
+        // A step that shares no divisor with the count, so that no style comes back before all have been used.
+        let step = [5, 7, 11, 13].first { looks.count % $0 != 0 } ?? 1
+        return looks[(index * step) % looks.count]
     }
 
     /// The style each ready-made widget is shown in: the first free one of every kind keeps its free style, the others

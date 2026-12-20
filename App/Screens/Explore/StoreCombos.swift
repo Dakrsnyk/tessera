@@ -47,7 +47,7 @@ struct StoreCombo: Identifiable {
         return lookID.flatMap { StyleCatalog.look($0) }?.applied(to: design) ?? design
     }
 
-    var isPremium: Bool { makeDesign().usesPremiumFeatures }
+    var isPremium: Bool { makeDesign().usesPremiumFeatures || lookID.flatMap { StyleCatalog.look($0) }?.isPremium == true }
 
     /// No part of a removed feature (Top 3, Auto, the water): such a combo is never offered.
     var isOffered: Bool { !parts.contains { $0.kind.isRetired } }

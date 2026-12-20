@@ -37,6 +37,7 @@ final class StoreLooksTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(free.count, 4, "\(free.map(\.id))")
         for setup in free {
             XCTAssertFalse(setup.matchingPack.isPremium, setup.id)
+            XCTAssertTrue(setup.homeWidgets.allSatisfy { $0.look.flatMap { StyleCatalog.look($0) }?.isFree == true }, setup.id)
             XCTAssertEqual(WallpaperCatalog.all.first { $0.style == .photo(setup.photo ?? "") }?.isPremium, false, setup.id)
         }
     }

@@ -39,6 +39,7 @@ struct HomeSetup: Identifiable {
 
     var isPremium: Bool {
         designs().contains(where: \.usesPremiumFeatures) || pack?.isPremium == true
+            || homeWidgets.contains { $0.look.flatMap { StyleCatalog.look($0) }?.isPremium == true }
             || WallpaperCatalog.all.contains { $0.isPremium && $0.style == .photo(photo ?? "") }
     }
 

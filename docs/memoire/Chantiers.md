@@ -7,6 +7,7 @@ tags: [ardane, memoire]
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
 ## 2026-12-20 : packs d'icônes (version 1.2.0 en préparation)
+- Même jour : Store et Studio aux 504 styles et 96 fonds photo (50 accueils, page Styles par familles, raccourcis compacts, packs et combinés habillés) ; `Mise-a-jour-1.2.md` section 3.
 - 40 packs de 40 icônes originales dans le Store, 10 gratuits (8 packs dans le build 816, 40 ensuite) ; détail et reste à faire dans `Mise-a-jour-1.2.md`. Build interne d'abord ; envoi public et soumission seulement au « go » du PDG.
 
 ## 2026-12-18 : version 1.1.0 soumise à Apple
