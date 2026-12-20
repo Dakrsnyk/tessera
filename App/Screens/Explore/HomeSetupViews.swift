@@ -117,13 +117,18 @@ struct SetupAppIcon: View {
     /// The pictures of this pack instead of the drawn tiles.
     var pack: IconPack?
     @Environment(\.drawsPackIconsNow) private var drawsNow
-    @State private var loaded: UIImage?
+    /// The icon decoded by the task, with its name (a reused view may change pack).
+    @State private var loaded: (name: String, image: UIImage)?
+    /// The name whose picture is missing: the drawn tile is shown instead.
+    @State private var missing: String?
 
     var body: some View {
-        if let pack, let symbol = app.packSymbol {
+        if let pack, let symbol = app.packSymbol, missing != pack.picture(symbol),
+           !drawsNow || IconPackThumbs.image(pack.picture(symbol)) != nil {
             let name = pack.picture(symbol)
             // On screen the icon is decoded away from the main thread; in a picture (ImageRenderer) at once.
-            let picture = loaded ?? IconPackThumbs.cached(name) ?? (drawsNow ? IconPackThumbs.image(name) : nil)
+            let picture = (loaded?.name == name ? loaded?.image : nil) ?? IconPackThumbs.cached(name)
+                ?? (drawsNow ? IconPackThumbs.image(name) : nil)
             Group {
                 if let picture {
                     Image(uiImage: picture)
@@ -138,7 +143,11 @@ struct SetupAppIcon: View {
             .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
             .task(id: name) {
                 guard picture == nil else { return }
-                loaded = await IconPackThumbs.load(name)
+                if let image = await IconPackThumbs.load(name) {
+                    loaded = (name, image)
+                } else if !Task.isCancelled {
+                    missing = name
+                }
             }
         } else if app == .tessera, case .solid = style {
             tesseraIcon

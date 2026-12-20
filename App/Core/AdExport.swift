@@ -878,7 +878,7 @@ enum AdExport {
     /// for views with parts UIKit draws (a linear ProgressView), which ImageRenderer leaves as a placeholder.
     private static func snapshot<V: View>(_ view: V, width: CGFloat, height: CGFloat?, scale: CGFloat) async -> UIImage? {
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return nil }
-        let host = UIHostingController(rootView: view)
+        let host = UIHostingController(rootView: view.environment(\.drawsPackIconsNow, true))
         host.safeAreaRegions = []
         host.view.backgroundColor = .clear
         let fitted = host.sizeThatFits(in: CGSize(width: width, height: height ?? .greatestFiniteMagnitude))
