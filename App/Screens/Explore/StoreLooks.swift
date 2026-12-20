@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 // The Store in the styles of the Studio (PDG, 2026-12-20: « afficher tout le nouveau pour remplacer l'ancienne version ») :
-// which styles suit a mini-app, which ones dress the ready-made widgets, and the « Styles » page by family.
+// which styles suit a mini-app, which ones dress the ready-made widgets, and the « Styles » page by family (20 rows).
 
 enum StoreLooks {
     /// Styles left to the Studio: their relief, glitch or transparency makes small figures hard to read in a thumbnail.
