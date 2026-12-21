@@ -1,8 +1,8 @@
 {
  "id": "3-widgets",
- "titre": "You can only pick 3 widgets.",
- "concept": "Un iPhone à vraie vitre dont l'accueil est rempli d'apps. Six petits widgets Ardane or rose viennent flotter au-dessus. Trois duels : Calories or workouts? Budget or savings? Habits or exams? Le perdant s'envole, le gagnant se pose à la place de quatre apps. Au dernier, on hésite sur le mauvais widget. L'accueil passe de 24 apps à 3 widgets et 12 apps.",
- "accroche": "You can only pick 3 widgets.",
+ "titre": "If you had to pick 3 widgets…",
+ "concept": "Un iPhone à vraie vitre dont l'accueil est rempli d'apps. Six petits widgets Ardane or rose flottent au-dessus. Calories? Savings? Habits? se posent un par un, chacun à la place de quatre apps. « And the other 3? » : la musique se coupe. « Why choose? Take all 6. » : l'écran glisse vers la page 2, où les apps déplacées sont rangées, et les trois autres se posent. Fin sur les deux pages côte à côte : « Which one first? »",
+ "accroche": "If you had to pick 3 widgets…",
  "pourquoi": [
   {
    "raison": "Suite du jeu « Keep it or delete it? », le reel le plus regardé sans publicité.",
@@ -28,6 +28,10 @@
   {
    "accroche": "You can only keep 3 widgets.",
    "raison": "v1 : on retirait des widgets pour remettre des apps, contraire à la promesse d'Ardane (PDG, 21 déc.)"
+  },
+  {
+   "accroche": "You can only pick 3 widgets.",
+   "raison": "v2 : trois widgets s'envolaient encore ; on veut que l'utilisateur en mette un maximum (PDG, 21 déc.)"
   }
  ],
  "versions": [
@@ -44,14 +48,21 @@
    "telephone": "3-widgets-v2-telephone.mp4",
    "date": "2026-12-21",
    "note": "Histoire inversée : les widgets remplacent les apps. Mêmes plans, thème et musique que la v1."
+  },
+  {
+   "v": 3,
+   "fichier": "ardane-3-widgets-v3-1080p.mp4",
+   "telephone": "3-widgets-v3-telephone.mp4",
+   "date": "2026-12-21",
+   "note": "Aucun widget n'est retiré : trois se posent, puis les trois autres sur une deuxième page. Même thème et même musique."
   }
  ],
- "cover": "cover-3-widgets-v2.png",
+ "cover": "cover-3-widgets-v3.png",
  "legendes": {
-  "instagram": "You can only pick 3. Which 3 would you pick?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
-  "tiktok": "You can only pick 3. Which 3 would you pick?\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
-  "facebook": "You can only pick 3. Which 3 would you pick?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone",
-  "youtube": "Titre : You can only pick 3 widgets. Which ones?\nDescription :\nWhich 3 would you pick?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+  "instagram": "If you had to pick 3 widgets, which ones? Or just take all 6.\nWhich one goes first?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "tiktok": "If you had to pick 3 widgets, which ones? Or just take all 6.\nWhich one goes first?\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "facebook": "If you had to pick 3 widgets, which ones? Or just take all 6.\nWhich one goes first?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone",
+  "youtube": "Titre : If you had to pick 3 widgets, which ones?\nDescription :\nOr just take all 6. Which one goes first?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v2 envoyée au PDG le 21 déc., validation attendue ; créneau visé : 21 déc. 18 h"
+ "statut": "v3 envoyée au PDG le 21 déc., validation attendue ; créneau visé : 21 déc. 18 h"
 }
