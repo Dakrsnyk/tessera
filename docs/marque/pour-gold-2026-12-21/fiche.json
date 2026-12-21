@@ -1,0 +1,47 @@
+{
+ "id": "pour-gold",
+ "titre": "Pour gold on your iPhone.",
+ "concept": "De l'or liquide coule sur un iPhone en marbre noir et remplit la place d'un widget. L'or se retire et laisse le vrai widget « Trip to Japan 43 % ». L'effet reprend en or rose, en chrome et en émeraude, chacun avec un accueil Ardane complet. Fin : quatre iPhone et la question « Which one would you pour? ».",
+ "accroche": "Pour gold on your iPhone.",
+ "pourquoi": [
+  {
+   "raison": "L'image étonne dès la première seconde et pose une question : que va devenir cet or ?",
+   "source": "hypothèse à tester",
+   "detail": "aucune mesure chez nous sur ce format"
+  },
+  {
+   "raison": "L'essai 3D a plu : le PDG a demandé la pub complète.",
+   "source": "PDG, 21 déc. 2026",
+   "detail": "« oui et je te dit ce que j'en pense »"
+  },
+  {
+   "raison": "La question finale appelle une réponse en commentaire.",
+   "source": "hypothèse à tester",
+   "detail": "quatre choix simples : or, or rose, chrome, émeraude"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "What is this gold becoming?",
+   "raison": "explique la question au lieu de la faire naître"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-pour-gold-v1-1080p.mp4",
+   "telephone": "pour-gold-v1-telephone.mp4",
+   "telegram": "pour-gold-v1-telegram.mp4",
+   "date": "2026-12-21",
+   "note": "14,1 s, 60 i/s, 0 crédit ; liquide simulé en local (campaign/or3d/sim.mjs), film verse.tsx ; musique soft-house-stylish-508037 (Pixabay, 128 BPM)"
+  }
+ ],
+ "cover": "cover-pour-gold-v1.png",
+ "legendes": {
+  "instagram": "Gold, rose gold, chrome or emerald?\nTell us which one you would pour.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "tiktok": "Gold, rose gold, chrome or emerald?\nTell us which one you would pour.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "facebook": "Gold, rose gold, chrome or emerald?\nTell us which one you would pour.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Pour gold on your iPhone.\nDescription :\nGold, rose gold, chrome or emerald?\nTell us which one you would pour.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 livrée le 21 déc., à valider par le PDG ; aucune date choisie, rien de programmé"
+}
