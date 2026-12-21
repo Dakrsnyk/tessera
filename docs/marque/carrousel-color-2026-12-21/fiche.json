@@ -1,0 +1,24 @@
+{
+ "id": "carrousel-color",
+ "type": "carrousel Instagram, TikTok et Facebook (10 pages 1080 x 1440)",
+ "demande": "PDG, 2026-12-21 : autre thème que « Same info. Better looking. » (infos montrées refusées) ; il choisit « What color is your Home Screen? »",
+ "statut": "livré, attend sa validation ; prévu le 2026-12-21 à 20 h",
+ "pages": [
+  "couverture",
+  "Black",
+  "Red",
+  "Pink",
+  "Purple",
+  "Blue",
+  "Green",
+  "Gold",
+  "White",
+  "Comment your color."
+ ],
+ "pourquoi": "beaux accueils complets (les sujets « look » font environ 6 fois plus de vues naturelles que les sujets « outil » sur Instagram, diagnostic du 19 déc.) ; question facile à commenter",
+ "widgets": "vrais exports bq-* (savingsGoal, countdown, caloriesLeft, habitStreak, todaysWorkout)",
+ "icones": "vrais packs d'icônes de la 1.2.0 (en vente depuis le 2026-12-21 11 h 33)",
+ "fonds": "vrais fonds photo de l'app, ceux des packs",
+ "imitation": "barre d'état, Dock et disposition de l'écran d'accueil refaits par nous",
+ "sources": "ardane-hq/workspace/marketing/identite/carrousel_color.py"
+}
