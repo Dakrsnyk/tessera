@@ -1,8 +1,8 @@
 {
  "id": "before-after-2",
- "titre": "Old iOS 🤮 / New 🤩 : 4 styles",
- "concept": "Deux iPhone récents à plat sur bois graphite, caméra fixe : « Old iOS 🤮 » à gauche (sans Ardane), « New 🤩 » à droite (avec Ardane). L'iPhone de droite est éteint au départ, se réveille, se déverrouille, et ses widgets noirs tombent un par un ; en gros plan, un reflet traverse l'écran et transforme l'ancien en nouveau, deux fois ; puis « Style 1, Pick your favorite. » (noir), styles 2, 3 et 4 (cuir cognac, givre, nacre) ; fin : les quatre iPhone numérotés, « Which one is yours? »",
- "accroche": "Old iOS 🤮 / New 🤩 : 4 styles",
+ "titre": "Old iOS 🤮 / New 🤩 : Create your own",
+ "concept": "Deux iPhone récents à plat sur bois graphite, caméra fixe : « Old iOS 🤮 » à gauche (sans Ardane), « New 🤩 » à droite (avec Ardane). L'iPhone de droite est éteint au départ, se réveille, se déverrouille, et ses widgets noirs tombent un par un ; en gros plan, un reflet traverse l'écran et transforme l'ancien en nouveau, deux fois ; puis « Create your own. » reste affiché pendant que 15 styles défilent de plus en plus vite : sur l'écran d'un iPhone, dans une rangée vue de côté, puis sur un mur d'iPhone.",
+ "accroche": "Old iOS 🤮 / New 🤩 : Create your own",
  "pourquoi": [
   {
    "raison": "Demande du PDG : reprendre le dernier avant / après et améliorer la rétention.",
@@ -47,14 +47,22 @@
    "telegram": "before-after-2-v2-telegram.mp4",
    "date": "2026-12-21",
    "note": "demande du PDG : style noir en premier, « Old iOS 🤮 » / « New 🤩 » à la place de Before / After ; cadre noir éclairci pour ressortir du bois ; reste inchangé"
+  },
+  {
+   "v": 3,
+   "fichier": "ardane-before-after-2-v3-1080p.mp4",
+   "telephone": "before-after-2-v3-telephone.mp4",
+   "telegram": "before-after-2-v3-telegram.mp4",
+   "date": "2026-12-21",
+   "note": "demande du PDG : à la place des 4 styles numérotés, « Create your own. » et 15 styles qui défilent ; début inchangé"
   }
  ],
- "cover": "cover-before-after-2-v2.png",
+ "cover": "cover-before-after-2-v3.png",
  "legendes": {
-  "instagram": "Same iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
-  "tiktok": "Same iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
-  "facebook": "Same iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
-  "youtube": "Titre : Old iOS 🤮 vs New 🤩 Which one is yours?\nDescription :\nSame iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+  "instagram": "Same iPhone. Your style.\nWhich color would you pick?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
+  "tiktok": "Same iPhone. Your style.\nWhich color would you pick?\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
+  "facebook": "Same iPhone. Your style.\nWhich color would you pick?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Old iOS 🤮 vs New 🤩 Create your own.\nDescription :\nSame iPhone. Your style.\nWhich color would you pick?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v2 livrée le 21 déc., attend la validation du PDG pour le 23 déc. à 18:00"
+ "statut": "v3 livrée le 21 déc., attend la validation du PDG pour le 23 déc. à 18:00"
 }
