@@ -1,76 +1,79 @@
 {
- "id": "before-after-2",
- "titre": "Old iOS 🤮 / New 🤩 : Create your own",
- "concept": "Deux iPhone récents à plat sur bois graphite, caméra fixe : « Old iOS 🤮 » à gauche (sans Ardane), « New 🤩 » à droite (avec Ardane). L'iPhone de droite est éteint au départ, se réveille, se déverrouille, et ses widgets (marbre noir et or) tombent un par un ; en gros plan, un reflet traverse l'écran et transforme l'ancien en nouveau, deux fois ; puis « Create your own. » reste affiché pendant que 15 styles défilent de plus en plus vite : sur l'écran d'un iPhone, dans une rangée vue de côté, puis sur un mur d'iPhone.",
- "accroche": "Old iOS 🤮 / New 🤩 : Create your own",
- "pourquoi": [
-  {
-   "raison": "Demande du PDG : reprendre le dernier avant / après et améliorer la rétention.",
-   "source": "Claude Code, 21 déc.",
-   "detail": "« mets 2 iPhones de dernière génération à côté, un sans, un avec »"
+  "id": "before-after-2",
+  "titre": "Old iOS 🤮 / New 🤩 : Create your own",
+  "concept": "Deux iPhone récents à plat sur bois graphite, caméra fixe : « Old iOS 🤮 » à gauche (sans Ardane), « New 🤩 » à droite (avec Ardane). L'iPhone de droite est éteint au départ, se réveille, se déverrouille, et ses widgets (marbre noir et or) tombent un par un ; en gros plan, un reflet traverse l'écran et transforme l'ancien en nouveau, deux fois ; puis « Create your own. » reste affiché pendant que 15 styles défilent de plus en plus vite : sur l'écran d'un iPhone, dans une rangée vue de côté, puis sur un mur d'iPhone.",
+  "accroche": "Old iOS 🤮 / New 🤩 : Create your own",
+  "pourquoi": [
+    {
+      "raison": "Demande du PDG : reprendre le dernier avant / après et améliorer la rétention.",
+      "source": "Claude Code, 21 déc.",
+      "detail": "« mets 2 iPhones de dernière génération à côté, un sans, un avec »"
+    },
+    {
+      "raison": "L'avant / après sur table a notre meilleure rétention.",
+      "source": "diagnostic-profils-2026-12-19.md",
+      "detail": "36 % à 3 s sur TikTok, 45,7 % sur YouTube (1 094 vues YouTube, 353 Instagram)"
+    },
+    {
+      "raison": "L'iPhone « après » éteint au départ crée l'attente.",
+      "source": "inspiration-instagram.md, n° 27",
+      "detail": "reel iOS 27 / 27.3 enregistré par le PDG"
+    },
+    {
+      "raison": "Chaque plan répond à une question et en ouvre une autre (style 1, 2, 3, 4).",
+      "source": "inspiration-instagram.md, n° 29",
+      "detail": "« each line answers one question and opens a new one »"
+    }
+  ],
+  "accroches_ecartees": [
+    {
+      "accroche": "Old iOS vs new iOS with Ardane",
+      "raison": "refusé par le PDG le 21 déc. : pas de vieil iPhone, deux iPhone récents"
+    }
+  ],
+  "versions": [
+    {
+      "v": 1,
+      "fichier": "ardane-before-after-2-v1-1080p.mp4",
+      "telephone": "before-after-2-v1-telephone.mp4",
+      "date": "2026-12-21",
+      "telegram": "before-after-2-v1-telegram.mp4",
+      "note": "15,8 s, 60 i/s, 0 crédit ; Before = fond iOS 27 clair ; styles : givre (glace-givre-bleu-1), riche-ambre (cuir-cognac-1), Black Card (verre-fume-1), luxe-or-blanc (nacre-1) ; bois graphite ; musique old-school-hip-hop-634260 (Pixabay, 95 BPM)"
+    },
+    {
+      "v": 2,
+      "fichier": "ardane-before-after-2-v2-1080p.mp4",
+      "telephone": "before-after-2-v2-telephone.mp4",
+      "telegram": "before-after-2-v2-telegram.mp4",
+      "date": "2026-12-21",
+      "note": "demande du PDG : style noir en premier, « Old iOS 🤮 » / « New 🤩 » à la place de Before / After ; cadre noir éclairci pour ressortir du bois ; reste inchangé"
+    },
+    {
+      "v": 3,
+      "fichier": "ardane-before-after-2-v3-1080p.mp4",
+      "telephone": "before-after-2-v3-telephone.mp4",
+      "telegram": "before-after-2-v3-telegram.mp4",
+      "date": "2026-12-21",
+      "note": "demande du PDG : à la place des 4 styles numérotés, « Create your own. » et 15 styles qui défilent ; début inchangé"
+    },
+    {
+      "v": 4,
+      "fichier": "ardane-before-after-2-v4-1080p.mp4",
+      "telephone": "before-after-2-v4-telephone.mp4",
+      "telegram": "before-after-2-v4-telegram.mp4",
+      "date": "2026-12-21",
+      "note": "choix du PDG parmi 9 photos : marbre noir et or en thème principal (début, gros plans, couverture) ; la forêt dorée remplace le second marbre noir dans le défilé"
+    }
+  ],
+  "cover": "cover-before-after-2-v4.png",
+  "legendes": {
+    "instagram": "Same iPhone. Your style.\nWhich color would you pick?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
+    "tiktok": "Same iPhone. Your style.\nWhich color would you pick?\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
+    "facebook": "Same iPhone. Your style.\nWhich color would you pick?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+    "youtube": "Titre : Old iOS 🤮 vs New 🤩 Create your own.\nDescription :\nSame iPhone. Your style.\nWhich color would you pick?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
   },
-  {
-   "raison": "L'avant / après sur table a notre meilleure rétention.",
-   "source": "diagnostic-profils-2026-12-19.md",
-   "detail": "36 % à 3 s sur TikTok, 45,7 % sur YouTube (1 094 vues YouTube, 353 Instagram)"
-  },
-  {
-   "raison": "L'iPhone « après » éteint au départ crée l'attente.",
-   "source": "inspiration-instagram.md, n° 27",
-   "detail": "reel iOS 27 / 27.3 enregistré par le PDG"
-  },
-  {
-   "raison": "Chaque plan répond à une question et en ouvre une autre (style 1, 2, 3, 4).",
-   "source": "inspiration-instagram.md, n° 29",
-   "detail": "« each line answers one question and opens a new one »"
+  "statut": "v4 validée par le PDG le 21 déc. ; programmée sur YouTube (ZyieAY5Nw5E) et Facebook pour le 23 déc. à 18:00 ; Instagram et TikTok postés par le PDG",
+  "liens": {
+    "youtube": "https://youtube.com/shorts/ZyieAY5Nw5E"
   }
- ],
- "accroches_ecartees": [
-  {
-   "accroche": "Old iOS vs new iOS with Ardane",
-   "raison": "refusé par le PDG le 21 déc. : pas de vieil iPhone, deux iPhone récents"
-  }
- ],
- "versions": [
-  {
-   "v": 1,
-   "fichier": "ardane-before-after-2-v1-1080p.mp4",
-   "telephone": "before-after-2-v1-telephone.mp4",
-   "date": "2026-12-21",
-   "telegram": "before-after-2-v1-telegram.mp4",
-   "note": "15,8 s, 60 i/s, 0 crédit ; Before = fond iOS 27 clair ; styles : givre (glace-givre-bleu-1), riche-ambre (cuir-cognac-1), Black Card (verre-fume-1), luxe-or-blanc (nacre-1) ; bois graphite ; musique old-school-hip-hop-634260 (Pixabay, 95 BPM)"
-  },
-  {
-   "v": 2,
-   "fichier": "ardane-before-after-2-v2-1080p.mp4",
-   "telephone": "before-after-2-v2-telephone.mp4",
-   "telegram": "before-after-2-v2-telegram.mp4",
-   "date": "2026-12-21",
-   "note": "demande du PDG : style noir en premier, « Old iOS 🤮 » / « New 🤩 » à la place de Before / After ; cadre noir éclairci pour ressortir du bois ; reste inchangé"
-  },
-  {
-   "v": 3,
-   "fichier": "ardane-before-after-2-v3-1080p.mp4",
-   "telephone": "before-after-2-v3-telephone.mp4",
-   "telegram": "before-after-2-v3-telegram.mp4",
-   "date": "2026-12-21",
-   "note": "demande du PDG : à la place des 4 styles numérotés, « Create your own. » et 15 styles qui défilent ; début inchangé"
-  },
-  {
-   "v": 4,
-   "fichier": "ardane-before-after-2-v4-1080p.mp4",
-   "telephone": "before-after-2-v4-telephone.mp4",
-   "telegram": "before-after-2-v4-telegram.mp4",
-   "date": "2026-12-21",
-   "note": "choix du PDG parmi 9 photos : marbre noir et or en thème principal (début, gros plans, couverture) ; la forêt dorée remplace le second marbre noir dans le défilé"
-  }
- ],
- "cover": "cover-before-after-2-v4.png",
- "legendes": {
-  "instagram": "Same iPhone. Your style.\nWhich color would you pick?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
-  "tiktok": "Same iPhone. Your style.\nWhich color would you pick?\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
-  "facebook": "Same iPhone. Your style.\nWhich color would you pick?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
-  "youtube": "Titre : Old iOS 🤮 vs New 🤩 Create your own.\nDescription :\nSame iPhone. Your style.\nWhich color would you pick?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
- },
- "statut": "v4 livrée le 21 déc., attend la validation du PDG pour le 23 déc. à 18:00"
 }
