@@ -27,5 +27,5 @@ Black, red, pink, purple, blue, green, gold or white. Widgets, icons and wallpap
 
 Comment your color.
 
-Get Ardane on the App Store: https://apps.apple.com/app/id6823033158
+Search Ardane on the App Store.
 ```
