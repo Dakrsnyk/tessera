@@ -3471,3 +3471,56 @@ widget gy-braise-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=aur
 widget gy-braise-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
 widget gy-braise-personalRecords-m kind=personalRecords family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
 only gy-salle-nextSet-m-pret gy-salle-nextSet-m-repos gy-salle-restTimer-s-pret gy-salle-restTimer-s-repos gy-salle-trainingStreak-s gy-salle-personalRecords-s gy-salle-caloriesBurned-s gy-salle-workoutMonth-s gy-salle-weeklyVolume-m gy-salle-todaysWorkout-m gy-salle-personalRecords-m gy-lave-nextSet-m-pret gy-lave-nextSet-m-repos gy-lave-restTimer-s-pret gy-lave-restTimer-s-repos gy-lave-trainingStreak-s gy-lave-personalRecords-s gy-lave-caloriesBurned-s gy-lave-workoutMonth-s gy-lave-weeklyVolume-m gy-lave-todaysWorkout-m gy-lave-personalRecords-m gy-graphite-nextSet-m-pret gy-graphite-nextSet-m-repos gy-graphite-restTimer-s-pret gy-graphite-restTimer-s-repos gy-graphite-trainingStreak-s gy-graphite-personalRecords-s gy-graphite-caloriesBurned-s gy-graphite-workoutMonth-s gy-graphite-weeklyVolume-m gy-graphite-todaysWorkout-m gy-graphite-personalRecords-m gy-fonte-nextSet-m-pret gy-fonte-nextSet-m-repos gy-fonte-restTimer-s-pret gy-fonte-restTimer-s-repos gy-fonte-trainingStreak-s gy-fonte-personalRecords-s gy-fonte-caloriesBurned-s gy-fonte-workoutMonth-s gy-fonte-weeklyVolume-m gy-fonte-todaysWorkout-m gy-fonte-personalRecords-m gy-acier-nextSet-m-pret gy-acier-nextSet-m-repos gy-acier-restTimer-s-pret gy-acier-restTimer-s-repos gy-acier-trainingStreak-s gy-acier-personalRecords-s gy-acier-caloriesBurned-s gy-acier-workoutMonth-s gy-acier-weeklyVolume-m gy-acier-todaysWorkout-m gy-acier-personalRecords-m gy-braise-nextSet-m-pret gy-braise-nextSet-m-repos gy-braise-restTimer-s-pret gy-braise-restTimer-s-repos gy-braise-trainingStreak-s gy-braise-personalRecords-s gy-braise-caloriesBurned-s gy-braise-workoutMonth-s gy-braise-weeklyVolume-m gy-braise-todaysWorkout-m gy-braise-personalRecords-m
+
+# --- Pub « 4 taps vs 0 » (2026-12-21) : horaire en grand dans les tons bleu encre, à trois moments de la journée, et plus que la demande ---
+widget h0-saphir-timetable-l-941 kind=timetable family=large scale=3 look=prime-saphir courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-saphir-timetable-l-1120 kind=timetable family=large scale=3 look=prime-saphir courses=ocean layout=graph date=2026-12-21 time=11:20 clock=12
+widget h0-saphir-timetable-l-1335 kind=timetable family=large scale=3 look=prime-saphir courses=ocean layout=graph date=2026-12-21 time=13:35 clock=12
+widget h0-saphir-timetable-m-941 kind=timetable family=medium scale=3 look=prime-saphir courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-saphir-nextClass-s-941 kind=nextClass family=small scale=4 look=prime-saphir courses=ocean date=2026-12-21 time=9:41 clock=12
+widget h0-saphir-assignments-m kind=assignments family=medium scale=3 look=prime-saphir courses=ocean date=2026-12-21 clock=12
+widget h0-saphir-nextExam-s kind=nextExam family=small scale=4 look=prime-saphir courses=ocean date=2026-12-21 clock=12
+widget h0-saphir-tasks-m kind=tasks family=medium scale=3 look=prime-saphir courses=ocean date=2026-12-21 clock=12
+widget h0-cadran-timetable-l-941 kind=timetable family=large scale=3 look=luxe-saphir courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-cadran-timetable-l-1120 kind=timetable family=large scale=3 look=luxe-saphir courses=ocean layout=graph date=2026-12-21 time=11:20 clock=12
+widget h0-cadran-timetable-l-1335 kind=timetable family=large scale=3 look=luxe-saphir courses=ocean layout=graph date=2026-12-21 time=13:35 clock=12
+widget h0-cadran-timetable-m-941 kind=timetable family=medium scale=3 look=luxe-saphir courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-cadran-nextClass-s-941 kind=nextClass family=small scale=4 look=luxe-saphir courses=ocean date=2026-12-21 time=9:41 clock=12
+widget h0-cadran-assignments-m kind=assignments family=medium scale=3 look=luxe-saphir courses=ocean date=2026-12-21 clock=12
+widget h0-cadran-nextExam-s kind=nextExam family=small scale=4 look=luxe-saphir courses=ocean date=2026-12-21 clock=12
+widget h0-cadran-tasks-m kind=tasks family=medium scale=3 look=luxe-saphir courses=ocean date=2026-12-21 clock=12
+widget h0-cobalt-timetable-l-941 kind=timetable family=large scale=3 look=prime-cobalt courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-cobalt-timetable-l-1120 kind=timetable family=large scale=3 look=prime-cobalt courses=ocean layout=graph date=2026-12-21 time=11:20 clock=12
+widget h0-cobalt-timetable-l-1335 kind=timetable family=large scale=3 look=prime-cobalt courses=ocean layout=graph date=2026-12-21 time=13:35 clock=12
+widget h0-cobalt-timetable-m-941 kind=timetable family=medium scale=3 look=prime-cobalt courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-cobalt-nextClass-s-941 kind=nextClass family=small scale=4 look=prime-cobalt courses=ocean date=2026-12-21 time=9:41 clock=12
+widget h0-cobalt-assignments-m kind=assignments family=medium scale=3 look=prime-cobalt courses=ocean date=2026-12-21 clock=12
+widget h0-cobalt-nextExam-s kind=nextExam family=small scale=4 look=prime-cobalt courses=ocean date=2026-12-21 clock=12
+widget h0-cobalt-tasks-m kind=tasks family=medium scale=3 look=prime-cobalt courses=ocean date=2026-12-21 clock=12
+widget h0-ocean-timetable-l-941 kind=timetable family=large scale=3 look=nat-ocean courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-ocean-timetable-l-1120 kind=timetable family=large scale=3 look=nat-ocean courses=ocean layout=graph date=2026-12-21 time=11:20 clock=12
+widget h0-ocean-timetable-l-1335 kind=timetable family=large scale=3 look=nat-ocean courses=ocean layout=graph date=2026-12-21 time=13:35 clock=12
+widget h0-ocean-timetable-m-941 kind=timetable family=medium scale=3 look=nat-ocean courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-ocean-nextClass-s-941 kind=nextClass family=small scale=4 look=nat-ocean courses=ocean date=2026-12-21 time=9:41 clock=12
+widget h0-ocean-assignments-m kind=assignments family=medium scale=3 look=nat-ocean courses=ocean date=2026-12-21 clock=12
+widget h0-ocean-nextExam-s kind=nextExam family=small scale=4 look=nat-ocean courses=ocean date=2026-12-21 clock=12
+widget h0-ocean-tasks-m kind=tasks family=medium scale=3 look=nat-ocean courses=ocean date=2026-12-21 clock=12
+widget h0-coton-timetable-l-941 kind=timetable family=large scale=3 look=coton-bleu courses=steel layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-coton-timetable-l-1120 kind=timetable family=large scale=3 look=coton-bleu courses=steel layout=graph date=2026-12-21 time=11:20 clock=12
+widget h0-coton-timetable-l-1335 kind=timetable family=large scale=3 look=coton-bleu courses=steel layout=graph date=2026-12-21 time=13:35 clock=12
+widget h0-coton-timetable-m-941 kind=timetable family=medium scale=3 look=coton-bleu courses=steel layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-coton-nextClass-s-941 kind=nextClass family=small scale=4 look=coton-bleu courses=steel date=2026-12-21 time=9:41 clock=12
+widget h0-coton-assignments-m kind=assignments family=medium scale=3 look=coton-bleu courses=steel date=2026-12-21 clock=12
+widget h0-coton-nextExam-s kind=nextExam family=small scale=4 look=coton-bleu courses=steel date=2026-12-21 clock=12
+widget h0-coton-tasks-m kind=tasks family=medium scale=3 look=coton-bleu courses=steel date=2026-12-21 clock=12
+widget h0-ardoise-timetable-l-941 kind=timetable family=large scale=3 look=prime-ardoise courses=steel layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-ardoise-timetable-l-1120 kind=timetable family=large scale=3 look=prime-ardoise courses=steel layout=graph date=2026-12-21 time=11:20 clock=12
+widget h0-ardoise-timetable-l-1335 kind=timetable family=large scale=3 look=prime-ardoise courses=steel layout=graph date=2026-12-21 time=13:35 clock=12
+widget h0-ardoise-timetable-m-941 kind=timetable family=medium scale=3 look=prime-ardoise courses=steel layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-ardoise-nextClass-s-941 kind=nextClass family=small scale=4 look=prime-ardoise courses=steel date=2026-12-21 time=9:41 clock=12
+widget h0-ardoise-assignments-m kind=assignments family=medium scale=3 look=prime-ardoise courses=steel date=2026-12-21 clock=12
+widget h0-ardoise-nextExam-s kind=nextExam family=small scale=4 look=prime-ardoise courses=steel date=2026-12-21 clock=12
+widget h0-ardoise-tasks-m kind=tasks family=medium scale=3 look=prime-ardoise courses=steel date=2026-12-21 clock=12
+widget h0-saphir-timetable-l-indigo kind=timetable family=large scale=3 look=prime-saphir courses=indigo layout=graph date=2026-12-21 time=9:41 clock=12
+widget h0-saphir-timetable-l-steel kind=timetable family=large scale=3 look=prime-saphir courses=steel layout=graph date=2026-12-21 time=9:41 clock=12
+only h0-saphir-timetable-l-941 h0-saphir-timetable-l-1120 h0-saphir-timetable-l-1335 h0-saphir-timetable-m-941 h0-saphir-nextClass-s-941 h0-saphir-assignments-m h0-saphir-nextExam-s h0-saphir-tasks-m h0-cadran-timetable-l-941 h0-cadran-timetable-l-1120 h0-cadran-timetable-l-1335 h0-cadran-timetable-m-941 h0-cadran-nextClass-s-941 h0-cadran-assignments-m h0-cadran-nextExam-s h0-cadran-tasks-m h0-cobalt-timetable-l-941 h0-cobalt-timetable-l-1120 h0-cobalt-timetable-l-1335 h0-cobalt-timetable-m-941 h0-cobalt-nextClass-s-941 h0-cobalt-assignments-m h0-cobalt-nextExam-s h0-cobalt-tasks-m h0-ocean-timetable-l-941 h0-ocean-timetable-l-1120 h0-ocean-timetable-l-1335 h0-ocean-timetable-m-941 h0-ocean-nextClass-s-941 h0-ocean-assignments-m h0-ocean-nextExam-s h0-ocean-tasks-m h0-coton-timetable-l-941 h0-coton-timetable-l-1120 h0-coton-timetable-l-1335 h0-coton-timetable-m-941 h0-coton-nextClass-s-941 h0-coton-assignments-m h0-coton-nextExam-s h0-coton-tasks-m h0-ardoise-timetable-l-941 h0-ardoise-timetable-l-1120 h0-ardoise-timetable-l-1335 h0-ardoise-timetable-m-941 h0-ardoise-nextClass-s-941 h0-ardoise-assignments-m h0-ardoise-nextExam-s h0-ardoise-tasks-m h0-saphir-timetable-l-indigo h0-saphir-timetable-l-steel
