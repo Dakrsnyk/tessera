@@ -1,0 +1,41 @@
+{
+ "id": "keep-or-delete-2",
+ "titre": "Keep it or delete it? Part 2",
+ "concept": "Suite du jeu : les apps sortent de la vitre une à une et reçoivent leur verdict. Compass et Measure : DELETE. Camera : KEEP. Sept autres (Freeform, Magnifier, Journal, TV, Voice Memos, GarageBand, iMovie) partent en rafale avec un compteur. Reminders, Health et Clock : WIDGET IT, elles se retournent en vrais widgets Ardane (Habits, Calories, Vacation). Puis « Now the look. » : fond, icônes et widgets roses assortis. « 9 apps out. 3 widgets in. » « What would you keep? »",
+ "accroche": "Keep it or delete it? Part 2",
+ "pourquoi": [
+  {
+   "raison": "Suite du reel le plus regardé sans publicité.",
+   "source": "observation-releves.md, 20 déc.",
+   "detail": "2 235 vues naturelles, 8 s de durée moyenne, 16 enregistrements sur Instagram"
+  },
+  {
+   "raison": "Aucune app essentielle supprimée, aucun widget retiré.",
+   "source": "décisions du PDG, 20 et 21 déc.",
+   "detail": "seulement des apps que les gens enlèvent vraiment"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "What would you delete?",
+   "raison": "déjà la fin de la partie 1"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-keep-or-delete-2-v1-1080p.mp4",
+   "telephone": "keep-or-delete-2-v1-telephone.mp4",
+   "date": "2026-12-21",
+   "note": "16 s, 60 i/s, 0 crédit ; fond de départ officiel iOS 27 rose, jamais montré ; widgets bq-ballet-rose, pack Nuage rose, fond nuage-coucher-pastel-1 ; musique dance-fashion-beat-512282 (Pixabay, 126 BPM)"
+  }
+ ],
+ "cover": "cover-keep-or-delete-2-v1.png",
+ "legendes": {
+  "instagram": "Part 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "tiktok": "Part 2: 9 apps out, 3 widgets in.\nWhat would you keep?\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "facebook": "Part 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Keep it or delete it? Part 2\nDescription :\nPart 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 livrée le 21 déc., attend la validation du PDG pour le 22 déc. à 13:00"
+}

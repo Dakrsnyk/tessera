@@ -1,0 +1,41 @@
+{
+ "id": "home-screen-says",
+ "titre": "What your Home Screen says about you.",
+ "concept": "Cinq iPhone à plat, cinq personnalités, cinq accueils complets et assortis (fond, pack d'icônes, vrais widgets) : « The gym one » (Never skips a workout.), « The planner » (Already counting down.), « The saver » (Skips brunch for Japan.), « The student » (Knows every class.), « The minimalist » (Nothing extra.). Les widgets flottent puis se posent sur le temps. Fin : les cinq ensemble avec leur nom, « Which one are you? Send this to a friend. »",
+ "accroche": "What your Home Screen says about you.",
+ "pourquoi": [
+  {
+   "raison": "On se reconnaît et on l'envoie à un proche : le partage est ce qui nous manque le plus.",
+   "source": "hypothèse à tester",
+   "detail": "première pub qui demande un envoi à un ami"
+  },
+  {
+   "raison": "Cinq accueils complets au lieu de listes administratives.",
+   "source": "retour du PDG, 21 déc.",
+   "detail": "« je n'aime pas du tout les infos que tu montres »"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "Which phone is yours?",
+   "raison": "moins personnel : ne dit pas ce que la vidéo va révéler"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-home-screen-says-v1-1080p.mp4",
+   "telephone": "home-screen-says-v1-telephone.mp4",
+   "date": "2026-12-21",
+   "note": "17,5 s, 60 i/s, 0 crédit ; styles gy-salle, menthe-douce, riche-ambre, h0-coton, nat-marbre ; packs Carbone, Sauge, Sable doré, Givre, Blanc pur ; musique electronic-stylish-beat-504589 (Pixabay, 111 BPM)"
+  }
+ ],
+ "cover": "cover-home-screen-says-v1.png",
+ "legendes": {
+  "instagram": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "tiktok": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "facebook": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : What your Home Screen says about you\nDescription :\nGym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 livrée le 21 déc., attend la validation du PDG pour le 22 déc. à 09:00"
+}

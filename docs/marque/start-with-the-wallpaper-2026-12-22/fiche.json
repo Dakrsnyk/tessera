@@ -1,0 +1,46 @@
+{
+ "id": "start-with-the-wallpaper",
+ "titre": "Start with the wallpaper.",
+ "concept": "Un accueil se construit sous nos yeux en trois gestes : le fond se pose sur l'écran (« Start with the wallpaper. »), les icônes se retournent une à une en pack Émeraude et or (« Then the icons. »), les trois widgets se posent (« Then the widgets. »). « Everything matches. » Puis, à chaque temps : Black & gold, Rose satin, Night sky, Burgundy. Fin : cinq téléphones en éventail numérotés, « Which one is yours? »",
+ "accroche": "Start with the wallpaper.",
+ "pourquoi": [
+  {
+   "raison": "Montre les packs d'icônes, en vente depuis la 1.2.0.",
+   "source": "App Store, 21 déc.",
+   "detail": "mise en vente le 21 déc. à 11 h 33"
+  },
+  {
+   "raison": "Une méthode simple à garder pour plus tard.",
+   "source": "hypothèse à tester",
+   "detail": "on vise les enregistrements"
+  },
+  {
+   "raison": "On répond par un numéro : facile à commenter.",
+   "source": "hypothèse à tester",
+   "detail": "numéros 1 à 5 sur les téléphones"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "How to match everything.",
+   "raison": "plus vague : le premier geste est plus concret"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-start-with-the-wallpaper-v1-1080p.mp4",
+   "telephone": "start-with-the-wallpaper-v1-telephone.mp4",
+   "date": "2026-12-21",
+   "note": "15,9 s, 60 i/s, 0 crédit ; fond de départ officiel iOS 27 indigo ; styles riche-emeraude-or, luxe-noir-or, luxe-rose-or, riche-nuit-opale, riche-velours ; musique alternative-hip-hop-636581 (Pixabay, 90 BPM)"
+  }
+ ],
+ "cover": "cover-start-with-the-wallpaper-v1.png",
+ "legendes": {
+  "instagram": "Wallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #appicons #homescreensetup",
+  "tiktok": "Wallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\n#homescreen #widgets #iphone #appicons #homescreensetup",
+  "facebook": "Wallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Start with the wallpaper, then this\nDescription :\nWallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 livrée le 21 déc., attend la validation du PDG pour le 22 déc. à 18:00"
+}
