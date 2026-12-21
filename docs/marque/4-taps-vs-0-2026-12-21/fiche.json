@@ -1,0 +1,25 @@
+{
+ "id": "4-taps-vs-0",
+ "titre": "4 taps vs 0",
+ "concept": "Deux iPhone à vraie vitre sur un bureau en noyer. À gauche, l'horaire est une capture perdue dans Photos : Photos, Collections, Screenshots, l'image, soit 4 touches, et on ne peut toujours pas le lire. À droite, l'horaire Ardane en grand sur l'accueil : 0 touche.",
+ "accroche": "Where's your next class?",
+ "pourquoi": [
+  {"raison": "Nos 4 meilleures rétentions TikTok à 3 s font toutes comparer deux choses.", "source": "diagnostic-profils-2026-12-19.md", "detail": "36, 31, 28 et 22 %, médiane 13 %"},
+  {"raison": "Le format « deux iPhone, une question » vient de plaire deux fois du premier coup.", "source": "lecons-validations.md", "detail": "Friend's Home Screen et Gym phone, 19 déc."},
+  {"raison": "Question finale à répondre en commentaire : « How many taps is yours? »", "source": "hypothèse à tester", "detail": ""}
+ ],
+ "accroches_ecartees": [
+  {"accroche": "4 taps vs 0", "raison": "incompréhensible sans contexte ; gardé comme compteur au-dessus de chaque téléphone"}
+ ],
+ "versions": [
+  {"v": 1, "fichier": "ardane-4-taps-vs-0-v1-1080p.mp4", "telephone": "4-taps-vs-0-v1-telephone.mp4", "date": "2026-12-21", "note": "16,4 s, 60 i/s, 0 crédit ; horaire h0-saphir (prime-saphir, cours ocean) ; musique electronic-cheeky-cinematic-percussion-beat-512252 (Pixabay, 110 BPM)"}
+ ],
+ "cover": "cover-4-taps-vs-0.png",
+ "legendes": {
+  "instagram": "Where's your next class? How many taps does it take you?\nDownload Ardane: App Store link on our profile.\n#student #homescreen #widgets #iphone #timetable",
+  "tiktok": "Where's your next class? How many taps does it take you?\n#student #homescreen #widgets #iphone #timetable",
+  "facebook": "Where's your next class? How many taps does it take you?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #student",
+  "youtube": "Titre : 4 taps vs 0: your class schedule on the Home Screen\nDescription :\nWhere's your next class? How many taps does it take you?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #student #shorts"
+ },
+ "statut": "v1 envoyée au PDG le 21 déc. ; créneau voulu : 21 déc. 10 h ; validation attendue avant toute programmation"
+}
