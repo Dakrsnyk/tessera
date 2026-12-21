@@ -3524,3 +3524,70 @@ widget h0-ardoise-tasks-m kind=tasks family=medium scale=3 look=prime-ardoise co
 widget h0-saphir-timetable-l-indigo kind=timetable family=large scale=3 look=prime-saphir courses=indigo layout=graph date=2026-12-21 time=9:41 clock=12
 widget h0-saphir-timetable-l-steel kind=timetable family=large scale=3 look=prime-saphir courses=steel layout=graph date=2026-12-21 time=9:41 clock=12
 only h0-saphir-timetable-l-941 h0-saphir-timetable-l-1120 h0-saphir-timetable-l-1335 h0-saphir-timetable-m-941 h0-saphir-nextClass-s-941 h0-saphir-assignments-m h0-saphir-nextExam-s h0-saphir-tasks-m h0-cadran-timetable-l-941 h0-cadran-timetable-l-1120 h0-cadran-timetable-l-1335 h0-cadran-timetable-m-941 h0-cadran-nextClass-s-941 h0-cadran-assignments-m h0-cadran-nextExam-s h0-cadran-tasks-m h0-cobalt-timetable-l-941 h0-cobalt-timetable-l-1120 h0-cobalt-timetable-l-1335 h0-cobalt-timetable-m-941 h0-cobalt-nextClass-s-941 h0-cobalt-assignments-m h0-cobalt-nextExam-s h0-cobalt-tasks-m h0-ocean-timetable-l-941 h0-ocean-timetable-l-1120 h0-ocean-timetable-l-1335 h0-ocean-timetable-m-941 h0-ocean-nextClass-s-941 h0-ocean-assignments-m h0-ocean-nextExam-s h0-ocean-tasks-m h0-coton-timetable-l-941 h0-coton-timetable-l-1120 h0-coton-timetable-l-1335 h0-coton-timetable-m-941 h0-coton-nextClass-s-941 h0-coton-assignments-m h0-coton-nextExam-s h0-coton-tasks-m h0-ardoise-timetable-l-941 h0-ardoise-timetable-l-1120 h0-ardoise-timetable-l-1335 h0-ardoise-timetable-m-941 h0-ardoise-nextClass-s-941 h0-ardoise-assignments-m h0-ardoise-nextExam-s h0-ardoise-tasks-m h0-saphir-timetable-l-indigo h0-saphir-timetable-l-steel
+
+# --- Carrousel « Same info. Better looking. » (2026-12-21) : calendrier, événements, heure du monde, horloge et note en 8 styles, 9:00 ---
+widget si-menthe-douce-calendar-s kind=calendar family=small scale=4 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-menthe-douce-calendar-m kind=calendar family=medium scale=3 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-menthe-douce-calendar-l kind=calendar family=large scale=3 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-menthe-douce-upNext-m kind=upNext family=medium scale=3 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-menthe-douce-worldClock-m kind=worldClock family=medium scale=3 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-menthe-douce-clock-s kind=clock family=small scale=4 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-menthe-douce-clock-m kind=clock family=medium scale=3 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-menthe-douce-note-s kind=note family=small scale=4 look=menthe-douce date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-calendar-s kind=calendar family=small scale=4 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-calendar-m kind=calendar family=medium scale=3 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-calendar-l kind=calendar family=large scale=3 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-upNext-m kind=upNext family=medium scale=3 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-worldClock-m kind=worldClock family=medium scale=3 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-clock-s kind=clock family=small scale=4 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-clock-m kind=clock family=medium scale=3 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-riche-nuit-opale-note-s kind=note family=small scale=4 look=riche-nuit-opale date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-calendar-s kind=calendar family=small scale=4 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-calendar-m kind=calendar family=medium scale=3 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-calendar-l kind=calendar family=large scale=3 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-upNext-m kind=upNext family=medium scale=3 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-worldClock-m kind=worldClock family=medium scale=3 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-clock-s kind=clock family=small scale=4 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-clock-m kind=clock family=medium scale=3 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-luxe-rose-or-note-s kind=note family=small scale=4 look=luxe-rose-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-calendar-s kind=calendar family=small scale=4 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-calendar-m kind=calendar family=medium scale=3 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-calendar-l kind=calendar family=large scale=3 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-upNext-m kind=upNext family=medium scale=3 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-worldClock-m kind=worldClock family=medium scale=3 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-clock-s kind=clock family=small scale=4 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-clock-m kind=clock family=medium scale=3 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-riche-bordeaux-or-note-s kind=note family=small scale=4 look=riche-bordeaux-or date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-calendar-s kind=calendar family=small scale=4 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-calendar-m kind=calendar family=medium scale=3 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-calendar-l kind=calendar family=large scale=3 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-upNext-m kind=upNext family=medium scale=3 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-worldClock-m kind=worldClock family=medium scale=3 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-clock-s kind=clock family=small scale=4 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-clock-m kind=clock family=medium scale=3 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-nat-marbre-note-s kind=note family=small scale=4 look=nat-marbre date=2026-12-21 time=9:00 clock=12
+widget si-givre-calendar-s kind=calendar family=small scale=4 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-givre-calendar-m kind=calendar family=medium scale=3 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-givre-calendar-l kind=calendar family=large scale=3 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-givre-upNext-m kind=upNext family=medium scale=3 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-givre-worldClock-m kind=worldClock family=medium scale=3 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-givre-clock-s kind=clock family=small scale=4 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-givre-clock-m kind=clock family=medium scale=3 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-givre-note-s kind=note family=small scale=4 look=givre date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-calendar-s kind=calendar family=small scale=4 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-calendar-m kind=calendar family=medium scale=3 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-calendar-l kind=calendar family=large scale=3 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-upNext-m kind=upNext family=medium scale=3 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-worldClock-m kind=worldClock family=medium scale=3 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-clock-s kind=clock family=small scale=4 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-clock-m kind=clock family=medium scale=3 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-prime-saphir-note-s kind=note family=small scale=4 look=prime-saphir date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-calendar-s kind=calendar family=small scale=4 look=pivoine date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-calendar-m kind=calendar family=medium scale=3 look=pivoine date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-calendar-l kind=calendar family=large scale=3 look=pivoine date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-upNext-m kind=upNext family=medium scale=3 look=pivoine date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-worldClock-m kind=worldClock family=medium scale=3 look=pivoine date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-clock-s kind=clock family=small scale=4 look=pivoine date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-clock-m kind=clock family=medium scale=3 look=pivoine date=2026-12-21 time=9:00 clock=12
+widget si-pivoine-note-s kind=note family=small scale=4 look=pivoine date=2026-12-21 time=9:00 clock=12
+only si-menthe-douce-calendar-s si-menthe-douce-calendar-m si-menthe-douce-calendar-l si-menthe-douce-upNext-m si-menthe-douce-worldClock-m si-menthe-douce-clock-s si-menthe-douce-clock-m si-menthe-douce-note-s si-riche-nuit-opale-calendar-s si-riche-nuit-opale-calendar-m si-riche-nuit-opale-calendar-l si-riche-nuit-opale-upNext-m si-riche-nuit-opale-worldClock-m si-riche-nuit-opale-clock-s si-riche-nuit-opale-clock-m si-riche-nuit-opale-note-s si-luxe-rose-or-calendar-s si-luxe-rose-or-calendar-m si-luxe-rose-or-calendar-l si-luxe-rose-or-upNext-m si-luxe-rose-or-worldClock-m si-luxe-rose-or-clock-s si-luxe-rose-or-clock-m si-luxe-rose-or-note-s si-riche-bordeaux-or-calendar-s si-riche-bordeaux-or-calendar-m si-riche-bordeaux-or-calendar-l si-riche-bordeaux-or-upNext-m si-riche-bordeaux-or-worldClock-m si-riche-bordeaux-or-clock-s si-riche-bordeaux-or-clock-m si-riche-bordeaux-or-note-s si-nat-marbre-calendar-s si-nat-marbre-calendar-m si-nat-marbre-calendar-l si-nat-marbre-upNext-m si-nat-marbre-worldClock-m si-nat-marbre-clock-s si-nat-marbre-clock-m si-nat-marbre-note-s si-givre-calendar-s si-givre-calendar-m si-givre-calendar-l si-givre-upNext-m si-givre-worldClock-m si-givre-clock-s si-givre-clock-m si-givre-note-s si-prime-saphir-calendar-s si-prime-saphir-calendar-m si-prime-saphir-calendar-l si-prime-saphir-upNext-m si-prime-saphir-worldClock-m si-prime-saphir-clock-s si-prime-saphir-clock-m si-prime-saphir-note-s si-pivoine-calendar-s si-pivoine-calendar-m si-pivoine-calendar-l si-pivoine-upNext-m si-pivoine-worldClock-m si-pivoine-clock-s si-pivoine-clock-m si-pivoine-note-s
