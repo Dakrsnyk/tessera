@@ -1,0 +1,52 @@
+{
+ "id": "before-after-2",
+ "titre": "Before 🤮 / After 🤩 : 4 styles",
+ "concept": "Même modèle que l'avant / après du 19 déc. : deux iPhone récents à plat sur bois graphite, caméra fixe, Before 🤮 / After 🤩. Nouveau : l'iPhone « After » est éteint au départ, se réveille puis se déverrouille, et ses widgets tombent un par un ; en gros plan, un reflet traverse l'écran et transforme l'avant en après, deux fois ; puis « Style 1, Pick your favorite. », styles 2, 3 et 4 (givre, cuir cognac, noir fumé, nacre) ; fin : les quatre iPhone numérotés, « Which one is yours? »",
+ "accroche": "Before 🤮 / After 🤩 : 4 styles",
+ "pourquoi": [
+  {
+   "raison": "Demande du PDG : reprendre le dernier avant / après et améliorer la rétention.",
+   "source": "Claude Code, 21 déc.",
+   "detail": "« mets 2 iPhones de dernière génération à côté, un sans, un avec »"
+  },
+  {
+   "raison": "L'avant / après sur table a notre meilleure rétention.",
+   "source": "diagnostic-profils-2026-12-19.md",
+   "detail": "36 % à 3 s sur TikTok, 45,7 % sur YouTube (1 094 vues YouTube, 353 Instagram)"
+  },
+  {
+   "raison": "L'iPhone « après » éteint au départ crée l'attente.",
+   "source": "inspiration-instagram.md, n° 27",
+   "detail": "reel iOS 27 / 27.3 enregistré par le PDG"
+  },
+  {
+   "raison": "Chaque plan répond à une question et en ouvre une autre (style 1, 2, 3, 4).",
+   "source": "inspiration-instagram.md, n° 29",
+   "detail": "« each line answers one question and opens a new one »"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "Old iOS vs new iOS with Ardane",
+   "raison": "refusé par le PDG le 21 déc. : pas de vieil iPhone, deux iPhone récents"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-before-after-2-v1-1080p.mp4",
+   "telephone": "before-after-2-v1-telephone.mp4",
+   "date": "2026-12-21",
+   "telegram": "before-after-2-v1-telegram.mp4",
+   "note": "15,8 s, 60 i/s, 0 crédit ; Before = fond iOS 27 clair ; styles : givre (glace-givre-bleu-1), riche-ambre (cuir-cognac-1), Black Card (verre-fume-1), luxe-or-blanc (nacre-1) ; bois graphite ; musique old-school-hip-hop-634260 (Pixabay, 95 BPM)"
+  }
+ ],
+ "cover": "cover-before-after-2-v1.png",
+ "legendes": {
+  "instagram": "Same iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
+  "tiktok": "Same iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\n#homescreen #widgets #iphone #beforeandafter #homescreensetup",
+  "facebook": "Same iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Before 🤮 vs After 🤩 Which one is yours?\nDescription :\nSame iPhone. 4 different looks.\nComment 1, 2, 3 or 4.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 livrée le 21 déc., attend la validation du PDG pour le 23 déc. à 18:00"
+}
