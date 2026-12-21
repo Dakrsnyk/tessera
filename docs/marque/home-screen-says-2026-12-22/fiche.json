@@ -28,14 +28,25 @@
    "telephone": "home-screen-says-v1-telephone.mp4",
    "date": "2026-12-21",
    "note": "17,5 s, 60 i/s, 0 crédit ; styles gy-salle, menthe-douce, riche-ambre, h0-coton, nat-marbre ; packs Carbone, Sauge, Sable doré, Givre, Blanc pur ; musique electronic-stylish-beat-504589 (Pixabay, 111 BPM)"
+  },
+  {
+   "v": 2,
+   "fichier": "ardane-home-screen-says-v2-1080p.mp4",
+   "telephone": "home-screen-says-v2-telephone.mp4",
+   "telegram": "home-screen-says-v2-telegram.mp4",
+   "date": "2026-12-21",
+   "note": "Ouverture refaite pour la rétention : caméra tout près de l'iPhone doré ($1,631, 40, 43 % lisibles dès l'image 1), recul rapide vers les cinq iPhone ; images 130 et suivantes reprises de la v1. 17,5 s."
   }
  ],
- "cover": "cover-home-screen-says-v1.png",
+ "cover": "cover-home-screen-says-v2.png",
  "legendes": {
   "instagram": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "tiktok": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "facebook": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : What your Home Screen says about you\nDescription :\nGym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v1 validée le 21 déc., programmée le 22 déc. à 9 h sur YouTube (czArZHrCaWI) et Facebook ; Instagram et TikTok par le PDG (rappel Telegram 15 min avant)"
+ "statut": "v2 validée le 21 déc. (remplace la v1), programmée le 22 déc. à 9 h sur YouTube (2tLl2BTIi5g) et Facebook ; v1 supprimée des deux ; Instagram et TikTok par le PDG",
+ "liens": {
+  "youtube": "2tLl2BTIi5g"
+ }
 }
