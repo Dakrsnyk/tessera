@@ -1,0 +1,47 @@
+{
+ "id": "what-app-is-that",
+ "titre": "Wait. What app is that?",
+ "concept": "Un iPhone est posé sur une table en daim. Un ami le voit et écrit, message après message : « Wait. What app is that? », « It plans your workouts?? », « And your budget?! », « Wait, JAPAN?? », « Even the icons match. », « TELL ME. ». À chaque message, le vrai widget concerné se lève de la vitre (séance, budget, objectif Trip to Japan). Trois points bleus font attendre, puis la réponse : « Ardane. »",
+ "accroche": "Wait. What app is that?",
+ "pourquoi": [
+  {
+   "raison": "La question « c'est quelle app ? » revient souvent sous les vidéos enregistrées par le PDG.",
+   "source": "inspiration-instagram.md, n° 25 et 28",
+   "detail": "« what's this app », « what is this? »"
+  },
+  {
+   "raison": "La réponse n'arrive qu'à la fin.",
+   "source": "inspiration-instagram.md, n° 21",
+   "detail": "on décroche quand la réponse arrive trop tôt"
+  },
+  {
+   "raison": "Petite histoire à messages : format jamais fait.",
+   "source": "hypothèse à tester",
+   "detail": "aucune mesure chez nous"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "Your friend saw your phone.",
+   "raison": "raconte la scène au lieu de poser la question"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-what-app-is-that-v1-1080p.mp4",
+   "telephone": "what-app-is-that-v1-telephone.mp4",
+   "date": "2026-12-21",
+   "telegram": "what-app-is-that-v1-telegram.mp4",
+   "note": "17,1 s, 60 i/s, 0 crédit ; style riche-ivoire-dore, pack Champagne, fond champagne-or-1, table daim-chocolat-1 ; musique mainstream-hip-hop-623475 (Pixabay, 150 BPM)"
+  }
+ ],
+ "cover": "cover-what-app-is-that-v1.png",
+ "legendes": {
+  "instagram": "The answer is Ardane.\nSend this to the friend who always asks.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "tiktok": "The answer is Ardane.\nSend this to the friend who always asks.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
+  "facebook": "The answer is Ardane.\nSend this to the friend who always asks.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Wait. What app is that?\nDescription :\nThe answer is Ardane.\nSend this to the friend who always asks.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 livrée le 21 déc., attend la validation du PDG pour le 23 déc. à 12:00"
+}

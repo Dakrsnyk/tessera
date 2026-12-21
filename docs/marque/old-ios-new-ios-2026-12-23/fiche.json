@@ -1,0 +1,46 @@
+{
+ "id": "old-ios-new-ios",
+ "titre": "Old iOS vs new iOS with Ardane",
+ "concept": "Avant / après à plat, caméra fixe : un vieil iPhone à bouton (« Old iOS 🤮 2012 ») et un iPhone d'aujourd'hui (« New iOS 🤩 with Ardane »). « Slide to unlock » à gauche, puis balayage à droite : l'accueil holographique Ardane se pose. Gros plans en alternance : « Icons you tap. » / « Answers you see. », « Same look for everyone. » / « A look that's yours. » Fin : « Team old or team new? »",
+ "accroche": "Old iOS vs new iOS with Ardane",
+ "pourquoi": [
+  {
+   "raison": "Format demandé par le PDG.",
+   "source": "Claude Code, 21 déc.",
+   "detail": "« une vidéo avant après style old iOS and new avec Ardane »"
+  },
+  {
+   "raison": "Reprend le format de deux iPhone à plat avec émojis d'un reel enregistré.",
+   "source": "inspiration-instagram.md, n° 27",
+   "detail": "iOS 27 contre iOS 27.3 : 226 j'aime, 86 partages en un jour"
+  },
+  {
+   "raison": "Les comparaisons sont nos reels les plus vus.",
+   "source": "Instagram, relevé du 21 déc.",
+   "detail": "Friend's 3 846 vues (dont environ 850 payées), 4 taps 2 324"
+  }
+ ],
+ "accroches_ecartees": [
+  {
+   "accroche": "2007. 2026. Same Home Screen?",
+   "raison": "le PDG a préféré un avant / après"
+  }
+ ],
+ "versions": [
+  {
+   "v": 1,
+   "fichier": "ardane-old-ios-new-ios-v1-1080p.mp4",
+   "telephone": "old-ios-new-ios-v1-telephone.mp4",
+   "date": "2026-12-21",
+   "note": "14,5 s, 60 i/s, 0 crédit ; ancien iOS redessiné à la main (campaign/mercredi/vieux.py), iPhone à bouton en 3D ; style luxe-or-blanc, pack Holographique, fond holographique-2, sol degrade-lilas-2 ; musique old-school-hip-hop-634260 (Pixabay, 95 BPM)"
+  }
+ ],
+ "cover": "cover-old-ios-new-ios-v1.png",
+ "legendes": {
+  "instagram": "2012 vs now.\nTeam old or team new?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #ios #homescreensetup",
+  "tiktok": "2012 vs now.\nTeam old or team new?\n#homescreen #widgets #iphone #ios #homescreensetup",
+  "facebook": "2012 vs now.\nTeam old or team new?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : Old iOS vs new iOS with Ardane\nDescription :\n2012 vs now.\nTeam old or team new?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 livrée le 21 déc., attend la validation du PDG pour le 23 déc. à 18:00"
+}
