@@ -59,5 +59,14 @@
   "facebook": "We all have that friend.\nSend this to the friend who always asks.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : Wait. What app is that?\nDescription :\nWe all have that friend.\nSend this to the friend who always asks.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v3 validée par le PDG le 21 déc. (remplace la v1) ; programmée le 23 déc. à 12 h sur Facebook (v3) ; YouTube : v1 (rUmAZfciA98) encore programmée, à remplacer par la v3 le 22 déc. au matin (limite quotidienne de mises en ligne) ; Instagram et TikTok par le PDG"
+ "statut": "v3 validée par le PDG le 21 déc. (remplace la v1) ; programmée le 23 déc. à 12 h sur Facebook (v3) ; YouTube : v1 (rUmAZfciA98) encore programmée, à remplacer par la v3 le 22 déc. au matin (limite quotidienne de mises en ligne) ; Instagram et TikTok par le PDG",
+ "proposition": {
+  "v": 4,
+  "fichier": "ardane-what-app-is-that-v4-1080p.mp4",
+  "telephone": "what-app-is-that-v4-telephone.mp4",
+  "telegram": "what-app-is-that-v4-telegram.mp4",
+  "cover": "cover-what-app-is-that-v4.png",
+  "date": "2026-12-22",
+  "note": "v4 photoréaliste (Blender, 4 rayons) : mêmes messages, mêmes plans et même musique que la v3 ; plans budget et Japan recalculés le 22 déc. (widget net et entier). 17,1 s, -14,2 LUFS. À valider par le PDG."
+ }
 }
