@@ -28,3 +28,22 @@ Outils : Blender (GPL, blender.org, empreinte SHA-256 vérifiée) ; matières et
 - À corriger : rotation des pièces échantillonnée plus finement (traînées fausses), pièce restée debout, crayon blanc trop gris, iPhone à agrandir dans le cadre, or un peu vert dans les ombres, logo à rendre plus lisible.
 - Accélération mesurée (1080×1920, débruitage sur la carte graphique) : 32 échantillons = 35 s par image, 16 = 23 s. À 32, gravure et écran presque identiques à 96 ; à 16, gravure plus molle. Choix : 32, soit environ 5 à 6 h pour le film (scintillement à vérifier dans l'aperçu).
 - À corriger aussi : deux pièces semblent se traverser près du bas de l'iPhone.
+
+## Écran de l'iPhone (mission du 21 déc. au soir)
+Décision du PDG : scène calculée à **4 échantillons** par point.
+
+| Défaut constaté | Cause | Correction |
+|---|---|---|
+| Effet autocollant | aucune bande noire : l'image touchait presque le métal | dalle de 66,6 mm, bande noire de 1,65 mm, joint, verre 2.5D, îlot avec objectif |
+| Textes en double en mouvement (v3) | flou fait de 20 copies décalées | flou continu calculé sur l'ouverture de l'obturateur |
+| Petits textes abîmés à 4 échantillons | le débruiteur prend le texte pour du bruit | affichage calculé à part : 64 échantillons, jamais débruité |
+| Verre plat | reflet peint, sans épaisseur | reflet de Fresnel (indice 1,5, traitement antireflet), réglette dont le reflet traverse l'écran |
+| Couleurs modifiées | gain et courbe appliqués à tout | force 1, courbe identique sous 0,8, contraste réglé sur la scène seulement |
+
+- Suivi : aucun suivi 2D nécessaire. L'écran est une surface de l'objet 3D, donc il suit la caméra, le flou et les objets qui passent devant par construction. Suivi planaire (OpenCV 5.1, Blender) réservé aux futurs plans filmés pour de vrai. After Effects, Resolve et Fusion : non installés, aucun gain ici.
+- Le reflet gris en diagonale du widget « Trip to Japan » fait partie du widget d'origine : ne pas le retirer.
+- Scripts : `ecran1.py` (séquence), `couches()` dans `objets.py`, `finir.py` (développement), `controle.py` (alignement et couleurs contre la capture d'origine).
+- Contrôle de la séquence (78 images, 540×960, 4 échantillons + 64 pour l'affichage) : décalage maximal 0,20 px, tremblement 0,014 px, 74 images mesurables sur 78 (les 4 autres ont l'écran couvert de pièces). Couleurs : écart médian de 3 niveaux au plus sur 255.
+- Défauts trouvés et corrigés : bord du reflet ondulant (rugosité variable du verre), téléphone coupé par le cadre, gravure de l'or instable (stabilisateur `stable.py`, écart entre images de 4,7 à 2,9).
+- Reste visible : gravure de l'or légèrement mouvante à 4 échantillons ; pièces de la simulation qui se touchent mal.
+- Temps en 1080×1920 : 28 s par image (pièces), 19 s (crayons), soit environ 3 à 4 h pour le film.
