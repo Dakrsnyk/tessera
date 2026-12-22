@@ -36,26 +36,25 @@
    "telegram": "home-screen-says-v2-telegram.mp4",
    "date": "2026-12-21",
    "note": "Ouverture refaite pour la rétention : caméra tout près de l'iPhone doré ($1,631, 40, 43 % lisibles dès l'image 1), recul rapide vers les cinq iPhone ; images 130 et suivantes reprises de la v1. 17,5 s."
+  },
+  {
+   "v": 4,
+   "fichier": "ardane-home-screen-says-v4-1080p.mp4",
+   "telephone": "home-screen-says-v4-telephone.mp4",
+   "telegram": "home-screen-says-v4-telegram.mp4",
+   "date": "2026-12-22",
+   "note": "Images de synthèse photoréalistes (Blender Cycles, 4 rayons, écran incrusté derrière une vraie vitre) : cuir, pièces frappées, crayons, haltère, papier. Même scénario, mêmes textes, même musique. 17,6 s, 0 crédit. Contrôles du 22 déc. : écrans à moins de 0,4 px, son à -14,4 LUFS, aucune image vide."
   }
  ],
- "cover": "cover-home-screen-says-v2.png",
+ "cover": "cover-home-screen-says-v4.png",
  "legendes": {
   "instagram": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "tiktok": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "facebook": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : What your Home Screen says about you\nDescription :\nGym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v2 publiée le 22 déc. à 9 h sur YouTube et Facebook (vérifié) ; Instagram et TikTok par le PDG ; v4 photoréaliste envoyée au PDG à 2 h 25, sans réponse avant 9 h",
+ "statut": "v4 photoréaliste validée par le PDG le 22 déc. à 10 h 20 : en ligne sur Facebook (10 h 48) et Instagram (10 h 23, par le PDG), vérifié ; YouTube v4 en attente (vérification d'identité Google) ; v2 en ligne depuis 9 h sur YouTube et Facebook, à supprimer seulement sur accord du PDG ; TikTok par le PDG, non vérifié",
  "liens": {
   "youtube": "2tLl2BTIi5g"
- },
- "proposition": {
-  "v": 4,
-  "fichier": "ardane-home-screen-says-v4-1080p.mp4",
-  "telephone": "home-screen-says-v4-telephone.mp4",
-  "telegram": "home-screen-says-v4-telegram.mp4",
-  "date": "2026-12-22",
-  "note": "Images de synthèse photoréalistes (Blender Cycles, 4 rayons, écran incrusté derrière une vraie vitre) : cuir, pièces frappées, crayons, haltère, papier. Même scénario, mêmes textes, même musique. 17,6 s, 0 crédit. Contrôles du 22 déc. : écrans à moins de 0,4 px, son à -14,4 LUFS, aucune image vide.",
-  "cover": "cover-home-screen-says-v4.png"
  }
 }
