@@ -1,0 +1,32 @@
+{
+ "id": "this-or-that",
+ "titre": "This or that?",
+ "concept": "Cinq duels d'écrans d'accueil sur une table coupée en deux (marbre noir, filet de laiton, marbre blanc). Duel 1, demandé par le PDG : widgets blancs sur soie noire contre widgets noirs sur soie blanche. Puis cuir cerise / satin et perles, néon / nuages du soir, ciel de nuit / aquarelle, orage violet / arches en terre cuite. Résultat : « Mostly left? Dark & bold. », « Mostly right? Soft & calm. », « Comment your score. »",
+ "accroche": "This or that?",
+ "pourquoi": [
+  {
+   "raison": "La question est posée dès l'image 1 et le résultat promis donne envie de rester.",
+   "source": "hypothèse à tester",
+   "detail": "attendu sur Instagram sans publicité : plus de 1 415 vues et plus d'un tiers regardé"
+  },
+  {
+   "raison": "On répond par un score : facile à commenter.",
+   "source": "hypothèse à tester",
+   "detail": "« Comment your score. »"
+  },
+  {
+   "raison": "Uniquement des fonds jamais montrés.",
+   "source": "règle du PDG, 22 déc.",
+   "detail": "aucun fond ni style au-delà de 2 vidéos ; deux fonds neufs (soie noire, soie blanche)"
+  }
+ ],
+ "versions": [],
+ "cover": "cover-this-or-that-v1.png",
+ "legendes": {
+  "instagram": "Same phone, two moods. Count your lefts and rights.\nWhat's your score, out of 5?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #thisorthat #homescreensetup",
+  "tiktok": "Same phone, two moods. Count your lefts and rights.\nWhat's your score, out of 5?\n#homescreen #widgets #iphone #thisorthat #homescreensetup",
+  "facebook": "Same phone, two moods. Count your lefts and rights.\nWhat's your score, out of 5?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
+  "youtube": "Titre : This or that? Pick your Home Screen\nDescription :\nSame phone, two moods. Count your lefts and rights.\nWhat's your score, out of 5?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
+ },
+ "statut": "v1 en calcul le 22 déc. ; à valider par le PDG, rien de programmé"
+}
