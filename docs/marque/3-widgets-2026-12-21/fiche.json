@@ -72,5 +72,14 @@
   "facebook": "If you had to pick 3 widgets, which ones? Or just take all 6.\nWhich one goes first?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone",
   "youtube": "Titre : If you had to pick 3 widgets, which ones?\nDescription :\nOr just take all 6. Which one goes first?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v4 validée le 21 déc. (remplace la v3) ; déplacée par le PDG au 22 déc. à 18 h, reprogrammée sur YouTube (pQD8AmZO1L8) et Facebook ; v3 supprimée des deux ; Instagram et TikTok par le PDG"
+ "statut": "v5 photoréaliste envoyée au PDG le 22 déc. à 8 h 35, à valider ; sans validation, la v4 part à 18 h (programmée sur YouTube pQD8AmZO1L8 et Facebook) ; Instagram et TikTok par le PDG",
+ "proposition": {
+  "v": 5,
+  "fichier": "ardane-3-widgets-v5-1080p.mp4",
+  "telephone": "3-widgets-v5-telephone.mp4",
+  "telegram": "3-widgets-v5-telegram.mp4",
+  "date": "2026-12-22",
+  "note": "Images de synthèse photoréalistes (Blender Cycles, 4 rayons) : daim rose, iPhone cuivré, vraie vitre, widgets en volume. Même scénario, mêmes textes, même musique que la v4. 16,8 s, 0 crédit. Contrôles du 22 déc. : son à -13,9 LUFS, aucune image vide, aucune mention payante.",
+  "cover": "cover-3-widgets-v5.png"
+ }
 }
