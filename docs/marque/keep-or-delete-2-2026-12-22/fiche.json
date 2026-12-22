@@ -53,8 +53,17 @@
   "facebook": "Part 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : Keep it or delete it? Part 2\nDescription :\nPart 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v3 validée le 21 déc. (remplace v1 et v2), programmée le 22 déc. à 13 h sur Facebook ; YouTube à reprogrammer (limite quotidienne de mises en ligne atteinte le 21 déc.) ; Instagram et TikTok par le PDG",
+ "statut": "v4 photoréaliste envoyée au PDG le 22 déc. à 5 h 45, à valider ; sans validation, la v3 part à 13 h (Facebook programmé ; YouTube à mettre en ligne, limite quotidienne atteinte le 21 déc.) ; Instagram et TikTok par le PDG",
  "liens": {
   "youtube": null
+ },
+ "proposition": {
+  "v": 4,
+  "fichier": "ardane-keep-or-delete-2-v4-1080p.mp4",
+  "telephone": "keep-or-delete-2-v4-telephone.mp4",
+  "telegram": "keep-or-delete-2-v4-telegram.mp4",
+  "date": "2026-12-22",
+  "note": "Images de synthèse photoréalistes (Blender Cycles, 4 rayons) : marbre blanc, iPhone rose, vraie vitre, apps en volume qui se brisent. Même scénario, mêmes textes, même musique que la v3. 16,2 s, 0 crédit. Contrôles du 22 déc. : son à -14,2 LUFS, aucune image vide, aucune mention payante.",
+  "cover": "cover-keep-or-delete-2-v4.png"
  }
 }
