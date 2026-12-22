@@ -26,3 +26,5 @@ Outils : Blender (GPL, blender.org, empreinte SHA-256 vérifiée) ; matières et
 - Film à 30 i/s, environ 490 images 3D : aperçu complet en 1 h environ, version finale en 8 à 13 h de calcul.
 - Table stable image par image (écart résiduel 0,7 à 1,0 sur 255 une fois les pièces posées).
 - À corriger : rotation des pièces échantillonnée plus finement (traînées fausses), pièce restée debout, crayon blanc trop gris, iPhone à agrandir dans le cadre, or un peu vert dans les ombres, logo à rendre plus lisible.
+- Accélération mesurée (1080×1920, débruitage sur la carte graphique) : 32 échantillons = 35 s par image, 16 = 23 s. À 32, gravure et écran presque identiques à 96 ; à 16, gravure plus molle. Choix : 32, soit environ 5 à 6 h pour le film (scintillement à vérifier dans l'aperçu).
+- À corriger aussi : deux pièces semblent se traverser près du bas de l'iPhone.
