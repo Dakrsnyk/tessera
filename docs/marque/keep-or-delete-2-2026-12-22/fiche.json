@@ -44,26 +44,25 @@
    "telegram": "keep-or-delete-2-v3-telegram.mp4",
    "date": "2026-12-21",
    "note": "Demande du PDG : « Wallet? » devient le widget finances (bq-ballet-rose-budgetLeft-s, thème de la vidéo) à la place de « Clock? » et du compte à rebours ; Clock reste une app. Ouverture de la v2 gardée. Images 390 et suivantes refaites."
+  },
+  {
+   "v": 4,
+   "fichier": "ardane-keep-or-delete-2-v4-1080p.mp4",
+   "telephone": "keep-or-delete-2-v4-telephone.mp4",
+   "telegram": "keep-or-delete-2-v4-telegram.mp4",
+   "date": "2026-12-22",
+   "note": "Images de synthèse photoréalistes (Blender Cycles, 4 rayons) : marbre blanc, iPhone rose, vraie vitre, apps en volume qui se brisent. Même scénario, mêmes textes, même musique que la v3. 16,2 s, 0 crédit. Contrôles du 22 déc. : son à -14,2 LUFS, aucune image vide, aucune mention payante."
   }
  ],
- "cover": "cover-keep-or-delete-2-v3.png",
+ "cover": "cover-keep-or-delete-2-v4.png",
  "legendes": {
   "instagram": "Part 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "tiktok": "Part 2: 9 apps out, 3 widgets in.\nWhat would you keep?\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "facebook": "Part 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : Keep it or delete it? Part 2\nDescription :\nPart 2: 9 apps out, 3 widgets in.\nWhat would you keep?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v4 photoréaliste envoyée au PDG le 22 déc. à 5 h 45, à valider ; sans validation, la v3 part à 13 h (Facebook programmé ; YouTube à mettre en ligne, limite quotidienne atteinte le 21 déc.) ; Instagram et TikTok par le PDG",
+ "statut": "v4 photoréaliste validée par le PDG le 22 déc. : programmée à 13 h sur Facebook (vérifié, v3 retirée) ; YouTube en attente (vérification d'identité Google, action du PDG) ; Instagram et TikTok par le PDG",
  "liens": {
   "youtube": null
- },
- "proposition": {
-  "v": 4,
-  "fichier": "ardane-keep-or-delete-2-v4-1080p.mp4",
-  "telephone": "keep-or-delete-2-v4-telephone.mp4",
-  "telegram": "keep-or-delete-2-v4-telegram.mp4",
-  "date": "2026-12-22",
-  "note": "Images de synthèse photoréalistes (Blender Cycles, 4 rayons) : marbre blanc, iPhone rose, vraie vitre, apps en volume qui se brisent. Même scénario, mêmes textes, même musique que la v3. 16,2 s, 0 crédit. Contrôles du 22 déc. : son à -14,2 LUFS, aucune image vide, aucune mention payante.",
-  "cover": "cover-keep-or-delete-2-v4.png"
  }
 }
