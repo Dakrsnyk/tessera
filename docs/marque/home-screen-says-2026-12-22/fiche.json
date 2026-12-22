@@ -45,8 +45,17 @@
   "facebook": "Gym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : What your Home Screen says about you\nDescription :\nGym one, planner, saver, student or minimalist: which one are you?\nSend this to the friend who fits.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v2 validée le 21 déc. (remplace la v1), programmée le 22 déc. à 9 h sur YouTube (2tLl2BTIi5g) et Facebook ; v1 supprimée des deux ; Instagram et TikTok par le PDG",
+ "statut": "v2 validée le 21 déc. (remplace la v1), programmée le 22 déc. à 9 h sur YouTube (2tLl2BTIi5g) et Facebook ; v1 supprimée des deux ; Instagram et TikTok par le PDG ; v3 livrée le 21 déc. au soir, à valider par le PDG (la v2 reste programmée en attendant)",
  "liens": {
   "youtube": "2tLl2BTIi5g"
+ },
+ "proposition": {
+  "v": 3,
+  "fichier": "ardane-home-screen-says-v3-1080p.mp4",
+  "telephone": "home-screen-says-v3-telephone.mp4",
+  "telegram": "home-screen-says-v3-telegram.mp4",
+  "date": "2026-12-21",
+  "note": "Refaite avec le moteur « caméra réelle » (Opus 5.6) : objets 3D et physique simulée. Pièces d'or, crayons, haltère qui cogne l'iPhone, avion en papier, icônes balayées ; ombres douces, profondeur de champ, flou de mouvement ; sons calés sur les vrais chocs. Même scénario, mêmes textes, même musique. 17,6 s, 0 crédit.",
+  "cover": "cover-home-screen-says-v3.png"
  }
 }
