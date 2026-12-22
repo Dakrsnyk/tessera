@@ -50,23 +50,22 @@
    "telegram": "what-app-is-that-v3-telegram.mp4",
    "date": "2026-12-21",
    "note": "Demande du PDG : très léger mouvement vers l'avant à chaque message et à chaque widget. Validée le 21 déc."
+  },
+  {
+   "v": 4,
+   "fichier": "ardane-what-app-is-that-v4-1080p.mp4",
+   "telephone": "what-app-is-that-v4-telephone.mp4",
+   "telegram": "what-app-is-that-v4-telegram.mp4",
+   "date": "2026-12-22",
+   "note": "v4 photoréaliste (Blender, 4 rayons) : mêmes messages, mêmes plans et même musique que la v3 ; plans budget et Japan recalculés le 22 déc. (widget net et entier). 17,1 s, -14,2 LUFS. Validée par le PDG le 22 déc."
   }
  ],
- "cover": "cover-what-app-is-that-v3.png",
+ "cover": "cover-what-app-is-that-v4.png",
  "legendes": {
   "instagram": "We all have that friend.\nSend this to the friend who always asks.\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "tiktok": "We all have that friend.\nSend this to the friend who always asks.\n#homescreen #widgets #iphone #iphonecustomization #homescreensetup",
   "facebook": "We all have that friend.\nSend this to the friend who always asks.\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : Wait. What app is that?\nDescription :\nWe all have that friend.\nSend this to the friend who always asks.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v3 validée par le PDG le 21 déc. (remplace la v1) ; programmée le 23 déc. à 12 h sur Facebook (v3) ; YouTube : v1 (rUmAZfciA98) encore programmée, à remplacer par la v3 le 22 déc. au matin (limite quotidienne de mises en ligne) ; Instagram et TikTok par le PDG",
- "proposition": {
-  "v": 4,
-  "fichier": "ardane-what-app-is-that-v4-1080p.mp4",
-  "telephone": "what-app-is-that-v4-telephone.mp4",
-  "telegram": "what-app-is-that-v4-telegram.mp4",
-  "cover": "cover-what-app-is-that-v4.png",
-  "date": "2026-12-22",
-  "note": "v4 photoréaliste (Blender, 4 rayons) : mêmes messages, mêmes plans et même musique que la v3 ; plans budget et Japan recalculés le 22 déc. (widget net et entier). 17,1 s, -14,2 LUFS. À valider par le PDG."
- }
+ "statut": "v4 photoréaliste validée par le PDG le 22 déc. pour le 23 déc. à 12 h ; programmée sur Facebook (page Ardane seule, ancienne version retirée) ; YouTube : v1 programmée, à remplacer par la v4 dès que le test Google est passé ; Instagram et TikTok par le PDG"
 }

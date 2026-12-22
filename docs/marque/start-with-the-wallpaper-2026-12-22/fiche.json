@@ -41,23 +41,22 @@
    "telegram": "start-with-the-wallpaper-v2-telegram.mp4",
    "date": "2026-12-21",
    "note": "Accroche d'une seconde ajoutée devant la v1 pour la rétention : le résultat fini (écran vert avec widgets Ardane lisibles dès l'image 1) et « This Home Screen / in 3 steps. », whoosh ; la v1 suit sans changement. 16,9 s, −14,2 LUFS."
+  },
+  {
+   "v": 3,
+   "fichier": "ardane-start-with-the-wallpaper-v3-1080p.mp4",
+   "telephone": "start-with-the-wallpaper-v3-telephone.mp4",
+   "telegram": "start-with-the-wallpaper-v3-telegram.mp4",
+   "date": "2026-12-22",
+   "note": "v3 photoréaliste (Blender, 4 rayons) : mêmes textes, même ordre et même musique que la v2 ; pastilles 1 à 5 refaites (disque mat). 16,9 s, -14,2 LUFS. Validée par le PDG le 22 déc."
   }
  ],
- "cover": "cover-start-with-the-wallpaper-v2.png",
+ "cover": "cover-start-with-the-wallpaper-v3.png",
  "legendes": {
   "instagram": "Wallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\nDownload Ardane: App Store link on our profile.\n#homescreen #widgets #iphone #appicons #homescreensetup",
   "tiktok": "Wallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\n#homescreen #widgets #iphone #appicons #homescreensetup",
   "facebook": "Wallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\nSearch Ardane on the App Store.\n#homescreen #widgets #iphone",
   "youtube": "Titre : Start with the wallpaper, then this\nDescription :\nWallpaper, icons, widgets. In that order.\nWhich one is yours, 1 to 5?\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
- "statut": "v2 validée le 21 déc. (remplace la v1) ; déplacée au 23 déc. à 18 h, reprogrammée sur Facebook (v2) ; YouTube : v1 programmée au 23 déc. à 18 h, à remplacer par la v2 le 22 déc. au matin (limite quotidienne de mises en ligne) ; Instagram et TikTok par le PDG",
- "proposition": {
-  "v": 3,
-  "fichier": "ardane-start-with-the-wallpaper-v3-1080p.mp4",
-  "telephone": "start-with-the-wallpaper-v3-telephone.mp4",
-  "telegram": "start-with-the-wallpaper-v3-telegram.mp4",
-  "cover": "cover-start-with-the-wallpaper-v3.png",
-  "date": "2026-12-22",
-  "note": "v3 photoréaliste (Blender, 4 rayons) : mêmes textes, même ordre et même musique que la v2 ; pastilles 1 à 5 refaites (disque mat). 16,9 s, -14,2 LUFS. À valider par le PDG."
- }
+ "statut": "v3 photoréaliste validée par le PDG le 22 déc. pour le 23 déc. à 18 h ; programmée sur Facebook (page Ardane seule, ancienne version retirée) ; YouTube : v1 programmée, à remplacer par la v3 dès que le test Google est passé ; Instagram et TikTok par le PDG"
 }
