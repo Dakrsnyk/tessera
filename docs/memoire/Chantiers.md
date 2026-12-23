@@ -6,6 +6,11 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-22 : Carte noire, widgets moyens illisibles
+- Épargne, Calories et Dépenses en moyen : l'anneau ou la barre des catégories passe à droite du chiffre, avec la hauteur qui reste sous le titre. Les autres anneaux et barres de Carte noire en moyen suivent (Protéines, Projet, Macros…), même dans une rangée moyenne d'un widget combiné ; sauf Placements, gardé tel quel à cause de sa longue note de prix. Petits et grands formats et autres styles : inchangés, `Tests/BlackCardMediumTests.swift` le vérifie pour les 504 styles.
+- **Pas encore vérifié par la CI** : l'envoi sur `main` attend l'accord de l'utilisateur. Ordre prévu : compilation, puis tests logiques (images en français, dont le plus petit iPhone) et exports en anglais (liste prête à la fin de `scripts/ad_export.txt`).
+- À décider par le PDG : même correction pour les 87 autres styles touchés (voir `Pieges-connus.md`).
+
 ## 2026-12-20 : packs d'icônes (version 1.2.0 en préparation)
 - Même jour : Store et Studio aux 504 styles et 96 fonds photo (50 accueils, page Styles par familles, raccourcis compacts, packs et combinés habillés) ; `Mise-a-jour-1.2.md` section 3.
 - 40 packs de 40 icônes originales dans le Store, 10 gratuits (8 packs dans le build 816, 40 ensuite) ; détail et reste à faire dans `Mise-a-jour-1.2.md`. Build interne d'abord ; envoi public et soumission seulement au « go » du PDG.
