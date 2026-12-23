@@ -7,8 +7,9 @@ tags: [ardane, memoire]
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
 ## 2026-12-22 : Carte noire, widgets moyens illisibles
-- Épargne, Calories et Dépenses en moyen : l'anneau ou la barre des catégories passe à droite du chiffre, avec la hauteur qui reste sous le titre. Les autres anneaux et barres de Carte noire en moyen suivent (Protéines, Projet, Macros…), même dans une rangée moyenne d'un widget combiné ; sauf Placements, gardé tel quel à cause de sa longue note de prix. Petits et grands formats et autres styles : inchangés, `Tests/BlackCardMediumTests.swift` le vérifie pour les 504 styles.
-- **Pas encore vérifié par la CI** : l'envoi sur `main` attend l'accord de l'utilisateur. Ordre prévu : compilation, puis tests logiques (images en français, dont le plus petit iPhone) et exports en anglais (liste prête à la fin de `scripts/ad_export.txt`).
+- Épargne, Calories et Dépenses en moyen : l'anneau ou la barre des catégories passe à droite du chiffre, avec la hauteur qui reste sous le titre. Les autres anneaux et barres de Carte noire en moyen suivent (Protéines, Projet, Macros…), même dans une rangée moyenne d'un widget combiné ; sauf Répartition et Placements, gardés tels quels à cause de leur note sous le graphique. Petits et grands formats et autres styles : inchangés, `Tests/BlackCardMediumTests.swift` le vérifie pour les 504 styles.
+- **Vérifié par la CI** le 2026-12-23 : run 832 (compile), run 833 (1 857 tests logiques, 0 échec ; images en français, dont le plus petit iPhone, et exports en anglais). Les 3 widgets sont lisibles ; 13 images de contrôle (petits formats et autres moyens de Carte noire, Titane, Marbre, Blanc pur) identiques au pixel près. Grands formats : protégés par le code (moyen seulement), pas exportés. Pas encore dans un build TestFlight.
+- **Reste en Carte noire moyen** : Répartition et Placements cachent encore leur légende sous la barre (vu au run 833).
 - À décider par le PDG : même correction pour les 87 autres styles touchés (voir `Pieges-connus.md`).
 
 ## 2026-12-20 : packs d'icônes (version 1.2.0 en préparation)
