@@ -198,13 +198,13 @@ struct TileView: View {
         .privacySensitive(tile.isSensitive)
     }
 
-    @ViewBuilder private func captionText(lines: Int) -> some View {
+    @ViewBuilder private func captionText(lines: Int, smallest: CGFloat = 0.85) -> some View {
         if let caption = tile.caption {
             Text(caption)
                 .font(s.text(12))
                 .foregroundStyle(s.secondary)
                 .lineLimit(lines)
-                .minimumScaleFactor(0.85)
+                .minimumScaleFactor(smallest)
                 .multilineTextAlignment(s.textAlignment)
                 // The sign already says it: VoiceOver doesn't read the arrow's name before the figure.
                 .accessibilityLabel(Text(caption.replacingOccurrences(of: "▲ ", with: "").replacingOccurrences(of: "▼ ", with: "")))
@@ -363,9 +363,9 @@ struct TileView: View {
         Array(tile.rows.prefix(max(0, limit + s.rowDelta)))
     }
 
-    private func visual(compact: Bool, namedByRows: Bool = false) -> some View {
+    private func visual(compact: Bool, namedByRows: Bool = false, legendLines: Int? = nil) -> some View {
         // The values written on a chart (end value, change, bar values) are amounts on money widgets.
-        TileVisualView(visual: tile.visual, context: context, compact: compact, ringHex: tile.ringHex, namedByRows: namedByRows)
+        TileVisualView(visual: tile.visual, context: context, compact: compact, ringHex: tile.ringHex, namedByRows: namedByRows, legendLines: legendLines)
             .privacySensitive(tile.isSensitive)
             .styleDepth(s)
     }
@@ -595,8 +595,6 @@ struct TileView: View {
     /// under it, « 43 % » was wider than the hole of the ring, and the bar and its legend (74 points) covered the caption.
     private var putsChartBeside: Bool {
         guard context.isMedium, hasValue, hasVisual, tile.buttons.isEmpty, LayoutKind.putsMediumChartBeside(s.options) else { return false }
-        // « Placements » has a long note under its chart (time and source of the prices): no room for it beside or below.
-        guard !showsFootnote || tile.footnote == nil else { return false }
         return drawsRing || (isSegments && !drawsOtherParts)
     }
 
@@ -609,8 +607,16 @@ struct TileView: View {
     /// The person picked a round chart or bars for the parts: they keep their place under the figure.
     private var drawsOtherParts: Bool { [.ring, .pie, .bars].contains(s.options.chart) }
 
+    /// « Cours de 14:05 · Yahoo Finance · CoinGecko · Sans prix : compté au prix payé » takes two lines on the smallest
+    /// iPhone. Estimated, never measured; a Japanese sign is as wide as two letters.
+    private var noteTakesTwoLines: Bool {
+        guard showsFootnote, let note = tile.footnote else { return false }
+        return note.unicodeScalars.reduce(0) { $0 + ($1.value >= 0x2E80 ? 2 : 1) } > 60
+    }
+
     /// Medium: the title over the whole width (with the scanner's button), then the figure and its captions on the left,
-    /// the chart on the right with the height left (77 points at least, on the smallest iPhone).
+    /// the chart on the right with the height left (77 points at least, on the smallest iPhone), and the note under both
+    /// (the time of the prices of « Placements », « pas un conseil financier » of « Répartition »).
     private var verticalBesideChart: some View {
         VStack(alignment: s.horizontalAlignment, spacing: 4 * sp) {
             headerBlock
@@ -618,12 +624,14 @@ struct TileView: View {
                 VStack(alignment: s.horizontalAlignment, spacing: 3 * sp) {
                     valueText(tile.value.count > 7 ? 27 : 34)
                     // The words first: on the smallest iPhone the figure gets smaller, never « until August 20, 2027 » cut.
-                    captionText(lines: 2).layoutPriority(1)
+                    // Above a note of two lines, one line: « +1 234 567 $US (+250,0 %) » smaller, not on two lines nor cut.
+                    captionText(lines: noteTakesTwoLines ? 1 : 2, smallest: noteTakesTwoLines ? 0.7 : 0.85).layoutPriority(1)
                     detailText.layoutPriority(1)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
                 besideChart
             }
+            if showsFootnote { footnoteText }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
     }
@@ -634,8 +642,15 @@ struct TileView: View {
             // Wide enough for « 100 % » inside the ring: 92 points less its line on both sides.
             return AnyView(visual(compact: false).frame(width: 92).frame(maxHeight: .infinity))
         }
-        // The bar starts at the height of the figure, not of its line's top.
-        return AnyView(visual(compact: false).padding(.top, 6).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top))
+        // The bar starts at the height of the figure, not of its line's top; at the top when a long note needs the room.
+        // `minHeight: 0`: the blank under the legend (8 points of spacing) never pushes the note out of the widget.
+        // Half the width: a long name (« iShares Core Equity ») gets a little smaller before it is cut.
+        // Above a note, a bar made thicker (Studio: up to 2.5 times) leaves room for two names, not three.
+        // For « Répartition » and « Placements » only, their note hidden or not: the other widgets keep their legend.
+        let isThickAboveNote = tile.footnote != nil && s.options.chartThickness > 1.1
+        let names: Int? = LivePrices.follows(context.design.kind) ? (isThickAboveNote ? 2 : 3) : nil
+        return AnyView(visual(compact: false, legendLines: names).minimumScaleFactor(0.8).padding(.top, noteTakesTwoLines ? 0 : 6)
+            .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top))
     }
 
     private var verticalStack: some View {
@@ -1491,12 +1506,14 @@ struct TileVisualView: View {
     var ringHex: String? = nil
     /// The widget's own lines name the parts (the three macros under their bar): no legend of its own.
     var namedByRows = false
+    /// The names there is room for, set by the widget: the largest parts then, never « 70 %, en crypto » without « Crypto ».
+    var legendLines: Int? = nil
 
     private var s: ResolvedStyle { context.style }
     private var thickness: CGFloat { CGFloat(s.options.chartThickness) }
 
     /// Names of parts: more of them where there is room (fixed by size, never measured).
-    private var legendLimit: Int { compact ? 2 : (context.isMedium ? 3 : 5) }
+    private var legendLimit: Int { legendLines ?? (compact ? 2 : (context.isMedium ? 3 : 5)) }
 
     /// Labels under the bars. A small chart keeps them only when they are few and short (three letters).
     private func shownLabels(_ labels: [String]) -> [String] {
@@ -1574,7 +1591,7 @@ struct TileVisualView: View {
             SeriesLineChart(values: values, style: s, fillOpacity: s.options.chartFill ? (compact ? 0.12 : 0.18) : 0,
                             lineWidth: 2 * thickness, showsEndDot: true, showsEndValue: true, showsStartValue: true)
         case let .segments(segments):
-            SegmentsChart(segments: segments, showsLegend: !namedByRows, style: s, inline: compact, legendLimit: legendLimit)
+            SegmentsChart(segments: segments, showsLegend: !namedByRows, style: s, inline: compact, legendLimit: legendLimit, namesLargest: legendLines != nil)
         case let .week(days):
             WeekStrip(days: days, showsLabels: !compact, style: s)
         case let .month(days, offset, marked, today):
@@ -1699,7 +1716,7 @@ struct TileVisualView: View {
                 SegmentsBarsChart(segments: segments, style: s, showsNames: !namedByRows)
             }
         default:
-            SegmentsChart(segments: segments, showsLegend: !namedByRows, style: s, inline: compact, legendLimit: legendLimit)
+            SegmentsChart(segments: segments, showsLegend: !namedByRows, style: s, inline: compact, legendLimit: legendLimit, namesLargest: legendLines != nil)
         }
     }
 }
@@ -1805,6 +1822,14 @@ struct SegmentsChart: View {
     /// A strip too small for the full legend: the names on one line (no percentages).
     var inline = false
     var legendLimit = 5
+    /// The largest parts are named (in the order of the bar), not the first ones.
+    var namesLargest = false
+
+    /// The parts of the legend, by their place in the bar (it gives their color).
+    static func named(_ segments: [TileSegment], limit: Int, largest: Bool) -> [Int] {
+        guard largest else { return Array(segments.indices.prefix(limit)) }
+        return segments.indices.sorted { (segments[$0].value, -$0) > (segments[$1].value, -$1) }.prefix(limit).sorted()
+    }
 
     var body: some View {
         let total = max(segments.reduce(0) { $0 + max(0, $1.value) }, 0.000_1)
@@ -1837,15 +1862,15 @@ struct SegmentsChart: View {
                 }
             } else if showsLegend {
                 VStack(alignment: .leading, spacing: 4) {
-                    ForEach(Array(segments.prefix(legendLimit).enumerated()), id: \.offset) { pair in
+                    ForEach(Self.named(segments, limit: legendLimit, largest: namesLargest), id: \.self) { index in
                         HStack(spacing: 6) {
-                            Circle().fill(style.partColor(pair.element.colorHex, at: pair.offset)).frame(width: 7, height: 7)
-                            Text(pair.element.label)
+                            Circle().fill(style.partColor(segments[index].colorHex, at: index)).frame(width: 7, height: 7)
+                            Text(segments[index].label)
                                 .font(style.text(11))
                                 .foregroundStyle(style.primary)
                                 .lineLimit(1)
                             Spacer(minLength: 2)
-                            Text(Fmt.percent(max(0, pair.element.value) / total))
+                            Text(Fmt.percent(max(0, segments[index].value) / total))
                                 .font(style.text(11, .semibold).monospacedDigit())
                                 .foregroundStyle(style.secondary)
                         }
