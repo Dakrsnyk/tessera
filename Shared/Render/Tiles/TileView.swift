@@ -47,7 +47,7 @@ struct TileView: View {
             if context.isLarge { return AnyView(large) }
             if context.isMedium { return AnyView(medium) }
             return AnyView(small)
-        case .vertical: return AnyView(verticalLayout)
+        case .vertical: return putsChartBeside ? AnyView(verticalBesideChart) : AnyView(verticalLayout)
         case .horizontal: return AnyView(horizontalLayout)
         case .minimal: return AnyView(besideLines(minimalLayout))
         case .centered: return AnyView(besideLines(centeredLayout))
@@ -589,6 +589,53 @@ struct TileView: View {
             buttonsRow(3)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
+    }
+
+    /// « Carte Noire », medium, with a ring or a bar of parts: the chart goes beside the figure. In the strip of 42 points
+    /// under it, « 43 % » was wider than the hole of the ring, and the bar and its legend (74 points) covered the caption.
+    private var putsChartBeside: Bool {
+        guard context.isMedium, hasValue, hasVisual, tile.buttons.isEmpty, LayoutKind.putsMediumChartBeside(s.options) else { return false }
+        // « Placements » has a long note under its chart (time and source of the prices): no room for it beside or below.
+        guard !showsFootnote || tile.footnote == nil else { return false }
+        return drawsRing || (isSegments && !drawsOtherParts)
+    }
+
+    /// A ring is what the widget draws: its own, or the one the person picked for a progress.
+    private var drawsRing: Bool {
+        guard tile.visual.progressValue != nil else { return false }
+        return s.options.chart == .ring || (isRing && !prefersChosenChart)
+    }
+
+    /// The person picked a round chart or bars for the parts: they keep their place under the figure.
+    private var drawsOtherParts: Bool { [.ring, .pie, .bars].contains(s.options.chart) }
+
+    /// Medium: the title over the whole width (with the scanner's button), then the figure and its captions on the left,
+    /// the chart on the right with the height left (77 points at least, on the smallest iPhone).
+    private var verticalBesideChart: some View {
+        VStack(alignment: s.horizontalAlignment, spacing: 4 * sp) {
+            headerBlock
+            HStack(alignment: .top, spacing: 14 * sp) {
+                VStack(alignment: s.horizontalAlignment, spacing: 3 * sp) {
+                    valueText(tile.value.count > 7 ? 27 : 34)
+                    // The words first: on the smallest iPhone the figure gets smaller, never « until August 20, 2027 » cut.
+                    captionText(lines: 2).layoutPriority(1)
+                    detailText.layoutPriority(1)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
+                besideChart
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
+    }
+
+    /// Erased, as `mediumPanel`: its type is not nested in the widget's.
+    private var besideChart: AnyView {
+        if drawsRing {
+            // Wide enough for « 100 % » inside the ring: 92 points less its line on both sides.
+            return AnyView(visual(compact: false).frame(width: 92).frame(maxHeight: .infinity))
+        }
+        // The bar starts at the height of the figure, not of its line's top.
+        return AnyView(visual(compact: false).padding(.top, 6).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top))
     }
 
     private var verticalStack: some View {
@@ -2349,5 +2396,12 @@ extension LayoutKind {
         case .progress: return isSmall || isMedium ? .vertical : layout
         default: return layout
         }
+    }
+
+    /// The styles whose medium widget puts a ring or a bar of parts beside the figure instead of under it: « Carte Noire »
+    /// (2026-12-22), known by its material (vertical, brushed metal, thin inner rule, straight corners) so that a widget
+    /// already placed, or whose colors were changed, follows too. The other vertical styles keep the chart under the figure.
+    static func putsMediumChartBeside(_ options: StyleOptions) -> Bool {
+        options.layout == .vertical && options.texture == .brushed && options.border == .inset && options.shape == .square
     }
 }
