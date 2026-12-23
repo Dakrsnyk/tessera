@@ -3629,3 +3629,33 @@ widget bk-prime-obsidienne-countdown-s kind=countdown family=small scale=4 look=
 widget bk-prime-obsidienne-nextExam-s kind=nextExam family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
 widget bk-prime-obsidienne-habitStreak-s kind=habitStreak family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
 only bk-prime-carte-noire-caloriesLeft-s bk-prime-carte-noire-budgetLeft-s bk-prime-carte-noire-savingsGoal-s bk-prime-carte-noire-countdown-s bk-prime-carte-noire-nextExam-s bk-prime-carte-noire-habitStreak-s bk-prime-titane-caloriesLeft-s bk-prime-titane-budgetLeft-s bk-prime-titane-savingsGoal-s bk-prime-titane-countdown-s bk-prime-titane-nextExam-s bk-prime-titane-habitStreak-s bk-brut-carbone-caloriesLeft-s bk-brut-carbone-budgetLeft-s bk-brut-carbone-savingsGoal-s bk-brut-carbone-countdown-s bk-brut-carbone-nextExam-s bk-brut-carbone-habitStreak-s bk-cyber-chrome-noir-caloriesLeft-s bk-cyber-chrome-noir-budgetLeft-s bk-cyber-chrome-noir-savingsGoal-s bk-cyber-chrome-noir-countdown-s bk-cyber-chrome-noir-nextExam-s bk-cyber-chrome-noir-habitStreak-s bk-prime-graphite-caloriesLeft-s bk-prime-graphite-budgetLeft-s bk-prime-graphite-savingsGoal-s bk-prime-graphite-countdown-s bk-prime-graphite-nextExam-s bk-prime-graphite-habitStreak-s bk-prime-obsidienne-caloriesLeft-s bk-prime-obsidienne-budgetLeft-s bk-prime-obsidienne-savingsGoal-s bk-prime-obsidienne-countdown-s bk-prime-obsidienne-nextExam-s bk-prime-obsidienne-habitStreak-s
+# 22 déc. : « 3 widgets », widgets moyens noirs (dispositions réalistes, demande du PDG)
+widget bk-brut-carbone-savingsGoal-m kind=savingsGoal family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-habits-m kind=habits family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-budgetLeft-m kind=budgetLeft family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-tasks-m kind=tasks family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-upNext-m kind=upNext family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-savingsGoal-m kind=savingsGoal family=medium scale=3 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-habits-m kind=habits family=medium scale=3 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-budgetLeft-m kind=budgetLeft family=medium scale=3 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-tasks-m kind=tasks family=medium scale=3 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-upNext-m kind=upNext family=medium scale=3 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-prime-titane-savingsGoal-m kind=savingsGoal family=medium scale=3 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-habits-m kind=habits family=medium scale=3 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-budgetLeft-m kind=budgetLeft family=medium scale=3 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-tasks-m kind=tasks family=medium scale=3 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-upNext-m kind=upNext family=medium scale=3 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-carte-noire-savingsGoal-m kind=savingsGoal family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-habits-m kind=habits family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-budgetLeft-m kind=budgetLeft family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-tasks-m kind=tasks family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-upNext-m kind=upNext family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
+only bk-brut-carbone-savingsGoal-m bk-brut-carbone-spendingByCategory-m bk-brut-carbone-habits-m bk-brut-carbone-caloriesLeft-m bk-brut-carbone-budgetLeft-m bk-brut-carbone-tasks-m bk-brut-carbone-upNext-m bk-cyber-chrome-noir-savingsGoal-m bk-cyber-chrome-noir-spendingByCategory-m bk-cyber-chrome-noir-habits-m bk-cyber-chrome-noir-caloriesLeft-m bk-cyber-chrome-noir-budgetLeft-m bk-cyber-chrome-noir-tasks-m bk-cyber-chrome-noir-upNext-m bk-prime-titane-savingsGoal-m bk-prime-titane-spendingByCategory-m bk-prime-titane-habits-m bk-prime-titane-caloriesLeft-m bk-prime-titane-budgetLeft-m bk-prime-titane-tasks-m bk-prime-titane-upNext-m bk-prime-carte-noire-savingsGoal-m bk-prime-carte-noire-spendingByCategory-m bk-prime-carte-noire-habits-m bk-prime-carte-noire-caloriesLeft-m bk-prime-carte-noire-budgetLeft-m bk-prime-carte-noire-tasks-m bk-prime-carte-noire-upNext-m
