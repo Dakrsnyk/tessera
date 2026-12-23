@@ -3591,3 +3591,41 @@ widget si-pivoine-clock-s kind=clock family=small scale=4 look=pivoine date=2026
 widget si-pivoine-clock-m kind=clock family=medium scale=3 look=pivoine date=2026-12-21 time=9:00 clock=12
 widget si-pivoine-note-s kind=note family=small scale=4 look=pivoine date=2026-12-21 time=9:00 clock=12
 only si-menthe-douce-calendar-s si-menthe-douce-calendar-m si-menthe-douce-calendar-l si-menthe-douce-upNext-m si-menthe-douce-worldClock-m si-menthe-douce-clock-s si-menthe-douce-clock-m si-menthe-douce-note-s si-riche-nuit-opale-calendar-s si-riche-nuit-opale-calendar-m si-riche-nuit-opale-calendar-l si-riche-nuit-opale-upNext-m si-riche-nuit-opale-worldClock-m si-riche-nuit-opale-clock-s si-riche-nuit-opale-clock-m si-riche-nuit-opale-note-s si-luxe-rose-or-calendar-s si-luxe-rose-or-calendar-m si-luxe-rose-or-calendar-l si-luxe-rose-or-upNext-m si-luxe-rose-or-worldClock-m si-luxe-rose-or-clock-s si-luxe-rose-or-clock-m si-luxe-rose-or-note-s si-riche-bordeaux-or-calendar-s si-riche-bordeaux-or-calendar-m si-riche-bordeaux-or-calendar-l si-riche-bordeaux-or-upNext-m si-riche-bordeaux-or-worldClock-m si-riche-bordeaux-or-clock-s si-riche-bordeaux-or-clock-m si-riche-bordeaux-or-note-s si-nat-marbre-calendar-s si-nat-marbre-calendar-m si-nat-marbre-calendar-l si-nat-marbre-upNext-m si-nat-marbre-worldClock-m si-nat-marbre-clock-s si-nat-marbre-clock-m si-nat-marbre-note-s si-givre-calendar-s si-givre-calendar-m si-givre-calendar-l si-givre-upNext-m si-givre-worldClock-m si-givre-clock-s si-givre-clock-m si-givre-note-s si-prime-saphir-calendar-s si-prime-saphir-calendar-m si-prime-saphir-calendar-l si-prime-saphir-upNext-m si-prime-saphir-worldClock-m si-prime-saphir-clock-s si-prime-saphir-clock-m si-prime-saphir-note-s si-pivoine-calendar-s si-pivoine-calendar-m si-pivoine-calendar-l si-pivoine-upNext-m si-pivoine-worldClock-m si-pivoine-clock-s si-pivoine-clock-m si-pivoine-note-s
+# 22 déc. : « 3 widgets », styles noirs (choix du PDG)
+widget bk-prime-carte-noire-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-budgetLeft-s kind=budgetLeft family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-savingsGoal-s kind=savingsGoal family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-countdown-s kind=countdown family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-nextExam-s kind=nextExam family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-carte-noire-habitStreak-s kind=habitStreak family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
+widget bk-prime-titane-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-budgetLeft-s kind=budgetLeft family=small scale=4 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-savingsGoal-s kind=savingsGoal family=small scale=4 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-countdown-s kind=countdown family=small scale=4 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-nextExam-s kind=nextExam family=small scale=4 look=prime-titane date=2026-12-23 clock=12
+widget bk-prime-titane-habitStreak-s kind=habitStreak family=small scale=4 look=prime-titane date=2026-12-23 clock=12
+widget bk-brut-carbone-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-budgetLeft-s kind=budgetLeft family=small scale=4 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-savingsGoal-s kind=savingsGoal family=small scale=4 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-countdown-s kind=countdown family=small scale=4 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-nextExam-s kind=nextExam family=small scale=4 look=brut-carbone date=2026-12-23 clock=12
+widget bk-brut-carbone-habitStreak-s kind=habitStreak family=small scale=4 look=brut-carbone date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-budgetLeft-s kind=budgetLeft family=small scale=4 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-savingsGoal-s kind=savingsGoal family=small scale=4 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-countdown-s kind=countdown family=small scale=4 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-nextExam-s kind=nextExam family=small scale=4 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-cyber-chrome-noir-habitStreak-s kind=habitStreak family=small scale=4 look=cyber-chrome-noir date=2026-12-23 clock=12
+widget bk-prime-graphite-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=prime-graphite date=2026-12-23 clock=12
+widget bk-prime-graphite-budgetLeft-s kind=budgetLeft family=small scale=4 look=prime-graphite date=2026-12-23 clock=12
+widget bk-prime-graphite-savingsGoal-s kind=savingsGoal family=small scale=4 look=prime-graphite date=2026-12-23 clock=12
+widget bk-prime-graphite-countdown-s kind=countdown family=small scale=4 look=prime-graphite date=2026-12-23 clock=12
+widget bk-prime-graphite-nextExam-s kind=nextExam family=small scale=4 look=prime-graphite date=2026-12-23 clock=12
+widget bk-prime-graphite-habitStreak-s kind=habitStreak family=small scale=4 look=prime-graphite date=2026-12-23 clock=12
+widget bk-prime-obsidienne-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
+widget bk-prime-obsidienne-budgetLeft-s kind=budgetLeft family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
+widget bk-prime-obsidienne-savingsGoal-s kind=savingsGoal family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
+widget bk-prime-obsidienne-countdown-s kind=countdown family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
+widget bk-prime-obsidienne-nextExam-s kind=nextExam family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
+widget bk-prime-obsidienne-habitStreak-s kind=habitStreak family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
+only bk-prime-carte-noire-caloriesLeft-s bk-prime-carte-noire-budgetLeft-s bk-prime-carte-noire-savingsGoal-s bk-prime-carte-noire-countdown-s bk-prime-carte-noire-nextExam-s bk-prime-carte-noire-habitStreak-s bk-prime-titane-caloriesLeft-s bk-prime-titane-budgetLeft-s bk-prime-titane-savingsGoal-s bk-prime-titane-countdown-s bk-prime-titane-nextExam-s bk-prime-titane-habitStreak-s bk-brut-carbone-caloriesLeft-s bk-brut-carbone-budgetLeft-s bk-brut-carbone-savingsGoal-s bk-brut-carbone-countdown-s bk-brut-carbone-nextExam-s bk-brut-carbone-habitStreak-s bk-cyber-chrome-noir-caloriesLeft-s bk-cyber-chrome-noir-budgetLeft-s bk-cyber-chrome-noir-savingsGoal-s bk-cyber-chrome-noir-countdown-s bk-cyber-chrome-noir-nextExam-s bk-cyber-chrome-noir-habitStreak-s bk-prime-graphite-caloriesLeft-s bk-prime-graphite-budgetLeft-s bk-prime-graphite-savingsGoal-s bk-prime-graphite-countdown-s bk-prime-graphite-nextExam-s bk-prime-graphite-habitStreak-s bk-prime-obsidienne-caloriesLeft-s bk-prime-obsidienne-budgetLeft-s bk-prime-obsidienne-savingsGoal-s bk-prime-obsidienne-countdown-s bk-prime-obsidienne-nextExam-s bk-prime-obsidienne-habitStreak-s
