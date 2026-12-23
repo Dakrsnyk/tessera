@@ -68,8 +68,14 @@
   "youtube": "Titre : Wait. What app is that?\nDescription :\nWe all have that friend.\nSend this to the friend who always asks.\nDownload Ardane: https://apps.apple.com/app/id6823033158\n#homescreen #widgets #iphone #shorts"
  },
  "ia": "Fond d'écran généré par IA (à confirmer dans la banque). iPhone, table et lumière : 3D calculée, pas d'IA. Musique Pixabay : origine IA non vérifiée. Mention IA cochée partout (règle interne).",
- "statut": "v4 photoréaliste validée par le PDG le 22 déc. pour le 23 déc. à 12 h ; programmée sur Facebook (page Ardane seule, ancienne version retirée) ; programmée sur YouTube à 12 h (v1 passée en privée) ; Instagram et TikTok par le PDG",
+ "statut": "v4 validée par le PDG le 22 déc. ; heure : celle du calendrier du QG. Plus rien de programmé : YouTube en privé, Facebook en brouillon. v5 en calcul (plans budget et icônes refaits), à valider.",
  "liens": {
   "youtube": "https://youtube.com/shorts/pa-4RkaeURQ"
+ },
+ "mise_en_ligne": {
+  "version": 4,
+  "valide_pdg": true,
+  "youtube": "pa-4RkaeURQ",
+  "facebook": "brouillon « We all have that friend. », version 4"
  }
 }
