@@ -3671,3 +3671,13 @@ widget cn-prime-carte-noire-macros-m kind=macros family=medium scale=3 look=prim
 widget cn-prime-carte-noire-allocation-m kind=allocation family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
 widget cn-prime-carte-noire-investments-m kind=investments family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12 invest=1
 only cn-prime-carte-noire-investments-m bk-prime-carte-noire-savingsGoal-m bk-prime-carte-noire-caloriesLeft-m bk-prime-carte-noire-spendingByCategory-m bk-prime-carte-noire-budgetLeft-m bk-prime-carte-noire-habits-m bk-prime-carte-noire-tasks-m bk-prime-carte-noire-upNext-m bk-prime-carte-noire-caloriesLeft-s bk-prime-carte-noire-budgetLeft-s bk-prime-carte-noire-savingsGoal-s bk-prime-titane-savingsGoal-m bk-prime-titane-caloriesLeft-m bk-prime-titane-spendingByCategory-m bq-riche-marbre-savingsGoal-m bq-riche-marbre-spendingByCategory-m nb-blanc-spendingByCategory-m cn-prime-carte-noire-proteinLeft-m cn-prime-carte-noire-project-m cn-prime-carte-noire-habitRate-m cn-prime-carte-noire-gradeAverage-m cn-prime-carte-noire-revenueGoal-m cn-prime-carte-noire-tripCountdown-m cn-prime-carte-noire-macros-m cn-prime-carte-noire-allocation-m
+# 26 déc. : « Buy it or skip it? » : le reste du mois après chaque achat (100, 76, 25, 0), en verre clair, puis en sombre au cas où
+widget ach-clear-100 kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-26 clock=12 buy=1530.95@6
+widget ach-clear-76 kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-26 clock=12 buy=1530.95@6|24@2
+widget ach-clear-25 kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6
+widget ach-clear-0 kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6|25@2
+widget ach-dark-100 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6
+widget ach-dark-76 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2
+widget ach-dark-25 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6
+widget ach-dark-0 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6|25@2
+only ach-clear-100 ach-clear-76 ach-clear-25 ach-clear-0 ach-dark-100 ach-dark-76 ach-dark-25 ach-dark-0
