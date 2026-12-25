@@ -199,6 +199,11 @@ enum AdExport {
             guard let layout = LayoutKind(rawValue: raw) else { throw AdFailure("unknown layout « \(raw) »") }
             design.style.layout = layout
         }
+        // chart=HEX (2026-12-25): the Studio's color of the charts and bars, after the style (a bar too pale to read).
+        if let hex = job.string("chart") {
+            guard isHex(hex) else { throw AdFailure("chart « \(hex) » is not a 6-digit hex color") }
+            design.style.chartHex = hex.uppercased()
+        }
         // border=<BorderKind>[:HEX[:width[:opacity]]] (2026-12-17): the Studio's « Bordure » option (kind, color, thickness,
         // opacity), after the style, e.g. border=glow:FF2D2D:1.5:0.9 for a thin red edge.
         if let spec = job.string("border") {
@@ -282,8 +287,12 @@ enum AdExport {
             AdBedtime.apply(step, tasks: &payload.content.tasks, productivity: &payload.domains.productivity, now: MK.now)
         }
         // tasks=A|B|C (ads, 2026-12-04): these open tasks instead of the sample ones (tasks=none: an empty list).
+        // A name starting with « * » (2026-12-25) is a task checked today, wherever it stands in the list.
         if let names = job.string("tasks") {
-            payload.content.tasks = names == "none" ? [] : names.split(separator: "|").map { TaskItem(title: String($0)) }
+            payload.content.tasks = names == "none" ? [] : names.split(separator: "|").map { name in
+                let isDone = name.hasPrefix("*")
+                return TaskItem(title: String(isDone ? name.dropFirst() : name), isDone: isDone, completedAt: isDone ? MK.now : nil)
+            }
         }
         // done=N (ads, 2026-11-20): the first N open tasks of the sample checked, the widget as it is just after a tap.
         if let done = job.args["done"].flatMap(Int.init), done > 0 {

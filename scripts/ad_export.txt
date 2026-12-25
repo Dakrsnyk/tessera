@@ -3681,3 +3681,29 @@ widget ach-dark-76 kind=budgetLeft family=small scale=4 theme=dark scheme=dark d
 widget ach-dark-25 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6
 widget ach-dark-0 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6|25@2
 only ach-clear-100 ach-clear-76 ach-clear-25 ach-clear-0 ach-dark-100 ach-dark-76 ach-dark-25 ach-dark-0
+# 26 déc. : « The wall comes down. » : les tâches avant et après la coche, le budget lisible, deux autres vies, à la même date
+widget mur-taches-0 kind=tasks family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 tasks=Dinner%20with%20Emma|Read%2020%20pages|Book%20flights%20to%20Tokyo|*Run%203%20miles
+widget mur-taches-1 kind=tasks family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 tasks=Dinner%20with%20Emma|Read%2020%20pages|*Book%20flights%20to%20Tokyo|*Run%203%20miles
+widget mur-budget-1F5C99 kind=budgetLeft family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=1F5C99
+widget mur-budget-2F6FB0 kind=budgetLeft family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=2F6FB0
+widget mur-budget-16406E kind=budgetLeft family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget mur-compte kind=countdown family=small scale=4 look=verre-depoli date=2026-12-26 clock=12
+widget mur-carte-epargne kind=savingsGoal family=medium scale=4 look=prime-carte-noire date=2026-12-26 clock=12
+widget mur-carte-calories kind=caloriesLeft family=medium scale=4 look=prime-carte-noire date=2026-12-26 clock=12
+widget mur-chrome-epargne-progress kind=savingsGoal family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 layout=progress
+widget mur-chrome-epargne-graph kind=savingsGoal family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 layout=graph
+widget mur-chrome-epargne-horizontal kind=savingsGoal family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 layout=horizontal
+widget mur-chrome-epargne-split kind=savingsGoal family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 layout=split
+widget mur-chrome-calories-cards kind=caloriesLeft family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 layout=cards
+widget mur-chrome-calories-graph kind=caloriesLeft family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 layout=graph
+widget mur-carte-habitStreak kind=habitStreak family=small scale=4 look=prime-carte-noire date=2026-12-26 clock=12
+widget mur-carte-trainingStreak kind=trainingStreak family=small scale=4 look=prime-carte-noire date=2026-12-26 clock=12
+widget mur-carte-countdown kind=countdown family=small scale=4 look=prime-carte-noire date=2026-12-26 clock=12
+widget mur-chrome-habitStreak kind=habitStreak family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget mur-chrome-trainingStreak kind=trainingStreak family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget mur-chrome-countdown kind=countdown family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget mur-menthe-devoirs kind=assignments family=medium scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget mur-menthe-focus kind=focus family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget mur-menthe-nextExam kind=nextExam family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget mur-menthe-gradeAverage kind=gradeAverage family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
+only mur-taches-0 mur-taches-1 mur-budget-1F5C99 mur-budget-2F6FB0 mur-budget-16406E mur-compte mur-carte-epargne mur-carte-calories mur-chrome-epargne-progress mur-chrome-epargne-graph mur-chrome-epargne-horizontal mur-chrome-epargne-split mur-chrome-calories-cards mur-chrome-calories-graph mur-carte-habitStreak mur-carte-trainingStreak mur-carte-countdown mur-chrome-habitStreak mur-chrome-trainingStreak mur-chrome-countdown mur-menthe-devoirs mur-menthe-focus mur-menthe-nextExam mur-menthe-gradeAverage
