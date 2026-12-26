@@ -3835,4 +3835,16 @@ widget q4-hotel-balance-m kind=balance family=medium scale=4 look=riche-grand-ho
 widget q4-hotel-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
 widget q4-hotel-moonPhase-s kind=moonPhase family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
 widget q4-hotel-calendar-s kind=calendar family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
-only q4-salle-weeklyVolume-m q4-salle-workoutMonth-s q4-salle-trainingStreak-s q4-salle-personalRecords-m q4-salle-todaysWorkout-m q4-coton-timetable-l q4-coton-studyHours-m q4-coton-calendar-s q4-miroir-calendar-m q4-miroir-balance-m q4-miroir-weekView-m q4-miroir-portfolio-m q4-miroir-worldClock-m q4-miroir-yearDots-m q4-ivoire-moonPhase-s q4-ivoire-savingsGoal-s q4-ivoire-calendar-s q4-ivoire-balance-m q4-ivoire-calendar-m q4-ivoire-portfolio-m q4-ivoire-yearDots-m q4-mercure-weeklyVolume-m q4-mercure-workoutMonth-s q4-mercure-trainingStreak-s q4-mercure-personalRecords-m q4-opale-timetable-l q4-opale-calendar-l q4-opale-calendar-m q4-opale-studyHours-m q4-opale-moonPhase-s q4-jade-balance-m q4-jade-savingsGoal-s q4-jade-moonPhase-s q4-jade-calendar-s q4-jade-calendar-m q4-hotel-balance-m q4-hotel-savingsGoal-s q4-hotel-moonPhase-s q4-hotel-calendar-s
+
+# Carrousel « Steal these 4 Home Screens. », compléments (26 déc. 2026)
+widget q5-coton-timetable-l kind=timetable family=large scale=4 layout=graph look=coton-bleu courses=steel date=2027-01-13 time=9:41 clock=12
+widget q5-coton-timetable-m kind=timetable family=medium scale=4 layout=graph look=coton-bleu courses=steel date=2027-01-13 time=9:41 clock=12
+widget q5-coton-nextExam-s kind=nextExam family=small scale=4 look=coton-bleu courses=steel date=2027-01-13 time=9:41 clock=12
+widget q5-coton-nextClass-s kind=nextClass family=small scale=4 look=coton-bleu courses=steel date=2027-01-13 time=9:41 clock=12
+widget q5-coton-studyHours-s kind=studyHours family=small scale=4 look=coton-bleu date=2026-12-26 time=9:41 clock=12
+widget q5-coton-gradeAverage-s kind=gradeAverage family=small scale=4 look=coton-bleu date=2026-12-26 time=9:41 clock=12
+widget q5-opale-timetable-l kind=timetable family=large scale=4 look=aura-opale courses=indigo layout=graph date=2027-01-13 time=9:41 clock=12
+widget q5-salle-personalRecords-s kind=personalRecords family=small scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
+widget q5-salle-todaysWorkout-s kind=todaysWorkout family=small scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
+widget q5-salle-weeklyVolume-m kind=weeklyVolume family=medium scale=4 look=sp-salle layout=graph date=2026-12-26 time=9:41 clock=12 units=imperial
+only q5-coton-timetable-l q5-coton-timetable-m q5-coton-nextExam-s q5-coton-nextClass-s q5-coton-studyHours-s q5-coton-gradeAverage-s q5-opale-timetable-l q5-salle-personalRecords-s q5-salle-todaysWorkout-s q5-salle-weeklyVolume-m
