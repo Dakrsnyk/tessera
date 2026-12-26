@@ -1,0 +1,62 @@
+run: 803
+commit: 3c3dfed42e4ce89775216a9d852e17653e051d9a
+static: success
+simulator: cancelled
+device: skipped
+tests: skipped
+ipa: none (the test IPA is no longer built or published)
+screenshots: skipped
+release: skipped
+testflight: skipped
+marketing: skipped
+videos: skipped
+adkit: skipped
+---- errors ----
+OK: 4536 memberwise calls checked, 100 widget kinds, 21 app icons, Release safety, internal Premium build and privacy manifest verified
+l10n sync: 7132 texts in the code, 0 not in the catalog, 0 untranslated, 0 unused in the catalog
+---- tests ----
+privacy manifest: app yes, widget MISSING
+alternate app icons in the app: 0
+---- widget extension bundle ----
+ExtractAppIntentsMetadata (in target 'ArdaneWidgets' from project 'Ardane')
+---- last lines ----
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PlanningStudiesTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PortfolioTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumClockTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumLapseTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+/Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift:125:17: warning: no 'async' operations occur within 'await' expression
+            try await session.refundTransaction(identifier: UInt(transaction.id))
+                ^
+/Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift:151:17: warning: no 'async' operations occur within 'await' expression
+            try await session.expireSubscription(productIdentifier: PremiumConfiguration.monthlyID)
+                ^
+/Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift:199:21: warning: 'failTransactionsEnabled' was deprecated in iOS 17.0: No longer supported. Use simulatedError(forAPI:).
+            session.failTransactionsEnabled = true
+                    ^
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumTrialOfferTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling MiniAppTourTests.swift, NightScenariosTests.swift, NutritionAppTests.swift, NutritionHybridTests.swift, NutritionPremiumTests.swift, OctoberRequestsTests.swift, OpenFoodFactsV3Tests.swift, PaywallCaptureTests.swift, PerformanceEdgeCaseTests.swift, PermissionsSetupTests.swift, PermissionTests.swift, PhotoQuoteBackgroundTests.swift, PhotoScanQuotaTests.swift, PhotosHybridTests.swift, PlanningHybridTests.swift, PlanningLayoutTests.swift, PlanningOccurrenceTests.swift, PlanningPeriodTests.swift, PlanningStudiesTests.swift, PortfolioTests.swift, PremiumClockTests.swift, PremiumLapseTests.swift, PremiumStoreKitTests.swift, PremiumTrialOfferTests.swift (in target 'ArdaneTests' from project 'Ardane')
+
+SwiftCompile normal arm64 Compiling\ CardioTests.swift,\ CarHybridTests.swift,\ ComboEditingTests.swift,\ CoreLogicTests.swift,\ CreateFlowTests.swift,\ CristalPaletteReference.swift,\ CristalPaletteTests.swift,\ CrossAppDataTests.swift,\ CurrencyConversionTests.swift,\ DailyBriefTests.swift,\ DailyDefaultsTests.swift,\ DailyHomeTests.swift,\ DailyLayoutRulesTests.swift,\ DataBackupTests.swift,\ DishTemplatesTests.swift,\ DomainLogicTests.swift,\ EncouragementsTests.swift,\ ExerciseCatalogMatcherTests.swift,\ ExerciseDemoTests.swift,\ ExerciseReorderTests.swift,\ FinancesBusinessTests.swift,\ FinancesDayBudgetTests.swift,\ FinancesHybridTests.swift,\ FinancesSyncTests.swift /Users/runner/work/tessera/tessera/Tests/CardioTests.swift /Users/runner/work/tessera/tessera/Tests/CarHybridTests.swift /Users/runner/work/tessera/tessera/Tests/ComboEditingTests.swift /Users/runner/work/tessera/tessera/Tests/CoreLogicTests.swift /Users/runner/work/tessera/tessera/Tests/CreateFlowTests.swift /Users/runner/work/tessera/tessera/Tests/CristalPaletteReference.swift /Users/runner/work/tessera/tessera/Tests/CristalPaletteTests.swift /Users/runner/work/tessera/tessera/Tests/CrossAppDataTests.swift /Users/runner/work/tessera/tessera/Tests/CurrencyConversionTests.swift /Users/runner/work/tessera/tessera/Tests/DailyBriefTests.swift /Users/runner/work/tessera/tessera/Tests/DailyDefaultsTests.swift /Users/runner/work/tessera/tessera/Tests/DailyHomeTests.swift /Users/runner/work/tessera/tessera/Tests/DailyLayoutRulesTests.swift /Users/runner/work/tessera/tessera/Tests/DataBackupTests.swift /Users/runner/work/tessera/tessera/Tests/DishTemplatesTests.swift /Users/runner/work/tessera/tessera/Tests/DomainLogicTests.swift /Users/runner/work/tessera/tessera/Tests/EncouragementsTests.swift /Users/runner/work/tessera/tessera/Tests/ExerciseCatalogMatcherTests.swift /Users/runner/work/tessera/tessera/Tests/ExerciseDemoTests.swift /Users/runner/work/tessera/tessera/Tests/ExerciseReorderTests.swift /Users/runner/work/tessera/tessera/Tests/FinancesBusinessTests.swift /Users/runner/work/tessera/tessera/Tests/FinancesDayBudgetTests.swift /Users/runner/work/tessera/tessera/Tests/FinancesHybridTests.swift /Users/runner/work/tessera/tessera/Tests/FinancesSyncTests.swift (in target 'ArdaneTests' from project 'Ardane')
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/CardioTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    

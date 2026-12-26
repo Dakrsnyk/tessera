@@ -1,0 +1,6 @@
+widget	mur-g-budget-1631	1	image
+widget	mur-g-budget-640	1	image
+widget	mur-g-budget-420	1	image
+widget	mur-g-budget-240	1	image
+widget	mur-g-compte-hier	1	image
+widget	mur-g-compte-jour	1	image

@@ -1,0 +1,61 @@
+run: 809
+commit: 9334da44c14d4260927c466de6738f0586139865
+static: success
+simulator: cancelled
+device: skipped
+tests: skipped
+ipa: none (the test IPA is no longer built or published)
+screenshots: skipped
+release: skipped
+testflight: skipped
+marketing: skipped
+videos: skipped
+adkit: skipped
+---- errors ----
+OK: 4536 memberwise calls checked, 100 widget kinds, 21 app icons, Release safety, internal Premium build and privacy manifest verified
+l10n sync: 7132 texts in the code, 0 not in the catalog, 0 untranslated, 0 unused in the catalog
+---- tests ----
+privacy manifest: app MISSING, widget MISSING
+alternate app icons in the app: 0
+---- widget extension bundle ----
+---- last lines ----
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/CoreLocation-B4M1MJ8XG49PN72X0ZJPO2R8K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/CoreData-64K52J6U4DSN4P8MSA2YMRDOG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/Metal-B5ICTQ8FC4QDRF1S1YXGJ2MV5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/EventKit-9I4JQW0XCFW2776GVTI7VCKYN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/LocalAuthentication-1K6N7B6O96F7K6W959V0I21YF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/CoreSpotlight-5VUSL3EHXYR19UCACH0LL94F3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/Intents-6PSFH21W4ITIGEV15V2FUQFQ9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/WidgetKit-74WG3MIW1XJBQXAJRYQKCOJOA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/RelevanceKit-32AUVXFOG5IIGOX39OO4MTYC7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/CoreVideo-EELK4VYRX3R2SQDX74FXJ64NH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/AppIntents-IJVOXKPLTVZBUNJIZL12TEBN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/Symbols-3Z8SX024KYSL477PIPF6CMX4I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/CoreImage-2W6JXJDGAAP9R4ABJFY9YWE33.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/QuartzCore-RRHA3OS6WN2KP673ON8IMKCP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/SwiftUICore-560KV6376HIL26OIOO7738JHQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/UIKit-9H5D9OWMTDKBYXKJRTN7V645J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/tessera/tessera/build/sim/ModuleCache.noindex/SwiftUI-2SYIUTH88814JU1276YPLGUIK.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ArdaneWidgets (in target 'ArdaneWidgets' from project 'Ardane')
+
+EmitSwiftModule normal arm64 (in target 'ArdaneWidgets' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
