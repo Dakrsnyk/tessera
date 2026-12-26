@@ -3847,4 +3847,13 @@ widget q5-opale-timetable-l kind=timetable family=large scale=4 look=aura-opale 
 widget q5-salle-personalRecords-s kind=personalRecords family=small scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
 widget q5-salle-todaysWorkout-s kind=todaysWorkout family=small scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
 widget q5-salle-weeklyVolume-m kind=weeklyVolume family=medium scale=4 look=sp-salle layout=graph date=2026-12-26 time=9:41 clock=12 units=imperial
-only q5-coton-timetable-l q5-coton-timetable-m q5-coton-nextExam-s q5-coton-nextClass-s q5-coton-studyHours-s q5-coton-gradeAverage-s q5-opale-timetable-l q5-salle-personalRecords-s q5-salle-todaysWorkout-s q5-salle-weeklyVolume-m
+widget q6-hotel-calendar-m kind=calendar family=medium scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q6-hotel-yearDots-m kind=yearDots family=medium scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q6-hotel-tripCountdown-s kind=tripCountdown family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget q6-hotel-countdown-s kind=countdown family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q6-hotel-budgetLeft-s kind=budgetLeft family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q6-hotel-habitStreak-s kind=habitStreak family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q6-miroir-tripCountdown-s kind=tripCountdown family=small scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget q6-miroir-budgetLeft-s kind=budgetLeft family=small scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
+widget q6-miroir-countdown-s kind=countdown family=small scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
+only q5-coton-timetable-l q5-coton-timetable-m q5-coton-nextExam-s q5-coton-nextClass-s q5-coton-studyHours-s q5-coton-gradeAverage-s q5-opale-timetable-l q5-salle-personalRecords-s q5-salle-todaysWorkout-s q5-salle-weeklyVolume-m q6-hotel-calendar-m q6-hotel-yearDots-m q6-hotel-tripCountdown-s q6-hotel-countdown-s q6-hotel-budgetLeft-s q6-hotel-habitStreak-s q6-miroir-tripCountdown-s q6-miroir-budgetLeft-s q6-miroir-countdown-s
