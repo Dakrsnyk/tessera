@@ -3767,3 +3767,128 @@ widget pl-m-nextClass-s kind=nextClass family=small scale=4 look=menthe-douce da
 widget pl-m-tripCountdown-s kind=tripCountdown family=small scale=4 look=menthe-douce date=2026-12-26 clock=12 trip=ahead
 widget pl-m-weekView-m kind=weekView family=medium scale=4 look=menthe-douce date=2026-12-26 clock=12
 only pl-v-hydration-s pl-v-macros-s pl-v-caloriesLeft-s pl-v-savingsGoal-s pl-v-habitStreak-s pl-v-workoutMonth-s pl-v-weeklyVolume-m pl-v-netWorth-s pl-v-portfolio-m pl-v-revenueTrend-m pl-v-nextClass-s pl-v-studyHours-m pl-v-flight-m pl-v-tripCountdown-s pl-v-calendar-s pl-v-moonPhase-s pl-v-worldClock-m pl-v-birthday-s pl-n-moonPhase-s pl-n-portfolio-m pl-n-flight-m pl-n-calendar-s pl-n-workoutMonth-s pl-n-macros-s pl-n-worldClock-m pl-n-focus-s pl-n-yearDots-m pl-n-revenueTrend-m pl-m-hydration-s pl-m-studyHours-m pl-m-calendar-s pl-m-mealsToday-m pl-m-nextClass-s pl-m-tripCountdown-s pl-m-weekView-m
+
+# --- « Stop opening apps. » v4, plan « And much more. » (2026-12-26), 2e demande : un widget différent par style, plein de couleurs et de familles de styles ---
+widget pc-moonPhase-s-luxe-phase-lune kind=moonPhase family=small scale=4 look=luxe-phase-lune date=2026-12-26 time=9:41 clock=12
+widget pc-moonPhase-s-nat-nuit kind=moonPhase family=small scale=4 look=nat-nuit date=2026-12-26 time=9:41 clock=12
+widget pc-moonPhase-s-aura-lune kind=moonPhase family=small scale=4 look=aura-lune date=2026-12-26 time=9:41 clock=12
+widget pc-calendar-s-brut-jaune kind=calendar family=small scale=4 look=brut-jaune date=2026-12-26 time=9:41 clock=12
+widget pc-calendar-s-nat-corail kind=calendar family=small scale=4 look=nat-corail date=2026-12-26 time=9:41 clock=12
+widget pc-calendar-s-ill-cartoon kind=calendar family=small scale=4 look=ill-cartoon date=2026-12-26 time=9:41 clock=12
+widget pc-calendar-s-y2k-gel kind=calendar family=small scale=4 look=y2k-gel date=2026-12-26 time=9:41 clock=12
+widget pc-macros-s-y2k-frutiger kind=macros family=small scale=4 look=y2k-frutiger date=2026-12-26 time=9:41 clock=12
+widget pc-macros-s-sp-stade kind=macros family=small scale=4 look=sp-stade date=2026-12-26 time=9:41 clock=12
+widget pc-macros-s-aura-aube kind=macros family=small scale=4 look=aura-aube date=2026-12-26 time=9:41 clock=12
+widget pc-macros-s-pomme-douce kind=macros family=small scale=4 look=pomme-douce date=2026-12-26 time=9:41 clock=12
+widget pc-caloriesLeft-s-pomme-douce kind=caloriesLeft family=small scale=4 look=pomme-douce date=2026-12-26 time=9:41 clock=12
+widget pc-caloriesLeft-s-pixel-brique-verte kind=caloriesLeft family=small scale=4 look=pixel-brique-verte date=2026-12-26 time=9:41 clock=12
+widget pc-caloriesLeft-s-retro-fastfood70 kind=caloriesLeft family=small scale=4 look=retro-fastfood70 date=2026-12-26 time=9:41 clock=12
+widget pc-habitStreak-s-lip-gloss kind=habitStreak family=small scale=4 look=lip-gloss date=2026-12-26 time=9:41 clock=12
+widget pc-habitStreak-s-aura-halo kind=habitStreak family=small scale=4 look=aura-halo date=2026-12-26 time=9:41 clock=12
+widget pc-habitStreak-s-neon-lava kind=habitStreak family=small scale=4 look=neon-lava date=2026-12-26 time=9:41 clock=12
+widget pc-habitStreak-s-pissenlit kind=habitStreak family=small scale=4 look=pissenlit date=2026-12-26 time=9:41 clock=12
+widget pc-savingsGoal-s-riche-jade kind=savingsGoal family=small scale=4 look=riche-jade date=2026-12-26 time=9:41 clock=12
+widget pc-savingsGoal-s-prime-cobalt kind=savingsGoal family=small scale=4 look=prime-cobalt date=2026-12-26 time=9:41 clock=12
+widget pc-savingsGoal-s-riche-pourpre kind=savingsGoal family=small scale=4 look=riche-pourpre date=2026-12-26 time=9:41 clock=12
+widget pc-netWorth-s-riche-pourpre kind=netWorth family=small scale=4 look=riche-pourpre date=2026-12-26 time=9:41 clock=12
+widget pc-netWorth-s-luxe-marina kind=netWorth family=small scale=4 look=luxe-marina date=2026-12-26 time=9:41 clock=12
+widget pc-netWorth-s-prime-cobalt kind=netWorth family=small scale=4 look=prime-cobalt date=2026-12-26 time=9:41 clock=12
+widget pc-tripCountdown-s-sp-endurance kind=tripCountdown family=small scale=4 look=sp-endurance date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-tripCountdown-s-nat-dune kind=tripCountdown family=small scale=4 look=nat-dune date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-tripCountdown-s-retro-seventies-fleur kind=tripCountdown family=small scale=4 look=retro-seventies-fleur date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-nextClass-s-ill-craie kind=nextClass family=small scale=4 look=ill-craie date=2026-12-26 time=9:41 clock=12
+widget pc-nextClass-s-pixel-16bit kind=nextClass family=small scale=4 look=pixel-16bit date=2026-12-26 time=9:41 clock=12
+widget pc-nextClass-s-retro-diner kind=nextClass family=small scale=4 look=retro-diner date=2026-12-26 time=9:41 clock=12
+widget pc-birthday-s-barbe-a-papa kind=birthday family=small scale=4 look=barbe-a-papa date=2026-12-26 time=9:41 clock=12
+widget pc-birthday-s-ill-sticker kind=birthday family=small scale=4 look=ill-sticker date=2026-12-26 time=9:41 clock=12
+widget pc-birthday-s-retro-disco kind=birthday family=small scale=4 look=retro-disco date=2026-12-26 time=9:41 clock=12
+widget pc-birthday-s-cerises kind=birthday family=small scale=4 look=cerises date=2026-12-26 time=9:41 clock=12
+widget pc-workoutMonth-s-sp-piste kind=workoutMonth family=small scale=4 look=sp-piste date=2026-12-26 time=9:41 clock=12
+widget pc-workoutMonth-s-sp-maillot kind=workoutMonth family=small scale=4 look=sp-maillot date=2026-12-26 time=9:41 clock=12
+widget pc-workoutMonth-s-brut-chantier kind=workoutMonth family=small scale=4 look=brut-chantier date=2026-12-26 time=9:41 clock=12
+widget pc-trainingStreak-s-sp-tennis kind=trainingStreak family=small scale=4 look=sp-tennis date=2026-12-26 time=9:41 clock=12
+widget pc-trainingStreak-s-brut-chantier kind=trainingStreak family=small scale=4 look=brut-chantier date=2026-12-26 time=9:41 clock=12
+widget pc-trainingStreak-s-jeu-esport kind=trainingStreak family=small scale=4 look=jeu-esport date=2026-12-26 time=9:41 clock=12
+widget pc-nextExam-s-retro-fastfood70 kind=nextExam family=small scale=4 look=retro-fastfood70 date=2026-12-26 time=9:41 clock=12
+widget pc-nextExam-s-vint-cinema kind=nextExam family=small scale=4 look=vint-cinema date=2026-12-26 time=9:41 clock=12
+widget pc-nextExam-s-ill-enfant kind=nextExam family=small scale=4 look=ill-enfant date=2026-12-26 time=9:41 clock=12
+widget pc-clock-s-retro-flipclock kind=clock family=small scale=4 look=retro-flipclock date=2026-12-26 time=9:41 clock=12
+widget pc-clock-s-neon-tube-double kind=clock family=small scale=4 look=neon-tube-double date=2026-12-26 time=9:41 clock=12
+widget pc-clock-s-mini-suisse kind=clock family=small scale=4 look=mini-suisse date=2026-12-26 time=9:41 clock=12
+widget pc-clock-s-brut-klein kind=clock family=small scale=4 look=brut-klein date=2026-12-26 time=9:41 clock=12
+widget pc-allocation-s-y2k-holo kind=allocation family=small scale=4 look=y2k-holo date=2026-12-26 time=9:41 clock=12 invest=1
+widget pc-allocation-s-brut-suisse kind=allocation family=small scale=4 look=brut-suisse date=2026-12-26 time=9:41 clock=12 invest=1
+widget pc-allocation-s-coton-bleu kind=allocation family=small scale=4 look=coton-bleu date=2026-12-26 time=9:41 clock=12 invest=1
+widget pc-gradeAverage-s-lavande kind=gradeAverage family=small scale=4 look=lavande date=2026-12-26 time=9:41 clock=12
+widget pc-gradeAverage-s-pixel-pastel kind=gradeAverage family=small scale=4 look=pixel-pastel date=2026-12-26 time=9:41 clock=12
+widget pc-gradeAverage-s-sorbet kind=gradeAverage family=small scale=4 look=sorbet date=2026-12-26 time=9:41 clock=12
+widget pc-revenueGoal-s-y2k-orbe kind=revenueGoal family=small scale=4 look=y2k-orbe date=2026-12-26 time=9:41 clock=12
+widget pc-revenueGoal-s-neon-pulsar kind=revenueGoal family=small scale=4 look=neon-pulsar date=2026-12-26 time=9:41 clock=12
+widget pc-revenueGoal-s-prime-emeraude kind=revenueGoal family=small scale=4 look=prime-emeraude date=2026-12-26 time=9:41 clock=12
+widget pc-progress-s-aura-chakra kind=progress family=small scale=4 look=aura-chakra date=2026-12-26 time=9:41 clock=12
+widget pc-progress-s-neon-spectre kind=progress family=small scale=4 look=neon-spectre date=2026-12-26 time=9:41 clock=12
+widget pc-progress-s-sp-bassin kind=progress family=small scale=4 look=sp-bassin date=2026-12-26 time=9:41 clock=12
+widget pc-localTime-s-nat-ocean kind=localTime family=small scale=4 look=nat-ocean date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-localTime-s-vint-cyanotype kind=localTime family=small scale=4 look=vint-cyanotype date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-localTime-s-y2k-bulle kind=localTime family=small scale=4 look=y2k-bulle date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-personalRecords-s-sp-scoreboard kind=personalRecords family=small scale=4 look=sp-scoreboard date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-personalRecords-s-sp-salle kind=personalRecords family=small scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-currency-s-luxe-club kind=currency family=small scale=4 look=luxe-club date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-currency-s-brut-panneau kind=currency family=small scale=4 look=brut-panneau date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-portfolio-m-cyber-ion kind=portfolio family=medium scale=4 look=cyber-ion date=2026-12-26 time=9:41 clock=12 invest=1
+widget pc-portfolio-m-neon-rose-bleu kind=portfolio family=medium scale=4 look=neon-rose-bleu date=2026-12-26 time=9:41 clock=12 invest=1
+widget pc-portfolio-m-ill-vecteur kind=portfolio family=medium scale=4 look=ill-vecteur date=2026-12-26 time=9:41 clock=12 invest=1
+widget pc-portfolio-m-y2k-chrome-bleu kind=portfolio family=medium scale=4 look=y2k-chrome-bleu date=2026-12-26 time=9:41 clock=12 invest=1
+widget pc-flight-m-y2k-ciel-aero kind=flight family=medium scale=4 look=y2k-ciel-aero date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-flight-m-nat-corail kind=flight family=medium scale=4 look=nat-corail date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-flight-m-sp-endurance kind=flight family=medium scale=4 look=sp-endurance date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-flight-m-vint-cinema kind=flight family=medium scale=4 look=vint-cinema date=2026-12-26 time=9:41 clock=12 trip=ahead
+widget pc-revenueTrend-m-neon-rose-bleu kind=revenueTrend family=medium scale=4 look=neon-rose-bleu date=2026-12-26 time=9:41 clock=12
+widget pc-revenueTrend-m-y2k-transparent kind=revenueTrend family=medium scale=4 look=y2k-transparent date=2026-12-26 time=9:41 clock=12
+widget pc-revenueTrend-m-riche-jade kind=revenueTrend family=medium scale=4 look=riche-jade date=2026-12-26 time=9:41 clock=12
+widget pc-revenueTrend-m-y2k-orbe kind=revenueTrend family=medium scale=4 look=y2k-orbe date=2026-12-26 time=9:41 clock=12
+widget pc-weeklyVolume-m-sp-stade kind=weeklyVolume family=medium scale=4 look=sp-stade date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-weeklyVolume-m-brut-chantier kind=weeklyVolume family=medium scale=4 look=brut-chantier date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-weeklyVolume-m-sp-piste kind=weeklyVolume family=medium scale=4 look=sp-piste date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-studyHours-m-ill-cartoon kind=studyHours family=medium scale=4 look=ill-cartoon date=2026-12-26 time=9:41 clock=12
+widget pc-studyHours-m-lavande kind=studyHours family=medium scale=4 look=lavande date=2026-12-26 time=9:41 clock=12
+widget pc-studyHours-m-pixel-16bit kind=studyHours family=medium scale=4 look=pixel-16bit date=2026-12-26 time=9:41 clock=12
+widget pc-worldClock-m-aura-aube kind=worldClock family=medium scale=4 look=aura-aube date=2026-12-26 time=9:41 clock=12
+widget pc-worldClock-m-nat-ocean kind=worldClock family=medium scale=4 look=nat-ocean date=2026-12-26 time=9:41 clock=12
+widget pc-worldClock-m-retro-synthwave kind=worldClock family=medium scale=4 look=retro-synthwave date=2026-12-26 time=9:41 clock=12
+widget pc-worldClock-m-nat-nuit kind=worldClock family=medium scale=4 look=nat-nuit date=2026-12-26 time=9:41 clock=12
+widget pc-yearDots-m-brut-klein kind=yearDots family=medium scale=4 look=brut-klein date=2026-12-26 time=9:41 clock=12
+widget pc-yearDots-m-retro-orange-marron kind=yearDots family=medium scale=4 look=retro-orange-marron date=2026-12-26 time=9:41 clock=12
+widget pc-yearDots-m-y2k-gel kind=yearDots family=medium scale=4 look=y2k-gel date=2026-12-26 time=9:41 clock=12
+widget pc-yearDots-m-ill-vecteur kind=yearDots family=medium scale=4 look=ill-vecteur date=2026-12-26 time=9:41 clock=12
+widget pc-spendingByCategory-m-y2k-frutiger kind=spendingByCategory family=medium scale=4 look=y2k-frutiger date=2026-12-26 time=9:41 clock=12
+widget pc-spendingByCategory-m-ill-carnet kind=spendingByCategory family=medium scale=4 look=ill-carnet date=2026-12-26 time=9:41 clock=12
+widget pc-spendingByCategory-m-clean-girl kind=spendingByCategory family=medium scale=4 look=clean-girl date=2026-12-26 time=9:41 clock=12
+widget pc-tasks-m-pissenlit kind=tasks family=medium scale=4 look=pissenlit date=2026-12-26 time=9:41 clock=12
+widget pc-tasks-m-barbe-a-papa kind=tasks family=medium scale=4 look=barbe-a-papa date=2026-12-26 time=9:41 clock=12
+widget pc-tasks-m-brut-jaune kind=tasks family=medium scale=4 look=brut-jaune date=2026-12-26 time=9:41 clock=12
+widget pc-todaysWorkout-m-sp-piste kind=todaysWorkout family=medium scale=4 look=sp-piste date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-todaysWorkout-m-jeu-esport kind=todaysWorkout family=medium scale=4 look=jeu-esport date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-todaysWorkout-m-brut-chantier kind=todaysWorkout family=medium scale=4 look=brut-chantier date=2026-12-26 time=9:41 clock=12 units=imperial
+widget pc-weekView-m-retro-fastfood70 kind=weekView family=medium scale=4 look=retro-fastfood70 date=2026-12-26 time=9:41 clock=12
+widget pc-weekView-m-nat-serre kind=weekView family=medium scale=4 look=nat-serre date=2026-12-26 time=9:41 clock=12
+widget pc-weekView-m-lait-fraise kind=weekView family=medium scale=4 look=lait-fraise date=2026-12-26 time=9:41 clock=12
+widget pc-mealsToday-m-nat-serre kind=mealsToday family=medium scale=4 look=nat-serre date=2026-12-26 time=9:41 clock=12
+widget pc-mealsToday-m-peche kind=mealsToday family=medium scale=4 look=peche date=2026-12-26 time=9:41 clock=12
+widget pc-mealsToday-m-y2k-agrume kind=mealsToday family=medium scale=4 look=y2k-agrume date=2026-12-26 time=9:41 clock=12
+widget pc-nutritionWeek-m-abricot kind=nutritionWeek family=medium scale=4 look=abricot date=2026-12-26 time=9:41 clock=12
+widget pc-nutritionWeek-m-nat-corail kind=nutritionWeek family=medium scale=4 look=nat-corail date=2026-12-26 time=9:41 clock=12
+widget pc-nutritionWeek-m-aura-matcha kind=nutritionWeek family=medium scale=4 look=aura-matcha date=2026-12-26 time=9:41 clock=12
+widget pc-moonPhase-m-nat-nuit kind=moonPhase family=medium scale=4 look=nat-nuit date=2026-12-26 time=9:41 clock=12
+widget pc-moonPhase-m-luxe-phase-lune kind=moonPhase family=medium scale=4 look=luxe-phase-lune date=2026-12-26 time=9:41 clock=12
+widget pc-calendar-m-ill-cartoon kind=calendar family=medium scale=4 look=ill-cartoon date=2026-12-26 time=9:41 clock=12
+widget pc-calendar-m-brut-jaune kind=calendar family=medium scale=4 look=brut-jaune date=2026-12-26 time=9:41 clock=12
+widget pc-businessKPIs-m-prime-cobalt kind=businessKPIs family=medium scale=4 look=prime-cobalt date=2026-12-26 time=9:41 clock=12
+widget pc-businessKPIs-m-y2k-chrome kind=businessKPIs family=medium scale=4 look=y2k-chrome date=2026-12-26 time=9:41 clock=12
+widget pc-habitRate-s-y2k-papillon kind=habitRate family=small scale=4 look=y2k-papillon date=2026-12-26 time=9:41 clock=12
+widget pc-habitRate-s-aura-opale kind=habitRate family=small scale=4 look=aura-opale date=2026-12-26 time=9:41 clock=12
+widget pc-proteinLeft-s-neon-lava kind=proteinLeft family=small scale=4 look=neon-lava date=2026-12-26 time=9:41 clock=12
+widget pc-proteinLeft-s-mini-menthe kind=proteinLeft family=small scale=4 look=mini-menthe date=2026-12-26 time=9:41 clock=12
+widget pc-balance-m-prime-saphir kind=balance family=medium scale=4 look=prime-saphir date=2026-12-26 time=9:41 clock=12
+widget pc-balance-m-ill-dessin-anime kind=balance family=medium scale=4 look=ill-dessin-anime date=2026-12-26 time=9:41 clock=12
+only pc-moonPhase-s-luxe-phase-lune pc-moonPhase-s-nat-nuit pc-moonPhase-s-aura-lune pc-calendar-s-brut-jaune pc-calendar-s-nat-corail pc-calendar-s-ill-cartoon pc-calendar-s-y2k-gel pc-macros-s-y2k-frutiger pc-macros-s-sp-stade pc-macros-s-aura-aube pc-macros-s-pomme-douce pc-caloriesLeft-s-pomme-douce pc-caloriesLeft-s-pixel-brique-verte pc-caloriesLeft-s-retro-fastfood70 pc-habitStreak-s-lip-gloss pc-habitStreak-s-aura-halo pc-habitStreak-s-neon-lava pc-habitStreak-s-pissenlit pc-savingsGoal-s-riche-jade pc-savingsGoal-s-prime-cobalt pc-savingsGoal-s-riche-pourpre pc-netWorth-s-riche-pourpre pc-netWorth-s-luxe-marina pc-netWorth-s-prime-cobalt pc-tripCountdown-s-sp-endurance pc-tripCountdown-s-nat-dune pc-tripCountdown-s-retro-seventies-fleur pc-nextClass-s-ill-craie pc-nextClass-s-pixel-16bit pc-nextClass-s-retro-diner pc-birthday-s-barbe-a-papa pc-birthday-s-ill-sticker pc-birthday-s-retro-disco pc-birthday-s-cerises pc-workoutMonth-s-sp-piste pc-workoutMonth-s-sp-maillot pc-workoutMonth-s-brut-chantier pc-trainingStreak-s-sp-tennis pc-trainingStreak-s-brut-chantier pc-trainingStreak-s-jeu-esport pc-nextExam-s-retro-fastfood70 pc-nextExam-s-vint-cinema pc-nextExam-s-ill-enfant pc-clock-s-retro-flipclock pc-clock-s-neon-tube-double pc-clock-s-mini-suisse pc-clock-s-brut-klein pc-allocation-s-y2k-holo pc-allocation-s-brut-suisse pc-allocation-s-coton-bleu pc-gradeAverage-s-lavande pc-gradeAverage-s-pixel-pastel pc-gradeAverage-s-sorbet pc-revenueGoal-s-y2k-orbe pc-revenueGoal-s-neon-pulsar pc-revenueGoal-s-prime-emeraude pc-progress-s-aura-chakra pc-progress-s-neon-spectre pc-progress-s-sp-bassin pc-localTime-s-nat-ocean pc-localTime-s-vint-cyanotype pc-localTime-s-y2k-bulle pc-personalRecords-s-sp-scoreboard pc-personalRecords-s-sp-salle pc-currency-s-luxe-club pc-currency-s-brut-panneau pc-portfolio-m-cyber-ion pc-portfolio-m-neon-rose-bleu pc-portfolio-m-ill-vecteur pc-portfolio-m-y2k-chrome-bleu pc-flight-m-y2k-ciel-aero pc-flight-m-nat-corail pc-flight-m-sp-endurance pc-flight-m-vint-cinema pc-revenueTrend-m-neon-rose-bleu pc-revenueTrend-m-y2k-transparent pc-revenueTrend-m-riche-jade pc-revenueTrend-m-y2k-orbe pc-weeklyVolume-m-sp-stade pc-weeklyVolume-m-brut-chantier pc-weeklyVolume-m-sp-piste pc-studyHours-m-ill-cartoon pc-studyHours-m-lavande pc-studyHours-m-pixel-16bit pc-worldClock-m-aura-aube pc-worldClock-m-nat-ocean pc-worldClock-m-retro-synthwave pc-worldClock-m-nat-nuit pc-yearDots-m-brut-klein pc-yearDots-m-retro-orange-marron pc-yearDots-m-y2k-gel pc-yearDots-m-ill-vecteur pc-spendingByCategory-m-y2k-frutiger pc-spendingByCategory-m-ill-carnet pc-spendingByCategory-m-clean-girl pc-tasks-m-pissenlit pc-tasks-m-barbe-a-papa pc-tasks-m-brut-jaune pc-todaysWorkout-m-sp-piste pc-todaysWorkout-m-jeu-esport pc-todaysWorkout-m-brut-chantier pc-weekView-m-retro-fastfood70 pc-weekView-m-nat-serre pc-weekView-m-lait-fraise pc-mealsToday-m-nat-serre pc-mealsToday-m-peche pc-mealsToday-m-y2k-agrume pc-nutritionWeek-m-abricot pc-nutritionWeek-m-nat-corail pc-nutritionWeek-m-aura-matcha pc-moonPhase-m-nat-nuit pc-moonPhase-m-luxe-phase-lune pc-calendar-m-ill-cartoon pc-calendar-m-brut-jaune pc-businessKPIs-m-prime-cobalt pc-businessKPIs-m-y2k-chrome pc-habitRate-s-y2k-papillon pc-habitRate-s-aura-opale pc-proteinLeft-s-neon-lava pc-proteinLeft-s-mini-menthe pc-balance-m-prime-saphir pc-balance-m-ill-dessin-anime pl-v-moonPhase-s pl-v-worldClock-m pl-v-calendar-s pl-v-revenueTrend-m pl-v-birthday-s pl-n-moonPhase-s pl-n-yearDots-m pl-n-portfolio-m pl-n-flight-m pl-m-weekView-m pl-m-calendar-s pl-m-studyHours-m
