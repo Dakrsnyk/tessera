@@ -362,6 +362,25 @@ enum AdExport {
             guard let items = AdMeals.items(list) else { throw AdFailure("food « \(list) »: id:grams of FoodDatabase, separated by |") }
             AdMeals.log(items, into: &payload.domains.nutrition, now: MK.now)
         }
+        // units=imperial (ads, 2026-12-26): the loads in pounds, as the app shows them once set so (metric, the sample's default).
+        if let raw = job.string("units") {
+            guard let system = UnitSystem(rawValue: raw) else { throw AdFailure("units « \(raw) »: metric or imperial") }
+            payload.settings.unitSystem = system
+        }
+        // workout=Squat:4:8:185|Lunges:3:12:0 (ads, 2026-12-26): the exercises (name:sets:reps:pounds) of the routine of `fitness=`
+        // (upper by default) instead of the sample's, for an ad that names its own workout.
+        if let list = job.string("workout") {
+            let exercises = try list.split(separator: "|").map { item -> ExerciseTemplate in
+                let parts = item.split(separator: ":").map(String.init)
+                guard parts.count == 4, let sets = Int(parts[1]), let reps = Int(parts[2]), let load = Double(parts[3]) else {
+                    throw AdFailure("workout « \(item) »: name:sets:reps:pounds")
+                }
+                return ExerciseTemplate(name: parts[0], sets: sets, reps: reps, weight: Units.kilograms(fromPounds: load), restSeconds: 120)
+            }
+            guard AdFitness.setExercises(exercises, of: job.string("fitness") ?? "upper", in: &payload.domains.fitness) else {
+                throw AdFailure("workout: fitness=upper, lower or full")
+            }
+        }
         // fitness=full (or upper, lower; ads, 2026-12-08): the demo workout under way on that routine of the sample, whatever the
         // day (AdFitness), so that « Séance du jour » shows « Full body · In progress » like the Fitness screen captured beside it.
         if let id = job.string("fitness") {
@@ -1064,6 +1083,13 @@ enum AdMeals {
 enum AdFitness {
     /// The routines of SampleData.fitness by a short id.
     private static let names = ["upper": tr("Haut du corps"), "lower": tr("Bas du corps"), "full": tr("Full body")]
+
+    /// The exercises of a routine of the sample replaced (`workout=` of an export job). False when the id or its routine is unknown.
+    static func setExercises(_ exercises: [ExerciseTemplate], of id: String, in state: inout FitnessState) -> Bool {
+        guard let name = names[id], let index = state.routines.firstIndex(where: { $0.name == name }) else { return false }
+        state.routines[index].exercises = exercises
+        return true
+    }
 
     /// False, the state left as it is, when the id or its routine is unknown.
     @discardableResult
