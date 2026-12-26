@@ -1263,7 +1263,6 @@ styles v-large-aiSummary page=1 per=10 cols=1 kind=aiSummary family=large ids=ri
 styles v-large-aiNutrition page=1 per=10 cols=1 kind=aiNutrition family=large ids=riche-gala,vint-sepia-gazette,prime-cobalt,jeu-lootbox,plaque-rivets,retro-vhs,luxe-acier-or,pixel-ecran-ambre,aura-pulse,aura-braise scale=1
 styles v-large-aiFinance page=1 per=10 cols=1 kind=aiFinance family=large ids=riche-gala,vint-sepia-gazette,prime-cobalt,jeu-lootbox,plaque-rivets,retro-vhs,luxe-acier-or,pixel-ecran-ambre,aura-pulse,aura-braise scale=1
 styles v-large-aiProductivity page=1 per=10 cols=1 kind=aiProductivity family=large ids=riche-gala,vint-sepia-gazette,prime-cobalt,jeu-lootbox,plaque-rivets,retro-vhs,luxe-acier-or,pixel-ecran-ambre,aura-pulse,aura-braise scale=1
-only v-small-clock v-small-calendar v-small-worldClock v-small-progress v-small-countdown v-small-yearDots v-small-ageProgress v-small-birthday v-small-weekView v-small-holiday v-small-moonPhase v-small-tasks v-small-habits v-small-focus v-small-upNext v-small-note v-small-priorities v-small-project v-small-deadline v-small-deepWork v-small-counter v-small-hydration v-small-habitStreak v-small-habitWeek v-small-habitRate v-small-caloriesLeft v-small-macros v-small-proteinLeft v-small-mealsToday v-small-nutritionWeek v-small-nutritionStreak v-small-quickFood v-small-nextMeal v-small-todaysWorkout v-small-nextSet v-small-restTimer v-small-weeklyVolume v-small-personalRecords v-small-trainingStreak v-small-caloriesBurned v-small-workoutMonth v-small-moneyFlow v-small-budgetLeft v-small-spendingByCategory v-small-billsUpcoming v-small-savingsGoal v-small-netWorth v-small-subscriptions v-small-quickExpense v-small-balance v-small-crypto v-small-portfolio v-small-allocation v-small-topMover v-small-watchlist v-small-marketOverview v-small-revenueGoal v-small-revenueTrend v-small-profit v-small-businessKPIs v-small-mrr v-small-revenueToday v-small-businessDashboard v-small-companySnapshot v-small-companyRevenue v-small-companyStock v-small-companyCompare v-small-nextClass v-small-nextExam v-small-assignments v-small-gradeAverage v-small-semesterProgress v-small-flashcard v-small-studyHours v-small-timetable v-small-tripCountdown v-small-flight v-small-hotel v-small-localTime v-small-currency v-small-tripProgress v-small-nextActivity v-small-nextService v-small-mileage v-small-fuelStats v-small-myDay v-small-now v-small-morning v-small-fitnessDashboard v-small-moneyDashboard v-small-studentDashboard v-small-aiSummary v-small-aiNutrition v-small-aiFinance v-small-aiProductivity v-medium-clock v-medium-calendar v-medium-worldClock v-medium-progress v-medium-countdown v-medium-yearDots v-medium-ageProgress v-medium-birthday v-medium-weekView v-medium-holiday v-medium-moonPhase v-medium-tasks v-medium-habits v-medium-focus v-medium-upNext v-medium-note v-medium-priorities v-medium-project v-medium-deadline v-medium-deepWork v-medium-counter v-medium-hydration v-medium-habitStreak v-medium-habitWeek v-medium-habitRate v-medium-caloriesLeft v-medium-macros v-medium-proteinLeft v-medium-mealsToday v-medium-nutritionWeek v-medium-nutritionStreak v-medium-quickFood v-medium-nextMeal v-medium-todaysWorkout v-medium-nextSet v-medium-restTimer v-medium-weeklyVolume v-medium-personalRecords v-medium-trainingStreak v-medium-caloriesBurned v-medium-workoutMonth v-medium-moneyFlow v-medium-budgetLeft v-medium-spendingByCategory v-medium-billsUpcoming v-medium-savingsGoal v-medium-netWorth v-medium-subscriptions v-medium-quickExpense v-medium-balance v-medium-crypto v-medium-portfolio v-medium-allocation v-medium-topMover v-medium-watchlist v-medium-marketOverview v-medium-revenueGoal v-medium-revenueTrend v-medium-profit v-medium-businessKPIs v-medium-mrr v-medium-revenueToday v-medium-businessDashboard v-medium-companySnapshot v-medium-companyRevenue v-medium-companyStock v-medium-companyCompare v-medium-nextClass v-medium-nextExam v-medium-assignments v-medium-gradeAverage v-medium-semesterProgress v-medium-flashcard v-medium-studyHours v-medium-timetable v-medium-tripCountdown v-medium-flight v-medium-hotel v-medium-localTime v-medium-currency v-medium-tripProgress v-medium-nextActivity v-medium-nextService v-medium-mileage v-medium-fuelStats v-medium-myDay v-medium-now v-medium-morning v-medium-fitnessDashboard v-medium-moneyDashboard v-medium-studentDashboard v-medium-aiSummary v-medium-aiNutrition v-medium-aiFinance v-medium-aiProductivity v-large-clock v-large-calendar v-large-worldClock v-large-progress v-large-countdown v-large-yearDots v-large-ageProgress v-large-birthday v-large-weekView v-large-holiday v-large-moonPhase v-large-tasks v-large-habits v-large-focus v-large-upNext v-large-note v-large-priorities v-large-project v-large-deadline v-large-deepWork v-large-counter v-large-hydration v-large-habitStreak v-large-habitWeek v-large-habitRate v-large-caloriesLeft v-large-macros v-large-proteinLeft v-large-mealsToday v-large-nutritionWeek v-large-nutritionStreak v-large-quickFood v-large-nextMeal v-large-todaysWorkout v-large-nextSet v-large-restTimer v-large-weeklyVolume v-large-personalRecords v-large-trainingStreak v-large-caloriesBurned v-large-workoutMonth v-large-moneyFlow v-large-budgetLeft v-large-spendingByCategory v-large-billsUpcoming v-large-savingsGoal v-large-netWorth v-large-subscriptions v-large-quickExpense v-large-balance v-large-crypto v-large-portfolio v-large-allocation v-large-topMover v-large-watchlist v-large-marketOverview v-large-revenueGoal v-large-revenueTrend v-large-profit v-large-businessKPIs v-large-mrr v-large-revenueToday v-large-businessDashboard v-large-companySnapshot v-large-companyRevenue v-large-companyStock v-large-companyCompare v-large-nextClass v-large-nextExam v-large-assignments v-large-gradeAverage v-large-semesterProgress v-large-flashcard v-large-studyHours v-large-timetable v-large-tripCountdown v-large-flight v-large-hotel v-large-localTime v-large-currency v-large-tripProgress v-large-nextActivity v-large-nextService v-large-mileage v-large-fuelStats v-large-myDay v-large-now v-large-morning v-large-fitnessDashboard v-large-moneyDashboard v-large-studentDashboard v-large-aiSummary v-large-aiNutrition v-large-aiFinance v-large-aiProductivity
 
 # --- Pub principale 28 s refaite (2026-11-27, PDG) : l'app en Graphite (scripts/ad_style.txt), les widgets dans des styles
 # de l'onglet Style (500 styles, look=<id> de StyleCatalog) : Macros moyen et Horaire grand, 10 styles candidats ---
@@ -1323,11 +1322,9 @@ widget weeklyVolume-m-look-luxe-piste kind=weeklyVolume family=medium scale=3 lo
 widget caloriesLeft-s-look-aura-aube kind=caloriesLeft family=small scale=4 look=aura-aube
 widget mealsToday-m-look-aura-aube kind=mealsToday family=medium scale=3 look=aura-aube
 widget nutritionWeek-m-look-aura-aube kind=nutritionWeek family=medium scale=3 look=aura-aube
-only nextSet-m-look-rouge-a-levres personalRecords-s-look-rouge-a-levres weeklyVolume-m-look-rouge-a-levres nextSet-m-look-luxe-piste personalRecords-s-look-luxe-piste weeklyVolume-m-look-luxe-piste caloriesLeft-s-look-aura-aube mealsToday-m-look-aura-aube nutritionWeek-m-look-aura-aube
 
 # --- 2026-11-28 : toutes les pubs refaites avec l'app actuelle (Graphite, widgets lisibles du 2026-11-27) : chaque widget
 # et Activité en direct que les pubs utilisent, sans les fonds d'écran (gardés tels quels, demande du PDG) ---
-only lock-caloriesLeft-inline irl-nextSet-combo-light irl-nextSet-combo-luxury irl-nextSet-combo-mars irl-nextSet-combo-neon irl-nextSet-combo-carbon irl-nextSet-combo-matte irl-weeklyVolume-m irl-restTimer-s irl-personalRecords-s camp-caloriesLeft-s-light camp-macros-m-light camp-budgetLeft-s-light camp-spendingByCategory-m-light camp-savingsGoal-s-light camp-billsUpcoming-m-light camp-moneyFlow-m-light camp-budgetLeft-s-liquidGlass camp-tasks-m-light camp-priorities-s-light camp-tasks-s-light camp-timetable-l-light camp-timetable-m-light camp-nextClass-s-light camp-nextExam-s-light camp-assignments-m-light camp-semesterProgress-s-light camp-studyHours-s-light camp-revenueTrend-m-light camp-mrr-s-light camp-revenueGoal-s-light camp-businessKPIs-m-light camp-profit-s-light camp-tripCountdown-s-light camp-flight-m-light camp-hotel-s-light camp-nextActivity-m-light camp-tripProgress-s-light irl-restTimer-s-carbon irl-personalRecords-s-carbon irl-weeklyVolume-m-carbon camp-habits-m-light camp-habitWeek-m-light camp-upNext-s-light camp-timetable-s-light camp-calendar-s-light camp-habitStreak-s-light camp-upNext-l-light camp-timetable-l-dark camp-timetable-l-pastel camp-timetable-l-blossom camp-timetable-l-modern camp-timetable-l-business camp-timetable-l-minimal camp-timetable-l-forest live-ready-ruby live-ready-real2 camp-lock-timetable-rect camp-lock-upNext-rect camp-lock-caloriesLeft-circular camp-lock-trainingStreak-circular camp-lock-nextSet-rect camp-tasks-m-cobalt camp-tasks-m-cobalt-done camp-timetable-l-cobalt camp-upNext-s-cobalt camp-lock-tasks-rect camp-lock-tasks-rect-done camp-habits-m-light-todo camp-caloriesLeft-m-light camp-quickExpense-s-light camp-quickExpense-s-light-spent camp-budgetLeft-s-light-spent camp-assignments-m-light-done camp-lock-nextClass-rect camp-lock-nextExam-circular camp-revenueGoal-s-lilac camp-revenueTrend-m-lilac camp-localTime-s-light camp-tripCountdown-s-light-ongoing camp-tripCountdown-s-light-ahead camp-flight-m-light-ahead camp-tripProgress-s-light-ongoing camp-nextActivity-m-light-ongoing camp-hotel-s-light-ongoing camp-caloriesLeft-m-st-light camp-caloriesLeft-m-st-dark camp-caloriesLeft-m-st-minimal camp-caloriesLeft-m-st-pastel camp-caloriesLeft-m-st-blossom camp-caloriesLeft-m-st-aurora camp-caloriesLeft-m-st-neon camp-habits-m-st-light camp-habits-m-st-dark camp-habits-m-st-minimal camp-habits-m-st-pastel camp-habits-m-st-blossom camp-habits-m-st-aurora camp-habits-m-st-neon camp-budgetLeft-s-st-light camp-budgetLeft-s-st-dark camp-budgetLeft-s-st-minimal camp-budgetLeft-s-st-pastel camp-budgetLeft-s-st-blossom camp-budgetLeft-s-st-aurora camp-budgetLeft-s-st-neon camp-revenueGoal-s-st-light camp-revenueGoal-s-st-dark camp-revenueGoal-s-st-minimal camp-revenueGoal-s-st-pastel camp-revenueGoal-s-st-blossom camp-revenueGoal-s-st-aurora camp-revenueGoal-s-st-neon camp-assignments-m-st-light camp-assignments-m-st-dark camp-assignments-m-st-minimal camp-assignments-m-st-pastel camp-assignments-m-st-blossom camp-assignments-m-st-aurora camp-assignments-m-st-neon camp-tripCountdown-s-st-light camp-tripCountdown-s-st-dark camp-tripCountdown-s-st-minimal camp-tripCountdown-s-st-pastel camp-tripCountdown-s-st-blossom camp-tripCountdown-s-st-aurora camp-tripCountdown-s-st-neon camp-profit-s-lilac camp-businessKPIs-m-lilac camp-timetable-s-st-light camp-timetable-s-st-dark camp-timetable-s-st-minimal camp-timetable-s-st-pastel camp-timetable-s-st-blossom camp-timetable-s-st-aurora camp-timetable-s-st-neon camp-budgetLeft-s-st-dark-spent camp-assignments-m-st-aurora-done camp-assignments-m-st-dark-done camp-businessKPIs-m-st-aurora camp-businessKPIs-m-st-dark camp-caloriesLeft-s-st-dark camp-caloriesLeft-s-st-pastel camp-habitStreak-s-st-dark camp-habitStreak-s-st-neon camp-habitWeek-m-st-aurora camp-habitWeek-m-st-dark camp-macros-m-st-aurora camp-macros-m-st-dark camp-nextClass-s-st-dark camp-nextClass-s-st-neon camp-nextSet-s-st-dark camp-nextSet-s-st-light camp-nextSet-s-st-neon camp-personalRecords-s-st-dark camp-personalRecords-s-st-light camp-personalRecords-s-st-neon camp-priorities-s-st-dark camp-priorities-s-st-pastel camp-quickExpense-s-st-dark-spent camp-quickExpense-s-st-neon-spent camp-revenueTrend-m-st-aurora camp-revenueTrend-m-st-dark camp-savingsGoal-s-st-blossom camp-savingsGoal-s-st-dark camp-spendingByCategory-m-st-aurora camp-spendingByCategory-m-st-dark camp-tasks-m-st-blossom camp-tasks-m-st-dark camp-tasks-m-st-dark-done camp-tasks-m-st-pastel-done camp-trainingStreak-s-st-dark camp-trainingStreak-s-st-light camp-trainingStreak-s-st-neon camp-tripCountdown-s-st-blossom-ahead camp-tripCountdown-s-st-dark-ahead camp-tripProgress-s-st-aurora-ongoing camp-tripProgress-s-st-dark-ongoing camp-weeklyVolume-m-st-aurora camp-weeklyVolume-m-st-dark camp-weeklyVolume-m-st-light camp-quickExpense-s-st-light camp-quickExpense-s-st-light-spent camp-budgetLeft-s-st-minimal-spent camp-budgetLeft-s-st-pastel-spent camp-budgetLeft-s-st-blossom-spent camp-budgetLeft-s-st-aurora-spent camp-budgetLeft-s-st-neon-spent camp-quickExpense-s-st-minimal-spent camp-quickExpense-s-st-pastel-spent camp-quickExpense-s-st-blossom-spent camp-quickExpense-s-st-aurora-spent camp-lock-budgetLeft-rect camp-lock-budgetLeft-rect-spent camp-caloriesLeft-m-st-light-scan camp-caloriesLeft-m-st-dark-scan camp-caloriesLeft-m-st-minimal-scan camp-caloriesLeft-m-st-pastel-scan camp-caloriesLeft-m-st-blossom-scan camp-caloriesLeft-m-st-aurora-scan camp-caloriesLeft-m-st-neon-scan camp-cours-lock-nextClass-rect camp-cours-lock-timetable-rect camp-cours-nextClass-s-st-light camp-cours-nextClass-s-st-dark camp-cours-nextClass-s-st-minimal camp-cours-nextClass-s-st-pastel camp-cours-nextClass-s-st-blossom camp-cours-nextClass-s-st-aurora camp-cours-nextClass-s-st-neon camp-cours-timetable-s-st-light camp-cours-timetable-s-st-dark camp-cours-timetable-s-st-minimal camp-cours-timetable-s-st-pastel camp-cours-timetable-s-st-blossom camp-cours-timetable-s-st-aurora camp-cours-timetable-s-st-neon camp-cours-assignments-m-st-light camp-cours-assignments-m-st-light-done camp-cours-assignments-m-st-dark-done camp-cours-assignments-m-st-minimal-done camp-cours-assignments-m-st-pastel-done camp-cours-assignments-m-st-blossom-done camp-cours-assignments-m-st-aurora-done camp-cours-assignments-m-st-neon-done camp-tasks-m-st-light camp-tasks-m-st-light-done camp-tasks-m-st-minimal-done camp-tasks-m-st-blossom-done camp-tasks-m-st-aurora-done camp-tasks-m-st-neon-done camp-depart-tripCountdown-m-st-light-ahead camp-depart-tripCountdown-m-st-dark-ahead camp-depart-tripCountdown-m-st-minimal-ahead camp-depart-tripCountdown-m-st-pastel-ahead camp-depart-tripCountdown-m-st-blossom-ahead camp-depart-tripCountdown-m-st-aurora-ahead camp-depart-tripCountdown-m-st-neon-ahead camp-depart-tripCountdown-m-st-light-ongoing camp-depart-tripCountdown-m-st-aurora-ongoing camp-depart-tripCountdown-s-st-light-ahead camp-depart-tripCountdown-s-st-dark-ahead camp-depart-tripCountdown-s-st-minimal-ahead camp-depart-tripCountdown-s-st-pastel-ahead camp-depart-tripCountdown-s-st-blossom-ahead camp-depart-tripCountdown-s-st-aurora-ahead camp-depart-tripCountdown-s-st-neon-ahead camp-depart-tripCountdown-s-st-light-ongoing camp-depart-tripCountdown-s-st-aurora-ongoing camp-depart-tripProgress-s-st-light-ahead camp-depart-tripProgress-s-st-dark-ahead camp-depart-tripProgress-s-st-minimal-ahead camp-depart-tripProgress-s-st-pastel-ahead camp-depart-tripProgress-s-st-blossom-ahead camp-depart-tripProgress-s-st-aurora-ahead camp-depart-tripProgress-s-st-neon-ahead camp-depart-tripProgress-s-st-light-ongoing camp-depart-tripProgress-s-st-aurora-ongoing camp-depart-currency-s-st-light-ahead camp-depart-currency-s-st-dark-ahead camp-depart-currency-s-st-minimal-ahead camp-depart-currency-s-st-pastel-ahead camp-depart-currency-s-st-blossom-ahead camp-depart-currency-s-st-aurora-ahead camp-depart-currency-s-st-neon-ahead camp-depart-currency-s-st-light-ongoing camp-depart-currency-s-st-aurora-ongoing camp-inspo-budgetLeft-s-st-blossom camp-inspo-budgetLeft-s-st-blossom-spent camp-inspo-quickExpense-s-st-blossom camp-inspo-quickExpense-s-st-blossom-spent camp-inspo-savingsGoal-s-st-blossom camp-disc-habits-m-matte-todo camp-disc-habits-m-matte camp-disc-habits-m-carbon camp-disc-habits-m-mars camp-disc-habits-m-luxury camp-disc-habits-m-neon camp-disc-savingsGoal-s-matte camp-disc-savingsGoal-s-carbon camp-disc-savingsGoal-s-mars camp-disc-savingsGoal-s-luxury camp-disc-savingsGoal-s-neon camp-auto-nextService-m-st-light camp-auto-nextService-m-st-light-done camp-auto-nextService-m-st-dark-done camp-auto-nextService-m-st-minimal-done camp-auto-nextService-m-st-pastel-done camp-auto-nextService-m-st-blossom-done camp-auto-nextService-m-st-aurora-done camp-auto-nextService-m-st-neon-done camp-auto-fuelStats-s-st-light camp-auto-fuelStats-s-st-dark camp-auto-fuelStats-s-st-minimal camp-auto-fuelStats-s-st-pastel camp-auto-fuelStats-s-st-blossom camp-auto-fuelStats-s-st-aurora camp-auto-fuelStats-s-st-neon
 
 # --- Calendrier marketing (2026-11-28) : Noël et Nouvel An. Widget Fête (prochaine fête à la date du run), Compte à rebours,
 # Objectif d'épargne, Budget restant, Habitudes (résolutions) dans les styles des pubs de fêtes (dont Christmas et Snowfall). ---
@@ -1397,7 +1394,6 @@ widget xmas-countdown-s-forest kind=countdown family=small scale=4 theme=forest
 widget xmas-savingsGoal-s-forest kind=savingsGoal family=small scale=4 theme=forest
 widget xmas-budgetLeft-s-forest kind=budgetLeft family=small scale=4 theme=forest
 widget xmas-habits-m-forest kind=habits family=medium scale=3 theme=forest
-only xmas-holiday-s-light xmas-holiday-m-light xmas-countdown-s-light xmas-savingsGoal-s-light xmas-budgetLeft-s-light xmas-habits-m-light xmas-holiday-s-dark xmas-holiday-m-dark xmas-countdown-s-dark xmas-savingsGoal-s-dark xmas-budgetLeft-s-dark xmas-habits-m-dark xmas-holiday-s-minimal xmas-holiday-m-minimal xmas-countdown-s-minimal xmas-savingsGoal-s-minimal xmas-budgetLeft-s-minimal xmas-habits-m-minimal xmas-holiday-s-christmas xmas-holiday-m-christmas xmas-countdown-s-christmas xmas-savingsGoal-s-christmas xmas-budgetLeft-s-christmas xmas-habits-m-christmas xmas-holiday-s-snowfall xmas-holiday-m-snowfall xmas-countdown-s-snowfall xmas-savingsGoal-s-snowfall xmas-budgetLeft-s-snowfall xmas-habits-m-snowfall xmas-holiday-s-blossom xmas-holiday-m-blossom xmas-countdown-s-blossom xmas-savingsGoal-s-blossom xmas-budgetLeft-s-blossom xmas-habits-m-blossom xmas-holiday-s-aurora xmas-holiday-m-aurora xmas-countdown-s-aurora xmas-savingsGoal-s-aurora xmas-budgetLeft-s-aurora xmas-habits-m-aurora xmas-holiday-s-neon xmas-holiday-m-neon xmas-countdown-s-neon xmas-savingsGoal-s-neon xmas-budgetLeft-s-neon xmas-habits-m-neon xmas-holiday-s-mars xmas-holiday-m-mars xmas-countdown-s-mars xmas-savingsGoal-s-mars xmas-budgetLeft-s-mars xmas-habits-m-mars xmas-holiday-s-carbon xmas-holiday-m-carbon xmas-countdown-s-carbon xmas-savingsGoal-s-carbon xmas-budgetLeft-s-carbon xmas-habits-m-carbon xmas-holiday-s-forest xmas-holiday-m-forest xmas-countdown-s-forest xmas-savingsGoal-s-forest xmas-budgetLeft-s-forest xmas-habits-m-forest
 
 # --- Kit des 500 styles pour les pubs (2026-11-29, direction marketing) : même accueil (Calories petit, Habitudes et À venir moyens)
 # dans 40 styles de la bibliothèque (2 par famille, look=<id>), plus 12 styles d'hiver pour la série « 12 Home Screens of Christmas »
@@ -1558,7 +1554,6 @@ widget k500x-savingsGoal-s-verre-fume kind=savingsGoal family=small scale=4 look
 widget k500x-holiday-m-luxe-joaillerie kind=holiday family=medium scale=3 look=luxe-joaillerie
 widget k500x-countdown-s-luxe-joaillerie kind=countdown family=small scale=4 look=luxe-joaillerie
 widget k500x-savingsGoal-s-luxe-joaillerie kind=savingsGoal family=small scale=4 look=luxe-joaillerie
-only k500-caloriesLeft-s-aura-halo k500-habits-m-aura-halo k500-upNext-m-aura-halo k500-caloriesLeft-s-aura-matcha k500-habits-m-aura-matcha k500-upNext-m-aura-matcha k500-caloriesLeft-s-prime-carte-noire k500-habits-m-prime-carte-noire k500-upNext-m-prime-carte-noire k500-caloriesLeft-s-prime-titane k500-habits-m-prime-titane k500-upNext-m-prime-titane k500-caloriesLeft-s-luxe-guilloche k500-habits-m-luxe-guilloche k500-upNext-m-luxe-guilloche k500-caloriesLeft-s-luxe-chrono k500-habits-m-luxe-chrono k500-upNext-m-luxe-chrono k500-caloriesLeft-s-riche-marbre k500-habits-m-riche-marbre k500-upNext-m-riche-marbre k500-caloriesLeft-s-riche-deco k500-habits-m-riche-deco k500-upNext-m-riche-deco k500-caloriesLeft-s-chrome-liquide k500-habits-m-chrome-liquide k500-upNext-m-chrome-liquide k500-caloriesLeft-s-y2k-chrome k500-habits-m-y2k-chrome k500-upNext-m-y2k-chrome k500-caloriesLeft-s-verre-depoli k500-habits-m-verre-depoli k500-upNext-m-verre-depoli k500-caloriesLeft-s-prisme k500-habits-m-prisme k500-upNext-m-prisme k500-caloriesLeft-s-coquette-ruban k500-habits-m-coquette-ruban k500-upNext-m-coquette-ruban k500-caloriesLeft-s-clean-girl k500-habits-m-clean-girl k500-upNext-m-clean-girl k500-caloriesLeft-s-barbe-a-papa k500-habits-m-barbe-a-papa k500-upNext-m-barbe-a-papa k500-caloriesLeft-s-kawaii-doux k500-habits-m-kawaii-doux k500-upNext-m-kawaii-doux k500-caloriesLeft-s-pixel-8bit k500-habits-m-pixel-8bit k500-upNext-m-pixel-8bit k500-caloriesLeft-s-pixel-lcd k500-habits-m-pixel-lcd k500-upNext-m-pixel-lcd k500-caloriesLeft-s-jeu-hud k500-habits-m-jeu-hud k500-upNext-m-jeu-hud k500-caloriesLeft-s-jeu-arcade k500-habits-m-jeu-arcade k500-upNext-m-jeu-arcade k500-caloriesLeft-s-cyber-terminal k500-habits-m-cyber-terminal k500-upNext-m-cyber-terminal k500-caloriesLeft-s-cyber-glitch k500-habits-m-cyber-glitch k500-upNext-m-cyber-glitch k500-caloriesLeft-s-y2k-bulle k500-habits-m-y2k-bulle k500-upNext-m-y2k-bulle k500-caloriesLeft-s-y2k-frutiger k500-habits-m-y2k-frutiger k500-upNext-m-y2k-frutiger k500-caloriesLeft-s-vint-papier-jauni k500-habits-m-vint-papier-jauni k500-upNext-m-vint-papier-jauni k500-caloriesLeft-s-vint-journal k500-habits-m-vint-journal k500-upNext-m-vint-journal k500-caloriesLeft-s-retro-synthwave k500-habits-m-retro-synthwave k500-upNext-m-retro-synthwave k500-caloriesLeft-s-retro-vhs k500-habits-m-retro-vhs k500-upNext-m-retro-vhs k500-caloriesLeft-s-neon-enseigne k500-habits-m-neon-enseigne k500-upNext-m-neon-enseigne k500-caloriesLeft-s-neon-casino k500-habits-m-neon-casino k500-upNext-m-neon-casino k500-caloriesLeft-s-mini-suisse k500-habits-m-mini-suisse k500-upNext-m-mini-suisse k500-caloriesLeft-s-mini-grands-chiffres k500-habits-m-mini-grands-chiffres k500-upNext-m-mini-grands-chiffres k500-caloriesLeft-s-brut-jaune k500-habits-m-brut-jaune k500-upNext-m-brut-jaune k500-caloriesLeft-s-brut-magazine k500-habits-m-brut-magazine k500-upNext-m-brut-magazine k500-caloriesLeft-s-nat-foret k500-habits-m-nat-foret k500-upNext-m-nat-foret k500-caloriesLeft-s-nat-ocean k500-habits-m-nat-ocean k500-upNext-m-nat-ocean k500-caloriesLeft-s-ill-bd k500-habits-m-ill-bd k500-upNext-m-ill-bd k500-caloriesLeft-s-ill-blueprint k500-habits-m-ill-blueprint k500-upNext-m-ill-blueprint k500-caloriesLeft-s-sp-stade k500-habits-m-sp-stade k500-upNext-m-sp-stade k500-caloriesLeft-s-sp-cockpit k500-habits-m-sp-cockpit k500-upNext-m-sp-cockpit k500x-holiday-m-riche-velours k500x-countdown-s-riche-velours k500x-savingsGoal-s-riche-velours k500x-holiday-m-riche-bordeaux-or k500x-countdown-s-riche-bordeaux-or k500x-savingsGoal-s-riche-bordeaux-or k500x-holiday-m-luxe-soleil k500x-countdown-s-luxe-soleil k500x-savingsGoal-s-luxe-soleil k500x-holiday-m-givre k500x-countdown-s-givre k500x-savingsGoal-s-givre k500x-holiday-m-cristal k500x-countdown-s-cristal k500x-savingsGoal-s-cristal k500x-holiday-m-nat-montagne k500x-countdown-s-nat-montagne k500x-savingsGoal-s-nat-montagne k500x-holiday-m-vint-postale k500x-countdown-s-vint-postale k500x-savingsGoal-s-vint-postale k500x-holiday-m-ill-carnet k500x-countdown-s-ill-carnet k500x-savingsGoal-s-ill-carnet k500x-holiday-m-neon-enseigne k500x-countdown-s-neon-enseigne k500x-savingsGoal-s-neon-enseigne k500x-holiday-m-retro-disco k500x-countdown-s-retro-disco k500x-savingsGoal-s-retro-disco k500x-holiday-m-verre-fume k500x-countdown-s-verre-fume k500x-savingsGoal-s-verre-fume k500x-holiday-m-luxe-joaillerie k500x-countdown-s-luxe-joaillerie k500x-savingsGoal-s-luxe-joaillerie
 
 # --- Série « Home Screens of Christmas » (2026-11-29) : widgets sans date (Habitudes et À venir moyens, Budget restant petit) dans les 12 styles d'hiver ;
 # Fête et Compte à rebours exclus de la série : leurs jours suivent la date du run (26 jours le 2026-11-29).
@@ -1598,7 +1593,6 @@ widget k500w-budgetLeft-s-verre-fume kind=budgetLeft family=small scale=4 look=v
 widget k500w-habits-m-luxe-joaillerie kind=habits family=medium scale=3 look=luxe-joaillerie
 widget k500w-upNext-m-luxe-joaillerie kind=upNext family=medium scale=3 look=luxe-joaillerie
 widget k500w-budgetLeft-s-luxe-joaillerie kind=budgetLeft family=small scale=4 look=luxe-joaillerie
-only k500w-habits-m-riche-velours k500w-upNext-m-riche-velours k500w-budgetLeft-s-riche-velours k500w-habits-m-riche-bordeaux-or k500w-upNext-m-riche-bordeaux-or k500w-budgetLeft-s-riche-bordeaux-or k500w-habits-m-luxe-soleil k500w-upNext-m-luxe-soleil k500w-budgetLeft-s-luxe-soleil k500w-habits-m-givre k500w-upNext-m-givre k500w-budgetLeft-s-givre k500w-habits-m-cristal k500w-upNext-m-cristal k500w-budgetLeft-s-cristal k500w-habits-m-nat-montagne k500w-upNext-m-nat-montagne k500w-budgetLeft-s-nat-montagne k500w-habits-m-vint-postale k500w-upNext-m-vint-postale k500w-budgetLeft-s-vint-postale k500w-habits-m-ill-carnet k500w-upNext-m-ill-carnet k500w-budgetLeft-s-ill-carnet k500w-habits-m-neon-enseigne k500w-upNext-m-neon-enseigne k500w-budgetLeft-s-neon-enseigne k500w-habits-m-retro-disco k500w-upNext-m-retro-disco k500w-budgetLeft-s-retro-disco k500w-habits-m-verre-fume k500w-upNext-m-verre-fume k500w-budgetLeft-s-verre-fume k500w-habits-m-luxe-joaillerie k500w-upNext-m-luxe-joaillerie k500w-budgetLeft-s-luxe-joaillerie
 
 # --- Calendrier marketing, semaine du 11 janvier 2027 (2026-11-29) : styles nature et minimal (500 styles n°5 et n°6),
 # les 4 styles gratuits (astuce et conversion), accueils « idées » étudiant, sport, indépendant, dimanche (aucun widget daté) ---
@@ -1696,7 +1690,6 @@ widget k0111-tasks-m-nat-nuit kind=tasks family=medium scale=3 look=nat-nuit
 widget k0111-habitWeek-m-nat-nuit kind=habitWeek family=medium scale=3 look=nat-nuit
 widget k0111-workoutMonth-m-sp-stade kind=workoutMonth family=medium scale=3 look=sp-stade
 widget k0111-workoutMonth-m-dark kind=workoutMonth family=medium scale=3 look=dark
-only k0111-habits-m-nat-desert k0111-upNext-m-nat-desert k0111-caloriesLeft-s-nat-desert k0111-habits-m-nat-zen k0111-upNext-m-nat-zen k0111-caloriesLeft-s-nat-zen k0111-habits-m-nat-terrazzo k0111-upNext-m-nat-terrazzo k0111-caloriesLeft-s-nat-terrazzo k0111-habits-m-nat-lin k0111-upNext-m-nat-lin k0111-caloriesLeft-s-nat-lin k0111-habits-m-nat-pierre k0111-upNext-m-nat-pierre k0111-caloriesLeft-s-nat-pierre k0111-habits-m-nat-ceramique k0111-upNext-m-nat-ceramique k0111-caloriesLeft-s-nat-ceramique k0111-habits-m-nat-mousse k0111-upNext-m-nat-mousse k0111-caloriesLeft-s-nat-mousse k0111-habits-m-nat-dune k0111-upNext-m-nat-dune k0111-caloriesLeft-s-nat-dune k0111-habits-m-mini-japonais k0111-upNext-m-mini-japonais k0111-caloriesLeft-s-mini-japonais k0111-habits-m-mini-scandinave k0111-upNext-m-mini-scandinave k0111-caloriesLeft-s-mini-scandinave k0111-habits-m-mini-blanc-pur k0111-upNext-m-mini-blanc-pur k0111-caloriesLeft-s-mini-blanc-pur k0111-habits-m-mini-noir-pur k0111-upNext-m-mini-noir-pur k0111-caloriesLeft-s-mini-noir-pur k0111-habits-m-mini-une-ligne k0111-upNext-m-mini-une-ligne k0111-caloriesLeft-s-mini-une-ligne k0111-habits-m-mini-typo-seule k0111-upNext-m-mini-typo-seule k0111-caloriesLeft-s-mini-typo-seule k0111-habits-m-mini-zen k0111-upNext-m-mini-zen k0111-caloriesLeft-s-mini-zen k0111-habits-m-mini-ecran-encre k0111-upNext-m-mini-ecran-encre k0111-caloriesLeft-s-mini-ecran-encre k0111-habits-m-minimal k0111-upNext-m-minimal k0111-caloriesLeft-s-minimal k0111-budgetLeft-s-minimal k0111-todaysWorkout-m-minimal k0111-habits-m-light k0111-upNext-m-light k0111-caloriesLeft-s-light k0111-budgetLeft-s-light k0111-todaysWorkout-m-light k0111-habits-m-dark k0111-upNext-m-dark k0111-caloriesLeft-s-dark k0111-budgetLeft-s-dark k0111-todaysWorkout-m-dark k0111-habits-m-monochrome k0111-upNext-m-monochrome k0111-caloriesLeft-s-monochrome k0111-budgetLeft-s-monochrome k0111-todaysWorkout-m-monochrome k0111-assignments-m-ill-carnet k0111-nextClass-s-ill-carnet k0111-timetable-m-ill-carnet k0111-assignments-m-bureau-rose k0111-nextClass-s-bureau-rose k0111-timetable-m-bureau-rose k0111-todaysWorkout-m-sp-salle k0111-trainingStreak-s-sp-salle k0111-personalRecords-s-sp-salle k0111-todaysWorkout-m-sp-chrono k0111-trainingStreak-s-sp-chrono k0111-personalRecords-s-sp-chrono k0111-businessKPIs-m-prime-titane k0111-revenueGoal-s-prime-titane k0111-tasks-m-prime-titane k0111-businessKPIs-m-mini-suisse k0111-revenueGoal-s-mini-suisse k0111-tasks-m-mini-suisse k0111-weekView-m-mini-nuit-calme k0111-tasks-m-mini-nuit-calme k0111-habitWeek-m-mini-nuit-calme k0111-weekView-m-nat-nuit k0111-tasks-m-nat-nuit k0111-habitWeek-m-nat-nuit k0111-workoutMonth-m-sp-stade k0111-workoutMonth-m-dark
 
 # --- Calendrier du 11 janv. (2026-11-29) : côté GRATUIT des accueils « Home Screen idea » (étudiant, salle, indépendant),
 # Dépenses par catégorie et Objectif d'épargne (aucun export récent), Prochain examen ; Light et Dark, plus 2 styles Premium ---
@@ -1724,12 +1717,10 @@ widget k0112-spendingByCategory-m-nat-mousse kind=spendingByCategory family=medi
 widget k0112-spendingByCategory-m-mini-suisse kind=spendingByCategory family=medium scale=3 look=mini-suisse
 widget k0112-savingsGoal-s-nat-mousse kind=savingsGoal family=small scale=4 look=nat-mousse
 widget k0112-savingsGoal-s-mini-suisse kind=savingsGoal family=small scale=4 look=mini-suisse
-only k0112-timetable-m-light k0112-timetable-m-dark k0112-assignments-m-light k0112-assignments-m-dark k0112-nextClass-s-light k0112-nextClass-s-dark k0112-nextExam-s-light k0112-nextExam-s-dark k0112-personalRecords-s-light k0112-personalRecords-s-dark k0112-revenueGoal-s-light k0112-revenueGoal-s-dark k0112-businessKPIs-m-light k0112-businessKPIs-m-dark k0112-tasks-m-light k0112-tasks-m-dark k0112-spendingByCategory-m-light k0112-spendingByCategory-m-dark k0112-savingsGoal-s-light k0112-savingsGoal-s-dark k0112-spendingByCategory-m-nat-mousse k0112-spendingByCategory-m-mini-suisse k0112-savingsGoal-s-nat-mousse k0112-savingsGoal-s-mini-suisse
 # --- Astuce n°1 v4 (PDG, 2026-11-29) : accueil « Ballet rose » avec un widget finances moyen
 widget tip1-spendingByCategory-m-look-ballet-rose kind=spendingByCategory family=medium scale=3 look=ballet-rose
 widget tip1-budgetLeft-m-look-ballet-rose kind=budgetLeft family=medium scale=3 look=ballet-rose
 widget tip1-spendingByCategory-m-light kind=spendingByCategory family=medium scale=3 theme=light
-only tip1-spendingByCategory-m-look-ballet-rose tip1-budgetLeft-m-look-ballet-rose tip1-spendingByCategory-m-light
 # --- Série « Home Screens of Christmas » (PDG, 2026-11-29) : le widget À venir avec des événements de Noël (events=A|B|C renomme les événements de démo)
 widget xmasev-upNext-m-givre kind=upNext family=medium scale=3 look=givre events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
 widget xmasev-upNext-m-cristal kind=upNext family=medium scale=3 look=cristal events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
@@ -1743,7 +1734,6 @@ widget xmasev-upNext-m-luxe-soleil kind=upNext family=medium scale=3 look=luxe-s
 widget xmasev-upNext-m-riche-velours kind=upNext family=medium scale=3 look=riche-velours events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
 widget xmasev-upNext-m-luxe-joaillerie kind=upNext family=medium scale=3 look=luxe-joaillerie events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
 widget xmasev-upNext-m-riche-bordeaux-or kind=upNext family=medium scale=3 look=riche-bordeaux-or events=Buy%20gifts|Decorate%20the%20house|Wrap%20presents
-only xmasev-upNext-m-givre xmasev-upNext-m-cristal xmasev-upNext-m-nat-montagne xmasev-upNext-m-vint-postale xmasev-upNext-m-ill-carnet xmasev-upNext-m-verre-fume xmasev-upNext-m-neon-enseigne xmasev-upNext-m-retro-disco xmasev-upNext-m-luxe-soleil xmasev-upNext-m-riche-velours xmasev-upNext-m-luxe-joaillerie xmasev-upNext-m-riche-bordeaux-or
 # --- Humour n°1 v4 (PDG, 2026-11-29) : deux pages d'accueil d'un même iPhone dans un seul style vert clair (« Menthe douce »), widgets de mini-apps différentes
 widget hum1-budgetLeft-s-menthe-douce kind=budgetLeft family=small scale=4 look=menthe-douce
 widget hum1-caloriesLeft-s-menthe-douce kind=caloriesLeft family=small scale=4 look=menthe-douce
@@ -1751,10 +1741,8 @@ widget hum1-habits-m-menthe-douce kind=habits family=medium scale=3 look=menthe-
 widget hum1-timetable-l-menthe-douce kind=timetable family=large scale=3 look=menthe-douce
 widget hum1-revenueGoal-s-menthe-douce kind=revenueGoal family=small scale=4 look=menthe-douce
 widget hum1-upNext-m-menthe-douce kind=upNext family=medium scale=3 look=menthe-douce
-only hum1-budgetLeft-s-menthe-douce hum1-caloriesLeft-s-menthe-douce hum1-habits-m-menthe-douce hum1-timetable-l-menthe-douce hum1-revenueGoal-s-menthe-douce hum1-upNext-m-menthe-douce
 # Le grand planning daté de la semaine de publication (date=…, nouveau paramètre) : sinon il affiche la semaine de la capture.
 widget hum1-timetable-l-menthe-douce-1216 kind=timetable family=large scale=3 look=menthe-douce date=2026-12-16
-only hum1-timetable-l-menthe-douce-1216
 # --- Humour n°1 v4, choix du PDG (2026-11-29, 21 h 40) : vert sombre, noir et bordures dorées → style « Émeraude et Or »
 widget hum1-budgetLeft-s-riche-emeraude-or kind=budgetLeft family=small scale=4 look=riche-emeraude-or
 widget hum1-caloriesLeft-s-riche-emeraude-or kind=caloriesLeft family=small scale=4 look=riche-emeraude-or
@@ -1762,7 +1750,6 @@ widget hum1-habits-m-riche-emeraude-or kind=habits family=medium scale=3 look=ri
 widget hum1-timetable-l-riche-emeraude-or kind=timetable family=large scale=3 look=riche-emeraude-or date=2026-12-16
 widget hum1-revenueGoal-s-riche-emeraude-or kind=revenueGoal family=small scale=4 look=riche-emeraude-or
 widget hum1-upNext-m-riche-emeraude-or kind=upNext family=medium scale=3 look=riche-emeraude-or
-only hum1-budgetLeft-s-riche-emeraude-or hum1-caloriesLeft-s-riche-emeraude-or hum1-habits-m-riche-emeraude-or hum1-timetable-l-riche-emeraude-or hum1-revenueGoal-s-riche-emeraude-or hum1-upNext-m-riche-emeraude-or
 # --- Humour n°1 v4, capture envoyée par le PDG (2026-11-29, 21 h 50) : style « Joaillerie » (vert forêt vers le noir, éclats, fil or)
 widget hum1-budgetLeft-s-luxe-joaillerie kind=budgetLeft family=small scale=4 look=luxe-joaillerie
 widget hum1-caloriesLeft-s-luxe-joaillerie kind=caloriesLeft family=small scale=4 look=luxe-joaillerie
@@ -1770,14 +1757,11 @@ widget hum1-habits-m-luxe-joaillerie kind=habits family=medium scale=3 look=luxe
 widget hum1-timetable-l-luxe-joaillerie kind=timetable family=large scale=3 look=luxe-joaillerie date=2026-12-16
 widget hum1-nextSet-m-luxe-joaillerie kind=nextSet family=medium scale=3 look=luxe-joaillerie render=snapshot
 widget hum1-upNext-m-luxe-joaillerie kind=upNext family=medium scale=3 look=luxe-joaillerie
-only hum1-budgetLeft-s-luxe-joaillerie hum1-caloriesLeft-s-luxe-joaillerie hum1-habits-m-luxe-joaillerie hum1-timetable-l-luxe-joaillerie hum1-nextSet-m-luxe-joaillerie hum1-upNext-m-luxe-joaillerie
 # Humour n°1 v5 : retour au thème clair « Menthe douce » (PDG, 2026-11-29, nuit) : le grand planning daté de la semaine de publication
 # 2026-11-30 : 27 fonds « photo » ajoutés à la collection du Store (build interne 660) ; rien à exporter ici, la ligne « only » ci-dessus reste la dernière demande.
 # 2026-11-30 : la collection du Store ne garde que les 27 fonds « photo » (build interne suivant le 660).
 # 2026-11-30 : tests logiques après le retrait des anciens fonds (build interne 663).
-only hum1-timetable-l-menthe-douce-1216
 # Captures App Store et en-tête mis à jour (PDG, 2026-12-02) : widgets et accueils du gabarit « BigTitle » et de la bannière.
-only calories-s-light budgetLeft-s-light priorities-s-light macros-m-light quickFood-s-light calories-s-luxury calories-s-neon calories-s-paper todaysWorkout-m-light spendingByCategory-m-light upNext-m-light priorities-s-paper home-hero-light home-creme demo-back-squat habits-m-aurora habits-m-light macros-m-luxury weekView-m-editorial
 
 # Images clés de décembre (PDG, 2026-12-03) : super lune du 23 déc. (phases datées) et ongles de Noël (Bordeaux et or).
 widget dec-moonPhase-s-prime-carte-noire-1209 kind=moonPhase family=small scale=4 look=prime-carte-noire date=2026-12-09
@@ -1791,7 +1775,6 @@ widget dec-moonPhase-s-aura-halo-1223 kind=moonPhase family=small scale=4 look=a
 widget dec-habits-m-riche-bordeaux-or kind=habits family=medium scale=3 look=riche-bordeaux-or
 widget dec-caloriesLeft-s-riche-bordeaux-or kind=caloriesLeft family=small scale=4 look=riche-bordeaux-or
 widget dec-budgetLeft-s-riche-bordeaux-or kind=budgetLeft family=small scale=4 look=riche-bordeaux-or
-only dec-moonPhase-s-prime-carte-noire-1209 dec-moonPhase-s-prime-carte-noire-1213 dec-moonPhase-s-prime-carte-noire-1217 dec-moonPhase-s-prime-carte-noire-1220 dec-moonPhase-s-prime-carte-noire-1223 dec-moonPhase-m-prime-carte-noire-1223 dec-moonPhase-m-aura-halo-1223 dec-moonPhase-s-aura-halo-1223 dec-habits-m-riche-bordeaux-or dec-caloriesLeft-s-riche-bordeaux-or dec-budgetLeft-s-riche-bordeaux-or
 
 # Vidéos du samedi 12 décembre (2026-12-03) : scan de codes-barres (avant / après), tiroir (bois clair), boule à neige (hiver).
 widget s12-caloriesLeft-m-light kind=caloriesLeft family=medium scale=3 theme=light
@@ -1816,7 +1799,6 @@ widget s12-caloriesLeft-s-pixel-neige kind=caloriesLeft family=small scale=4 loo
 widget s12-budgetLeft-s-pixel-neige kind=budgetLeft family=small scale=4 look=pixel-neige
 widget s12-habits-m-pixel-neige kind=habits family=medium scale=3 look=pixel-neige
 widget s12-upNext-m-pixel-neige kind=upNext family=medium scale=3 look=pixel-neige
-only s12-caloriesLeft-m-light s12-caloriesLeft-m-light-code s12-macros-m-light s12-macros-m-light-code s12-caloriesLeft-s-light s12-caloriesLeft-s-light-code s12-caloriesLeft-s-mini-scandinave s12-budgetLeft-s-mini-scandinave s12-habits-m-mini-scandinave s12-upNext-m-mini-scandinave s12-caloriesLeft-s-nat-atelier s12-budgetLeft-s-nat-atelier s12-habits-m-nat-atelier s12-upNext-m-nat-atelier s12-caloriesLeft-s-neige-fondue s12-budgetLeft-s-neige-fondue s12-habits-m-neige-fondue s12-upNext-m-neige-fondue s12-caloriesLeft-s-pixel-neige s12-budgetLeft-s-pixel-neige s12-habits-m-pixel-neige s12-upNext-m-pixel-neige
 
 # Semaine du 14 décembre (nuit du 2026-12-03) : un widget par concept (concepts-semaine-2026-12-14-v2.md) ; samedi 12, « 4 widgets. 1 spot. »
 widget w14-gradeAverage-m-ill-craie kind=gradeAverage family=medium scale=3 look=ill-craie
@@ -1861,7 +1843,6 @@ widget s12-personalRecords-s-aura-halo kind=personalRecords family=small scale=4
 widget s12-caloriesBurned-s-aura-halo kind=caloriesBurned family=small scale=4 look=aura-halo
 widget s12-weeklyVolume-s-aura-halo kind=weeklyVolume family=small scale=4 look=aura-halo
 widget s12-combo-aura-halo kind=trainingStreak parts=trainingStreak+personalRecords+caloriesBurned+weeklyVolume family=large scale=3 look=aura-halo
-only w14-gradeAverage-m-ill-craie w14-quickFood-m-brut-jaune w14-todaysWorkout-m-nat-marbre w14-budgetLeft-m-brut-ticket w14-caloriesLeft-s-retro-tv-crt w14-tasks-m-retro-tv-crt w14-habitStreak-s-retro-tv-crt w14-focus-m-neon-enseigne w14-habits-l-cyber-ville-nuit w14-flashcard-m-jeu-score w14-worldClock-m-nat-nuit w14-budgetLeft-m-neon-bar-nuit w14-timetable-m-ill-carnet w14-habits-m-riche-gala w14-caloriesLeft-s-riche-gala w14-trainingStreak-s-riche-gala w14-profit-m-cyber-radar w14-nextSet-m-sp-salle w14-gradeAverage-m-ill-carnet w14-worldClock-m-vint-postale w14-budgetLeft-s-verre-depoli w14-caloriesLeft-s-verre-depoli w14-tasks-m-verre-depoli w14-budgetLeft-s-nat-foret w14-caloriesLeft-s-nat-foret w14-tasks-m-nat-foret w14-tasks-m-vint-tampon w14-tasks-m-vint-tampon-done w14-habits-m-nat-mousse-0 w14-habits-m-nat-mousse w14-photos w14-quote s12-trainingStreak-s-chrome-liquide s12-personalRecords-s-chrome-liquide s12-caloriesBurned-s-chrome-liquide s12-weeklyVolume-s-chrome-liquide s12-combo-chrome-liquide s12-trainingStreak-s-aura-halo s12-personalRecords-s-aura-halo s12-caloriesBurned-s-aura-halo s12-weeklyVolume-s-aura-halo s12-combo-aura-halo
 
 # « 4 widgets. 1 spot. » (12 déc., 13 h) : Nutrition, puis 2 petits de sport (PDG, 2026-12-03) ; 4 petits = un grand, 2 petits = un moyen, cinq styles
 widget q12-macros-s-chrome-liquide kind=macros family=small scale=4 look=chrome-liquide
@@ -1887,7 +1868,6 @@ widget q12-combo-nat-foret kind=caloriesLeft parts=caloriesLeft+macros+mealsToda
 widget q12-nutritionStreak-s-nat-foret kind=nutritionStreak family=small scale=4 look=nat-foret
 widget q12-combo-aura-halo kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+nutritionWeek family=large scale=3 look=aura-halo
 widget q12-nutritionStreak-s-aura-halo kind=nutritionStreak family=small scale=4 look=aura-halo
-only q12-macros-s-chrome-liquide q12-mealsToday-s-chrome-liquide q12-nutritionWeek-s-chrome-liquide q12-caloriesLeft-s-chrome-liquide q12-todaysWorkout-s-chrome-liquide q12-workoutMonth-s-chrome-liquide q12-duo-workoutMonth-chrome-liquide q12-todaysWorkout-s-chrome-liquide-1211 q12-workoutMonth-s-chrome-liquide-1211 q12-duo-workoutMonth-chrome-liquide-1211 q12-todaysWorkout-s-chrome-liquide-1228 q12-workoutMonth-s-chrome-liquide-1228 q12-duo-workoutMonth-chrome-liquide-1228 q12-combo-chrome-liquide q12-nutritionStreak-s-chrome-liquide q12-combo-neon-enseigne q12-nutritionStreak-s-neon-enseigne q12-combo-riche-marbre q12-nutritionStreak-s-riche-marbre q12-combo-nat-foret q12-nutritionStreak-s-nat-foret q12-combo-aura-halo q12-nutritionStreak-s-aura-halo
 
 # « 4 widgets. 1 spot. » : présentations « Liste » et « Données » pour voir les macros (protéines, glucides, lipides) et les repas
 widget q13-caloriesLeft-s-chrome-liquide-list kind=caloriesLeft family=small scale=4 look=chrome-liquide layout=list
@@ -1918,7 +1898,6 @@ widget q13-combo-neon-enseigne-progress kind=caloriesLeft parts=caloriesLeft+mac
 widget q13-combo-riche-marbre-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=riche-marbre layout=progress
 widget q13-combo-nat-foret-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=nat-foret layout=progress
 widget q13-combo-aura-halo-progress kind=caloriesLeft parts=caloriesLeft+macros+mealsToday+proteinLeft family=large scale=3 look=aura-halo layout=progress
-only q13-caloriesLeft-s-chrome-liquide-list q13-macros-s-chrome-liquide-list q13-mealsToday-s-chrome-liquide-list q13-proteinLeft-s-chrome-liquide-list q13-caloriesLeft-s-chrome-liquide-data q13-macros-s-chrome-liquide-data q13-mealsToday-s-chrome-liquide-data q13-proteinLeft-s-chrome-liquide-data q13-caloriesLeft-s-chrome-liquide-progress q13-macros-s-chrome-liquide-progress q13-mealsToday-s-chrome-liquide-progress q13-proteinLeft-s-chrome-liquide-progress q13-proteinLeft-s-chrome-liquide q13-combo-chrome-liquide-list q13-combo-neon-enseigne-list q13-combo-riche-marbre-list q13-combo-nat-foret-list q13-combo-aura-halo-list q13-combo-chrome-liquide-data q13-combo-neon-enseigne-data q13-combo-riche-marbre-data q13-combo-nat-foret-data q13-combo-aura-halo-data q13-combo-chrome-liquide-progress q13-combo-neon-enseigne-progress q13-combo-riche-marbre-progress q13-combo-nat-foret-progress q13-combo-aura-halo-progress
 
 # « Redecorate. Keep your deposit. » (13 déc., 9 h) : une pièce de l'appartement = un widget, du blanc de location aux couleurs
 widget r13-caloriesLeft-s-light kind=caloriesLeft family=small scale=4 theme=light
@@ -1951,7 +1930,6 @@ widget r13-spendingByCategory-m-sp-stade kind=spendingByCategory family=medium s
 widget r13-spendingByCategory-m-nat-ocean kind=spendingByCategory family=medium scale=3 look=nat-ocean
 widget r13-spendingByCategory-m-barbe-a-papa kind=spendingByCategory family=medium scale=3 look=barbe-a-papa
 widget r13-spendingByCategory-m-aura-matcha kind=spendingByCategory family=medium scale=3 look=aura-matcha
-only r13-caloriesLeft-s-light r13-caloriesLeft-s-brut-jaune r13-caloriesLeft-s-sp-stade r13-caloriesLeft-s-nat-ocean r13-caloriesLeft-s-barbe-a-papa r13-caloriesLeft-s-aura-matcha r13-todaysWorkout-s-light r13-todaysWorkout-s-brut-jaune r13-todaysWorkout-s-sp-stade r13-todaysWorkout-s-nat-ocean r13-todaysWorkout-s-barbe-a-papa r13-todaysWorkout-s-aura-matcha r13-habits-m-light r13-habits-m-brut-jaune r13-habits-m-sp-stade r13-habits-m-nat-ocean r13-habits-m-barbe-a-papa r13-habits-m-aura-matcha r13-budgetLeft-m-light r13-budgetLeft-m-brut-jaune r13-budgetLeft-m-sp-stade r13-budgetLeft-m-nat-ocean r13-budgetLeft-m-barbe-a-papa r13-budgetLeft-m-aura-matcha r13-spendingByCategory-m-light r13-spendingByCategory-m-brut-jaune r13-spendingByCategory-m-sp-stade r13-spendingByCategory-m-nat-ocean r13-spendingByCategory-m-barbe-a-papa r13-spendingByCategory-m-aura-matcha
 
 # « Feed the pig. » (13 déc., 13 h) : l'objectif d'épargne à 21 niveaux, de 0 $ à 5 000 $ (43 % = le niveau des écrans de l'app)
 widget pig-savingsGoal-s-00 kind=savingsGoal family=small scale=4 theme=light saved=0
@@ -1975,7 +1953,6 @@ widget pig-savingsGoal-s-17 kind=savingsGoal family=small scale=4 theme=light sa
 widget pig-savingsGoal-s-18 kind=savingsGoal family=small scale=4 theme=light saved=4430
 widget pig-savingsGoal-s-19 kind=savingsGoal family=small scale=4 theme=light saved=4715
 widget pig-savingsGoal-s-20 kind=savingsGoal family=small scale=4 theme=light saved=5000
-only pig-savingsGoal-s-00 pig-savingsGoal-s-01 pig-savingsGoal-s-02 pig-savingsGoal-s-03 pig-savingsGoal-s-04 pig-savingsGoal-s-05 pig-savingsGoal-s-06 pig-savingsGoal-s-07 pig-savingsGoal-s-08 pig-savingsGoal-s-09 pig-savingsGoal-s-10 pig-savingsGoal-s-11 pig-savingsGoal-s-12 pig-savingsGoal-s-13 pig-savingsGoal-s-14 pig-savingsGoal-s-15 pig-savingsGoal-s-16 pig-savingsGoal-s-17 pig-savingsGoal-s-18 pig-savingsGoal-s-19 pig-savingsGoal-s-20
 
 # « Empty your head before bed. » (13 déc., 19 h 30) : le grand widget Tâches qui se remplit, de 0 à 7 tâches
 widget bed-tasks-l-0 kind=tasks family=large scale=3 theme=dark scheme=dark tasks=none
@@ -2002,7 +1979,6 @@ widget bed2-7 kind=tasks parts=tasks:medium+deadline+project family=large scale=
 widget bed2-8 kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=dark scheme=dark date=2026-12-13 bedtime=8
 widget bed2-9 kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=dark scheme=dark date=2026-12-13 bedtime=9
 widget bed2-light kind=tasks parts=tasks:medium+deadline+project family=large scale=3 theme=light date=2026-12-13 bedtime=5
-only bed2-9
 
 # « Change the channel. » (15 déc., 19 h 30) : le même accueil dans cinq styles rétro
 widget ch-caloriesLeft-s-retro-tv-crt kind=caloriesLeft family=small scale=4 look=retro-tv-crt
@@ -2020,7 +1996,6 @@ widget ch-habits-m-retro-sunset80 kind=habits family=medium scale=3 look=retro-s
 widget ch-caloriesLeft-s-retro-memphis kind=caloriesLeft family=small scale=4 look=retro-memphis
 widget ch-tasks-m-retro-memphis kind=tasks family=medium scale=3 tasks=Pay%20rent|Send%20the%20invoice|Call%20the%20mechanic|Read%2020%20pages look=retro-memphis
 widget ch-habits-m-retro-memphis kind=habits family=medium scale=3 look=retro-memphis
-only ch-caloriesLeft-s-retro-tv-crt ch-tasks-m-retro-tv-crt ch-habits-m-retro-tv-crt ch-caloriesLeft-s-retro-vhs ch-tasks-m-retro-vhs ch-habits-m-retro-vhs ch-caloriesLeft-s-retro-disco ch-tasks-m-retro-disco ch-habits-m-retro-disco ch-caloriesLeft-s-retro-sunset80 ch-tasks-m-retro-sunset80 ch-habits-m-retro-sunset80 ch-caloriesLeft-s-retro-memphis ch-tasks-m-retro-memphis ch-habits-m-retro-memphis
 
 # « A gift that changes every morning. » (16 déc., 9 h) : un petit mot par jour (AdNotes), puis le même en trois couleurs
 widget gift-quote-1 kind=quote family=medium scale=3 quote=1
@@ -2034,7 +2009,6 @@ widget gift-quote-1-rose kind=quote family=medium scale=3 quote=1 notes=rose
 widget gift-quote-30-rose kind=quote family=medium scale=3 quote=30 notes=rose
 widget gift-tasks-m kind=tasks family=medium scale=3 theme=light tasks=Water%20the%20plants|Yoga%20at%20six|Call%20Mom|Wrap%20the%20presents
 widget gift-habits-s kind=habits family=small scale=4 theme=light
-only gift-quote-1 gift-quote-2 gift-quote-3 gift-quote-4 gift-quote-5 gift-quote-30 gift-quote-5-rose gift-quote-1-rose gift-quote-30-rose gift-tasks-m gift-habits-s
 
 # « A new quote every morning. » (16 déc., 9 h, remplace la pub du cadeau) : l'accueil dont la citation change chaque jour, en clair puis en sombre
 widget qd-paper-1 kind=quote family=medium scale=3 quote=1
@@ -2057,7 +2031,6 @@ widget qd-tasks-light kind=tasks family=medium scale=3 theme=light tasks=Water%2
 widget qd-habits-light kind=habits family=small scale=4 theme=light
 widget qd-tasks-dark kind=tasks family=medium scale=3 theme=dark tasks=Water%20the%20plants|Yoga%20at%20six|Call%20Mom|Book%20the%20dentist
 widget qd-habits-dark kind=habits family=small scale=4 theme=dark
-only qd-paper-1 qd-paper-2 qd-paper-3 qd-paper-4 qd-paper-5 qd-paper-6 qd-night-1 qd-night-2 qd-night-3 qd-night-4 qd-night-5 qd-night-6 qd-night-7 qd-night-8 qd-rose-1 qd-forest-1 qd-tasks-light qd-habits-light qd-tasks-dark qd-habits-dark
 
 # « Press 25. Watch the city stop. » (16 déc., 13 h) : le widget Focus en style Holo, prêt puis lancé (vrai minuteur), et l'accueil assorti
 widget fc-ready-holo kind=focus family=medium scale=3 focus=ready render=snapshot look=aura-holo
@@ -2072,7 +2045,6 @@ widget fc-ready-ballet-rose kind=focus family=medium scale=3 focus=ready render=
 widget fc-ready-retro-sunset80 kind=focus family=medium scale=3 focus=ready render=snapshot look=retro-sunset80
 widget fc-end-holo kind=focus family=medium scale=3 focus=running left=3 frames=4 look=aura-holo
 widget fc-done-holo kind=focus family=medium scale=3 focus=done render=snapshot look=aura-holo
-only fc-ready-holo fc-run-holo fc-tasks-holo fc-habits-holo fc-deep-holo fc-deadline-holo fc-ready-neon-bar-nuit fc-ready-aura-lune fc-ready-ballet-rose fc-ready-retro-sunset80 fc-end-holo fc-done-holo
 
 # Même pub, version 2 : les widgets d'études en Holo (les tâches qui se cochent, les cours, les notes) à la place des autres mini-apps
 widget fc-tasks-holo-1 kind=tasks family=medium scale=3 look=aura-holo tasks=Review%20chemistry%20notes|Finish%20lab%20report|Pack%20calculator|Text%20study%20group done=1
@@ -2090,7 +2062,6 @@ widget fc-assignments-m kind=assignments family=medium scale=3 look=aura-holo re
 widget fc-flashcard-s kind=flashcard family=small scale=4 look=aura-holo render=snapshot
 widget fc-gradeAverage-m kind=gradeAverage family=medium scale=3 look=aura-holo render=snapshot
 widget fc-studyHours-m kind=studyHours family=medium scale=3 look=aura-holo render=snapshot
-only fc-tasks-holo-1 fc-tasks-holo-2 fc-tasks-holo-3 fc-tasks-holo-4 fc-flashcard-m fc-timetable-m fc-timetable-l fc-nextClass-m fc-gradeAverage-s fc-studyHours-s fc-semesterProgress-s fc-assignments-m fc-flashcard-s fc-gradeAverage-m fc-studyHours-m
 
 # « One light for every day you tried. » (16 déc., 19 h 30) : la grille des habitudes comme façade d'immeuble, style « Ville la nuit »
 widget lt-empty kind=habits family=large scale=3 look=cyber-ville-nuit date=2026-12-13 lights=empty
@@ -2117,7 +2088,6 @@ widget lt-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=cyber-vill
 widget lt-budgetLeft-m kind=budgetLeft family=medium scale=3 look=cyber-ville-nuit render=snapshot
 widget lt-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=cyber-ville-nuit render=snapshot
 widget lt-tonight-m kind=tasks family=medium scale=3 look=cyber-ville-nuit tasks=Walk%20home%20instead|Return%20the%20library%20book|Call%20Grandma|Water%20the%20plants
-only lt-empty lt-open lt-full lt-open-m lt-full-m lt-full-neon-miami lt-full-nat-foret lt-full-ballet-rose lt-full-retro-sunset80 lt-full-aura-aube lt-full-pixel-8bit lt-workoutMonth-s lt-caloriesLeft-s lt-budgetLeft-s lt-savingsGoal-s lt-trainingStreak-s lt-studyHours-s lt-tasks-s lt-proteinLeft-s lt-tasks-m lt-caloriesLeft-m lt-budgetLeft-m lt-todaysWorkout-m lt-tonight-m
 
 # « How to get this Home Screen. » (14 déc., 9 h) : un accueil complet dans le style « That Girl », et le widget Habitudes avant le style
 widget hs-habits-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-13 lights=full
@@ -2135,7 +2105,6 @@ widget hs-todaysWorkout-s kind=todaysWorkout family=small scale=4 look=aura-that
 widget hs-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=aura-thatgirl render=snapshot
 widget hs-caloriesLeft-m kind=caloriesLeft family=medium scale=3 look=aura-thatgirl render=snapshot
 widget hs-macros-m kind=macros family=medium scale=3 look=aura-thatgirl render=snapshot
-only hs-habits-m hs-habits-todo-m hs-habits-plain-m hs-habits-l hs-tasks-m hs-tasks-1-m hs-tasks-s hs-caloriesLeft-s hs-proteinLeft-s hs-savingsGoal-s hs-budgetLeft-s hs-todaysWorkout-s hs-todaysWorkout-m hs-caloriesLeft-m hs-macros-m
 
 # « How to get this Home Screen. » v2 : deux autres accueils au début (« or this one »)
 widget hs-matcha-habits-m kind=habits family=medium scale=3 look=aura-matcha date=2026-12-13 lights=full
@@ -2144,7 +2113,6 @@ widget hs-matcha-tasks-m kind=tasks family=medium scale=3 look=aura-matcha tasks
 widget hs-ballet-habits-m kind=habits family=medium scale=3 look=ballet-rose date=2026-12-13 lights=full
 widget hs-ballet-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=ballet-rose render=snapshot
 widget hs-ballet-tasks-m kind=tasks family=medium scale=3 look=ballet-rose tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back
-only hs-matcha-habits-m hs-matcha-caloriesLeft-s hs-matcha-tasks-m hs-ballet-habits-m hs-ballet-caloriesLeft-s hs-ballet-tasks-m
 
 # --- « Sunday reset. My phone too. » (2026-12-05) : la liste du dimanche cochée une à une pendant le rituel,
 # puis la nouvelle liste de la semaine ; les habitudes du dimanche et du lundi (la série continue) ---
@@ -2156,7 +2124,6 @@ widget sr-tasks-4-m kind=tasks family=medium scale=3 look=aura-thatgirl date=202
 widget sr-tasks-new-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-14 tasks=Gym%20at%207%20AM|Pay%20the%20rent|Call%20the%20dentist|Read%20twenty%20pages
 widget sr-habits-sun-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-13 lights=full
 widget sr-habits-mon-m kind=habits family=medium scale=3 look=aura-thatgirl date=2026-12-14 lights=full todo=3
-only sr-tasks-0-m sr-tasks-1-m sr-tasks-2-m sr-tasks-3-m sr-tasks-4-m sr-tasks-new-m sr-habits-sun-m sr-habits-mon-m
 
 # --- « You'll look at this screen 144 times today. » (2026-12-05) : le même accueil au fil des coups d'œil ; les données avancent seules ---
 widget g144-tasks-0-m kind=tasks family=medium scale=3 look=aura-thatgirl date=2026-12-14 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=0
@@ -2171,7 +2138,6 @@ widget g144-cal-0-s kind=caloriesLeft family=small scale=4 look=aura-thatgirl da
 widget g144-cal-1-s kind=caloriesLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 meal=photo render=snapshot
 widget g144-budget-0-s kind=budgetLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 render=snapshot
 widget g144-budget-1-s kind=budgetLeft family=small scale=4 look=aura-thatgirl date=2026-12-14 spent=1 render=snapshot
-only g144-tasks-0-m g144-tasks-1-m g144-tasks-2-m g144-tasks-3-m g144-habits-3-m g144-habits-2-m g144-habits-1-m g144-habits-0-m g144-cal-0-s g144-cal-1-s g144-budget-0-s g144-budget-1-s
 
 # --- Pub « Your sneakers can't lie. » (2026-12-05) : le mois d'entraînement qui se remplit, Carbone noir et rouge ---
 widget sn-month-01-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-01 render=snapshot
@@ -2185,7 +2151,6 @@ widget sn-month-31-m kind=workoutMonth family=medium scale=3 theme=carbon accent
 widget sn-today-m kind=todaysWorkout family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
 widget sn-streak-s kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
 widget sn-records-s kind=personalRecords family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2026-12-31 render=snapshot
-only sn-month-01-l sn-month-05-l sn-month-10-l sn-month-16-l sn-month-22-l sn-month-31-l sn-month-16-m sn-month-31-m sn-today-m sn-streak-s sn-records-s
 
 # --- Pub « See you in February? » (2026-12-05) : le mois de janvier qui se remplit, Carbone noir et rouge ---
 widget feb-month-02-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-02 render=snapshot
@@ -2198,7 +2163,6 @@ widget feb-month-23-l kind=workoutMonth family=large scale=3 theme=carbon accent
 widget feb-month-27-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-27 render=snapshot
 widget feb-month-31-l kind=workoutMonth family=large scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-31 render=snapshot
 widget feb-streak-s kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2027-02-03 render=snapshot
-only feb-month-02-l feb-month-06-l feb-month-09-l feb-month-13-l feb-month-16-l feb-month-20-l feb-month-23-l feb-month-27-l feb-month-31-l feb-streak-s
 
 # --- « See you in February? » v3 (2026-12-06) : accueil Fitness sur le banc, mois en moyen + autres widgets, Carbone ---
 widget feb-month-02-m kind=workoutMonth family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-02 render=snapshot
@@ -2213,7 +2177,6 @@ widget feb-today-m kind=todaysWorkout family=medium scale=3 theme=carbon accent=
 widget feb-volume-m kind=weeklyVolume family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2027-01-27 render=snapshot
 widget feb-streak2-s kind=trainingStreak family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2027-01-27 render=snapshot
 widget feb-records-s kind=personalRecords family=small scale=4 theme=carbon accent=E5383B scheme=dark date=2027-01-27 render=snapshot
-only feb-month-02-m feb-month-06-m feb-month-09-m feb-month-13-m feb-month-16-m feb-month-20-m feb-month-23-m feb-month-27-m feb-today-m feb-volume-m feb-streak2-s feb-records-s
 
 # --- Pub « Walk into your Home Screen. » (2026-12-06) : le même accueil, avant (Sombre) puis style Forêt profonde ---
 widget fo-habits-m-avant kind=habits family=medium scale=3 look=dark
@@ -2224,7 +2187,6 @@ widget fo-streak-s-avant kind=habitStreak family=small scale=4 look=dark
 widget fo-streak-s-foret kind=habitStreak family=small scale=4 look=nat-foret
 widget fo-quote-m-avant kind=quote family=medium scale=3 look=dark
 widget fo-quote-m-foret kind=quote family=medium scale=3 look=nat-foret
-only fo-habits-m-avant fo-habits-m-foret fo-calories-s-avant fo-calories-s-foret fo-streak-s-avant fo-streak-s-foret fo-quote-m-avant fo-quote-m-foret
 
 # --- « Stop opening apps to check one thing. » (2026-12-06, remplace la forêt) : un seul accueil Sombre, chaque widget
 # interactif juste avant puis juste après le toucher (tâches en anglais, done=N ; habitude todo=1 ; café spent=1) ---
@@ -2237,12 +2199,10 @@ widget p1-qe-s-0 kind=quickExpense family=small scale=4 theme=dark scheme=dark
 widget p1-qe-s-1 kind=quickExpense family=small scale=4 theme=dark scheme=dark spent=1
 widget p1-bl-s-0 kind=budgetLeft family=small scale=4 theme=dark scheme=dark
 widget p1-bl-s-1 kind=budgetLeft family=small scale=4 theme=dark scheme=dark spent=1
-only p1-tasks-m-0 p1-tasks-m-1 p1-tasks-m-2 p1-habits-m-todo p1-habits-m-done p1-qe-s-0 p1-qe-s-1 p1-bl-s-0 p1-bl-s-1
 # Dépense rapide le 30 du mois (date=) : en début de mois l'échantillon met presque toutes ses dépenses « aujourd'hui » ($498 spent today) ;
 # le 30, rien aujourd'hui : $0.00 puis $4.50 après le café.
 widget p1-qe-s-0b kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-30
 widget p1-qe-s-1b kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-30 spent=1
-only p1-qe-s-0b p1-qe-s-1b
 # --- Pub « Flying home for the holidays? » (P2, 2026-12-06) : accueil Sombre gardé (comme P1), voyage avant le départ (date=12-04 : départ le 22 déc.)
 # puis le même voyage en cours (date=12-25 : jour 4 sur 10). Ni vol ni hôtel (marques réelles), ni devise (taux par le réseau).
 widget p2-cd-m-ahead kind=tripCountdown family=medium scale=3 theme=dark scheme=dark trip=ahead date=2026-12-04
@@ -2253,7 +2213,6 @@ widget p2-cd-m-on kind=tripCountdown family=medium scale=3 theme=dark scheme=dar
 widget p2-lt-s-on kind=localTime family=small scale=4 theme=dark scheme=dark trip=ongoing date=2026-12-25
 widget p2-tp-s-on kind=tripProgress family=small scale=4 theme=dark scheme=dark trip=ongoing date=2026-12-25
 widget p2-na-m-on kind=nextActivity family=medium scale=3 theme=dark scheme=dark trip=ongoing date=2026-12-25
-only p2-cd-m-ahead p2-lt-s-ahead p2-tp-s-ahead p2-na-m-ahead p2-cd-m-on p2-lt-s-on p2-tp-s-on p2-na-m-on
 # --- Pub « Your lock screen does more than tell time. » (P3, c1217-0900-2, 2026-12-06) : écran verrouillé Graphite du vendredi 18 déc.
 # (ses widgets sont recouverts au montage), widgets d'écran verrouillé avant puis après le petit-déjeuner scanné (meal=barcode),
 # et l'accueil Sombre de P1/P2 : Calories (bouton de scan) et Macros avant / après.
@@ -2268,7 +2227,6 @@ widget p3-cal-m-1 kind=caloriesLeft family=medium scale=3 theme=dark scheme=dark
 widget p3-macros-m-0 kind=macros family=medium scale=3 theme=dark scheme=dark date=2026-12-18
 widget p3-macros-m-1 kind=macros family=medium scale=3 theme=dark scheme=dark date=2026-12-18 meal=barcode
 widget p3-streak-s kind=trainingStreak family=small scale=4 theme=dark scheme=dark date=2026-12-18
-only p3-lock p3-lk-cal-rect-0 p3-lk-cal-rect-1 p3-lk-pro-circ-0 p3-lk-pro-circ-1 p3-lk-streak-circ p3-cal-m-0 p3-cal-m-1 p3-macros-m-0 p3-macros-m-1 p3-streak-s
 # P3, demande du PDG (2026-12-06) : surtout le planning, le scan, la Live Activity d'entraînement interactive et les devoirs.
 # Écran verrouillé dessiné au montage (heure et date en Inter, comme verrou-org) ; widgets d'écran verrouillé sans bouton (devoirs en lecture).
 widget p3-lk-tt-rect kind=timetable family=rect scale=3 date=2026-12-18
@@ -2279,13 +2237,11 @@ live p3-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark 
 live p3-live-rest from=120 to=112 set=4 sets=4 done=3 total=14 restTotal=120 bg=real scheme=dark scale=3
 # Live Activity « Temps d'étude » (type study ajouté le 2026-12-06 : StudyActivityView, Annuler / Terminer), 25 min sur un cours, semaine 4 h sur 10 h.
 study p3-study course=Chemistry color=8B5CF6 elapsed=1500 week=240 goal=600 bg=real scheme=dark scale=3
-only p3-lk-tt-rect p3-lk-nc-rect p3-lk-asg-rect p3-lk-asg-rect-1 p3-live-ready p3-live-rest p3-study
 # --- Pub « Take a photo. Get your week. » (P4, c1218-1300, 2026-12-06) : après l'import de l'horaire (15 cours de l'échantillon),
 # l'accueil Sombre de P1-P3 : Horaire grand et Prochain cours petit, un lundi (date=2026-12-14, 9 h 41 : Math en cours).
 widget p4-tt-l kind=timetable family=large scale=3 theme=dark scheme=dark date=2026-12-14
 widget p4-nc-s kind=nextClass family=small scale=4 theme=dark scheme=dark date=2026-12-14
 widget p4-asg-s kind=assignments family=small scale=4 theme=dark scheme=dark date=2026-12-14
-only p4-tt-l p4-nc-s p4-asg-s
 # P4 v2 (PDG, Telegram : « Présente d'autres styles à la fin ») : le même Horaire grand du lundi 14 déc. dans 6 autres styles.
 widget p4-tt-l-light kind=timetable family=large scale=3 theme=light date=2026-12-14
 widget p4-tt-l-minimal kind=timetable family=large scale=3 theme=minimal date=2026-12-14
@@ -2293,7 +2249,6 @@ widget p4-tt-l-pastel kind=timetable family=large scale=3 theme=pastel date=2026
 widget p4-tt-l-aurora kind=timetable family=large scale=3 theme=aurora scheme=dark date=2026-12-14
 widget p4-tt-l-neon kind=timetable family=large scale=3 theme=neon scheme=dark date=2026-12-14
 widget p4-tt-l-blossom kind=timetable family=large scale=3 theme=blossom date=2026-12-14
-only p4-tt-l-light p4-tt-l-minimal p4-tt-l-pastel p4-tt-l-aurora p4-tt-l-neon p4-tt-l-blossom
 # --- Pub « Know your number before Saturday. » (c1218-0900-2, 2026-12-06) : Reste du mois moyen, accueil Sombre de P1-P4, le vendredi
 # 18 déc. ; puis 4 achats cadeaux de démonstration notés tour à tour (buy=, ajouté le 2026-12-06, catégorie 6 « Autre »), et Dépense rapide.
 widget p5-bl-m-0 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18
@@ -2303,7 +2258,6 @@ widget p5-bl-m-3 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark da
 widget p5-bl-m-4 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-18 buy=89.99|54.50|120|38
 widget p5-qe-s kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-18
 # (pièces p5-* rendues par l'[adkit-img] suivant : le commit 011cd734 est parti sous un [interne], sans rendu)
-only p5-bl-m-0 p5-bl-m-1 p5-bl-m-2 p5-bl-m-3 p5-bl-m-4 p5-qe-s
 # --- Pub « Run a small shop? Your sales, right here. » (c1220-1930-3, Mon entreprise, 2026-12-07) : Ventes du jour moyen, Objectif du mois
 # petit et Indicateurs moyen, thème Light, le dimanche 20 déc. à 9 h 41 ; -0 avant, -1 après une vente de 48 $ saisie à la main
 # (sale=, ajouté le 2026-12-07 : une commande, notée maintenant) ; puis les trois widgets en état -1 dans 6 styles.
@@ -2331,7 +2285,6 @@ widget p6-kpi-m-1-perle kind=businessKPIs family=medium scale=3 look=luxe-perle 
 widget p6-kpi-m-1-light kind=businessKPIs family=medium scale=3 theme=light date=2026-12-20 sale=48
 widget p6-kpi-m-1-dark kind=businessKPIs family=medium scale=3 theme=dark scheme=dark date=2026-12-20 sale=48
 widget p6-kpi-m-1-minimal kind=businessKPIs family=medium scale=3 theme=minimal date=2026-12-20 sale=48
-only p6-rt-m-0 p6-rt-m-1 p6-rg-s-0 p6-rg-s-1 p6-kpi-m-0 p6-kpi-m-1 p6-rt-m-1-joaillerie p6-rt-m-1-graphite p6-rt-m-1-perle p6-rt-m-1-light p6-rt-m-1-dark p6-rt-m-1-minimal p6-rg-s-1-joaillerie p6-rg-s-1-graphite p6-rg-s-1-perle p6-rg-s-1-light p6-rg-s-1-dark p6-rg-s-1-minimal p6-kpi-m-1-joaillerie p6-kpi-m-1-graphite p6-kpi-m-1-perle p6-kpi-m-1-light p6-kpi-m-1-dark p6-kpi-m-1-minimal
 # --- Pub « Same calories. Not the same protein. » (c1222-0900, Nutrition, 2026-12-07) : Calories restantes moyen, Macros moyen et
 # Protéines restantes petit, style Matcha, le mardi 22 déc. à 9 h 41, objectifs de l’app (goals=app, ceux de l’écran Nutrition) ; -0 journée sans repas (meals=none), -a et -b avec un déjeuner
 # noté (food=, ajouté le 2026-12-07) : A pâtes, sauce tomate, pain (541 kcal, ~20 g de protéines), B poulet, riz, brocoli (541 kcal,
@@ -2364,7 +2317,6 @@ widget p7-pl-s-a-light kind=proteinLeft family=small scale=4 theme=light date=20
 widget p7-pl-s-a-dark kind=proteinLeft family=small scale=4 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
 widget p7-pl-s-a-minimal kind=proteinLeft family=small scale=4 theme=minimal date=2026-12-22 goals=app meals=none food=pasta:250|tomatosauce:125|bread:40
 # (pièces p7-* rendues par le run suivant : le message du commit 4f43fb04 citait aussi le tag des écrans, la CI n’a rien rendu)
-only p7-cl-m-0 p7-cl-m-a p7-cl-m-b p7-mac-m-0 p7-mac-m-a p7-mac-m-b p7-pl-s-0 p7-pl-s-a p7-pl-s-b p7-cl-m-a-menthe p7-cl-m-a-matcha p7-cl-m-a-lin p7-cl-m-a-light p7-cl-m-a-dark p7-cl-m-a-minimal p7-mac-m-a-menthe p7-mac-m-a-matcha p7-mac-m-a-lin p7-mac-m-a-light p7-mac-m-a-dark p7-mac-m-a-minimal p7-pl-s-a-menthe p7-pl-s-a-matcha p7-pl-s-a-lin p7-pl-s-a-light p7-pl-s-a-dark p7-pl-s-a-minimal
 # c1222-0900, suite (2026-12-07) : les trois widgets en état B (poulet, riz, brocoli) dans les 6 mêmes styles, pour que la séquence
 # des styles garde les protéines restantes de l'accueil final (B) au lieu de sauter à celles de A.
 widget p7-cl-m-b-menthe kind=caloriesLeft family=medium scale=3 look=menthe-douce date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
@@ -2385,7 +2337,6 @@ widget p7-pl-s-b-lin kind=proteinLeft family=small scale=4 look=mini-papier-lin 
 widget p7-pl-s-b-light kind=proteinLeft family=small scale=4 theme=light date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
 widget p7-pl-s-b-dark kind=proteinLeft family=small scale=4 theme=dark scheme=dark date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
 widget p7-pl-s-b-minimal kind=proteinLeft family=small scale=4 theme=minimal date=2026-12-22 goals=app meals=none food=chicken:160|rice:200|broccoli:50
-only p7-cl-m-b-menthe p7-cl-m-b-matcha p7-cl-m-b-lin p7-cl-m-b-light p7-cl-m-b-dark p7-cl-m-b-minimal p7-mac-m-b-menthe p7-mac-m-b-matcha p7-mac-m-b-lin p7-mac-m-b-light p7-mac-m-b-dark p7-mac-m-b-minimal p7-pl-s-b-menthe p7-pl-s-b-matcha p7-pl-s-b-lin p7-pl-s-b-light p7-pl-s-b-dark p7-pl-s-b-minimal
 # --- Pub « Every family dinner: "So… how are your investments?" » (c1219-1300, Placements, 2026-12-07) : le mardi 22 déc. à 13 h
 # (time=, ajouté le 2026-12-07), thème Light, couleur de Finances ; portefeuille fictif d'une valeur d'environ 20 000 $ (20 158 $, +3 608 $),
 # « World ETF » générique, quatre cryptos suivies et cours fixes en $ (invest=1, AdInvest, sans réseau) ; -2 : une minute plus tard,
@@ -2396,7 +2347,6 @@ widget p8-cr-s kind=crypto family=small scale=4 theme=light accent=2F8F7A date=2
 widget p8-cr-s-2 kind=crypto family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:01 invest=2
 widget p8-wl-m kind=watchlist family=medium scale=3 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 hide=footnote
 widget p8-wl-m-2 kind=watchlist family=medium scale=3 theme=light accent=2F8F7A date=2026-12-22 time=13:01 invest=2 hide=footnote
-only p8-pf-s p8-al-s p8-cr-s p8-cr-s-2 p8-wl-m p8-wl-m-2
 # --- c1219-1930, personnalisation de l'accueil (2026-12-08) : deux styles du kit k500 (barbe-a-papa, y2k-frutiger), mêmes données et
 # tailles que k500, sans argent : Habitudes moyen à 2/3 (Reading pas coché, todo=1) puis 3/3, Calories petit à 1 122 kcal puis après
 # le repas photo noté (meal=photo, comme g144-cal-1), À venir moyen (« Today », aucune date).
@@ -2410,7 +2360,6 @@ widget p9-y2k-frutiger-habits-m-3 kind=habits family=medium scale=3 look=y2k-fru
 widget p9-y2k-frutiger-cal-s-0 kind=caloriesLeft family=small scale=4 look=y2k-frutiger
 widget p9-y2k-frutiger-cal-s-1 kind=caloriesLeft family=small scale=4 look=y2k-frutiger meal=photo
 widget p9-y2k-frutiger-upnext-m kind=upNext family=medium scale=3 look=y2k-frutiger
-only p9-barbe-a-papa-habits-m-2 p9-barbe-a-papa-habits-m-3 p9-barbe-a-papa-cal-s-0 p9-barbe-a-papa-cal-s-1 p9-barbe-a-papa-upnext-m p9-y2k-frutiger-habits-m-2 p9-y2k-frutiger-habits-m-3 p9-y2k-frutiger-cal-s-0 p9-y2k-frutiger-cal-s-1 p9-y2k-frutiger-upnext-m
 
 # c1223-0900-2 « What's your deadlift PR? » (Fitness, 2026-12-08) : Records et Séance du jour moyens, Série d'entraînement petit,
 # en Carbone rouge sombre puis dans 6 styles, sans date= (données du jour du run, comme les écrans p10) ; fitness=full : la séance
@@ -2436,7 +2385,6 @@ widget p10-streak-s-dark kind=trainingStreak family=small scale=4 theme=dark sch
 widget p10-records-m-monochrome kind=personalRecords family=medium scale=3 theme=monochrome scheme=dark fitness=full render=snapshot
 widget p10-today-m-monochrome kind=todaysWorkout family=medium scale=3 theme=monochrome scheme=dark fitness=full render=snapshot
 widget p10-streak-s-monochrome kind=trainingStreak family=small scale=4 theme=monochrome scheme=dark fitness=full render=snapshot
-only p10-records-m-carbon p10-today-m-carbon p10-streak-s-carbon p10-records-m-sp-scoreboard p10-today-m-sp-scoreboard p10-streak-s-sp-scoreboard p10-records-m-sp-salle p10-today-m-sp-salle p10-streak-s-sp-salle p10-records-m-brut-carbone p10-today-m-brut-carbone p10-streak-s-brut-carbone p10-records-m-sp-stade p10-today-m-sp-stade p10-streak-s-sp-stade p10-records-m-dark p10-today-m-dark p10-streak-s-dark p10-records-m-monochrome p10-today-m-monochrome p10-streak-s-monochrome
 
 # Pub « Your day in two sentences. » (c1223-1300-2, 23 déc. 13 h, 2026-12-08) : le Résumé intelligent (texte de repli, sans
 # Apple Intelligence), les Tâches et les Calories restantes, à 13 h 00, avec la réunion d'équipe de la démo à 14 h, 3 tâches ouvertes
@@ -2466,7 +2414,6 @@ widget p11-cal-s-dark kind=caloriesLeft family=small scale=4 look=dark scheme=da
 widget p11-summary-m-3-minimal kind=aiSummary family=medium scale=3 look=minimal scheme=light date=2026-12-23 time=13:00 tasks=Call%20the%20dentist|Buy%20groceries|Send%20the%20report food=burrito:234 clock=12 render=snapshot done=2
 widget p11-tasks-m-3-minimal kind=tasks family=medium scale=3 look=minimal scheme=light date=2026-12-23 time=13:00 tasks=Call%20the%20dentist|Buy%20groceries|Send%20the%20report food=burrito:234 clock=12 render=snapshot done=2
 widget p11-cal-s-minimal kind=caloriesLeft family=small scale=4 look=minimal scheme=light date=2026-12-23 time=13:00 tasks=Call%20the%20dentist|Buy%20groceries|Send%20the%20report food=burrito:234 clock=12 render=snapshot
-only p11-summary-m p11-summary-m-2 p11-summary-m-3 p11-tasks-m p11-tasks-m-2 p11-tasks-m-3 p11-cal-s p11-summary-m-3-brume p11-tasks-m-3-brume p11-cal-s-brume p11-summary-m-3-zen p11-tasks-m-3-zen p11-cal-s-zen p11-summary-m-3-encre p11-tasks-m-3-encre p11-cal-s-encre p11-summary-m-3-dark p11-tasks-m-3-dark p11-cal-s-dark p11-summary-m-3-minimal p11-tasks-m-3-minimal p11-cal-s-minimal
 # --- Pub « Day 27 » (2026-12-14) : Reste du mois au 27, trois niveaux de dépenses déjà faites (A 900, B 1100, C 1300), avant / après l'essence (38 $, Transport)
 widget d27-bl-a0 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=900@6
 widget d27-bl-a1 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=900@6|38@2
@@ -2476,29 +2423,23 @@ widget d27-bl-c0 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark da
 widget d27-bl-c1 kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1300@6|38@2
 widget d27-qe-s0 kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-27 time=18:40
 widget d27-qe-s1 kind=quickExpense family=small scale=4 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=38@2
-only d27-bl-a0 d27-bl-a1 d27-bl-b0 d27-bl-b1 d27-bl-c0 d27-bl-c1 d27-qe-s0 d27-qe-s1
 # Day 27 : l'essence en Transport (catégorie 3, pas 2 = Restaurants)
 widget d27-bl-c1t kind=budgetLeft family=medium scale=3 theme=dark scheme=dark date=2026-12-27 time=18:40 buy=1300@6|38@3
-only d27-bl-c1t
 # --- Pub « Exam week » (2026-12-14) : widget Tâches, révisions, 0 à 3 cochées (la cochée descend, barrée)
 widget e6-tasks-m-0 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot
 widget e6-tasks-m-1 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=1
 widget e6-tasks-m-2 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=2
 widget e6-tasks-m-3 kind=tasks family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 tasks=Review%20Bio%20ch.%204|Math%20practice%20exam|Bio%20flashcards render=snapshot done=3
-only e6-tasks-m-0 e6-tasks-m-1 e6-tasks-m-2 e6-tasks-m-3
 # --- Pub « Exam week » : grand widget Weekly Schedule rempli (15 cours), semaine du 14 au 20 déc.
 widget e6-timetable-l kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 render=snapshot
-only e6-timetable-l
 # --- Pub « Exam week » : horaire aux couleurs harmonieuses (demande du PDG du 2026-12-13), trois propositions
 widget e6-timetable-l-harmonie kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=harmonie render=snapshot
 widget e6-timetable-l-douce kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=harmonieDouce render=snapshot
 widget e6-timetable-l-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
 widget e6-timetable-m-harmonie kind=timetable family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=harmonie render=snapshot
-only e6-timetable-l-harmonie e6-timetable-l-douce e6-timetable-l-ocean e6-timetable-m-harmonie
 
 # Exam week : horaire moyen en palette océan (choix du PDG, 2026-12-13)
 widget e6-timetable-m-ocean kind=timetable family=medium scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
-only e6-timetable-m-ocean
 
 # Pub « Principale Express v11 » (2026-12-14 19:00) : même accueil sombre avant/après, Studio sans cadenas, 3 styles candidats (PDG, 2026-12-13)
 widget x11-tasks-s-dark-0 kind=tasks family=small scale=4 theme=dark scheme=dark date=2026-12-14 time=19:00 tasks=Buy%20milk|Gym%20bag|Pay%20rent render=snapshot
@@ -2517,7 +2458,6 @@ widget x11-tasks-s-sp-stade-1 kind=tasks family=small scale=4 look=sp-stade date
 widget x11-cal-m-sp-stade-1 kind=caloriesLeft family=medium scale=3 look=sp-stade date=2026-12-14 time=19:00 meal=photo render=snapshot
 widget x11-habits-m-sp-stade-1 kind=habits family=medium scale=3 look=sp-stade date=2026-12-14 time=19:00 todo=1 render=snapshot
 styles x11-studio kind=caloriesLeft family=medium cols=1 ids=coquette-ruban,jeu-arcade,sp-stade scale=3 nolock=1 date=2026-12-14 time=19:00 meal=photo
-only x11-tasks-s-dark-0 x11-tasks-s-dark-1 x11-cal-m-dark-0 x11-cal-m-dark-1 x11-habits-m-dark-0 x11-habits-m-dark-1 x11-tasks-s-coquette-ruban-1 x11-cal-m-coquette-ruban-1 x11-habits-m-coquette-ruban-1 x11-tasks-s-jeu-arcade-1 x11-cal-m-jeu-arcade-1 x11-habits-m-jeu-arcade-1 x11-tasks-s-sp-stade-1 x11-cal-m-sp-stade-1 x11-habits-m-sp-stade-1 x11-studio
 
 # Express v11 : style final « graphite carbon » demandé par le PDG (2026-12-13) — Graphite (prime-graphite), Carbone (brut-carbone) et thème Carbon, pour choisir le bon
 widget x11-tasks-s-prime-graphite-1 kind=tasks family=small scale=4 look=prime-graphite date=2026-12-14 time=19:00 tasks=Buy%20milk|Gym%20bag|Pay%20rent done=1 render=snapshot
@@ -2531,22 +2471,18 @@ widget x11-cal-m-carbon-1 kind=caloriesLeft family=medium scale=3 theme=carbon s
 widget x11-habits-m-carbon-1 kind=habits family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=19:00 todo=1 render=snapshot
 styles x11-studio-graphite kind=caloriesLeft family=medium cols=1 ids=coquette-ruban,jeu-arcade,prime-graphite scale=3 nolock=1 date=2026-12-14 time=19:00 meal=photo
 styles x11-studio-carbone kind=caloriesLeft family=medium cols=1 ids=coquette-ruban,jeu-arcade,brut-carbone scale=3 nolock=1 date=2026-12-14 time=19:00 meal=photo
-only x11-tasks-s-prime-graphite-1 x11-cal-m-prime-graphite-1 x11-habits-m-prime-graphite-1 x11-tasks-s-brut-carbone-1 x11-cal-m-brut-carbone-1 x11-habits-m-brut-carbone-1 x11-tasks-s-carbon-1 x11-cal-m-carbon-1 x11-habits-m-carbon-1 x11-studio-graphite x11-studio-carbone
 # --- Pub 14 h v4 (2026-12-13) : accueil fond Chrono Clouds (n° 150) + widgets carbone (n° 60), 4 moyens : Nutrition, Volume, Planning, Habitudes ---
 widget p14-cal-m-carbon-0 kind=caloriesLeft family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 render=snapshot
 widget p14-cal-m-carbon-1 kind=caloriesLeft family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 meal=photo render=snapshot
 widget p14-vol-m-carbon kind=weeklyVolume family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-14 time=9:41 fitness=full render=snapshot
 widget p14-upnext-m-carbon kind=upNext family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 render=snapshot
 widget p14-habits-m-carbon kind=habits family=medium scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 todo=1 render=snapshot
-only p14-cal-m-carbon-0 p14-cal-m-carbon-1 p14-vol-m-carbon p14-upnext-m-carbon p14-habits-m-carbon
 # --- Pub 14 h v5 (2026-12-13) : grand horaire de la semaine (cours océan) et séance du jour, en carbone ---
 widget p14-timetable-l-carbon kind=timetable family=large scale=3 theme=carbon scheme=dark date=2026-12-14 time=9:41 courses=ocean render=snapshot
 widget p14-today-m-carbon kind=todaysWorkout family=medium scale=3 theme=carbon accent=E5383B scheme=dark date=2026-12-14 time=9:41 fitness=full render=snapshot
-only p14-timetable-l-carbon p14-today-m-carbon
 
 # --- Couverture Instagram n° 6 (2026-12-13) : grand horaire clair, cours océan ---
 widget ig-timetable-l-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=07:30 courses=ocean render=snapshot
-only ig-timetable-l-ocean
 
 # --- Pub « vitrine » (PDG, 2026-12-14) : accueils réels par usage (gros widget, apps groupées, widget complémentaire) ; widgets combinés du Studio ---
 widget vt-upNext-s-carbon kind=upNext family=small scale=4 theme=carbon scheme=dark date=2026-12-14 time=9:41 render=snapshot
@@ -2564,17 +2500,14 @@ widget vt-timetable-l-mini-suisse kind=timetable family=large scale=3 look=mini-
 widget vt-upNext-s-mini-suisse kind=upNext family=small scale=4 look=mini-suisse date=2026-12-14 time=9:41
 widget vt-duo-focus-verre-fume kind=upNext parts=upNext+tasks family=medium scale=3 look=verre-fume date=2026-12-14 time=9:41
 widget vt-habits-m-verre-fume kind=habits family=medium scale=3 look=verre-fume date=2026-12-14 time=9:41
-only vt-upNext-s-carbon vt-duo-calprot-chrome-liquide vt-todaysWorkout-m-chrome-liquide vt-duo-money-nat-ocean vt-spending-m-nat-ocean vt-habits-l-prime-carte-noire vt-habitStreak-s-prime-carte-noire vt-duo-gym-rouge-a-levres vt-volume-m-rouge-a-levres vt-duo-day-riche-bordeaux-or vt-upNext-m-riche-bordeaux-or vt-timetable-l-mini-suisse vt-upNext-s-mini-suisse vt-duo-focus-verre-fume vt-habits-m-verre-fume
 # Swiss Study : l'horaire « mini-suisse » sort presque vide ; horaire clair, cours océan (comme la couverture n° 6)
 widget vt-timetable-l-light-ocean kind=timetable family=large scale=3 theme=light scheme=light date=2026-12-14 time=9:41 courses=ocean render=snapshot
-only vt-timetable-l-light-ocean
 
 # --- Pub « 4 plans » (PDG, 2026-12-14) : la création de « How to get this Home Screen » refaite sur l'accueil Chrono Clouds
 # (fond nuages, thème Carbon sombre), avec les mêmes widgets et les mêmes données (Habitudes moyen, Calories petit, Tâches moyen) ---
 widget q4-habits-m-carbon kind=habits family=medium scale=3 theme=carbon scheme=dark date=2026-12-13 lights=full render=snapshot
 widget q4-tasks-m-carbon kind=tasks family=medium scale=3 theme=carbon scheme=dark tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back render=snapshot
 widget q4-caloriesLeft-s-carbon kind=caloriesLeft family=small scale=4 theme=carbon scheme=dark render=snapshot
-only q4-habits-m-carbon q4-tasks-m-carbon q4-caloriesLeft-s-carbon
 # --- Pub « Before customizing / vs after » à la mikeevx (PDG, 2026-12-15) : écran verrouillé Ardane sur le fond chrome noir
 # (Planning et Calories en rectangle, séance en cours en Live Activity), puis l'accueil chrome et sa page 2 avec l'horaire en grand.
 widget mk-timetable-l-chrome kind=timetable family=large scale=3 look=chrome-liquide courses=mono date=2026-12-14 time=9:41
@@ -2583,15 +2516,12 @@ widget mk-lock-cal-rect kind=caloriesLeft family=rect scale=4 date=2026-12-14 ti
 widget mk-lock-pro-circ kind=proteinLeft family=circular scale=4 date=2026-12-14 time=9:41
 live mk-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3
 live mk-live-rest from=90 to=82 set=3 sets=4 done=2 total=14 restTotal=90 bg=real scheme=dark scale=3
-only mk-timetable-l-chrome mk-lock-timetable-rect mk-lock-cal-rect mk-lock-pro-circ mk-live-ready mk-live-rest
 # Règle du PDG (2026-12-15) : l'horaire seulement en grand, jamais scindé (chiffre à gauche, petite grille à droite) ; deux essais pleine largeur.
 widget mk-timetable-l-chrome-graph kind=timetable family=large scale=3 look=chrome-liquide courses=mono layout=graph date=2026-12-14 time=9:41
 widget mk-timetable-l-chrome-vertical kind=timetable family=large scale=3 look=chrome-liquide courses=mono layout=vertical date=2026-12-14 time=9:41
-only mk-timetable-l-chrome-graph mk-timetable-l-chrome-vertical
 
 # --- Pub « Which one is yours? » (2026-12-16) : Habitudes en Ballet rose, comme Dépenses du mois de l'accueil Nuages pastel ---
 widget w16-habits-m-look-ballet-rose kind=habits family=medium scale=3 look=ballet-rose
-only w16-habits-m-look-ballet-rose
 
 # --- Fonds « Apple Pro » (2026-12-16) : widgets assortis aux 17 fonds choisis par le PDG, 2 accueils par fond (plan : ~/ardane-tools/campaign/pro17/plan.json) ---
 widget p17-tasks-m-neon-halo-bleu kind=tasks family=medium scale=3 look=neon-halo-bleu
@@ -2664,7 +2594,6 @@ widget p17-fitnessDashboard-l-y2k-soda-citron kind=fitnessDashboard family=large
 widget p17-habits-m-y2k-soda-citron kind=habits family=medium scale=3 look=y2k-soda-citron
 widget p17-hydration-s-y2k-soda-citron kind=hydration family=small scale=4 look=y2k-soda-citron
 widget p17-trainingStreak-s-y2k-soda-citron kind=trainingStreak family=small scale=4 look=y2k-soda-citron
-only p17-tasks-m-neon-halo-bleu p17-upNext-m-neon-halo-bleu p17-yearDots-l-neon-halo-bleu p17-habits-m-bulle-savon p17-hydration-s-bulle-savon p17-trainingStreak-s-bulle-savon p17-calendar-l-bulle-savon p17-todaysWorkout-m-neon-pulsar p17-macros-m-neon-pulsar p17-tripCountdown-s-neon-pulsar p17-budgetLeft-s-neon-pulsar p17-mrr-s-neon-pulsar p17-revenueTrend-m-alu-anodise p17-businessKPIs-m-alu-anodise p17-budgetLeft-s-alu-anodise p17-spendingByCategory-m-alu-anodise p17-savingsGoal-s-alu-anodise p17-fitnessDashboard-l-aura-braise p17-caloriesLeft-s-aura-braise p17-habitStreak-s-aura-braise p17-focus-s-aura-braise p17-nextClass-s-aquarium p17-assignments-m-aquarium p17-nextExam-s-aquarium p17-todaysWorkout-m-aquarium p17-macros-m-aquarium p17-habits-l-prisme p17-tasks-m-prisme p17-upNext-m-prisme p17-budgetLeft-s-aura-lune p17-spendingByCategory-m-aura-lune p17-savingsGoal-s-aura-lune p17-yearDots-l-aura-lune p17-caloriesLeft-s-neon-miami p17-habitStreak-s-neon-miami p17-focus-s-neon-miami p17-revenueTrend-m-neon-miami p17-businessKPIs-m-neon-miami p17-todaysWorkout-m-miel-rose p17-macros-m-miel-rose p17-tripCountdown-s-miel-rose p17-budgetLeft-s-miel-rose p17-mrr-s-miel-rose p17-revenueTrend-m-chrome-liquide p17-businessKPIs-m-chrome-liquide p17-fitnessDashboard-l-chrome-liquide p17-nextClass-s-aura-sable p17-assignments-m-aura-sable p17-nextExam-s-aura-sable p17-habits-l-aura-sable p17-budgetLeft-s-pivoine p17-spendingByCategory-m-pivoine p17-savingsGoal-s-pivoine p17-caloriesLeft-s-pivoine p17-habitStreak-s-pivoine p17-focus-s-pivoine p17-tasks-m-prime-carte-noire p17-upNext-m-prime-carte-noire p17-fitnessDashboard-l-prime-carte-noire p17-habits-m-eau-claire p17-hydration-s-eau-claire p17-trainingStreak-s-eau-claire p17-calendar-l-eau-claire p17-todaysWorkout-m-aura-thatgirl p17-macros-m-aura-thatgirl p17-yearDots-l-aura-thatgirl p17-fitnessDashboard-l-y2k-soda-citron p17-habits-m-y2k-soda-citron p17-hydration-s-y2k-soda-citron p17-trainingStreak-s-y2k-soda-citron
 
 # --- Fonds « Apple Pro » : correctifs (Hydratation vide -> Calories ; planning remplacé par Dépenses du mois, demande du PDG) ---
 widget p17-spendingByCategory-m-neon-halo-bleu kind=spendingByCategory family=medium scale=3 look=neon-halo-bleu
@@ -2673,12 +2602,10 @@ widget p17-spendingByCategory-m-prisme kind=spendingByCategory family=medium sca
 widget p17-spendingByCategory-m-prime-carte-noire kind=spendingByCategory family=medium scale=3 look=prime-carte-noire
 widget p17-caloriesLeft-s-eau-claire kind=caloriesLeft family=small scale=4 look=eau-claire
 widget p17-caloriesLeft-s-y2k-soda-citron kind=caloriesLeft family=small scale=4 look=y2k-soda-citron
-only p17-spendingByCategory-m-neon-halo-bleu p17-caloriesLeft-s-bulle-savon p17-spendingByCategory-m-prisme p17-spendingByCategory-m-prime-carte-noire p17-caloriesLeft-s-eau-claire p17-caloriesLeft-s-y2k-soda-citron
 
 # --- 2026-12-17 : pub Which one is yours? v6, écran verrouillé vert (fond P24) : séance de musculation en cours en Live Activity, couleur Pistache
 live wo-live-ready-pistachio state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3 style=pistachio
 live wo-live-rest-pistachio from=90 to=88 set=3 sets=4 done=2 total=14 restTotal=90 bg=real scheme=dark scale=3 style=pistachio
-only wo-live-ready-pistachio wo-live-rest-pistachio
 
 # --- 2026-12-17 : pub « My 2026 portfolio » v2 (c1219-1300) : mêmes widgets Finances que p8 (portefeuille fictif, cours fixes),
 # dans le style « aquarium » assorti au fond vert aurore pro-07 de l'accueil Ardane de la pub ---
@@ -2686,7 +2613,6 @@ widget p9-pf-s-aquarium kind=portfolio family=small scale=4 look=aquarium date=2
 widget p9-al-s-aquarium kind=allocation family=small scale=4 look=aquarium date=2026-12-22 time=13:00 invest=1
 widget p9-wl-m-aquarium kind=watchlist family=medium scale=3 look=aquarium date=2026-12-22 time=13:00 invest=1 hide=footnote
 widget p9-wl-m-2-aquarium kind=watchlist family=medium scale=3 look=aquarium date=2026-12-22 time=13:01 invest=2 hide=footnote
-only p9-pf-s-aquarium p9-al-s-aquarium p9-wl-m-aquarium p9-wl-m-2-aquarium
 
 # --- 2026-12-17 : pub « My 2026 portfolio » v1 : Répartition (petit) qui montre toute la répartition (Crypto, ETF, Actions, Liquidités)
 # au lieu de la seule ligne Crypto ; même thème que p8-al-s (Light, couleur de Finances, portefeuille fictif). Trois mises en page à comparer.
@@ -2694,7 +2620,6 @@ widget p8-al-s-list kind=allocation family=small scale=4 theme=light accent=2F8F
 widget p8-al-s-data kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=data
 widget p8-al-s-progress kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=progress
 widget p8-al-s-graph kind=allocation family=small scale=4 theme=light accent=2F8F7A date=2026-12-22 time=13:00 invest=1 layout=graph
-only p8-al-s-list p8-al-s-data p8-al-s-progress p8-al-s-graph
 
 # --- Pub « Symbiote » (2026-12-17) : widgets sport en verre sombre, liseré rouge (référence du PDG), et modes iOS Clair / Teinté.
 # a) couleur : thème Carbone, accent rouge, bordure « glow » fine rouge
@@ -2717,7 +2642,6 @@ widget sy-nextSet-s-clear kind=nextSet family=small scale=4 theme=carbon scheme=
 widget sy-records-s-clear kind=personalRecords family=small scale=4 theme=carbon scheme=dark mode=clear
 widget sy-streak-s-clear kind=trainingStreak family=small scale=4 theme=carbon scheme=dark mode=clear
 widget sy-volume-m-clear kind=weeklyVolume family=medium scale=3 theme=carbon scheme=dark mode=clear
-only sy-nextSet-s-glow sy-records-s-glow sy-streak-s-glow sy-volume-m-glow sy-nextSet-s-lg sy-records-s-lg sy-streak-s-lg sy-volume-m-lg sy-nextSet-s-tinted sy-records-s-tinted sy-streak-s-tinted sy-volume-m-tinted sy-nextSet-s-clear sy-records-s-clear sy-streak-s-clear sy-volume-m-clear
 
 # --- 2026-12-18 : « Your lock screen » v7 (remise aux règles, publication samedi 19 déc. 9 h) : mêmes pièces que P3, datées du samedi 19.
 lock p7-lock setup=graphite scale=3 date=2026-12-19
@@ -2732,7 +2656,6 @@ widget p7-lk-cal-rect-1 kind=caloriesLeft family=rect scale=3 date=2026-12-19 me
 live p7-live-ready state=ready set=3 sets=4 done=2 total=14 bg=real scheme=dark scale=3
 live p7-live-rest from=120 to=112 set=4 sets=4 done=3 total=14 restTotal=120 bg=real scheme=dark scale=3
 study p7-study course=Chemistry color=8B5CF6 elapsed=1500 week=240 goal=600 bg=real scheme=dark scale=3
-only p7-lock p7-lk-nc-rect p7-lk-tt-rect p7-lk-asg-rect p7-lk-asg-rect-1 p7-lk-pro-circ-0 p7-lk-pro-circ-1 p7-lk-cal-rect-0 p7-lk-cal-rect-1 p7-live-ready p7-live-rest p7-study
 
 # --- 2026-12-18 : « 144 times today » v4 (remise aux règles de c1214-1300-2, samedi 19 déc.) : accueil aéré 1 moyen + 2 petits, style Matcha sur fond mousse-foret-1.
 widget g4-tasks-0-m kind=tasks family=medium scale=3 look=aura-matcha date=2026-12-19 tasks=Make%20the%20bed|Stretch%20for%20ten%20minutes|Book%20the%20pilates%20class|Text%20Mom%20back done=0
@@ -2745,7 +2668,6 @@ widget g4-habits-1-s kind=habits family=small scale=4 look=aura-matcha date=2026
 widget g4-habits-0-s kind=habits family=small scale=4 look=aura-matcha date=2026-12-19 lights=full
 widget g4-cal-0-s kind=caloriesLeft family=small scale=4 look=aura-matcha date=2026-12-19 render=snapshot
 widget g4-cal-1-s kind=caloriesLeft family=small scale=4 look=aura-matcha date=2026-12-19 meal=photo render=snapshot
-only g4-tasks-0-m g4-tasks-1-m g4-tasks-2-m g4-tasks-3-m g4-habits-3-s g4-habits-2-s g4-habits-1-s g4-habits-0-s g4-cal-0-s g4-cal-1-s
 
 # Thèmes de l'avant-après du 18 déc. (5 accueils proposés au PDG : 1 moyen + 2 petits par thème)
 widget aa-t1-0-m kind=habits family=medium scale=3 look=luxe-soleil date=2026-12-30 clock=12
@@ -2763,7 +2685,6 @@ widget aa-t4-2-s kind=trainingStreak family=small scale=4 look=ballet-rose date=
 widget aa-t5-0-m kind=spendingByCategory family=medium scale=3 look=riche-marbre date=2026-12-20 clock=12
 widget aa-t5-1-s kind=savingsGoal family=small scale=4 look=riche-marbre date=2026-12-20 clock=12
 widget aa-t5-2-s kind=budgetLeft family=small scale=4 look=riche-marbre date=2026-12-20 clock=12
-only aa-t1-0-m aa-t1-1-s aa-t1-2-s aa-t2-0-m aa-t2-1-s aa-t2-2-s aa-t3-0-m aa-t3-1-s aa-t3-2-s aa-t4-0-m aa-t4-1-s aa-t4-2-s aa-t5-0-m aa-t5-1-s aa-t5-2-s
 
 # Banque de widgets (règle du PDG du 18 déc. : toujours plus que la demande) : 10 styles x 18 widgets, datés du 20 déc. 2026
 widget bq-luxe-soleil-habits-m kind=habits family=medium scale=3 look=luxe-soleil date=2026-12-20 clock=12
@@ -2946,7 +2867,6 @@ widget bq-verre-fume-upNext-m kind=upNext family=medium scale=3 look=verre-fume 
 widget bq-verre-fume-habitStreak-s kind=habitStreak family=small scale=4 look=verre-fume date=2026-12-20 clock=12
 widget bq-verre-fume-macros-s kind=macros family=small scale=4 look=verre-fume date=2026-12-20 clock=12
 widget bq-verre-fume-quote-s kind=quote family=small scale=4 look=verre-fume date=2026-12-20 clock=12
-only bq-luxe-soleil-habits-m bq-luxe-soleil-habits-s bq-luxe-soleil-tasks-m bq-luxe-soleil-caloriesLeft-s bq-luxe-soleil-budgetLeft-s bq-luxe-soleil-savingsGoal-s bq-luxe-soleil-savingsGoal-m bq-luxe-soleil-countdown-s bq-luxe-soleil-spendingByCategory-m bq-luxe-soleil-nextExam-s bq-luxe-soleil-assignments-m bq-luxe-soleil-focus-s bq-luxe-soleil-trainingStreak-s bq-luxe-soleil-todaysWorkout-m bq-luxe-soleil-upNext-m bq-luxe-soleil-habitStreak-s bq-luxe-soleil-macros-s bq-luxe-soleil-quote-s bq-riche-bordeaux-or-habits-m bq-riche-bordeaux-or-habits-s bq-riche-bordeaux-or-tasks-m bq-riche-bordeaux-or-caloriesLeft-s bq-riche-bordeaux-or-budgetLeft-s bq-riche-bordeaux-or-savingsGoal-s bq-riche-bordeaux-or-savingsGoal-m bq-riche-bordeaux-or-countdown-s bq-riche-bordeaux-or-spendingByCategory-m bq-riche-bordeaux-or-nextExam-s bq-riche-bordeaux-or-assignments-m bq-riche-bordeaux-or-focus-s bq-riche-bordeaux-or-trainingStreak-s bq-riche-bordeaux-or-todaysWorkout-m bq-riche-bordeaux-or-upNext-m bq-riche-bordeaux-or-habitStreak-s bq-riche-bordeaux-or-macros-s bq-riche-bordeaux-or-quote-s bq-ill-carnet-habits-m bq-ill-carnet-habits-s bq-ill-carnet-tasks-m bq-ill-carnet-caloriesLeft-s bq-ill-carnet-budgetLeft-s bq-ill-carnet-savingsGoal-s bq-ill-carnet-savingsGoal-m bq-ill-carnet-countdown-s bq-ill-carnet-spendingByCategory-m bq-ill-carnet-nextExam-s bq-ill-carnet-assignments-m bq-ill-carnet-focus-s bq-ill-carnet-trainingStreak-s bq-ill-carnet-todaysWorkout-m bq-ill-carnet-upNext-m bq-ill-carnet-habitStreak-s bq-ill-carnet-macros-s bq-ill-carnet-quote-s bq-ballet-rose-habits-m bq-ballet-rose-habits-s bq-ballet-rose-tasks-m bq-ballet-rose-caloriesLeft-s bq-ballet-rose-budgetLeft-s bq-ballet-rose-savingsGoal-s bq-ballet-rose-savingsGoal-m bq-ballet-rose-countdown-s bq-ballet-rose-spendingByCategory-m bq-ballet-rose-nextExam-s bq-ballet-rose-assignments-m bq-ballet-rose-focus-s bq-ballet-rose-trainingStreak-s bq-ballet-rose-todaysWorkout-m bq-ballet-rose-upNext-m bq-ballet-rose-habitStreak-s bq-ballet-rose-macros-s bq-ballet-rose-quote-s bq-riche-marbre-habits-m bq-riche-marbre-habits-s bq-riche-marbre-tasks-m bq-riche-marbre-caloriesLeft-s bq-riche-marbre-budgetLeft-s bq-riche-marbre-savingsGoal-s bq-riche-marbre-savingsGoal-m bq-riche-marbre-countdown-s bq-riche-marbre-spendingByCategory-m bq-riche-marbre-nextExam-s bq-riche-marbre-assignments-m bq-riche-marbre-focus-s bq-riche-marbre-trainingStreak-s bq-riche-marbre-todaysWorkout-m bq-riche-marbre-upNext-m bq-riche-marbre-habitStreak-s bq-riche-marbre-macros-s bq-riche-marbre-quote-s bq-givre-habits-m bq-givre-habits-s bq-givre-tasks-m bq-givre-caloriesLeft-s bq-givre-budgetLeft-s bq-givre-savingsGoal-s bq-givre-savingsGoal-m bq-givre-countdown-s bq-givre-spendingByCategory-m bq-givre-nextExam-s bq-givre-assignments-m bq-givre-focus-s bq-givre-trainingStreak-s bq-givre-todaysWorkout-m bq-givre-upNext-m bq-givre-habitStreak-s bq-givre-macros-s bq-givre-quote-s bq-riche-velours-habits-m bq-riche-velours-habits-s bq-riche-velours-tasks-m bq-riche-velours-caloriesLeft-s bq-riche-velours-budgetLeft-s bq-riche-velours-savingsGoal-s bq-riche-velours-savingsGoal-m bq-riche-velours-countdown-s bq-riche-velours-spendingByCategory-m bq-riche-velours-nextExam-s bq-riche-velours-assignments-m bq-riche-velours-focus-s bq-riche-velours-trainingStreak-s bq-riche-velours-todaysWorkout-m bq-riche-velours-upNext-m bq-riche-velours-habitStreak-s bq-riche-velours-macros-s bq-riche-velours-quote-s bq-menthe-douce-habits-m bq-menthe-douce-habits-s bq-menthe-douce-tasks-m bq-menthe-douce-caloriesLeft-s bq-menthe-douce-budgetLeft-s bq-menthe-douce-savingsGoal-s bq-menthe-douce-savingsGoal-m bq-menthe-douce-countdown-s bq-menthe-douce-spendingByCategory-m bq-menthe-douce-nextExam-s bq-menthe-douce-assignments-m bq-menthe-douce-focus-s bq-menthe-douce-trainingStreak-s bq-menthe-douce-todaysWorkout-m bq-menthe-douce-upNext-m bq-menthe-douce-habitStreak-s bq-menthe-douce-macros-s bq-menthe-douce-quote-s bq-pivoine-habits-m bq-pivoine-habits-s bq-pivoine-tasks-m bq-pivoine-caloriesLeft-s bq-pivoine-budgetLeft-s bq-pivoine-savingsGoal-s bq-pivoine-savingsGoal-m bq-pivoine-countdown-s bq-pivoine-spendingByCategory-m bq-pivoine-nextExam-s bq-pivoine-assignments-m bq-pivoine-focus-s bq-pivoine-trainingStreak-s bq-pivoine-todaysWorkout-m bq-pivoine-upNext-m bq-pivoine-habitStreak-s bq-pivoine-macros-s bq-pivoine-quote-s bq-verre-fume-habits-m bq-verre-fume-habits-s bq-verre-fume-tasks-m bq-verre-fume-caloriesLeft-s bq-verre-fume-budgetLeft-s bq-verre-fume-savingsGoal-s bq-verre-fume-savingsGoal-m bq-verre-fume-countdown-s bq-verre-fume-spendingByCategory-m bq-verre-fume-nextExam-s bq-verre-fume-assignments-m bq-verre-fume-focus-s bq-verre-fume-trainingStreak-s bq-verre-fume-todaysWorkout-m bq-verre-fume-upNext-m bq-verre-fume-habitStreak-s bq-verre-fume-macros-s bq-verre-fume-quote-s
 
 # Banque 2 (18 déc., retours du PDG sur la planche de 15 thèmes) : 10 nouveaux styles x 18 widgets + essais de marbre noir veiné d'or
 widget bq-riche-emeraude-or-habits-m kind=habits family=medium scale=3 look=riche-emeraude-or date=2026-12-20 clock=12
@@ -3141,7 +3061,6 @@ widget bq-marbre-or-upNext-m kind=upNext family=medium scale=3 look=riche-marbre
 widget bq-marbre-or-budgetLeft-s kind=budgetLeft family=small scale=4 look=riche-marbre date=2026-12-20 clock=12 recolor=C9A227
 widget bq-marbre-or-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-marbre date=2026-12-20 clock=12 recolor=C9A227
 widget bq-marbre-or-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=riche-marbre date=2026-12-20 clock=12 recolor=C9A227
-only bq-riche-emeraude-or-habits-m bq-riche-emeraude-or-habits-s bq-riche-emeraude-or-tasks-m bq-riche-emeraude-or-caloriesLeft-s bq-riche-emeraude-or-budgetLeft-s bq-riche-emeraude-or-savingsGoal-s bq-riche-emeraude-or-savingsGoal-m bq-riche-emeraude-or-countdown-s bq-riche-emeraude-or-spendingByCategory-m bq-riche-emeraude-or-nextExam-s bq-riche-emeraude-or-assignments-m bq-riche-emeraude-or-focus-s bq-riche-emeraude-or-trainingStreak-s bq-riche-emeraude-or-todaysWorkout-m bq-riche-emeraude-or-upNext-m bq-riche-emeraude-or-habitStreak-s bq-riche-emeraude-or-macros-s bq-riche-emeraude-or-quote-s bq-luxe-noir-or-habits-m bq-luxe-noir-or-habits-s bq-luxe-noir-or-tasks-m bq-luxe-noir-or-caloriesLeft-s bq-luxe-noir-or-budgetLeft-s bq-luxe-noir-or-savingsGoal-s bq-luxe-noir-or-savingsGoal-m bq-luxe-noir-or-countdown-s bq-luxe-noir-or-spendingByCategory-m bq-luxe-noir-or-nextExam-s bq-luxe-noir-or-assignments-m bq-luxe-noir-or-focus-s bq-luxe-noir-or-trainingStreak-s bq-luxe-noir-or-todaysWorkout-m bq-luxe-noir-or-upNext-m bq-luxe-noir-or-habitStreak-s bq-luxe-noir-or-macros-s bq-luxe-noir-or-quote-s bq-riche-ebene-habits-m bq-riche-ebene-habits-s bq-riche-ebene-tasks-m bq-riche-ebene-caloriesLeft-s bq-riche-ebene-budgetLeft-s bq-riche-ebene-savingsGoal-s bq-riche-ebene-savingsGoal-m bq-riche-ebene-countdown-s bq-riche-ebene-spendingByCategory-m bq-riche-ebene-nextExam-s bq-riche-ebene-assignments-m bq-riche-ebene-focus-s bq-riche-ebene-trainingStreak-s bq-riche-ebene-todaysWorkout-m bq-riche-ebene-upNext-m bq-riche-ebene-habitStreak-s bq-riche-ebene-macros-s bq-riche-ebene-quote-s bq-luxe-rose-or-habits-m bq-luxe-rose-or-habits-s bq-luxe-rose-or-tasks-m bq-luxe-rose-or-caloriesLeft-s bq-luxe-rose-or-budgetLeft-s bq-luxe-rose-or-savingsGoal-s bq-luxe-rose-or-savingsGoal-m bq-luxe-rose-or-countdown-s bq-luxe-rose-or-spendingByCategory-m bq-luxe-rose-or-nextExam-s bq-luxe-rose-or-assignments-m bq-luxe-rose-or-focus-s bq-luxe-rose-or-trainingStreak-s bq-luxe-rose-or-todaysWorkout-m bq-luxe-rose-or-upNext-m bq-luxe-rose-or-habitStreak-s bq-luxe-rose-or-macros-s bq-luxe-rose-or-quote-s bq-riche-ivoire-dore-habits-m bq-riche-ivoire-dore-habits-s bq-riche-ivoire-dore-tasks-m bq-riche-ivoire-dore-caloriesLeft-s bq-riche-ivoire-dore-budgetLeft-s bq-riche-ivoire-dore-savingsGoal-s bq-riche-ivoire-dore-savingsGoal-m bq-riche-ivoire-dore-countdown-s bq-riche-ivoire-dore-spendingByCategory-m bq-riche-ivoire-dore-nextExam-s bq-riche-ivoire-dore-assignments-m bq-riche-ivoire-dore-focus-s bq-riche-ivoire-dore-trainingStreak-s bq-riche-ivoire-dore-todaysWorkout-m bq-riche-ivoire-dore-upNext-m bq-riche-ivoire-dore-habitStreak-s bq-riche-ivoire-dore-macros-s bq-riche-ivoire-dore-quote-s bq-luxe-or-blanc-habits-m bq-luxe-or-blanc-habits-s bq-luxe-or-blanc-tasks-m bq-luxe-or-blanc-caloriesLeft-s bq-luxe-or-blanc-budgetLeft-s bq-luxe-or-blanc-savingsGoal-s bq-luxe-or-blanc-savingsGoal-m bq-luxe-or-blanc-countdown-s bq-luxe-or-blanc-spendingByCategory-m bq-luxe-or-blanc-nextExam-s bq-luxe-or-blanc-assignments-m bq-luxe-or-blanc-focus-s bq-luxe-or-blanc-trainingStreak-s bq-luxe-or-blanc-todaysWorkout-m bq-luxe-or-blanc-upNext-m bq-luxe-or-blanc-habitStreak-s bq-luxe-or-blanc-macros-s bq-luxe-or-blanc-quote-s bq-riche-nuit-opale-habits-m bq-riche-nuit-opale-habits-s bq-riche-nuit-opale-tasks-m bq-riche-nuit-opale-caloriesLeft-s bq-riche-nuit-opale-budgetLeft-s bq-riche-nuit-opale-savingsGoal-s bq-riche-nuit-opale-savingsGoal-m bq-riche-nuit-opale-countdown-s bq-riche-nuit-opale-spendingByCategory-m bq-riche-nuit-opale-nextExam-s bq-riche-nuit-opale-assignments-m bq-riche-nuit-opale-focus-s bq-riche-nuit-opale-trainingStreak-s bq-riche-nuit-opale-todaysWorkout-m bq-riche-nuit-opale-upNext-m bq-riche-nuit-opale-habitStreak-s bq-riche-nuit-opale-macros-s bq-riche-nuit-opale-quote-s bq-cerises-habits-m bq-cerises-habits-s bq-cerises-tasks-m bq-cerises-caloriesLeft-s bq-cerises-budgetLeft-s bq-cerises-savingsGoal-s bq-cerises-savingsGoal-m bq-cerises-countdown-s bq-cerises-spendingByCategory-m bq-cerises-nextExam-s bq-cerises-assignments-m bq-cerises-focus-s bq-cerises-trainingStreak-s bq-cerises-todaysWorkout-m bq-cerises-upNext-m bq-cerises-habitStreak-s bq-cerises-macros-s bq-cerises-quote-s bq-nat-marbre-habits-m bq-nat-marbre-habits-s bq-nat-marbre-tasks-m bq-nat-marbre-caloriesLeft-s bq-nat-marbre-budgetLeft-s bq-nat-marbre-savingsGoal-s bq-nat-marbre-savingsGoal-m bq-nat-marbre-countdown-s bq-nat-marbre-spendingByCategory-m bq-nat-marbre-nextExam-s bq-nat-marbre-assignments-m bq-nat-marbre-focus-s bq-nat-marbre-trainingStreak-s bq-nat-marbre-todaysWorkout-m bq-nat-marbre-upNext-m bq-nat-marbre-habitStreak-s bq-nat-marbre-macros-s bq-nat-marbre-quote-s bq-riche-ambre-habits-m bq-riche-ambre-habits-s bq-riche-ambre-tasks-m bq-riche-ambre-caloriesLeft-s bq-riche-ambre-budgetLeft-s bq-riche-ambre-savingsGoal-s bq-riche-ambre-savingsGoal-m bq-riche-ambre-countdown-s bq-riche-ambre-spendingByCategory-m bq-riche-ambre-nextExam-s bq-riche-ambre-assignments-m bq-riche-ambre-focus-s bq-riche-ambre-trainingStreak-s bq-riche-ambre-todaysWorkout-m bq-riche-ambre-upNext-m bq-riche-ambre-habitStreak-s bq-riche-ambre-macros-s bq-riche-ambre-quote-s bq-marbre-dark-upNext-m bq-marbre-dark-budgetLeft-s bq-marbre-dark-savingsGoal-s bq-marbre-dark-spendingByCategory-m bq-marbre-dark-or-upNext-m bq-marbre-dark-or-budgetLeft-s bq-marbre-dark-or-savingsGoal-s bq-marbre-dark-or-spendingByCategory-m bq-marbre-or-upNext-m bq-marbre-or-budgetLeft-s bq-marbre-or-savingsGoal-s bq-marbre-or-spendingByCategory-m
 
 # --- Post Instagram « The liquid glass setup » (PDG, 2026-12-19) : 6 styles verre x 12 widgets, datés du 20 déc. ---
 widget lg-liquid-ios-upNext-m kind=upNext family=medium scale=3 look=liquid-ios date=2026-12-20 clock=12
@@ -3216,7 +3135,6 @@ widget lg-riche-ambre-countdown-s kind=countdown family=small scale=4 look=riche
 widget lg-riche-ambre-focus-s kind=focus family=small scale=4 look=riche-ambre date=2026-12-20 clock=12
 widget lg-riche-ambre-macros-s kind=macros family=small scale=4 look=riche-ambre date=2026-12-20 clock=12
 widget lg-riche-ambre-nextExam-s kind=nextExam family=small scale=4 look=riche-ambre date=2026-12-20 clock=12
-only lg-liquid-ios-upNext-m lg-liquid-ios-spendingByCategory-m lg-liquid-ios-habits-m lg-liquid-ios-tasks-m lg-liquid-ios-savingsGoal-s lg-liquid-ios-caloriesLeft-s lg-liquid-ios-budgetLeft-s lg-liquid-ios-habitStreak-s lg-liquid-ios-countdown-s lg-liquid-ios-focus-s lg-liquid-ios-macros-s lg-liquid-ios-nextExam-s lg-verre-depoli-upNext-m lg-verre-depoli-spendingByCategory-m lg-verre-depoli-habits-m lg-verre-depoli-tasks-m lg-verre-depoli-savingsGoal-s lg-verre-depoli-caloriesLeft-s lg-verre-depoli-budgetLeft-s lg-verre-depoli-habitStreak-s lg-verre-depoli-countdown-s lg-verre-depoli-focus-s lg-verre-depoli-macros-s lg-verre-depoli-nextExam-s lg-aura-brume-upNext-m lg-aura-brume-spendingByCategory-m lg-aura-brume-habits-m lg-aura-brume-tasks-m lg-aura-brume-savingsGoal-s lg-aura-brume-caloriesLeft-s lg-aura-brume-budgetLeft-s lg-aura-brume-habitStreak-s lg-aura-brume-countdown-s lg-aura-brume-focus-s lg-aura-brume-macros-s lg-aura-brume-nextExam-s lg-prime-voile-upNext-m lg-prime-voile-spendingByCategory-m lg-prime-voile-habits-m lg-prime-voile-tasks-m lg-prime-voile-savingsGoal-s lg-prime-voile-caloriesLeft-s lg-prime-voile-budgetLeft-s lg-prime-voile-habitStreak-s lg-prime-voile-countdown-s lg-prime-voile-focus-s lg-prime-voile-macros-s lg-prime-voile-nextExam-s lg-verre-teinte-ambre-upNext-m lg-verre-teinte-ambre-spendingByCategory-m lg-verre-teinte-ambre-habits-m lg-verre-teinte-ambre-tasks-m lg-verre-teinte-ambre-savingsGoal-s lg-verre-teinte-ambre-caloriesLeft-s lg-verre-teinte-ambre-budgetLeft-s lg-verre-teinte-ambre-habitStreak-s lg-verre-teinte-ambre-countdown-s lg-verre-teinte-ambre-focus-s lg-verre-teinte-ambre-macros-s lg-verre-teinte-ambre-nextExam-s lg-riche-ambre-upNext-m lg-riche-ambre-spendingByCategory-m lg-riche-ambre-habits-m lg-riche-ambre-tasks-m lg-riche-ambre-savingsGoal-s lg-riche-ambre-caloriesLeft-s lg-riche-ambre-budgetLeft-s lg-riche-ambre-habitStreak-s lg-riche-ambre-countdown-s lg-riche-ambre-focus-s lg-riche-ambre-macros-s lg-riche-ambre-nextExam-s
 
 # --- Post Instagram « Default, dark, clear or tinted? » (PDG, 2026-12-19) : Marbre en Clair et Teinté (4 teintes), datés du 20 déc. ---
 widget md-clear-upNext-m kind=upNext family=medium scale=3 look=riche-marbre scheme=dark mode=clear date=2026-12-20 clock=12
@@ -3249,7 +3167,6 @@ widget md-tint-lilas-savingsGoal-s kind=savingsGoal family=small scale=4 look=ri
 widget md-tint-lilas-budgetLeft-s kind=budgetLeft family=small scale=4 look=riche-marbre scheme=dark mode=tinted tint=B79CFF date=2026-12-20 clock=12
 widget md-tint-lilas-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=riche-marbre scheme=dark mode=tinted tint=B79CFF date=2026-12-20 clock=12
 widget md-tint-lilas-habitStreak-s kind=habitStreak family=small scale=4 look=riche-marbre scheme=dark mode=tinted tint=B79CFF date=2026-12-20 clock=12
-only md-clear-upNext-m md-clear-spendingByCategory-m md-clear-savingsGoal-s md-clear-budgetLeft-s md-clear-caloriesLeft-s md-clear-habitStreak-s md-tint-or-upNext-m md-tint-or-spendingByCategory-m md-tint-or-savingsGoal-s md-tint-or-budgetLeft-s md-tint-or-caloriesLeft-s md-tint-or-habitStreak-s md-tint-bleu-upNext-m md-tint-bleu-spendingByCategory-m md-tint-bleu-savingsGoal-s md-tint-bleu-budgetLeft-s md-tint-bleu-caloriesLeft-s md-tint-bleu-habitStreak-s md-tint-rose-upNext-m md-tint-rose-spendingByCategory-m md-tint-rose-savingsGoal-s md-tint-rose-budgetLeft-s md-tint-rose-caloriesLeft-s md-tint-rose-habitStreak-s md-tint-lilas-upNext-m md-tint-lilas-spendingByCategory-m md-tint-lilas-savingsGoal-s md-tint-lilas-budgetLeft-s md-tint-lilas-caloriesLeft-s md-tint-lilas-habitStreak-s
 
 # --- Post « Default, dark, clear or tinted? » v2 : thème Minimal (suit clair / sombre), accent or, mêmes widgets dans les 4 apparences ---
 widget mm-default-upNext-m kind=upNext family=medium scale=3 theme=minimal accent=C9A227 scheme=light date=2026-12-20 clock=12
@@ -3300,7 +3217,6 @@ widget mm-tint-rose-budgetLeft-s kind=budgetLeft family=small scale=4 theme=mini
 widget mm-tint-rose-caloriesLeft-s kind=caloriesLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
 widget mm-tint-rose-habitStreak-s kind=habitStreak family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
 widget mm-tint-rose-focus-s kind=focus family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=tinted tint=FF8FB8 date=2026-12-20 clock=12
-only mm-default-upNext-m mm-default-spendingByCategory-m mm-default-tasks-m mm-default-savingsGoal-s mm-default-budgetLeft-s mm-default-caloriesLeft-s mm-default-habitStreak-s mm-default-focus-s mm-dark-upNext-m mm-dark-spendingByCategory-m mm-dark-tasks-m mm-dark-savingsGoal-s mm-dark-budgetLeft-s mm-dark-caloriesLeft-s mm-dark-habitStreak-s mm-dark-focus-s mm-clear-upNext-m mm-clear-spendingByCategory-m mm-clear-tasks-m mm-clear-savingsGoal-s mm-clear-budgetLeft-s mm-clear-caloriesLeft-s mm-clear-habitStreak-s mm-clear-focus-s mm-tint-or-upNext-m mm-tint-or-spendingByCategory-m mm-tint-or-tasks-m mm-tint-or-savingsGoal-s mm-tint-or-budgetLeft-s mm-tint-or-caloriesLeft-s mm-tint-or-habitStreak-s mm-tint-or-focus-s mm-tint-bleu-upNext-m mm-tint-bleu-spendingByCategory-m mm-tint-bleu-tasks-m mm-tint-bleu-savingsGoal-s mm-tint-bleu-budgetLeft-s mm-tint-bleu-caloriesLeft-s mm-tint-bleu-habitStreak-s mm-tint-bleu-focus-s mm-tint-rose-upNext-m mm-tint-rose-spendingByCategory-m mm-tint-rose-tasks-m mm-tint-rose-savingsGoal-s mm-tint-rose-budgetLeft-s mm-tint-rose-caloriesLeft-s mm-tint-rose-habitStreak-s mm-tint-rose-focus-s
 
 # --- Vidéo « Color is overrated. » (19 déc.) : les mêmes widgets en couleur, en noir et en blanc ---
 widget nb-noir-habits-m kind=habits family=medium scale=3 look=prime-carte-noire scheme=dark date=2026-12-21 clock=12
@@ -3352,7 +3268,6 @@ widget nb-aube-savingsGoal-s kind=savingsGoal family=small scale=4 look=aura-aub
 widget nb-aube-budgetLeft-s kind=budgetLeft family=small scale=4 look=aura-aube date=2026-12-21 clock=12
 widget nb-aube-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=aura-aube date=2026-12-21 clock=12
 widget nb-aube-habitStreak-s kind=habitStreak family=small scale=4 look=aura-aube date=2026-12-21 clock=12
-only nb-noir-habits-m nb-noir-tasks-m nb-noir-spendingByCategory-m nb-noir-savingsGoal-s nb-noir-budgetLeft-s nb-noir-caloriesLeft-s nb-noir-habitStreak-s nb-pur-habits-m nb-pur-tasks-m nb-pur-spendingByCategory-m nb-pur-savingsGoal-s nb-pur-budgetLeft-s nb-pur-caloriesLeft-s nb-pur-habitStreak-s nb-blanc-habits-m nb-blanc-tasks-m nb-blanc-spendingByCategory-m nb-blanc-savingsGoal-s nb-blanc-budgetLeft-s nb-blanc-caloriesLeft-s nb-blanc-habitStreak-s nb-cb-habits-m nb-cb-tasks-m nb-cb-spendingByCategory-m nb-cb-savingsGoal-s nb-cb-budgetLeft-s nb-cb-caloriesLeft-s nb-cb-habitStreak-s nb-aurora-habits-m nb-aurora-tasks-m nb-aurora-spendingByCategory-m nb-aurora-savingsGoal-s nb-aurora-budgetLeft-s nb-aurora-caloriesLeft-s nb-aurora-habitStreak-s nb-synth-habits-m nb-synth-tasks-m nb-synth-spendingByCategory-m nb-synth-savingsGoal-s nb-synth-budgetLeft-s nb-synth-caloriesLeft-s nb-synth-habitStreak-s nb-aube-habits-m nb-aube-tasks-m nb-aube-spendingByCategory-m nb-aube-savingsGoal-s nb-aube-budgetLeft-s nb-aube-caloriesLeft-s nb-aube-habitStreak-s
 
 # --- Pub « Keep it or delete it? » v2 (2026-12-19) : styles noir et orange assortis au fond de l iPhone 17 Pro, horaire en grand (page 2) et plus que la demande ---
 widget kl-lave-timetable-l-peach kind=timetable family=large scale=3 look=nat-lave courses=peach layout=graph date=2026-12-21 time=9:41
@@ -3400,7 +3315,6 @@ widget kl-cuivre-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=cuiv
 widget kl-cuivre-savingsGoal-s kind=savingsGoal family=small scale=4 look=cuivre-poli date=2026-12-21 clock=12
 widget kl-cuivre-habitStreak-s kind=habitStreak family=small scale=4 look=cuivre-poli date=2026-12-21 clock=12
 widget kl-cuivre-trainingStreak-s kind=trainingStreak family=small scale=4 look=cuivre-poli date=2026-12-21 clock=12
-only kl-lave-timetable-l-peach kl-lave-timetable-l-sand kl-lave-timetable-l-mono kl-lave-timetable-l-peach-base kl-lave-todaysWorkout-m kl-lave-spendingByCategory-m kl-lave-tasks-m kl-lave-upNext-m kl-lave-savingsGoal-m kl-lave-weeklyVolume-m kl-lave-budgetLeft-s kl-lave-caloriesLeft-s kl-lave-savingsGoal-s kl-lave-habitStreak-s kl-lave-trainingStreak-s kl-braise-timetable-l-peach kl-braise-timetable-l-sand kl-braise-timetable-l-mono kl-braise-timetable-l-peach-base kl-braise-todaysWorkout-m kl-braise-spendingByCategory-m kl-braise-tasks-m kl-braise-upNext-m kl-braise-savingsGoal-m kl-braise-weeklyVolume-m kl-braise-budgetLeft-s kl-braise-caloriesLeft-s kl-braise-savingsGoal-s kl-braise-habitStreak-s kl-braise-trainingStreak-s kl-cuivre-timetable-l-peach kl-cuivre-timetable-l-sand kl-cuivre-timetable-l-mono kl-cuivre-timetable-l-peach-base kl-cuivre-todaysWorkout-m kl-cuivre-spendingByCategory-m kl-cuivre-tasks-m kl-cuivre-upNext-m kl-cuivre-savingsGoal-m kl-cuivre-weeklyVolume-m kl-cuivre-budgetLeft-s kl-cuivre-caloriesLeft-s kl-cuivre-savingsGoal-s kl-cuivre-habitStreak-s kl-cuivre-trainingStreak-s
 
 # --- Vidéo « Your gym phone vs mine » (2026-12-19) : Prochaine série et Repos avant la touche (2 séries faites, prêt) puis
 # seconde par seconde après (3 séries, 2:00 → 1:49), en 6 styles graphite / braise ; et d'autres widgets sport pour la banque ---
@@ -3470,7 +3384,6 @@ widget gy-braise-workoutMonth-s kind=workoutMonth family=small scale=4 look=aura
 widget gy-braise-weeklyVolume-m kind=weeklyVolume family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
 widget gy-braise-todaysWorkout-m kind=todaysWorkout family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
 widget gy-braise-personalRecords-m kind=personalRecords family=medium scale=3 look=aura-braise date=2026-12-17 clock=12
-only gy-salle-nextSet-m-pret gy-salle-nextSet-m-repos gy-salle-restTimer-s-pret gy-salle-restTimer-s-repos gy-salle-trainingStreak-s gy-salle-personalRecords-s gy-salle-caloriesBurned-s gy-salle-workoutMonth-s gy-salle-weeklyVolume-m gy-salle-todaysWorkout-m gy-salle-personalRecords-m gy-lave-nextSet-m-pret gy-lave-nextSet-m-repos gy-lave-restTimer-s-pret gy-lave-restTimer-s-repos gy-lave-trainingStreak-s gy-lave-personalRecords-s gy-lave-caloriesBurned-s gy-lave-workoutMonth-s gy-lave-weeklyVolume-m gy-lave-todaysWorkout-m gy-lave-personalRecords-m gy-graphite-nextSet-m-pret gy-graphite-nextSet-m-repos gy-graphite-restTimer-s-pret gy-graphite-restTimer-s-repos gy-graphite-trainingStreak-s gy-graphite-personalRecords-s gy-graphite-caloriesBurned-s gy-graphite-workoutMonth-s gy-graphite-weeklyVolume-m gy-graphite-todaysWorkout-m gy-graphite-personalRecords-m gy-fonte-nextSet-m-pret gy-fonte-nextSet-m-repos gy-fonte-restTimer-s-pret gy-fonte-restTimer-s-repos gy-fonte-trainingStreak-s gy-fonte-personalRecords-s gy-fonte-caloriesBurned-s gy-fonte-workoutMonth-s gy-fonte-weeklyVolume-m gy-fonte-todaysWorkout-m gy-fonte-personalRecords-m gy-acier-nextSet-m-pret gy-acier-nextSet-m-repos gy-acier-restTimer-s-pret gy-acier-restTimer-s-repos gy-acier-trainingStreak-s gy-acier-personalRecords-s gy-acier-caloriesBurned-s gy-acier-workoutMonth-s gy-acier-weeklyVolume-m gy-acier-todaysWorkout-m gy-acier-personalRecords-m gy-braise-nextSet-m-pret gy-braise-nextSet-m-repos gy-braise-restTimer-s-pret gy-braise-restTimer-s-repos gy-braise-trainingStreak-s gy-braise-personalRecords-s gy-braise-caloriesBurned-s gy-braise-workoutMonth-s gy-braise-weeklyVolume-m gy-braise-todaysWorkout-m gy-braise-personalRecords-m
 
 # --- Pub « 4 taps vs 0 » (2026-12-21) : horaire en grand dans les tons bleu encre, à trois moments de la journée, et plus que la demande ---
 widget h0-saphir-timetable-l-941 kind=timetable family=large scale=3 look=prime-saphir courses=ocean layout=graph date=2026-12-21 time=9:41 clock=12
@@ -3523,7 +3436,6 @@ widget h0-ardoise-nextExam-s kind=nextExam family=small scale=4 look=prime-ardoi
 widget h0-ardoise-tasks-m kind=tasks family=medium scale=3 look=prime-ardoise courses=steel date=2026-12-21 clock=12
 widget h0-saphir-timetable-l-indigo kind=timetable family=large scale=3 look=prime-saphir courses=indigo layout=graph date=2026-12-21 time=9:41 clock=12
 widget h0-saphir-timetable-l-steel kind=timetable family=large scale=3 look=prime-saphir courses=steel layout=graph date=2026-12-21 time=9:41 clock=12
-only h0-saphir-timetable-l-941 h0-saphir-timetable-l-1120 h0-saphir-timetable-l-1335 h0-saphir-timetable-m-941 h0-saphir-nextClass-s-941 h0-saphir-assignments-m h0-saphir-nextExam-s h0-saphir-tasks-m h0-cadran-timetable-l-941 h0-cadran-timetable-l-1120 h0-cadran-timetable-l-1335 h0-cadran-timetable-m-941 h0-cadran-nextClass-s-941 h0-cadran-assignments-m h0-cadran-nextExam-s h0-cadran-tasks-m h0-cobalt-timetable-l-941 h0-cobalt-timetable-l-1120 h0-cobalt-timetable-l-1335 h0-cobalt-timetable-m-941 h0-cobalt-nextClass-s-941 h0-cobalt-assignments-m h0-cobalt-nextExam-s h0-cobalt-tasks-m h0-ocean-timetable-l-941 h0-ocean-timetable-l-1120 h0-ocean-timetable-l-1335 h0-ocean-timetable-m-941 h0-ocean-nextClass-s-941 h0-ocean-assignments-m h0-ocean-nextExam-s h0-ocean-tasks-m h0-coton-timetable-l-941 h0-coton-timetable-l-1120 h0-coton-timetable-l-1335 h0-coton-timetable-m-941 h0-coton-nextClass-s-941 h0-coton-assignments-m h0-coton-nextExam-s h0-coton-tasks-m h0-ardoise-timetable-l-941 h0-ardoise-timetable-l-1120 h0-ardoise-timetable-l-1335 h0-ardoise-timetable-m-941 h0-ardoise-nextClass-s-941 h0-ardoise-assignments-m h0-ardoise-nextExam-s h0-ardoise-tasks-m h0-saphir-timetable-l-indigo h0-saphir-timetable-l-steel
 
 # --- Carrousel « Same info. Better looking. » (2026-12-21) : calendrier, événements, heure du monde, horloge et note en 8 styles, 9:00 ---
 widget si-menthe-douce-calendar-s kind=calendar family=small scale=4 look=menthe-douce date=2026-12-21 time=9:00 clock=12
@@ -3590,7 +3502,6 @@ widget si-pivoine-worldClock-m kind=worldClock family=medium scale=3 look=pivoin
 widget si-pivoine-clock-s kind=clock family=small scale=4 look=pivoine date=2026-12-21 time=9:00 clock=12
 widget si-pivoine-clock-m kind=clock family=medium scale=3 look=pivoine date=2026-12-21 time=9:00 clock=12
 widget si-pivoine-note-s kind=note family=small scale=4 look=pivoine date=2026-12-21 time=9:00 clock=12
-only si-menthe-douce-calendar-s si-menthe-douce-calendar-m si-menthe-douce-calendar-l si-menthe-douce-upNext-m si-menthe-douce-worldClock-m si-menthe-douce-clock-s si-menthe-douce-clock-m si-menthe-douce-note-s si-riche-nuit-opale-calendar-s si-riche-nuit-opale-calendar-m si-riche-nuit-opale-calendar-l si-riche-nuit-opale-upNext-m si-riche-nuit-opale-worldClock-m si-riche-nuit-opale-clock-s si-riche-nuit-opale-clock-m si-riche-nuit-opale-note-s si-luxe-rose-or-calendar-s si-luxe-rose-or-calendar-m si-luxe-rose-or-calendar-l si-luxe-rose-or-upNext-m si-luxe-rose-or-worldClock-m si-luxe-rose-or-clock-s si-luxe-rose-or-clock-m si-luxe-rose-or-note-s si-riche-bordeaux-or-calendar-s si-riche-bordeaux-or-calendar-m si-riche-bordeaux-or-calendar-l si-riche-bordeaux-or-upNext-m si-riche-bordeaux-or-worldClock-m si-riche-bordeaux-or-clock-s si-riche-bordeaux-or-clock-m si-riche-bordeaux-or-note-s si-nat-marbre-calendar-s si-nat-marbre-calendar-m si-nat-marbre-calendar-l si-nat-marbre-upNext-m si-nat-marbre-worldClock-m si-nat-marbre-clock-s si-nat-marbre-clock-m si-nat-marbre-note-s si-givre-calendar-s si-givre-calendar-m si-givre-calendar-l si-givre-upNext-m si-givre-worldClock-m si-givre-clock-s si-givre-clock-m si-givre-note-s si-prime-saphir-calendar-s si-prime-saphir-calendar-m si-prime-saphir-calendar-l si-prime-saphir-upNext-m si-prime-saphir-worldClock-m si-prime-saphir-clock-s si-prime-saphir-clock-m si-prime-saphir-note-s si-pivoine-calendar-s si-pivoine-calendar-m si-pivoine-calendar-l si-pivoine-upNext-m si-pivoine-worldClock-m si-pivoine-clock-s si-pivoine-clock-m si-pivoine-note-s
 # 22 déc. : « 3 widgets », styles noirs (choix du PDG)
 widget bk-prime-carte-noire-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
 widget bk-prime-carte-noire-budgetLeft-s kind=budgetLeft family=small scale=4 look=prime-carte-noire date=2026-12-23 clock=12
@@ -3628,7 +3539,6 @@ widget bk-prime-obsidienne-savingsGoal-s kind=savingsGoal family=small scale=4 l
 widget bk-prime-obsidienne-countdown-s kind=countdown family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
 widget bk-prime-obsidienne-nextExam-s kind=nextExam family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
 widget bk-prime-obsidienne-habitStreak-s kind=habitStreak family=small scale=4 look=prime-obsidienne date=2026-12-23 clock=12
-only bk-prime-carte-noire-caloriesLeft-s bk-prime-carte-noire-budgetLeft-s bk-prime-carte-noire-savingsGoal-s bk-prime-carte-noire-countdown-s bk-prime-carte-noire-nextExam-s bk-prime-carte-noire-habitStreak-s bk-prime-titane-caloriesLeft-s bk-prime-titane-budgetLeft-s bk-prime-titane-savingsGoal-s bk-prime-titane-countdown-s bk-prime-titane-nextExam-s bk-prime-titane-habitStreak-s bk-brut-carbone-caloriesLeft-s bk-brut-carbone-budgetLeft-s bk-brut-carbone-savingsGoal-s bk-brut-carbone-countdown-s bk-brut-carbone-nextExam-s bk-brut-carbone-habitStreak-s bk-cyber-chrome-noir-caloriesLeft-s bk-cyber-chrome-noir-budgetLeft-s bk-cyber-chrome-noir-savingsGoal-s bk-cyber-chrome-noir-countdown-s bk-cyber-chrome-noir-nextExam-s bk-cyber-chrome-noir-habitStreak-s bk-prime-graphite-caloriesLeft-s bk-prime-graphite-budgetLeft-s bk-prime-graphite-savingsGoal-s bk-prime-graphite-countdown-s bk-prime-graphite-nextExam-s bk-prime-graphite-habitStreak-s bk-prime-obsidienne-caloriesLeft-s bk-prime-obsidienne-budgetLeft-s bk-prime-obsidienne-savingsGoal-s bk-prime-obsidienne-countdown-s bk-prime-obsidienne-nextExam-s bk-prime-obsidienne-habitStreak-s
 # 22 déc. : « 3 widgets », widgets moyens noirs (dispositions réalistes, demande du PDG)
 widget bk-brut-carbone-savingsGoal-m kind=savingsGoal family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
 widget bk-brut-carbone-spendingByCategory-m kind=spendingByCategory family=medium scale=3 look=brut-carbone date=2026-12-23 clock=12
@@ -3658,7 +3568,6 @@ widget bk-prime-carte-noire-caloriesLeft-m kind=caloriesLeft family=medium scale
 widget bk-prime-carte-noire-budgetLeft-m kind=budgetLeft family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
 widget bk-prime-carte-noire-tasks-m kind=tasks family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
 widget bk-prime-carte-noire-upNext-m kind=upNext family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
-only bk-brut-carbone-savingsGoal-m bk-brut-carbone-spendingByCategory-m bk-brut-carbone-habits-m bk-brut-carbone-caloriesLeft-m bk-brut-carbone-budgetLeft-m bk-brut-carbone-tasks-m bk-brut-carbone-upNext-m bk-cyber-chrome-noir-savingsGoal-m bk-cyber-chrome-noir-spendingByCategory-m bk-cyber-chrome-noir-habits-m bk-cyber-chrome-noir-caloriesLeft-m bk-cyber-chrome-noir-budgetLeft-m bk-cyber-chrome-noir-tasks-m bk-cyber-chrome-noir-upNext-m bk-prime-titane-savingsGoal-m bk-prime-titane-spendingByCategory-m bk-prime-titane-habits-m bk-prime-titane-caloriesLeft-m bk-prime-titane-budgetLeft-m bk-prime-titane-tasks-m bk-prime-titane-upNext-m bk-prime-carte-noire-savingsGoal-m bk-prime-carte-noire-spendingByCategory-m bk-prime-carte-noire-habits-m bk-prime-carte-noire-caloriesLeft-m bk-prime-carte-noire-budgetLeft-m bk-prime-carte-noire-tasks-m bk-prime-carte-noire-upNext-m
 # 22 déc. : correction de Carte noire en moyen (graphique à droite du chiffre) : les 3 widgets corrigés, les autres
 # anneaux et barres du même style, puis des témoins qui ne doivent pas changer
 widget cn-prime-carte-noire-proteinLeft-m kind=proteinLeft family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
@@ -3670,7 +3579,6 @@ widget cn-prime-carte-noire-tripCountdown-m kind=tripCountdown family=medium sca
 widget cn-prime-carte-noire-macros-m kind=macros family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
 widget cn-prime-carte-noire-allocation-m kind=allocation family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12
 widget cn-prime-carte-noire-investments-m kind=investments family=medium scale=3 look=prime-carte-noire date=2026-12-23 clock=12 invest=1
-only cn-prime-carte-noire-investments-m bk-prime-carte-noire-savingsGoal-m bk-prime-carte-noire-caloriesLeft-m bk-prime-carte-noire-spendingByCategory-m bk-prime-carte-noire-budgetLeft-m bk-prime-carte-noire-habits-m bk-prime-carte-noire-tasks-m bk-prime-carte-noire-upNext-m bk-prime-carte-noire-caloriesLeft-s bk-prime-carte-noire-budgetLeft-s bk-prime-carte-noire-savingsGoal-s bk-prime-titane-savingsGoal-m bk-prime-titane-caloriesLeft-m bk-prime-titane-spendingByCategory-m bq-riche-marbre-savingsGoal-m bq-riche-marbre-spendingByCategory-m nb-blanc-spendingByCategory-m cn-prime-carte-noire-proteinLeft-m cn-prime-carte-noire-project-m cn-prime-carte-noire-habitRate-m cn-prime-carte-noire-gradeAverage-m cn-prime-carte-noire-revenueGoal-m cn-prime-carte-noire-tripCountdown-m cn-prime-carte-noire-macros-m cn-prime-carte-noire-allocation-m
 # 26 déc. : « Buy it or skip it? » : le reste du mois après chaque achat (100, 76, 25, 0), en verre clair, puis en sombre au cas où
 widget ach-clear-100 kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-26 clock=12 buy=1530.95@6
 widget ach-clear-76 kind=budgetLeft family=small scale=4 theme=minimal accent=C9A227 scheme=dark mode=clear date=2026-12-26 clock=12 buy=1530.95@6|24@2
@@ -3680,7 +3588,6 @@ widget ach-dark-100 kind=budgetLeft family=small scale=4 theme=dark scheme=dark 
 widget ach-dark-76 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2
 widget ach-dark-25 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6
 widget ach-dark-0 kind=budgetLeft family=small scale=4 theme=dark scheme=dark date=2026-12-26 clock=12 buy=1530.95@6|24@2|51@6|25@2
-only ach-clear-100 ach-clear-76 ach-clear-25 ach-clear-0 ach-dark-100 ach-dark-76 ach-dark-25 ach-dark-0
 # 26 déc. : « The wall comes down. » : les tâches avant et après la coche, le budget lisible, deux autres vies, à la même date
 widget mur-taches-0 kind=tasks family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 tasks=Dinner%20with%20Emma|Read%2020%20pages|Book%20flights%20to%20Tokyo|*Run%203%20miles
 widget mur-taches-1 kind=tasks family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 tasks=Dinner%20with%20Emma|Read%2020%20pages|*Book%20flights%20to%20Tokyo|*Run%203%20miles
@@ -3706,7 +3613,6 @@ widget mur-menthe-devoirs kind=assignments family=medium scale=4 look=menthe-dou
 widget mur-menthe-focus kind=focus family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
 widget mur-menthe-nextExam kind=nextExam family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
 widget mur-menthe-gradeAverage kind=gradeAverage family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
-only mur-taches-0 mur-taches-1 mur-budget-1F5C99 mur-budget-2F6FB0 mur-budget-16406E mur-compte mur-carte-epargne mur-carte-calories mur-chrome-epargne-progress mur-chrome-epargne-graph mur-chrome-epargne-horizontal mur-chrome-epargne-split mur-chrome-calories-cards mur-chrome-calories-graph mur-carte-habitStreak mur-carte-trainingStreak mur-carte-countdown mur-chrome-habitStreak mur-chrome-trainingStreak mur-chrome-countdown mur-menthe-devoirs mur-menthe-focus mur-menthe-nextExam mur-menthe-gradeAverage
 # 26 déc. : « Stop opening apps. », premier widget Fitness moyen, la séance à droite, avant et après « Set done » (l'exercice fini se coche), en livres
 widget mur-pompes-split-0 kind=nextSet family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 units=imperial fitness=full workout=Push-ups:3:15:0|Squats:3:12:0 setsdone=2 rest=0 layout=split
 widget mur-pompes-split-1 kind=nextSet family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 units=imperial fitness=full workout=Push-ups:3:15:0|Squats:3:12:0 setsdone=3 rest=120 layout=split
@@ -3728,7 +3634,6 @@ widget mur-g-budget-420 kind=budgetLeft family=small scale=6 look=verre-depoli d
 widget mur-g-budget-240 kind=budgetLeft family=small scale=6 look=verre-depoli date=2026-12-26 clock=12 chart=16406E buy=1391@6
 widget mur-g-compte-hier kind=countdown family=small scale=6 look=verre-depoli date=2026-12-25 clock=12
 widget mur-g-compte-jour kind=countdown family=small scale=6 look=verre-depoli date=2026-12-26 clock=12
-only mur-g-budget-1631 mur-g-budget-640 mur-g-budget-420 mur-g-budget-240 mur-g-compte-hier mur-g-compte-jour
 
 # --- « Stop opening apps. » v4, plan « And much more. » (2026-12-26) : la planche de widgets de plusieurs catégories, dans les trois styles de la pub ---
 widget pl-v-hydration-s kind=hydration family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
@@ -3766,7 +3671,6 @@ widget pl-m-mealsToday-m kind=mealsToday family=medium scale=4 look=menthe-douce
 widget pl-m-nextClass-s kind=nextClass family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
 widget pl-m-tripCountdown-s kind=tripCountdown family=small scale=4 look=menthe-douce date=2026-12-26 clock=12 trip=ahead
 widget pl-m-weekView-m kind=weekView family=medium scale=4 look=menthe-douce date=2026-12-26 clock=12
-only pl-v-hydration-s pl-v-macros-s pl-v-caloriesLeft-s pl-v-savingsGoal-s pl-v-habitStreak-s pl-v-workoutMonth-s pl-v-weeklyVolume-m pl-v-netWorth-s pl-v-portfolio-m pl-v-revenueTrend-m pl-v-nextClass-s pl-v-studyHours-m pl-v-flight-m pl-v-tripCountdown-s pl-v-calendar-s pl-v-moonPhase-s pl-v-worldClock-m pl-v-birthday-s pl-n-moonPhase-s pl-n-portfolio-m pl-n-flight-m pl-n-calendar-s pl-n-workoutMonth-s pl-n-macros-s pl-n-worldClock-m pl-n-focus-s pl-n-yearDots-m pl-n-revenueTrend-m pl-m-hydration-s pl-m-studyHours-m pl-m-calendar-s pl-m-mealsToday-m pl-m-nextClass-s pl-m-tripCountdown-s pl-m-weekView-m
 
 # --- « Stop opening apps. » v4, plan « And much more. » (2026-12-26), 2e demande : un widget différent par style, plein de couleurs et de familles de styles ---
 widget pc-moonPhase-s-luxe-phase-lune kind=moonPhase family=small scale=4 look=luxe-phase-lune date=2026-12-26 time=9:41 clock=12
@@ -3891,4 +3795,49 @@ widget pc-proteinLeft-s-neon-lava kind=proteinLeft family=small scale=4 look=neo
 widget pc-proteinLeft-s-mini-menthe kind=proteinLeft family=small scale=4 look=mini-menthe date=2026-12-26 time=9:41 clock=12
 widget pc-balance-m-prime-saphir kind=balance family=medium scale=4 look=prime-saphir date=2026-12-26 time=9:41 clock=12
 widget pc-balance-m-ill-dessin-anime kind=balance family=medium scale=4 look=ill-dessin-anime date=2026-12-26 time=9:41 clock=12
-only pc-moonPhase-s-luxe-phase-lune pc-moonPhase-s-nat-nuit pc-moonPhase-s-aura-lune pc-calendar-s-brut-jaune pc-calendar-s-nat-corail pc-calendar-s-ill-cartoon pc-calendar-s-y2k-gel pc-macros-s-y2k-frutiger pc-macros-s-sp-stade pc-macros-s-aura-aube pc-macros-s-pomme-douce pc-caloriesLeft-s-pomme-douce pc-caloriesLeft-s-pixel-brique-verte pc-caloriesLeft-s-retro-fastfood70 pc-habitStreak-s-lip-gloss pc-habitStreak-s-aura-halo pc-habitStreak-s-neon-lava pc-habitStreak-s-pissenlit pc-savingsGoal-s-riche-jade pc-savingsGoal-s-prime-cobalt pc-savingsGoal-s-riche-pourpre pc-netWorth-s-riche-pourpre pc-netWorth-s-luxe-marina pc-netWorth-s-prime-cobalt pc-tripCountdown-s-sp-endurance pc-tripCountdown-s-nat-dune pc-tripCountdown-s-retro-seventies-fleur pc-nextClass-s-ill-craie pc-nextClass-s-pixel-16bit pc-nextClass-s-retro-diner pc-birthday-s-barbe-a-papa pc-birthday-s-ill-sticker pc-birthday-s-retro-disco pc-birthday-s-cerises pc-workoutMonth-s-sp-piste pc-workoutMonth-s-sp-maillot pc-workoutMonth-s-brut-chantier pc-trainingStreak-s-sp-tennis pc-trainingStreak-s-brut-chantier pc-trainingStreak-s-jeu-esport pc-nextExam-s-retro-fastfood70 pc-nextExam-s-vint-cinema pc-nextExam-s-ill-enfant pc-clock-s-retro-flipclock pc-clock-s-neon-tube-double pc-clock-s-mini-suisse pc-clock-s-brut-klein pc-allocation-s-y2k-holo pc-allocation-s-brut-suisse pc-allocation-s-coton-bleu pc-gradeAverage-s-lavande pc-gradeAverage-s-pixel-pastel pc-gradeAverage-s-sorbet pc-revenueGoal-s-y2k-orbe pc-revenueGoal-s-neon-pulsar pc-revenueGoal-s-prime-emeraude pc-progress-s-aura-chakra pc-progress-s-neon-spectre pc-progress-s-sp-bassin pc-localTime-s-nat-ocean pc-localTime-s-vint-cyanotype pc-localTime-s-y2k-bulle pc-personalRecords-s-sp-scoreboard pc-personalRecords-s-sp-salle pc-currency-s-luxe-club pc-currency-s-brut-panneau pc-portfolio-m-cyber-ion pc-portfolio-m-neon-rose-bleu pc-portfolio-m-ill-vecteur pc-portfolio-m-y2k-chrome-bleu pc-flight-m-y2k-ciel-aero pc-flight-m-nat-corail pc-flight-m-sp-endurance pc-flight-m-vint-cinema pc-revenueTrend-m-neon-rose-bleu pc-revenueTrend-m-y2k-transparent pc-revenueTrend-m-riche-jade pc-revenueTrend-m-y2k-orbe pc-weeklyVolume-m-sp-stade pc-weeklyVolume-m-brut-chantier pc-weeklyVolume-m-sp-piste pc-studyHours-m-ill-cartoon pc-studyHours-m-lavande pc-studyHours-m-pixel-16bit pc-worldClock-m-aura-aube pc-worldClock-m-nat-ocean pc-worldClock-m-retro-synthwave pc-worldClock-m-nat-nuit pc-yearDots-m-brut-klein pc-yearDots-m-retro-orange-marron pc-yearDots-m-y2k-gel pc-yearDots-m-ill-vecteur pc-spendingByCategory-m-y2k-frutiger pc-spendingByCategory-m-ill-carnet pc-spendingByCategory-m-clean-girl pc-tasks-m-pissenlit pc-tasks-m-barbe-a-papa pc-tasks-m-brut-jaune pc-todaysWorkout-m-sp-piste pc-todaysWorkout-m-jeu-esport pc-todaysWorkout-m-brut-chantier pc-weekView-m-retro-fastfood70 pc-weekView-m-nat-serre pc-weekView-m-lait-fraise pc-mealsToday-m-nat-serre pc-mealsToday-m-peche pc-mealsToday-m-y2k-agrume pc-nutritionWeek-m-abricot pc-nutritionWeek-m-nat-corail pc-nutritionWeek-m-aura-matcha pc-moonPhase-m-nat-nuit pc-moonPhase-m-luxe-phase-lune pc-calendar-m-ill-cartoon pc-calendar-m-brut-jaune pc-businessKPIs-m-prime-cobalt pc-businessKPIs-m-y2k-chrome pc-habitRate-s-y2k-papillon pc-habitRate-s-aura-opale pc-proteinLeft-s-neon-lava pc-proteinLeft-s-mini-menthe pc-balance-m-prime-saphir pc-balance-m-ill-dessin-anime pl-v-moonPhase-s pl-v-worldClock-m pl-v-calendar-s pl-v-revenueTrend-m pl-v-birthday-s pl-n-moonPhase-s pl-n-yearDots-m pl-n-portfolio-m pl-n-flight-m pl-m-weekView-m pl-m-calendar-s pl-m-studyHours-m
+# Carrousel « Steal these 4 Home Screens. » (2026-12-26)
+widget q4-opale-timetable-l kind=timetable family=large scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12 courses=indigo
+widget q4-opale-calendar-l kind=calendar family=large scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
+widget q4-opale-calendar-m kind=calendar family=medium scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
+widget q4-opale-weekView-m kind=weekView family=medium scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
+widget q4-opale-studyHours-m kind=studyHours family=medium scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
+widget q4-opale-moonPhase-s kind=moonPhase family=small scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
+widget q4-opale-calendar-s kind=calendar family=small scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
+widget q4-coton-timetable-l kind=timetable family=large scale=4 look=coton-bleu date=2026-12-28 time=9:41 clock=12 courses=steel
+widget q4-coton-studyHours-m kind=studyHours family=medium scale=4 look=coton-bleu date=2026-12-28 time=9:41 clock=12
+widget q4-coton-calendar-s kind=calendar family=small scale=4 look=coton-bleu date=2026-12-28 time=9:41 clock=12
+widget q4-mercure-weeklyVolume-m kind=weeklyVolume family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
+widget q4-mercure-workoutMonth-s kind=workoutMonth family=small scale=4 look=mercure date=2026-12-28 time=9:41 clock=12
+widget q4-mercure-personalRecords-m kind=personalRecords family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
+widget q4-mercure-trainingStreak-s kind=trainingStreak family=small scale=4 look=mercure date=2026-12-28 time=9:41 clock=12
+widget q4-mercure-workoutMonth-m kind=workoutMonth family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12
+widget q4-mercure-todaysWorkout-m kind=todaysWorkout family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
+widget q4-mercure-personalRecords-s kind=personalRecords family=small scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
+widget q4-miroir-calendar-m kind=calendar family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
+widget q4-miroir-balance-m kind=balance family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
+widget q4-miroir-worldClock-m kind=worldClock family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
+widget q4-miroir-portfolio-m kind=portfolio family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12 invest=1
+widget q4-miroir-calendar-l kind=calendar family=large scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
+widget q4-miroir-workoutMonth-s kind=workoutMonth family=small scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
+widget q4-miroir-yearDots-m kind=yearDots family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
+widget q4-ivoire-calendar-m kind=calendar family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
+widget q4-ivoire-balance-m kind=balance family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
+widget q4-ivoire-portfolio-m kind=portfolio family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12 invest=1
+widget q4-ivoire-moonPhase-s kind=moonPhase family=small scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
+widget q4-ivoire-savingsGoal-s kind=savingsGoal family=small scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
+widget q4-ivoire-calendar-s kind=calendar family=small scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
+widget q4-ivoire-yearDots-m kind=yearDots family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
+widget q4-ivoire-timetable-l kind=timetable family=large scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12 courses=sand
+widget q4-jade-balance-m kind=balance family=medium scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
+widget q4-jade-portfolio-m kind=portfolio family=medium scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12 invest=1
+widget q4-jade-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
+widget q4-jade-moonPhase-s kind=moonPhase family=small scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
+widget q4-jade-calendar-s kind=calendar family=small scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
+widget q4-jade-calendar-l kind=calendar family=large scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
+widget q4-jade-yearDots-m kind=yearDots family=medium scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
+widget q4-hotel-balance-m kind=balance family=medium scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
+widget q4-hotel-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
+widget q4-hotel-moonPhase-s kind=moonPhase family=small scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
+widget q4-hotel-calendar-s kind=calendar family=small scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
+widget q4-hotel-portfolio-m kind=portfolio family=medium scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12 invest=1
+only q4-opale-timetable-l q4-opale-calendar-l q4-opale-calendar-m q4-opale-weekView-m q4-opale-studyHours-m q4-opale-moonPhase-s q4-opale-calendar-s q4-coton-timetable-l q4-coton-studyHours-m q4-coton-calendar-s q4-mercure-weeklyVolume-m q4-mercure-workoutMonth-s q4-mercure-personalRecords-m q4-mercure-trainingStreak-s q4-mercure-workoutMonth-m q4-mercure-todaysWorkout-m q4-mercure-personalRecords-s q4-miroir-calendar-m q4-miroir-balance-m q4-miroir-worldClock-m q4-miroir-portfolio-m q4-miroir-calendar-l q4-miroir-workoutMonth-s q4-miroir-yearDots-m q4-ivoire-calendar-m q4-ivoire-balance-m q4-ivoire-portfolio-m q4-ivoire-moonPhase-s q4-ivoire-savingsGoal-s q4-ivoire-calendar-s q4-ivoire-yearDots-m q4-ivoire-timetable-l q4-jade-balance-m q4-jade-portfolio-m q4-jade-savingsGoal-s q4-jade-moonPhase-s q4-jade-calendar-s q4-jade-calendar-l q4-jade-yearDots-m q4-hotel-balance-m q4-hotel-savingsGoal-s q4-hotel-moonPhase-s q4-hotel-calendar-s q4-hotel-portfolio-m
