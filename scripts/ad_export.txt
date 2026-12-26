@@ -3721,4 +3721,11 @@ widget mur-pompes-bleu-1 kind=nextSet family=medium scale=4 look=verre-depoli da
 widget mur-jour-split kind=todaysWorkout family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 units=imperial fitness=full workout=Push-ups:3:15:0|Squats:3:12:0 setsdone=3 rest=0 layout=split
 widget mur-compte-42 kind=countdown family=small scale=4 look=verre-depoli date=2026-12-25 clock=12
 widget mur-compte-41 kind=countdown family=small scale=4 look=verre-depoli date=2026-12-26 clock=12
-only mur-compte-42 mur-compte-41
+# 26 déc. : « Stop opening apps. » v4, les deux petits widgets en géant (1 020 px) : montants plus proches de la vie courante, et le compte à rebours de la veille
+widget mur-g-budget-1631 kind=budgetLeft family=small scale=6 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget mur-g-budget-640 kind=budgetLeft family=small scale=6 look=verre-depoli date=2026-12-26 clock=12 chart=16406E buy=991@6
+widget mur-g-budget-420 kind=budgetLeft family=small scale=6 look=verre-depoli date=2026-12-26 clock=12 chart=16406E buy=1211@6
+widget mur-g-budget-240 kind=budgetLeft family=small scale=6 look=verre-depoli date=2026-12-26 clock=12 chart=16406E buy=1391@6
+widget mur-g-compte-hier kind=countdown family=small scale=6 look=verre-depoli date=2026-12-25 clock=12
+widget mur-g-compte-jour kind=countdown family=small scale=6 look=verre-depoli date=2026-12-26 clock=12
+only mur-g-budget-1631 mur-g-budget-640 mur-g-budget-420 mur-g-budget-240 mur-g-compte-hier mur-g-compte-jour
