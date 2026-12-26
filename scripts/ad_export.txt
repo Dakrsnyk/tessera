@@ -3719,4 +3719,6 @@ widget mur-barre-auto-1 kind=nextSet family=medium scale=4 look=verre-depoli dat
 widget mur-pompes-bleu-0 kind=nextSet family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 units=imperial fitness=full workout=Push-ups:3:15:0|Squats:3:12:0 setsdone=2 rest=0 layout=split recolor=2F6FB0
 widget mur-pompes-bleu-1 kind=nextSet family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 units=imperial fitness=full workout=Push-ups:3:15:0|Squats:3:12:0 setsdone=3 rest=120 layout=split recolor=2F6FB0
 widget mur-jour-split kind=todaysWorkout family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 units=imperial fitness=full workout=Push-ups:3:15:0|Squats:3:12:0 setsdone=3 rest=0 layout=split
-only mur-pompes-split-0 mur-pompes-split-1 mur-barre-split-0 mur-barre-split-1 mur-pompes-auto-0 mur-pompes-auto-1 mur-barre-auto-0 mur-barre-auto-1 mur-pompes-bleu-0 mur-pompes-bleu-1 mur-jour-split
+widget mur-compte-42 kind=countdown family=small scale=4 look=verre-depoli date=2026-12-25 clock=12
+widget mur-compte-41 kind=countdown family=small scale=4 look=verre-depoli date=2026-12-26 clock=12
+only mur-compte-42 mur-compte-41
