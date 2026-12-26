@@ -3796,48 +3796,43 @@ widget pc-proteinLeft-s-mini-menthe kind=proteinLeft family=small scale=4 look=m
 widget pc-balance-m-prime-saphir kind=balance family=medium scale=4 look=prime-saphir date=2026-12-26 time=9:41 clock=12
 widget pc-balance-m-ill-dessin-anime kind=balance family=medium scale=4 look=ill-dessin-anime date=2026-12-26 time=9:41 clock=12
 # Carrousel « Steal these 4 Home Screens. » (2026-12-26)
-widget q4-opale-timetable-l kind=timetable family=large scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12 courses=indigo
-widget q4-opale-calendar-l kind=calendar family=large scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
-widget q4-opale-calendar-m kind=calendar family=medium scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
-widget q4-opale-weekView-m kind=weekView family=medium scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
-widget q4-opale-studyHours-m kind=studyHours family=medium scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
-widget q4-opale-moonPhase-s kind=moonPhase family=small scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
-widget q4-opale-calendar-s kind=calendar family=small scale=4 look=aura-opale date=2026-12-28 time=9:41 clock=12
-widget q4-coton-timetable-l kind=timetable family=large scale=4 look=coton-bleu date=2026-12-28 time=9:41 clock=12 courses=steel
-widget q4-coton-studyHours-m kind=studyHours family=medium scale=4 look=coton-bleu date=2026-12-28 time=9:41 clock=12
-widget q4-coton-calendar-s kind=calendar family=small scale=4 look=coton-bleu date=2026-12-28 time=9:41 clock=12
-widget q4-mercure-weeklyVolume-m kind=weeklyVolume family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
-widget q4-mercure-workoutMonth-s kind=workoutMonth family=small scale=4 look=mercure date=2026-12-28 time=9:41 clock=12
-widget q4-mercure-personalRecords-m kind=personalRecords family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
-widget q4-mercure-trainingStreak-s kind=trainingStreak family=small scale=4 look=mercure date=2026-12-28 time=9:41 clock=12
-widget q4-mercure-workoutMonth-m kind=workoutMonth family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12
-widget q4-mercure-todaysWorkout-m kind=todaysWorkout family=medium scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
-widget q4-mercure-personalRecords-s kind=personalRecords family=small scale=4 look=mercure date=2026-12-28 time=9:41 clock=12 units=imperial
-widget q4-miroir-calendar-m kind=calendar family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
-widget q4-miroir-balance-m kind=balance family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
-widget q4-miroir-worldClock-m kind=worldClock family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
-widget q4-miroir-portfolio-m kind=portfolio family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12 invest=1
-widget q4-miroir-calendar-l kind=calendar family=large scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
-widget q4-miroir-workoutMonth-s kind=workoutMonth family=small scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
-widget q4-miroir-yearDots-m kind=yearDots family=medium scale=4 look=miroir-argent date=2026-12-28 time=9:41 clock=12
-widget q4-ivoire-calendar-m kind=calendar family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
-widget q4-ivoire-balance-m kind=balance family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
-widget q4-ivoire-portfolio-m kind=portfolio family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12 invest=1
-widget q4-ivoire-moonPhase-s kind=moonPhase family=small scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
-widget q4-ivoire-savingsGoal-s kind=savingsGoal family=small scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
-widget q4-ivoire-calendar-s kind=calendar family=small scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
-widget q4-ivoire-yearDots-m kind=yearDots family=medium scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12
-widget q4-ivoire-timetable-l kind=timetable family=large scale=4 look=mini-ivoire-or date=2026-12-28 time=9:41 clock=12 courses=sand
-widget q4-jade-balance-m kind=balance family=medium scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
-widget q4-jade-portfolio-m kind=portfolio family=medium scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12 invest=1
-widget q4-jade-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
-widget q4-jade-moonPhase-s kind=moonPhase family=small scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
-widget q4-jade-calendar-s kind=calendar family=small scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
-widget q4-jade-calendar-l kind=calendar family=large scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
-widget q4-jade-yearDots-m kind=yearDots family=medium scale=4 look=riche-jade date=2026-12-28 time=9:41 clock=12
-widget q4-hotel-balance-m kind=balance family=medium scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
-widget q4-hotel-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
-widget q4-hotel-moonPhase-s kind=moonPhase family=small scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
-widget q4-hotel-calendar-s kind=calendar family=small scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12
-widget q4-hotel-portfolio-m kind=portfolio family=medium scale=4 look=riche-grand-hotel date=2026-12-28 time=9:41 clock=12 invest=1
-only q4-opale-timetable-l q4-opale-calendar-l q4-opale-calendar-m q4-opale-weekView-m q4-opale-studyHours-m q4-opale-moonPhase-s q4-opale-calendar-s q4-coton-timetable-l q4-coton-studyHours-m q4-coton-calendar-s q4-mercure-weeklyVolume-m q4-mercure-workoutMonth-s q4-mercure-personalRecords-m q4-mercure-trainingStreak-s q4-mercure-workoutMonth-m q4-mercure-todaysWorkout-m q4-mercure-personalRecords-s q4-miroir-calendar-m q4-miroir-balance-m q4-miroir-worldClock-m q4-miroir-portfolio-m q4-miroir-calendar-l q4-miroir-workoutMonth-s q4-miroir-yearDots-m q4-ivoire-calendar-m q4-ivoire-balance-m q4-ivoire-portfolio-m q4-ivoire-moonPhase-s q4-ivoire-savingsGoal-s q4-ivoire-calendar-s q4-ivoire-yearDots-m q4-ivoire-timetable-l q4-jade-balance-m q4-jade-portfolio-m q4-jade-savingsGoal-s q4-jade-moonPhase-s q4-jade-calendar-s q4-jade-calendar-l q4-jade-yearDots-m q4-hotel-balance-m q4-hotel-savingsGoal-s q4-hotel-moonPhase-s q4-hotel-calendar-s q4-hotel-portfolio-m
+widget q4-salle-weeklyVolume-m kind=weeklyVolume family=medium scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
+widget q4-salle-workoutMonth-s kind=workoutMonth family=small scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12
+widget q4-salle-trainingStreak-s kind=trainingStreak family=small scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12
+widget q4-salle-personalRecords-m kind=personalRecords family=medium scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
+widget q4-salle-todaysWorkout-m kind=todaysWorkout family=medium scale=4 look=sp-salle date=2026-12-26 time=9:41 clock=12 units=imperial
+widget q4-coton-timetable-l kind=timetable family=large scale=4 look=coton-bleu date=2027-01-13 time=9:41 clock=12 courses=steel
+widget q4-coton-studyHours-m kind=studyHours family=medium scale=4 look=coton-bleu date=2026-12-26 time=9:41 clock=12
+widget q4-coton-calendar-s kind=calendar family=small scale=4 look=coton-bleu date=2026-12-26 time=9:41 clock=12
+widget q4-miroir-calendar-m kind=calendar family=medium scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
+widget q4-miroir-balance-m kind=balance family=medium scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
+widget q4-miroir-weekView-m kind=weekView family=medium scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
+widget q4-miroir-portfolio-m kind=portfolio family=medium scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12 invest=1
+widget q4-miroir-worldClock-m kind=worldClock family=medium scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
+widget q4-miroir-yearDots-m kind=yearDots family=medium scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
+widget q4-ivoire-moonPhase-s kind=moonPhase family=small scale=4 look=mini-ivoire-or date=2026-12-26 time=9:41 clock=12
+widget q4-ivoire-savingsGoal-s kind=savingsGoal family=small scale=4 look=mini-ivoire-or date=2026-12-26 time=9:41 clock=12
+widget q4-ivoire-calendar-s kind=calendar family=small scale=4 look=mini-ivoire-or date=2026-12-26 time=9:41 clock=12
+widget q4-ivoire-balance-m kind=balance family=medium scale=4 look=mini-ivoire-or date=2026-12-26 time=9:41 clock=12
+widget q4-ivoire-calendar-m kind=calendar family=medium scale=4 look=mini-ivoire-or date=2026-12-26 time=9:41 clock=12
+widget q4-ivoire-portfolio-m kind=portfolio family=medium scale=4 look=mini-ivoire-or date=2026-12-26 time=9:41 clock=12 invest=1
+widget q4-ivoire-yearDots-m kind=yearDots family=medium scale=4 look=mini-ivoire-or date=2026-12-26 time=9:41 clock=12
+widget q4-mercure-weeklyVolume-m kind=weeklyVolume family=medium scale=4 look=mercure date=2026-12-26 time=9:41 clock=12 units=imperial
+widget q4-mercure-workoutMonth-s kind=workoutMonth family=small scale=4 look=mercure date=2026-12-26 time=9:41 clock=12
+widget q4-mercure-trainingStreak-s kind=trainingStreak family=small scale=4 look=mercure date=2026-12-26 time=9:41 clock=12
+widget q4-mercure-personalRecords-m kind=personalRecords family=medium scale=4 look=mercure date=2026-12-26 time=9:41 clock=12 units=imperial
+widget q4-opale-timetable-l kind=timetable family=large scale=4 look=aura-opale date=2027-01-13 time=9:41 clock=12 courses=indigo
+widget q4-opale-calendar-l kind=calendar family=large scale=4 look=aura-opale date=2026-12-26 time=9:41 clock=12
+widget q4-opale-calendar-m kind=calendar family=medium scale=4 look=aura-opale date=2026-12-26 time=9:41 clock=12
+widget q4-opale-studyHours-m kind=studyHours family=medium scale=4 look=aura-opale date=2026-12-26 time=9:41 clock=12
+widget q4-opale-moonPhase-s kind=moonPhase family=small scale=4 look=aura-opale date=2026-12-26 time=9:41 clock=12
+widget q4-jade-balance-m kind=balance family=medium scale=4 look=riche-jade date=2026-12-26 time=9:41 clock=12
+widget q4-jade-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-jade date=2026-12-26 time=9:41 clock=12
+widget q4-jade-moonPhase-s kind=moonPhase family=small scale=4 look=riche-jade date=2026-12-26 time=9:41 clock=12
+widget q4-jade-calendar-s kind=calendar family=small scale=4 look=riche-jade date=2026-12-26 time=9:41 clock=12
+widget q4-jade-calendar-m kind=calendar family=medium scale=4 look=riche-jade date=2026-12-26 time=9:41 clock=12
+widget q4-hotel-balance-m kind=balance family=medium scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q4-hotel-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q4-hotel-moonPhase-s kind=moonPhase family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+widget q4-hotel-calendar-s kind=calendar family=small scale=4 look=riche-grand-hotel date=2026-12-26 time=9:41 clock=12
+only q4-salle-weeklyVolume-m q4-salle-workoutMonth-s q4-salle-trainingStreak-s q4-salle-personalRecords-m q4-salle-todaysWorkout-m q4-coton-timetable-l q4-coton-studyHours-m q4-coton-calendar-s q4-miroir-calendar-m q4-miroir-balance-m q4-miroir-weekView-m q4-miroir-portfolio-m q4-miroir-worldClock-m q4-miroir-yearDots-m q4-ivoire-moonPhase-s q4-ivoire-savingsGoal-s q4-ivoire-calendar-s q4-ivoire-balance-m q4-ivoire-calendar-m q4-ivoire-portfolio-m q4-ivoire-yearDots-m q4-mercure-weeklyVolume-m q4-mercure-workoutMonth-s q4-mercure-trainingStreak-s q4-mercure-personalRecords-m q4-opale-timetable-l q4-opale-calendar-l q4-opale-calendar-m q4-opale-studyHours-m q4-opale-moonPhase-s q4-jade-balance-m q4-jade-savingsGoal-s q4-jade-moonPhase-s q4-jade-calendar-s q4-jade-calendar-m q4-hotel-balance-m q4-hotel-savingsGoal-s q4-hotel-moonPhase-s q4-hotel-calendar-s
