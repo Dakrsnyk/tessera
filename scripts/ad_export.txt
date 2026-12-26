@@ -3729,3 +3729,41 @@ widget mur-g-budget-240 kind=budgetLeft family=small scale=6 look=verre-depoli d
 widget mur-g-compte-hier kind=countdown family=small scale=6 look=verre-depoli date=2026-12-25 clock=12
 widget mur-g-compte-jour kind=countdown family=small scale=6 look=verre-depoli date=2026-12-26 clock=12
 only mur-g-budget-1631 mur-g-budget-640 mur-g-budget-420 mur-g-budget-240 mur-g-compte-hier mur-g-compte-jour
+
+# --- « Stop opening apps. » v4, plan « And much more. » (2026-12-26) : la planche de widgets de plusieurs catégories, dans les trois styles de la pub ---
+widget pl-v-hydration-s kind=hydration family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-macros-s kind=macros family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-caloriesLeft-s kind=caloriesLeft family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-savingsGoal-s kind=savingsGoal family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-habitStreak-s kind=habitStreak family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-workoutMonth-s kind=workoutMonth family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-weeklyVolume-m kind=weeklyVolume family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E units=imperial
+widget pl-v-netWorth-s kind=netWorth family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-portfolio-m kind=portfolio family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E invest=1
+widget pl-v-revenueTrend-m kind=revenueTrend family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-nextClass-s kind=nextClass family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-studyHours-m kind=studyHours family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-flight-m kind=flight family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E trip=ahead
+widget pl-v-tripCountdown-s kind=tripCountdown family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E trip=ahead
+widget pl-v-calendar-s kind=calendar family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-moonPhase-s kind=moonPhase family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-worldClock-m kind=worldClock family=medium scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-v-birthday-s kind=birthday family=small scale=4 look=verre-depoli date=2026-12-26 clock=12 chart=16406E
+widget pl-n-moonPhase-s kind=moonPhase family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget pl-n-portfolio-m kind=portfolio family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 invest=1
+widget pl-n-flight-m kind=flight family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 trip=ahead
+widget pl-n-calendar-s kind=calendar family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget pl-n-workoutMonth-s kind=workoutMonth family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget pl-n-macros-s kind=macros family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget pl-n-worldClock-m kind=worldClock family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget pl-n-focus-s kind=focus family=small scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12 focus=ready
+widget pl-n-yearDots-m kind=yearDots family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget pl-n-revenueTrend-m kind=revenueTrend family=medium scale=4 look=cyber-chrome-noir date=2026-12-26 clock=12
+widget pl-m-hydration-s kind=hydration family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget pl-m-studyHours-m kind=studyHours family=medium scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget pl-m-calendar-s kind=calendar family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget pl-m-mealsToday-m kind=mealsToday family=medium scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget pl-m-nextClass-s kind=nextClass family=small scale=4 look=menthe-douce date=2026-12-26 clock=12
+widget pl-m-tripCountdown-s kind=tripCountdown family=small scale=4 look=menthe-douce date=2026-12-26 clock=12 trip=ahead
+widget pl-m-weekView-m kind=weekView family=medium scale=4 look=menthe-douce date=2026-12-26 clock=12
+only pl-v-hydration-s pl-v-macros-s pl-v-caloriesLeft-s pl-v-savingsGoal-s pl-v-habitStreak-s pl-v-workoutMonth-s pl-v-weeklyVolume-m pl-v-netWorth-s pl-v-portfolio-m pl-v-revenueTrend-m pl-v-nextClass-s pl-v-studyHours-m pl-v-flight-m pl-v-tripCountdown-s pl-v-calendar-s pl-v-moonPhase-s pl-v-worldClock-m pl-v-birthday-s pl-n-moonPhase-s pl-n-portfolio-m pl-n-flight-m pl-n-calendar-s pl-n-workoutMonth-s pl-n-macros-s pl-n-worldClock-m pl-n-focus-s pl-n-yearDots-m pl-n-revenueTrend-m pl-m-hydration-s pl-m-studyHours-m pl-m-calendar-s pl-m-mealsToday-m pl-m-nextClass-s pl-m-tripCountdown-s pl-m-weekView-m
