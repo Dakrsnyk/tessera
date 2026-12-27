@@ -3857,3 +3857,35 @@ widget q6-miroir-tripCountdown-s kind=tripCountdown family=small scale=4 look=mi
 widget q6-miroir-budgetLeft-s kind=budgetLeft family=small scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
 widget q6-miroir-countdown-s kind=countdown family=small scale=4 look=miroir-argent date=2026-12-26 time=9:41 clock=12
 only q5-coton-timetable-l q5-coton-timetable-m q5-coton-nextExam-s q5-coton-nextClass-s q5-coton-studyHours-s q5-coton-gradeAverage-s q5-opale-timetable-l q5-salle-personalRecords-s q5-salle-todaysWorkout-s q5-salle-weeklyVolume-m q6-hotel-calendar-m q6-hotel-yearDots-m q6-hotel-tripCountdown-s q6-hotel-countdown-s q6-hotel-budgetLeft-s q6-hotel-habitStreak-s q6-miroir-tripCountdown-s q6-miroir-budgetLeft-s q6-miroir-countdown-s
+widget q7-guil-calendar-m kind=calendar family=medium scale=4 look=luxe-guilloche date=2026-12-15 time=9:41 clock=12
+widget q7-guil-balance-m kind=balance family=medium scale=4 look=luxe-guilloche date=2026-12-15 time=9:41 clock=12
+widget q7-guil-savingsGoal-s kind=savingsGoal family=small scale=4 look=luxe-guilloche date=2026-12-15 time=9:41 clock=12
+widget q7-guil-countdown-s kind=countdown family=small scale=4 look=luxe-guilloche date=2026-12-15 time=9:41 clock=12
+widget q7-guil-budgetLeft-s kind=budgetLeft family=small scale=4 look=luxe-guilloche date=2026-12-15 time=9:41 clock=12
+widget q7-guil-moonPhase-s kind=moonPhase family=small scale=4 look=luxe-guilloche date=2026-12-15 time=9:41 clock=12
+widget q7-haute-calendar-m kind=calendar family=medium scale=4 look=luxe-haute date=2026-12-15 time=9:41 clock=12
+widget q7-haute-savingsGoal-s kind=savingsGoal family=small scale=4 look=luxe-haute date=2026-12-15 time=9:41 clock=12
+widget q7-haute-countdown-s kind=countdown family=small scale=4 look=luxe-haute date=2026-12-15 time=9:41 clock=12
+widget q7-haute-budgetLeft-s kind=budgetLeft family=small scale=4 look=luxe-haute date=2026-12-15 time=9:41 clock=12
+widget q7-champ-calendar-m kind=calendar family=medium scale=4 look=riche-champagne date=2026-12-15 time=9:41 clock=12
+widget q7-champ-balance-m kind=balance family=medium scale=4 look=riche-champagne date=2026-12-15 time=9:41 clock=12
+widget q7-champ-savingsGoal-s kind=savingsGoal family=small scale=4 look=riche-champagne date=2026-12-15 time=9:41 clock=12
+widget q7-champ-countdown-s kind=countdown family=small scale=4 look=riche-champagne date=2026-12-15 time=9:41 clock=12
+widget q7-champ-budgetLeft-s kind=budgetLeft family=small scale=4 look=riche-champagne date=2026-12-15 time=9:41 clock=12
+widget q7-merc-calendar-m kind=calendar family=medium scale=4 look=mercure date=2026-12-15 time=9:41 clock=12
+widget q7-merc-balance-m kind=balance family=medium scale=4 look=mercure date=2026-12-15 time=9:41 clock=12
+widget q7-merc-savingsGoal-s kind=savingsGoal family=small scale=4 look=mercure date=2026-12-15 time=9:41 clock=12
+widget q7-merc-countdown-s kind=countdown family=small scale=4 look=mercure date=2026-12-15 time=9:41 clock=12
+widget q7-merc-budgetLeft-s kind=budgetLeft family=small scale=4 look=mercure date=2026-12-15 time=9:41 clock=12
+widget q7-merc-moonPhase-s kind=moonPhase family=small scale=4 look=mercure date=2026-12-15 time=9:41 clock=12
+widget q7-liq-calendar-m kind=calendar family=medium scale=4 look=chrome-liquide date=2026-12-15 time=9:41 clock=12
+widget q7-liq-balance-m kind=balance family=medium scale=4 look=chrome-liquide date=2026-12-15 time=9:41 clock=12
+widget q7-liq-savingsGoal-s kind=savingsGoal family=small scale=4 look=chrome-liquide date=2026-12-15 time=9:41 clock=12
+widget q7-liq-countdown-s kind=countdown family=small scale=4 look=chrome-liquide date=2026-12-15 time=9:41 clock=12
+widget q7-liq-budgetLeft-s kind=budgetLeft family=small scale=4 look=chrome-liquide date=2026-12-15 time=9:41 clock=12
+widget q7-liq-moonPhase-s kind=moonPhase family=small scale=4 look=chrome-liquide date=2026-12-15 time=9:41 clock=12
+widget q7-ivoire-calendar-m kind=calendar family=medium scale=4 look=mini-ivoire-or date=2026-12-15 time=9:41 clock=12
+widget q7-ivoire-savingsGoal-s kind=savingsGoal family=small scale=4 look=mini-ivoire-or date=2026-12-15 time=9:41 clock=12
+widget q7-ivoire-countdown-s kind=countdown family=small scale=4 look=mini-ivoire-or date=2026-12-15 time=9:41 clock=12
+widget q7-ivoire-budgetLeft-s kind=budgetLeft family=small scale=4 look=mini-ivoire-or date=2026-12-15 time=9:41 clock=12
+only q7-guil-calendar-m q7-guil-balance-m q7-guil-savingsGoal-s q7-guil-countdown-s q7-guil-budgetLeft-s q7-guil-moonPhase-s q7-haute-calendar-m q7-haute-savingsGoal-s q7-haute-countdown-s q7-haute-budgetLeft-s q7-champ-calendar-m q7-champ-balance-m q7-champ-savingsGoal-s q7-champ-countdown-s q7-champ-budgetLeft-s q7-merc-calendar-m q7-merc-balance-m q7-merc-savingsGoal-s q7-merc-countdown-s q7-merc-budgetLeft-s q7-merc-moonPhase-s q7-liq-calendar-m q7-liq-balance-m q7-liq-savingsGoal-s q7-liq-countdown-s q7-liq-budgetLeft-s q7-liq-moonPhase-s q7-ivoire-calendar-m q7-ivoire-savingsGoal-s q7-ivoire-countdown-s q7-ivoire-budgetLeft-s
