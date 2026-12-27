@@ -3889,3 +3889,28 @@ widget q7-ivoire-savingsGoal-s kind=savingsGoal family=small scale=4 look=mini-i
 widget q7-ivoire-countdown-s kind=countdown family=small scale=4 look=mini-ivoire-or date=2026-12-15 time=9:41 clock=12
 widget q7-ivoire-budgetLeft-s kind=budgetLeft family=small scale=4 look=mini-ivoire-or date=2026-12-15 time=9:41 clock=12
 only q7-guil-calendar-m q7-guil-balance-m q7-guil-savingsGoal-s q7-guil-countdown-s q7-guil-budgetLeft-s q7-guil-moonPhase-s q7-haute-calendar-m q7-haute-savingsGoal-s q7-haute-countdown-s q7-haute-budgetLeft-s q7-champ-calendar-m q7-champ-balance-m q7-champ-savingsGoal-s q7-champ-countdown-s q7-champ-budgetLeft-s q7-merc-calendar-m q7-merc-balance-m q7-merc-savingsGoal-s q7-merc-countdown-s q7-merc-budgetLeft-s q7-merc-moonPhase-s q7-liq-calendar-m q7-liq-balance-m q7-liq-savingsGoal-s q7-liq-countdown-s q7-liq-budgetLeft-s q7-liq-moonPhase-s q7-ivoire-calendar-m q7-ivoire-savingsGoal-s q7-ivoire-countdown-s q7-ivoire-budgetLeft-s
+
+# Pub « Is this your Notes app? » (27 déc. 2026)
+widget n1-budget-s kind=budgetLeft family=small scale=4 look=ill-carnet buy=1250@5 date=2026-12-27 time=9:41 clock=12
+widget n1-budgetsimple-s kind=budgetLeft family=small scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-budget-m kind=budgetLeft family=medium scale=4 look=ill-carnet buy=1250@5 date=2026-12-27 time=9:41 clock=12
+widget n1-spending-m kind=spendingByCategory family=medium scale=4 look=ill-carnet buy=1250@5 date=2026-12-27 time=9:41 clock=12
+widget n1-timetable-m kind=timetable family=medium scale=4 look=ill-carnet layout=graph courses=steel date=2026-12-27 time=9:41 clock=12
+widget n1-timetablelist-m kind=timetable family=medium scale=4 look=ill-carnet courses=steel date=2026-12-27 time=9:41 clock=12
+widget n1-timetablecards-m kind=timetable family=medium scale=4 look=ill-carnet layout=cards courses=steel date=2026-12-27 time=9:41 clock=12
+widget n1-timetable-l kind=timetable family=large scale=4 look=ill-carnet layout=graph courses=steel date=2026-12-27 time=9:41 clock=12
+widget n1-nextClass-s kind=nextClass family=small scale=4 look=ill-carnet courses=steel date=2026-12-27 time=9:41 clock=12
+widget n1-nextClass-m kind=nextClass family=medium scale=4 look=ill-carnet courses=steel date=2026-12-27 time=9:41 clock=12
+widget n1-nextExam-s kind=nextExam family=small scale=4 look=ill-carnet courses=steel date=2026-12-27 time=9:41 clock=12
+widget n1-countdown-s kind=countdown family=small scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-countdown-m kind=countdown family=medium scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-trip-s kind=tripCountdown family=small scale=4 look=ill-carnet trip=ahead date=2026-12-27 time=9:41 clock=12
+widget n1-savings-s kind=savingsGoal family=small scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-savings-m kind=savingsGoal family=medium scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-workout-m kind=todaysWorkout family=medium scale=4 look=ill-carnet units=imperial date=2026-12-27 time=9:41 clock=12
+widget n1-workout-s kind=todaysWorkout family=small scale=4 look=ill-carnet units=imperial date=2026-12-27 time=9:41 clock=12
+widget n1-habits-m kind=habits family=medium scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-calendar-s kind=calendar family=small scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-calendar-m kind=calendar family=medium scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+widget n1-calories-s kind=caloriesLeft family=small scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
+only n1-budget-s n1-budgetsimple-s n1-budget-m n1-spending-m n1-timetable-m n1-timetablelist-m n1-timetablecards-m n1-timetable-l n1-nextClass-s n1-nextClass-m n1-nextExam-s n1-countdown-s n1-countdown-m n1-trip-s n1-savings-s n1-savings-m n1-workout-m n1-workout-s n1-habits-m n1-calendar-s n1-calendar-m n1-calories-s
