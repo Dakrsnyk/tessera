@@ -3931,4 +3931,13 @@ widget n2-timetabledata-m kind=timetable family=medium scale=4 look=ill-carnet l
 widget n2-timetablevertical-m kind=timetable family=medium scale=4 look=ill-carnet layout=vertical courses=steel date=2026-12-27 time=9:41 clock=12
 widget n2-budget-l kind=budgetLeft family=large scale=4 look=ill-carnet buy=1250@5 date=2026-12-27 time=9:41 clock=12
 widget n2-habits-l kind=habits family=large scale=4 look=ill-carnet habitcolors=2F6FB0|5B8FC7|17406F date=2026-12-27 time=9:41 clock=12
-only n2-workout-m n2-workoutlist-m n2-workout-s n2-habits-m n2-habitsmono-m n2-habits-s n2-habitWeek-m n2-savingsprogress-m n2-savingsgraph-m n2-savingscards-m n2-savingsdata-m n2-savingshorizontal-m n2-timetabledata-m n2-timetablevertical-m n2-budget-l n2-habits-l
+# « Is this your Notes app? » v4 (27 déc.) : budget « rent + food » (loyer 1 250, courses, restaurants), séances et objectif.
+widget n3-budget-s kind=budgetLeft family=small scale=4 look=ill-carnet buy=1186@5|60@2 date=2026-12-27 time=9:41 clock=12
+widget n3-budgetb-s kind=budgetLeft family=small scale=4 look=ill-carnet buy=1186@5|95@2 date=2026-12-27 time=9:41 clock=12
+widget n3-budget-m kind=budgetLeft family=medium scale=4 look=ill-carnet buy=1186@5|60@2 date=2026-12-27 time=9:41 clock=12
+widget n3-budgetgraph-m kind=budgetLeft family=medium scale=4 look=ill-carnet layout=graph buy=1186@5|60@2 date=2026-12-27 time=9:41 clock=12
+widget n3-workoutfull-m kind=todaysWorkout family=medium scale=4 look=ill-carnet units=imperial fitness=full date=2026-12-27 time=9:41 clock=12
+widget n3-workoutupper-m kind=todaysWorkout family=medium scale=4 look=ill-carnet units=imperial fitness=upper date=2026-12-27 time=9:41 clock=12
+widget n3-countdownprogress-s kind=countdown family=small scale=4 look=ill-carnet layout=progress date=2026-12-27 time=9:41 clock=12
+widget n3-savingsgraph-s kind=savingsGoal family=small scale=4 look=ill-carnet layout=graph date=2026-12-27 time=9:41 clock=12
+only n3-budget-s n3-budgetb-s n3-budget-m n3-budgetgraph-m n3-workoutfull-m n3-workoutupper-m n3-countdownprogress-s n3-savingsgraph-s
