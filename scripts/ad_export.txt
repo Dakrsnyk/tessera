@@ -4069,3 +4069,11 @@ widget k2-cig-budget-progress-s kind=budgetLeft family=small scale=4 look=luxe-c
 widget k2-cig-budget-graph-s kind=budgetLeft family=small scale=4 look=luxe-cigare layout=graph buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
 widget k2-cig-budget-vertical-s kind=budgetLeft family=small scale=4 look=luxe-cigare layout=vertical buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
 only k2-gui-budget-minimal-s k2-gui-budget-centered-s k2-gui-budget-data-s k2-gui-budget-list-s k2-gui-budget-progress-s k2-gui-budget-graph-s k2-gui-budget-cards-s k2-gui-budget-vertical-s k2-gui-budget-horizontal-s k2-gui-budget-court-s k2-joa-budget-minimal-s k2-joa-budget-centered-s k2-joa-budget-data-s k2-joa-budget-list-s k2-joa-budget-progress-s k2-joa-budget-graph-s k2-joa-budget-vertical-s k2-cig-budget-minimal-s k2-cig-budget-centered-s k2-cig-budget-progress-s k2-cig-budget-graph-s k2-cig-budget-vertical-s
+
+# 27 déc. 2026, 17 h 15 : « Which layer would you stop at? », Fitness et pourcentage plus foncés sur les styles clairs
+widget k3-lai-habits-m kind=habits family=medium scale=4 look=lait-fraise habitcolors=F27A9B|C46B88|8F3550 date=2026-12-28 time=9:41 clock=12
+widget k3-gla-habits-m kind=habits family=medium scale=4 look=glacier habitcolors=1D78B8|4F9CC9|0F4F80 date=2026-12-28 time=9:41 clock=12
+widget k3-opa-habits-m kind=habits family=medium scale=4 look=opale habitcolors=B062D6|5F8FD6|7A4A96 date=2026-12-28 time=9:41 clock=12
+widget k3-opa-budget-a-s kind=budgetLeft family=small scale=4 look=opale accent=8E48B0 buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
+widget k3-opa-budget-b-s kind=budgetLeft family=small scale=4 look=opale accent=A052C8 buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
+only k3-lai-habits-m k3-gla-habits-m k3-opa-habits-m k3-opa-budget-a-s k3-opa-budget-b-s
