@@ -307,6 +307,13 @@ enum AdExport {
         }
         // lights=full|empty (ads, 2026-12-04): the three habits of « One light for every day you tried. », half a year of days, or none yet.
         if let lights = job.string("lights") { payload.content.habits = AdLights.habits(now: MK.now, isEmpty: lights == "empty") }
+        // habitcolors=HEX|HEX|… (ads, 2026-12-27): the color of each habit of the sample, as picked for it in the app (one palette per ad).
+        if let list = job.string("habitcolors") {
+            for (index, hex) in list.split(separator: "|").map(String.init).enumerated() where payload.content.habits.indices.contains(index) {
+                guard isHex(hex) else { throw AdFailure("habitcolors « \(hex) » is not a 6-digit hex color") }
+                payload.content.habits[index].colorHex = hex.uppercased()
+            }
+        }
         // todo=N (ads, 2026-11-20): the last N habits done today unchecked, the Habits widget as it is just before a tap.
         if let todo = job.args["todo"].flatMap(Int.init), todo > 0 {
             for index in payload.content.habits.indices.filter({ payload.content.habits[$0].isDone(on: MK.now) }).suffix(todo) {

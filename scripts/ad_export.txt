@@ -3913,4 +3913,22 @@ widget n1-habits-m kind=habits family=medium scale=4 look=ill-carnet date=2026-1
 widget n1-calendar-s kind=calendar family=small scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
 widget n1-calendar-m kind=calendar family=medium scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
 widget n1-calories-s kind=caloriesLeft family=small scale=4 look=ill-carnet date=2026-12-27 time=9:41 clock=12
-only n1-budget-s n1-budgetsimple-s n1-budget-m n1-spending-m n1-timetable-m n1-timetablelist-m n1-timetablecards-m n1-timetable-l n1-nextClass-s n1-nextClass-m n1-nextExam-s n1-countdown-s n1-countdown-m n1-trip-s n1-savings-s n1-savings-m n1-workout-m n1-workout-s n1-habits-m n1-calendar-s n1-calendar-m n1-calories-s
+
+# « Is this your Notes app? », complément (27 déc. 2026) : séance, habitudes et objectif mieux remplis
+widget n2-workout-m kind=todaysWorkout family=medium scale=4 look=ill-carnet units=imperial fitness=lower workout=Squat:3:8:135|Leg%20press:3:12:180|Lunges:3:10:40|Calf%20raise:3:15:90 date=2026-12-27 time=9:41 clock=12
+widget n2-workoutlist-m kind=todaysWorkout family=medium scale=4 look=ill-carnet units=imperial fitness=lower workout=Squat:3:8:135|Leg%20press:3:12:180|Lunges:3:10:40|Calf%20raise:3:15:90 layout=list date=2026-12-27 time=9:41 clock=12
+widget n2-workout-s kind=todaysWorkout family=small scale=4 look=ill-carnet units=imperial fitness=lower workout=Squat:3:8:135|Leg%20press:3:12:180|Lunges:3:10:40|Calf%20raise:3:15:90 date=2026-12-27 time=9:41 clock=12
+widget n2-habits-m kind=habits family=medium scale=4 look=ill-carnet habitcolors=2F6FB0|5B8FC7|17406F date=2026-12-27 time=9:41 clock=12
+widget n2-habitsmono-m kind=habits family=medium scale=4 look=ill-carnet habitcolors=2F6FB0|2F6FB0|2F6FB0 date=2026-12-27 time=9:41 clock=12
+widget n2-habits-s kind=habits family=small scale=4 look=ill-carnet habitcolors=2F6FB0|5B8FC7|17406F date=2026-12-27 time=9:41 clock=12
+widget n2-habitWeek-m kind=habitWeek family=medium scale=4 look=ill-carnet habitcolors=2F6FB0|5B8FC7|17406F date=2026-12-27 time=9:41 clock=12
+widget n2-savingsprogress-m kind=savingsGoal family=medium scale=4 look=ill-carnet layout=progress date=2026-12-27 time=9:41 clock=12
+widget n2-savingsgraph-m kind=savingsGoal family=medium scale=4 look=ill-carnet layout=graph date=2026-12-27 time=9:41 clock=12
+widget n2-savingscards-m kind=savingsGoal family=medium scale=4 look=ill-carnet layout=cards date=2026-12-27 time=9:41 clock=12
+widget n2-savingsdata-m kind=savingsGoal family=medium scale=4 look=ill-carnet layout=data date=2026-12-27 time=9:41 clock=12
+widget n2-savingshorizontal-m kind=savingsGoal family=medium scale=4 look=ill-carnet layout=horizontal date=2026-12-27 time=9:41 clock=12
+widget n2-timetabledata-m kind=timetable family=medium scale=4 look=ill-carnet layout=data courses=steel date=2026-12-27 time=9:41 clock=12
+widget n2-timetablevertical-m kind=timetable family=medium scale=4 look=ill-carnet layout=vertical courses=steel date=2026-12-27 time=9:41 clock=12
+widget n2-budget-l kind=budgetLeft family=large scale=4 look=ill-carnet buy=1250@5 date=2026-12-27 time=9:41 clock=12
+widget n2-habits-l kind=habits family=large scale=4 look=ill-carnet habitcolors=2F6FB0|5B8FC7|17406F date=2026-12-27 time=9:41 clock=12
+only n2-workout-m n2-workoutlist-m n2-workout-s n2-habits-m n2-habitsmono-m n2-habits-s n2-habitWeek-m n2-savingsprogress-m n2-savingsgraph-m n2-savingscards-m n2-savingsdata-m n2-savingshorizontal-m n2-timetabledata-m n2-timetablevertical-m n2-budget-l n2-habits-l
