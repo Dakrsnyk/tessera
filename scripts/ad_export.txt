@@ -4076,4 +4076,10 @@ widget k3-gla-habits-m kind=habits family=medium scale=4 look=glacier habitcolor
 widget k3-opa-habits-m kind=habits family=medium scale=4 look=opale habitcolors=B062D6|5F8FD6|7A4A96 date=2026-12-28 time=9:41 clock=12
 widget k3-opa-budget-a-s kind=budgetLeft family=small scale=4 look=opale accent=8E48B0 buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
 widget k3-opa-budget-b-s kind=budgetLeft family=small scale=4 look=opale accent=A052C8 buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
-only k3-lai-habits-m k3-gla-habits-m k3-opa-habits-m k3-opa-budget-a-s k3-opa-budget-b-s
+widget k3-gui-budget-dense-s kind=budgetLeft family=small scale=4 look=luxe-guilloche density=dense buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
+widget k3-gui-budget-balanced-s kind=budgetLeft family=small scale=4 look=luxe-guilloche density=balanced buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
+widget k3-gui-budget-densecourt-s kind=budgetLeft family=small scale=4 look=luxe-guilloche density=dense hide=caption buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
+widget k3-cig-budget-compact-s kind=budgetLeft family=small scale=4 look=luxe-cigare layout=progress density=compact buy=931@5|60@2 date=2026-12-28 time=9:41 clock=12
+widget k3-cig-countdown-compact-s kind=countdown family=small scale=4 look=luxe-cigare density=compact date=2026-12-28 time=9:41 clock=12
+widget k3-cig-habits-compact-m kind=habits family=medium scale=4 look=luxe-cigare density=compact habitcolors=E2C48B|B98A4B|F1DDB4 date=2026-12-28 time=9:41 clock=12
+only k3-lai-habits-m k3-gla-habits-m k3-opa-habits-m k3-opa-budget-a-s k3-opa-budget-b-s k3-gui-budget-dense-s k3-gui-budget-balanced-s k3-gui-budget-densecourt-s k3-cig-budget-compact-s k3-cig-countdown-compact-s k3-cig-habits-compact-m

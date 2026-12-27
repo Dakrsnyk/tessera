@@ -199,6 +199,12 @@ enum AdExport {
             guard let layout = LayoutKind(rawValue: raw) else { throw AdFailure("unknown layout « \(raw) »") }
             design.style.layout = layout
         }
+        // density=dense|balanced|compact (2026-12-27): the Studio's space around the content, after the style (a title cut on a
+        // small widget, a text too close to its border).
+        if let raw = job.string("density") {
+            guard let density = Density(rawValue: raw) else { throw AdFailure("unknown density « \(raw) »") }
+            design.style.density = density
+        }
         // chart=HEX (2026-12-25): the Studio's color of the charts and bars, after the style (a bar too pale to read).
         if let hex = job.string("chart") {
             guard isHex(hex) else { throw AdFailure("chart « \(hex) » is not a 6-digit hex color") }
