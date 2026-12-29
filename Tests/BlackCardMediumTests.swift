@@ -61,7 +61,7 @@ final class BlackCardMediumTests: XCTestCase {
         for (name, id) in looks {
             let look = try XCTUnwrap(StyleCatalog.look(id), id)
             var pictures: [UIImage] = []
-            for kind in [WidgetKind.companyRevenue, .companySnapshot, .mrr, .revenueTrend, .habits, .spendingByCategory] {
+            for kind in [WidgetKind.companyRevenue, .companySnapshot, .mrr, .revenueTrend, .weeklyVolume, .habits, .spendingByCategory] {
                 let design = look.applied(to: WidgetDesign(kind: kind))
                 var payload = SamplePayload.make(for: design)
                 for index in payload.domains.companies.indices {
