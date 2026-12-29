@@ -358,6 +358,45 @@ final class ProfileUITests: XCTestCase {
         }
     }
 
+    /// Without Premium, the whole Store: its page down to the end, then each category its shortcuts open (2026-12-29).
+    func testAFreeUserVisitsTheWholeStore() {
+        launch(["-screenshotScreen", "home-free"])
+        XCTAssertTrue(app.buttons["daily-premium"].waitForExistence(timeout: 12), "Accueil sans Premium absent")
+        app.tabBars.firstMatch.buttons["Store"].tap()
+        let first = app.buttons["store-go-widgets"]
+        XCTAssertTrue(first.waitForExistence(timeout: 10), "Les raccourcis du Store sont absents")
+        sleep(2)
+        snapshot("store-top")
+        for name in ["widgets", "screens", "icons", "wallpapers", "styles", "themes", "packs", "combos"] {
+            let shortcut = app.buttons["store-go-\(name)"]
+            var swipes = 0
+            // The row of shortcuts scrolls sideways.
+            while swipes < 6, !(shortcut.exists && shortcut.isHittable) {
+                let row = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 330, dy: shortcut.frame.midY))
+                row.press(forDuration: 0.05, thenDragTo: row.withOffset(CGVector(dx: -220, dy: 0)))
+                swipes += 1
+            }
+            XCTAssertTrue(shortcut.isHittable, "Raccourci « \(name) » introuvable")
+            shortcut.tap()
+            sleep(3)
+            XCTAssertEqual(app.state, .runningForeground, "L'app s'est fermée dans « \(name) »")
+            snapshot("store-\(name)")
+            app.swipeUp()
+            sleep(1)
+            snapshot("store-\(name)-2")
+            let back = app.navigationBars.firstMatch.buttons.firstMatch
+            XCTAssertTrue(back.exists, "Pas de retour depuis « \(name) »")
+            back.tap()
+            sleep(1)
+        }
+        for page in 1...6 {
+            app.swipeUp()
+            sleep(1)
+            XCTAssertEqual(app.state, .runningForeground, "L'app s'est fermée en défilant le Store")
+            snapshot("store-page-\(page)")
+        }
+    }
+
     /// Without Premium, a gold « Premium » sign sits on the line of « Mon Quotidien »'s title and opens the offer;
     /// with Premium, it isn't there.
     func testThePremiumSignShowsOnlyWithoutPremium() {

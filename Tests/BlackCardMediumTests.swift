@@ -87,6 +87,7 @@ final class BlackCardMediumTests: XCTestCase {
         XCTAssertEqual(ChartText.short(94_900_000_000).last, "G")
         XCTAssertEqual(ChartText.short(94_900_000).last, "M")
         XCTAssertLessThan(ChartText.short(94_900_000_000).count, 6)
+        XCTAssertEqual(ChartText.short(124_600_000_000), "125G")
         XCTAssertGreaterThan(ChartText.width("T1 24", size: 9), 18)
         XCTAssertLessThan(ChartText.width("L", size: 9), 18)
     }

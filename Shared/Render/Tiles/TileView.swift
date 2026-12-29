@@ -1793,7 +1793,7 @@ struct BarsChart: View {
                 // And only when the longest one fits over its bar (« 94,9G » over eight bars in half a medium widget was cut).
                 let barWidth = (geo.size.width + gap) / CGFloat(max(values.count, 1)) - gap
                 let widest = values.map { ChartText.width(ChartText.short($0), size: 8) }.max() ?? 0
-                let labelled = showsValues && values.count <= 10 && geo.size.height >= 56 && widest * 0.6 <= barWidth
+                let labelled = showsValues && values.count <= 10 && geo.size.height >= 56 && widest * 0.7 <= barWidth
                 HStack(alignment: .bottom, spacing: gap) {
                     ForEach(Array(values.enumerated()), id: \.offset) { pair in
                         let ratio = max(0, pair.element) / top

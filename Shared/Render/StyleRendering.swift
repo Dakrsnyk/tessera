@@ -776,7 +776,8 @@ enum ChartText {
     private static func decimal(_ value: Double) -> String {
         let formatter = NumberFormatter()
         formatter.locale = Fmt.locale
-        formatter.maximumFractionDigits = 1
+        // « 125G », not « 124,6G »: three figures say enough above a bar.
+        formatter.maximumFractionDigits = abs(value) >= 100 ? 0 : 1
         formatter.minimumFractionDigits = 0
         return formatter.string(from: NSNumber(value: value)) ?? String(format: "%.1f", value)
     }
