@@ -370,7 +370,7 @@ final class ProfileUITests: XCTestCase {
         XCTAssertLessThan(abs(sign.frame.midY - title.frame.midY), title.frame.height / 2, "Le badge est sur la ligne du titre")
         snapshot("home-premium-sign")
         sign.tap()
-        XCTAssertTrue(app.staticTexts["Tous les widgets, tous les styles, sans limite."].waitForExistence(timeout: 8),
+        XCTAssertTrue(app.staticTexts["Ardane Premium"].firstMatch.waitForExistence(timeout: 8),
                       "Le badge ouvre l'offre Premium")
         snapshot("home-premium-sign-paywall")
 
