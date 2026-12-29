@@ -165,6 +165,7 @@ struct WidgetMessage: View {
                 .font(.system(size: 22, weight: .medium))
                 .foregroundStyle(style.icon)
                 .widgetAccentable()
+                .marksElement(.iconColor)
             Text(title)
                 .font(style.text(14, .semibold))
                 .foregroundStyle(style.primary)

@@ -138,7 +138,7 @@ struct WidgetStudio: View {
     // The body is split in parts so each is type-checked on its own.
     var body: some View {
         let input = studioInput
-        let sections = Self.sections(for: input, design: design)
+        let sections = Self.sections(for: input, design: design, open: section)
         observed(dialogs(screen(input, sections: sections)), sections: sections)
             .interactiveDismissDisabled(hasChanges && !isNew)
     }
@@ -426,10 +426,11 @@ struct WidgetStudio: View {
     }
 
     /// Only the tools of what the widget shows: « Graphique » when it draws one, « Icône » when it has one.
-    private static func sections(for input: StudioInput, design: WidgetDesign) -> [StudioSection] {
+    /// « Graphique » stays while it is open: back on « Auto », a widget may show its lines instead of the chart just tried.
+    private static func sections(for input: StudioInput, design: WidgetDesign, open: StudioSection) -> [StudioSection] {
         let chart: ChartFamily = input.tile?.visual.chartFamily ?? ChartFamily.none
         let hasIcon = (design.isCombo ? design.options.parts.contains { $0.kind.usesTileLayout } : design.kind.usesTileLayout) && input.draws(.icon)
-        let hasChart = chart != ChartFamily.none && input.draws(.chart)
+        let hasChart = chart != ChartFamily.none && (input.draws(.chart) || open == .chart)
         return StudioSection.allCases.filter { ($0 != .chart || hasChart) && ($0 != .icon || hasIcon) }
     }
 

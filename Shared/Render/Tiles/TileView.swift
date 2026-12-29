@@ -1286,6 +1286,7 @@ struct TileRowsView: View {
                         .font(.system(size: (compact ? 10 : 12) * CGFloat(s.options.iconScale), weight: .semibold))
                         .foregroundStyle(color)
                         .frame(width: (compact ? 14 : 18) * CGFloat(s.options.iconScale))
+                        .marksElement(rowColor == nil ? .iconColor : .text)
                 } else if row.colorHex != nil {
                     Circle().fill(color).frame(width: 7, height: 7)
                 }
@@ -1318,6 +1319,7 @@ struct TileRowsView: View {
             if let progress = row.progress {
                 let height = (compact ? 3 : 4) * CGFloat(s.options.chartThickness)
                 BarView(progress: progress, color: rowColor ?? s.chart, track: s.track, height: height, radius: s.radius(height / 2))
+                    .marksElement(rowColor == nil ? .chartColor : .text)
             }
         }
         .contentShape(Rectangle())

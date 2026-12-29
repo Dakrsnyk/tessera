@@ -9,6 +9,8 @@ enum WidgetElement: String, CaseIterable {
     case icon, text, chart
     /// A card or a button of the widget: not touched on the preview, but its color is offered only when there is one.
     case surface
+    /// Something else in the color of the icons or of the charts: a line's icon, a line's bar. Only its color is offered.
+    case iconColor, chartColor
 }
 
 struct WidgetElementMark {

@@ -10,9 +10,9 @@ enum StudioElement: String {
 
     init(_ element: WidgetElement) {
         switch element {
-        case .icon: self = .icon
+        case .icon, .iconColor: self = .icon
         case .text: self = .text
-        case .chart: self = .chart
+        case .chart, .chartColor: self = .chart
         case .surface: self = .background
         }
     }

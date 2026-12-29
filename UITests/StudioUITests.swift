@@ -431,8 +431,9 @@ final class StudioUITests: XCTestCase {
 
     // MARK: Chapters and tools
 
+    /// « Graphique » isn't there: the medium « Macros » these tests open shows its lines, not a chart.
     /// The tools of « Style » (the row under the chapters): « Taille » and « Contenu » are in the chapter « Contenu ».
-    private static let styleTools = ["style", "colors", "text", "icon", "background", "border", "chart", "density", "myStyles"]
+    private static let styleTools = ["style", "colors", "text", "icon", "background", "border", "density", "myStyles"]
 
     /// The tools are in a horizontal bar that centers the tool chosen: going one tool at a time, the next one is
     /// always on screen. Opens the chapter « Style » first.
@@ -622,6 +623,14 @@ final class StudioUITests: XCTestCase {
         XCTAssertTrue(app.buttons["studio-style"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["studio-colors"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["studio-chart"].exists, "Une note n'a pas de graphique")
+        XCTAssertFalse(app.buttons["studio-icon"].exists, "Une note n'a pas d'icône")
+        app.terminate()
+        launch(["-screenshotScreen", "studio-chart"])
+        XCTAssertTrue(app.buttons["studio-chart"].waitForExistence(timeout: 15), "Un widget avec un graphique garde l'outil")
+        app.buttons["studio-density"].firstMatch.scrollToolOnScreen(in: app)
+        app.buttons["studio-density"].tap()
+        XCTAssertTrue(waitForSelection("studio-density"))
+        XCTAssertTrue(app.buttons["studio-chart"].exists, "Le graphique affiché garde son outil une fois refermé")
     }
 
     /// Waits for a choice to show as selected, or not (the state is updated with an animation).

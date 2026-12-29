@@ -449,11 +449,13 @@ struct StudioColorsPanel: View {
         }
         StudioTextColors(design: $design, input: input)
         // Only what this widget draws.
-        if input.draws(.icon) || input.draws(.chart) || input.draws(.surface) {
+        let hasIcons = input.draws(.icon) || input.draws(.iconColor)
+        let hasCharts = input.draws(.chart) || input.draws(.chartColor)
+        if hasIcons || hasCharts || input.draws(.surface) {
             StudioGroup(title: tr("Autres couleurs"), isPremium: !model.isPremium) {
                 VStack(spacing: 10) {
-                    if input.draws(.icon) { StudioColorRow(title: tr("Icônes"), hex: $design.style.iconHex, fallback: style.icon) }
-                    if input.draws(.chart) { StudioColorRow(title: tr("Graphiques"), hex: $design.style.chartHex, fallback: style.chart) }
+                    if hasIcons { StudioColorRow(title: tr("Icônes"), hex: $design.style.iconHex, fallback: style.icon) }
+                    if hasCharts { StudioColorRow(title: tr("Graphiques"), hex: $design.style.chartHex, fallback: style.chart) }
                     if input.draws(.surface) { StudioColorRow(title: tr("Cartes et surfaces"), hex: $design.style.panelHex, fallback: style.panel) }
                 }
             }
