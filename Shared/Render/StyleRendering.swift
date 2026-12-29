@@ -869,14 +869,14 @@ struct SeriesLineChart: View {
     private func labelPoint(_ text: String, at end: CGPoint, towards side: CGFloat, in rect: CGRect, height: CGFloat) -> CGPoint? {
         let half = ChartText.width(text, size: 9) / 2 + 1
         let bottom = max(6, height - 6)
-        let heights = [end.y - 9, end.y + 9].map { min(max(6, $0), bottom) }
         for step in 0...9 {
             let x = end.x + side * (half + CGFloat(step) * 4)
             guard x - half >= rect.minX - 4, x + half <= rect.maxX + 4 else { return nil }
             let line = [-1, -0.5, 0, 0.5, 1].compactMap { lineHeight(at: x + half * $0, in: rect) }
-            for y in heights where line.allSatisfy({ $0 >= y + 7 }) || line.allSatisfy({ $0 <= y - 7 }) {
-                return CGPoint(x: x, y: y)
-            }
+            guard let top = line.min(), let low = line.max() else { return nil }
+            // Just above or just under the line there, the nearest to its end.
+            let free = [top - 7, low + 7].filter { $0 >= 6 && $0 <= bottom }
+            if let y = free.min(by: { abs($0 - end.y) < abs($1 - end.y) }) { return CGPoint(x: x, y: y) }
         }
         return nil
     }
