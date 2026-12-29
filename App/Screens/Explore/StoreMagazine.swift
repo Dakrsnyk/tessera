@@ -608,6 +608,7 @@ struct SeasonalCollection: View {
             .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
         .environment(\.colorScheme, .dark)
+        .environment(\.storeCardIsDark, true)
         .padding(.horizontal, 16)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("store-season-\(season.rawValue)")

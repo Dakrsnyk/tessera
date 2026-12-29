@@ -391,16 +391,34 @@ private struct ComboRow: View {
     }
 }
 
+private struct StoreCardIsDarkKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// True inside a Store card with a dark picture behind its text.
+    var storeCardIsDark: Bool {
+        get { self[StoreCardIsDarkKey.self] }
+        set { self[StoreCardIsDarkKey.self] = newValue }
+    }
+}
+
 /// The « Obtenir » capsule of the Store.
 struct GetLabel: View {
     var title = tr("Obtenir")
+    /// On a dark picture (the season's card): white, the app's color would not be read there.
+    @Environment(\.storeCardIsDark) private var onDark
 
     var body: some View {
+        let ink = onDark ? Color.white : Color.accentColor
         Text(title)
             .font(.subheadline.weight(.bold))
-            .foregroundStyle(Color.accentColor)
+            // On one line in every language: the name beside it gives way.
+            .lineLimit(1)
+            .fixedSize()
+            .foregroundStyle(ink)
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
-            .background(Color.accentColor.opacity(0.12), in: Capsule())
+            .background(ink.opacity(onDark ? 0.2 : 0.12), in: Capsule())
     }
 }
