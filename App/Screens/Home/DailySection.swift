@@ -1799,6 +1799,15 @@ private struct PremiumGoldBadge: View {
     @Environment(\.showsPremiumSigns) private var isShown
 
     var body: some View {
+        if isShown {
+            badge
+        } else {
+            // Not there at all during the first tour, which lights up this title; its room is kept.
+            Color.clear.frame(width: 112, height: 34).accessibilityHidden(true)
+        }
+    }
+
+    private var badge: some View {
         Button(action: action) {
             HStack(spacing: 5) {
                 // The Ardane A in place of the crown, in the same dark brown (CEO, 2026-11-24).
@@ -1823,9 +1832,5 @@ private struct PremiumGoldBadge: View {
         .accessibilityLabel(Text(tr("Premium")))
         .accessibilityHint(Text(tr("Découvrir Premium")))
         .accessibilityIdentifier("daily-premium")
-        // Not during the first tour, which lights up this title.
-        .opacity(isShown ? 1 : 0)
-        .disabled(!isShown)
-        .accessibilityHidden(!isShown)
     }
 }

@@ -99,6 +99,15 @@ struct PremiumBadge: View {
     @Environment(\.showsPremiumSigns) private var isShown
 
     var body: some View {
+        if isShown {
+            badge
+        } else {
+            // Not there at all until the first tour ends, even for VoiceOver; its room is kept: nothing moves after.
+            Color.clear.frame(width: compact ? 21 : 70, height: 19).accessibilityHidden(true)
+        }
+    }
+
+    private var badge: some View {
         HStack(spacing: 3) {
             ArdaneGlyph(size: 11)
             if !compact { Text(tr("Premium")) }
@@ -109,9 +118,6 @@ struct PremiumBadge: View {
         .padding(.vertical, 3)
         .background(Color.premiumGold, in: Capsule())
         .accessibilityLabel(Text(tr("Premium")))
-        // Its room is kept: nothing moves when the first tour ends.
-        .opacity(isShown ? 1 : 0)
-        .accessibilityHidden(!isShown)
     }
 }
 

@@ -291,7 +291,10 @@ final class ProfileUITests: XCTestCase {
 
     private func assertNothingPremium(_ place: String, file: StaticString = #filePath, line: UInt = #line) {
         let found = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'premium'"))
-        XCTAssertEqual(found.count, 0, "Premium est cité : \(place)", file: file, line: line)
+        let count = found.count
+        guard count > 0 else { return }
+        let names = found.allElementsBoundByIndex.map { "\($0.elementType.rawValue) « \($0.label) » \($0.identifier) \($0.frame)" }
+        XCTFail("Premium est cité : \(place) : \(names.joined(separator: " | "))", file: file, line: line)
     }
 
     func testSkippingEverythingShowsNothingMadeUp() {

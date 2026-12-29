@@ -11,6 +11,7 @@
 8. API keys: the keys read from the Info.plist stay empty in the project (public repository).
 9. Warning only: when every staged file is a .md file, the push will not start the CI (paths-ignore "**.md"),
    whatever tag the commit message carries.
+10. Wallpapers: every one was looked at since its last change (scripts/wallpapers_review.py): no subject cut by an edge.
 
 Usage: python3 scripts/check_swift.py  (exit code 1 when something is wrong)
 """
@@ -410,6 +411,16 @@ def check_financekit():
         problems.append("Config/App-Info.plist: ArdaneFinanceKit is true without com.apple.developer.financekit in Config/Ardane.entitlements")
 
 
+def check_wallpapers():
+    """A wallpaper added or changed is looked at before it ships (2026-12-29: a leopard cut by the edge of the screen)."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import wallpapers_review
+    todo = wallpapers_review.pending()
+    if todo:
+        problems.append(f"Wallpapers not reviewed since their last change: {', '.join(todo[:6])}"
+                        f"{'…' if len(todo) > 6 else ''} (python3 scripts/wallpapers_review.py sheet planche.png, look, then approve)")
+
+
 def warn_markdown_only_commit():
     """The workflow ignores pushes that change only .md files: a [daily] or [interne] commit made of notes alone
     starts nothing (2026-11-17: the [daily] of Finances, eb599e0). Warning only, never a failure (in the CI nothing
@@ -435,6 +446,7 @@ check_privacy_manifest()
 check_financekit()
 check_api_keys()
 icons = check_app_icons()
+check_wallpapers()
 if problems:
     print("\n".join(problems))
     print(f"\n{len(problems)} problem(s)")
