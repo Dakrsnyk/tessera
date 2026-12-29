@@ -92,6 +92,47 @@ final class BlackCardMediumTests: XCTestCase {
         XCTAssertLessThan(ChartText.width("L", size: 9), 18)
     }
 
+    /// La première et la dernière valeur d'une courbe : jamais sur la ligne (même un pic étroit), jamais l'une sur
+    /// l'autre, toujours dans le cadre. Sans place, elles ne sont pas écrites.
+    func testCurveValuesStayOffTheLine() {
+        var spike = (0..<30).map { 1000 + 10 * Double($0) }
+        spike[3] = 2000
+        var series: [[Double]] = [spike, [2000, 2700, 2800, 2800, 1300, 3000, 1600], [2100, 2400, 2600, 2900, 3200, 3420],
+                                  [3700, 1400, 0, 0, 0, 0, 0], [5, 5, 5], [-4, 3, -8, 2], [1, 9]]
+        var seed: UInt64 = 7
+        func random() -> Double {
+            seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+            return Double(seed >> 40) / Double(1 << 24)
+        }
+        for count in [7, 12, 30, 60] {
+            for _ in 0..<40 { series.append((0..<count).map { _ in 500 + 3000 * random() }) }
+        }
+        for values in series {
+            for size in [CGSize(width: 128, height: 58), CGSize(width: 64, height: 42), CGSize(width: 290, height: 90), CGSize(width: 10, height: 8)] {
+                let rect = CGRect(origin: .zero, size: size).insetBy(dx: 4, dy: 2)
+                let texts = (ChartText.short(values[0]), ChartText.short(values[values.count - 1]))
+                let places = SeriesLineChart.labelPlaces(values, first: texts.0, last: texts.1, in: rect, height: size.height)
+                let boxes = [places.first.map { SeriesLineChart.labelBox(texts.0, at: $0) },
+                             places.last.map { SeriesLineChart.labelBox(texts.1, at: $0) }].compactMap { $0 }
+                if boxes.count == 2 { XCTAssertFalse(boxes[0].intersects(boxes[1]), "Les deux valeurs se chevauchent : \(values)") }
+                let low = values.min() ?? 0, range = max((values.max() ?? 0) - low, 0.000_001)
+                for step in 0...600 {
+                    let position = Double(step) / 600 * Double(values.count - 1)
+                    let index = min(Int(position), values.count - 2)
+                    let value = values[index] + (values[index + 1] - values[index]) * (position - Double(index))
+                    let point = CGPoint(x: rect.minX + CGFloat(step) / 600 * rect.width, y: rect.maxY - CGFloat((value - low) / range) * rect.height)
+                    XCTAssertFalse(boxes.contains { $0.contains(point) }, "Une valeur est sur la ligne : \(values)")
+                }
+            }
+        }
+        // Une courbe simple garde ses deux valeurs ; une série d'un seul point n'en place aucune.
+        let simple = SeriesLineChart.labelPlaces([2100, 2400, 2600, 2900, 3200, 3420], first: "2,1k", last: "3,4k",
+                                                 in: CGRect(x: 4, y: 2, width: 120, height: 54), height: 58)
+        XCTAssertNotNil(simple.first)
+        XCTAssertNotNil(simple.last)
+        XCTAssertNil(SeriesLineChart.labelPlaces([3], first: "3", last: "3", in: CGRect(x: 0, y: 0, width: 50, height: 50), height: 50).last)
+    }
+
     private func blackCard(_ kind: WidgetKind) throws -> WidgetDesign {
         try XCTUnwrap(StyleCatalog.look("prime-carte-noire")).applied(to: WidgetDesign(kind: kind))
     }

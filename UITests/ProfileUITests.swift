@@ -374,11 +374,14 @@ final class ProfileUITests: XCTestCase {
             // it is hittable fails the test.
             func isOnScreen() -> Bool { shortcut.exists && shortcut.frame.midX > 20 && shortcut.frame.midX < app.frame.width - 20 }
             while swipes < 8, !isOnScreen() {
-                let row = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 330, dy: shortcut.frame.midY))
-                row.press(forDuration: 0.05, thenDragTo: row.withOffset(CGVector(dx: -220, dy: 0)))
+                // Towards the shortcut, held at the end: no momentum carries the row past it.
+                let isLeft = shortcut.exists && shortcut.frame.midX <= 20
+                let row = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: isLeft ? 80 : 330, dy: first.frame.midY))
+                row.press(forDuration: 0.05, thenDragTo: row.withOffset(CGVector(dx: isLeft ? 180 : -180, dy: 0)),
+                          withVelocity: .slow, thenHoldForDuration: 0.1)
                 swipes += 1
             }
-            XCTAssertTrue(isOnScreen(), "Raccourci « \(name) » introuvable")
+            XCTAssertTrue(isOnScreen() && shortcut.isHittable, "Raccourci « \(name) » introuvable")
             shortcut.tap()
             sleep(3)
             XCTAssertEqual(app.state, .runningForeground, "L'app s'est fermée dans « \(name) »")

@@ -48,10 +48,10 @@ final class MiniAppUITests: XCTestCase {
     private func reveal(_ element: XCUIElement, _ what: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         _ = element.waitForExistence(timeout: 8)
         var drags = 0
-        while !isReachable(element) && drags < 24 {
+        while !isReachable(element) && drags < 40 {
             // An element above the screen or under the navigation bar (after a page was opened and closed) is brought back
             // by scrolling up; one that isn't drawn is looked for below first, then above.
-            let isAbove = element.exists ? element.frame.midY < 125 : drags >= 12
+            let isAbove = element.exists ? element.frame.midY < 125 : drags >= 16
             if isAbove { scrollUpOnce() } else { scrollDownOnce() }
             drags += 1
             _ = element.waitForExistence(timeout: 1)
