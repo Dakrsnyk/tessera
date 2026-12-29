@@ -5,6 +5,8 @@ import WidgetKit
 /// and a card that explains it. The app stays still underneath (the tour changes tabs by itself).
 struct TutorialOverlay: View {
     let step: TutorialStep
+    /// The first tour is over, finished or skipped (not one replayed from Réglages): the Premium offer follows.
+    var onFirstTourEnd: () -> Void = {}
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @State private var cardSize: CGSize = CGSize(width: 360, height: 260)
@@ -250,23 +252,29 @@ struct TutorialOverlay: View {
     }
 
     private func finish() {
+        // A second touch while the card fades out must not count as another tour.
+        guard router.tutorialStep != nil else { return }
         Haptics.success()
+        let isFirstTour = !model.settings.hasSeenTutorial
         model.updateSettings { $0.hasSeenTutorial = true }
         router.tab = .home
         withAnimation(.easeOut(duration: 0.25)) { router.tutorialStep = nil }
+        if isFirstTour { onFirstTourEnd() }
     }
 }
 
-/// The Studio in miniature: a widget, the main colors, two palettes and the undo and redo arrows,
-/// all working, to try what the Studio does.
+/// The Studio in miniature: a widget, the free colors, three free styles and the undo and redo arrows, all working, to try
+/// what the Studio does. Nothing Premium in it: the offer only comes after the tour (PDG, 2026-12-29).
 struct TutorialStudioDemo: View {
     @Binding var tried: Bool
-    @State private var design = WidgetDesign(kind: .caloriesLeft, themeID: .modern, accentHex: "2F8F7A", format: .small)
+    @State private var design = Self.start
     @State private var past: [WidgetDesign] = []
     @State private var future: [WidgetDesign] = []
 
-    private static let colors = ["2F8F7A", "3366FF", "FF6B57", "F2A33A", "8C6CFF", "F2588F"]
-    private static let palettes = ["neon", "sand", "midnight"]
+    static let start = WidgetDesign(kind: .caloriesLeft, themeID: .minimal, accentHex: "2F8F7A", format: .small)
+    static let colors = ["2F8F7A", "3366FF", "FF6B57", "F2A33A", "8C6CFF", "F2588F"]
+    /// Closed free styles (`StyleCatalog.closedFreeIDs`) with a short name.
+    static let looks = ["aura-halo", "nat-ocean", "pixel-8bit"].compactMap(StyleCatalog.look)
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -290,13 +298,13 @@ struct TutorialStudioDemo: View {
                 HStack(spacing: 6) {
                     ForEach(Self.colors, id: \.self) { hex in
                         Button {
-                            change { $0.recolored(to: hex) }
+                            change { Self.colored($0, hex) }
                         } label: {
                             Circle()
                                 .fill(Color(hex: hex))
                                 .frame(width: 22, height: 22)
                                 .overlay {
-                                    Circle().strokeBorder(Color.primary.opacity(design.style.recolor && design.accentHex == hex ? 0.8 : 0.1), lineWidth: 2)
+                                    Circle().strokeBorder(Color.primary.opacity(isChosen(hex) ? 0.8 : 0.1), lineWidth: 2)
                                 }
                                 .frame(minWidth: 28, minHeight: 32)
                         }
@@ -306,27 +314,42 @@ struct TutorialStudioDemo: View {
                     }
                 }
                 HStack(spacing: 6) {
-                    ForEach(Self.palettes, id: \.self) { id in
-                        if let palette = ColorPalette.palette(id) {
-                            Button {
-                                change { palette.applied(to: $0) }
-                            } label: {
-                                Text(palette.name)
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(Color(hex: palette.text))
-                                    .padding(.horizontal, 9)
-                                    .frame(minHeight: 28)
-                                    .background(Color(hex: palette.background[0]), in: Capsule())
-                                    .overlay { Capsule().strokeBorder(Color(hex: palette.accent).opacity(0.8), lineWidth: 1.5) }
-                            }
-                            .buttonStyle(.pressable)
-                            .accessibilityLabel(Text(tr("Palette \(palette.name)")))
+                    ForEach(Self.looks) { look in
+                        let ink = look.style.textHex ?? look.accentHex ?? "FFFFFF"
+                        Button {
+                            change { look.applied(to: $0) }
+                        } label: {
+                            Text(look.name)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                                .foregroundStyle(Color(hex: ink))
+                                .padding(.horizontal, 9)
+                                .frame(minHeight: 28)
+                                .background(Color(hex: Self.ground(of: look)), in: Capsule())
+                                .overlay { Capsule().strokeBorder(Color(hex: look.accentHex ?? ink).opacity(0.8), lineWidth: 1.5) }
                         }
+                        .buttonStyle(.pressable)
+                        .accessibilityLabel(Text(tr("Style \(look.name)")))
+                        .accessibilityIdentifier("tutorial-look-\(look.id)")
                     }
                 }
             }
         }
         .animation(.snappy, value: tried)
+    }
+
+    /// A closed style keeps everything but its color, as in the Studio.
+    static func colored(_ design: WidgetDesign, _ hex: String) -> WidgetDesign {
+        design.freeLook?.tinted(hex).applied(to: design) ?? design.recolored(to: hex)
+    }
+
+    private func isChosen(_ hex: String) -> Bool {
+        design.freeLook == nil ? design.style.recolor && design.accentHex == hex : design.freeTint == hex
+    }
+
+    private static func ground(of look: StyleLook) -> String {
+        if case let .color(hex) = look.background { return hex }
+        return look.style.gradient?.startHex ?? "1C1C1E"
     }
 
     private func arrow(_ symbol: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {

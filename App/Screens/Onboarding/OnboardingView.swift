@@ -3,7 +3,8 @@ import WidgetKit
 
 /// The first launch: the look of the app, then who the user is and what they care about, then only the
 /// questions that matter for those interests. Every step can be skipped, nothing is required, and each
-/// answer is saved as it is given (see `UserProfile`), so leaving halfway loses nothing.
+/// answer is saved as it is given (see `UserProfile`), so leaving halfway loses nothing. Nothing here is Premium or
+/// names it: the person doesn't know it yet. The offer comes after the tour of the app (`RootView`; PDG, 2026-12-29).
 struct OnboardingView: View {
     /// Only the style step (installs from before the styles existed).
     var styleOnly = false
@@ -13,8 +14,6 @@ struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @State private var step: Step?
     @State private var goesBack = false
-    /// The Premium offer, after the last page of the first setup (PDG, 2026-11-23).
-    @State private var showsOffer = false
 
     enum Step: Hashable {
         case style, identity, interests
@@ -26,7 +25,7 @@ struct OnboardingView: View {
     /// The steps, recomputed as interests are picked: a page per topic they lead to. The permissions come
     /// last and only in the first setup (existing installs find them in Profil › Autorisations).
     private var steps: [Step] {
-        Self.orderedSteps(styleOnly: styleOnly, personalizationOnly: personalizationOnly, topics: model.profile.topics)
+        Self.orderedSteps(styleOnly: styleOnly, personalizationOnly: personalizationOnly, topics: model.profile.askedTopics)
     }
 
     static func orderedSteps(styleOnly: Bool, personalizationOnly: Bool, topics: [ProfileTopic]) -> [Step] {
@@ -39,28 +38,10 @@ struct OnboardingView: View {
     private var index: Int { steps.firstIndex(of: current) ?? 0 }
     private var isLast: Bool { index == steps.count - 1 }
 
-    /// Only at the end of the first setup, and only without Premium.
-    private var offersPremium: Bool {
-        guard !styleOnly && !personalizationOnly else { return false }
-        #if DEBUG
-        // Test captures run with Premium unlocked: the offer is still shown, so the tests go through it.
-        if ScreenshotMode.isActive { return true }
-        #endif
-        return !model.isPremium
-    }
-
     var body: some View {
-        ZStack {
-            if showsOffer {
-                OnboardingOffer(onDone: onFinish)
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
-            } else {
-                stepView(current)
-            }
-        }
-        .animation(.spring(response: 0.42, dampingFraction: 0.88), value: showsOffer)
+        stepView(current)
         #if DEBUG
-        .onAppear(perform: applyCaptureStep)
+            .onAppear(perform: applyCaptureStep)
         #endif
     }
 
@@ -86,11 +67,7 @@ struct OnboardingView: View {
         Haptics.tap()
         if current == .permissions { PermissionsSetup.markSeen() }
         if isLast {
-            if offersPremium {
-                showsOffer = true
-            } else {
-                onFinish()
-            }
+            onFinish()
             return
         }
         goesBack = false
@@ -187,8 +164,7 @@ struct OnboardingView: View {
         case "identity": step = .identity
         case "interests": step = .interests
         case "permissions": step = .permissions
-        case "offer": showsOffer = true
-        default: if let topic = ProfileTopic(rawValue: name) { step = .topic(topic) }
+        default: if let topic = ProfileTopic(rawValue: name), steps.contains(.topic(topic)) { step = .topic(topic) }
         }
     }
     #endif
@@ -340,7 +316,9 @@ struct StepTitle: View {
     }
 }
 
-/// First step: the look of the app. Everything on this screen changes as soon as a style is picked.
+/// First step: the look of the app. Everything on this screen changes as soon as it is picked. A first launch only
+/// chooses Auto, light or dark, all free (PDG, 2026-12-29); the colors, Premium but one, are in Réglages, and here for
+/// the installs from before the styles (`isLast`).
 private struct StyleStep: View {
     let isLast: Bool
     let onContinue: () -> Void
@@ -355,9 +333,11 @@ private struct StyleStep: View {
                     Text(isLast ? tr("Nouveau : les styles") : tr("Bienvenue dans Ardane"))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    Text(tr("Choisis ton style"))
+                    Text(isLast ? tr("Choisis ton style") : tr("Clair ou sombre ?"))
                         .font(.largeTitle.weight(.bold))
-                    Text(tr("Graphite est offert. Avec Premium, choisis parmi \(AppStyleID.allCases.count) couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages."))
+                        .multilineTextAlignment(.center)
+                    Text(!isLast ? tr("« Auto » suit le réglage de ton iPhone. Tu pourras en changer à tout moment dans Réglages.")
+                         : tr("Graphite est offert. Avec Premium, choisis parmi \(AppStyleID.allCases.count) couleurs, chacune en clair et en sombre. Tu pourras en changer à tout moment dans Réglages."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -367,7 +347,7 @@ private struct StyleStep: View {
                 StylePreviewPair(style: style, height: 206)
                     .padding(.horizontal, 30)
                     .animation(.easeInOut(duration: 0.2), value: style.id)
-                AppStyleGrid()
+                if isLast { AppStyleGrid() }
                 AppearancePicker()
             }
             .padding(.horizontal, 20)

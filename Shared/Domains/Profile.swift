@@ -567,6 +567,10 @@ struct UserProfile: Codable, Hashable {
         return interests.flatMap(\.topics).filter { seen.insert($0).inserted }
     }
 
+    /// The topics the first launch asks about. Not Planning: its page only filled « Mes informations » (PDG, 2026-12-29);
+    /// the tasks and the timetable are added in the mini-app.
+    var askedTopics: [ProfileTopic] { topics.filter { $0 != .productivity } }
+
     /// Spaces put forward first, in the order the interests were picked.
     var preferredSpaces: [Space] {
         var seen = Set<Space>()

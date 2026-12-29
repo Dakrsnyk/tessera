@@ -73791,6 +73791,53 @@
         }
       }
     },
+    "Choisis-en jusqu'à %@ : elles arrivent dans Habitudes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle bis zu %@ aus: Sie erscheinen unter Gewohnheiten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick up to %@: they show up in Habits."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige hasta %@: aparecerán en Hábitos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis-en jusqu'à %@ : elles arrivent dans Habitudes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegline fino a %@: le trovi in Abitudini."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@個まで選べます。「習慣」に追加されます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha até %@: eles aparecem em Hábitos."
+          }
+        }
+      }
+    },
     "Cholestérol": {
       "extractionState": "manual",
       "localizations": {
@@ -75338,6 +75385,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claro"
+          }
+        }
+      }
+    },
+    "Clair ou sombre ?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hell oder dunkel?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light or dark?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Claro u oscuro?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clair ou sombre ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiaro o scuro?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライト？それともダーク？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claro ou escuro?"
           }
         }
       }
@@ -284586,49 +284680,49 @@
         }
       }
     },
-    "Ton profil et les Réglages sont ici, en haut à droite : rappels, Premium, sauvegarde. Tu pourras y revoir ce tutoriel quand tu veux.": {
+    "Ton profil et les Réglages sont ici, en haut à droite : rappels, apparence, sauvegarde. Tu pourras y revoir ce tutoriel quand tu veux.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Profil und die Einstellungen sind hier oben rechts: Erinnerungen, Premium, Sicherung. Das Tutorial kannst du dort jederzeit wiederholen."
+            "value": "Dein Profil und die Einstellungen sind hier oben rechts: Erinnerungen, Darstellung, Sicherung. Das Tutorial kannst du dort jederzeit wiederholen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your profile and Settings are here, top right: reminders, Premium, backup. You can replay this tutorial there anytime."
+            "value": "Your profile and Settings are here, top right: reminders, appearance, backup. You can replay this tutorial there anytime."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu perfil y los Ajustes están aquí, arriba a la derecha: recordatorios, Premium, copia de seguridad. Puedes repetir este tutorial cuando quieras."
+            "value": "Tu perfil y los Ajustes están aquí, arriba a la derecha: recordatorios, apariencia, copia de seguridad. Puedes repetir este tutorial cuando quieras."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ton profil et les Réglages sont ici, en haut à droite : rappels, Premium, sauvegarde. Tu pourras y revoir ce tutoriel quand tu veux."
+            "value": "Ton profil et les Réglages sont ici, en haut à droite : rappels, apparence, sauvegarde. Tu pourras y revoir ce tutoriel quand tu veux."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo profilo e le Impostazioni sono qui, in alto a destra: promemoria, Premium, backup. Qui puoi rivedere il tutorial quando vuoi."
+            "value": "Il tuo profilo e le Impostazioni sono qui, in alto a destra: promemoria, aspetto, backup. Qui puoi rivedere il tutorial quando vuoi."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "プロフィールと設定は右上にあります。リマインダー、Premium、バックアップ。このチュートリアルもいつでも見直せます。"
+            "value": "プロフィールと設定は右上にあります。リマインダー、外観、バックアップ。このチュートリアルもいつでも見直せます。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seu perfil e os Ajustes ficam aqui, no alto à direita: lembretes, Premium, backup. Você pode rever este tutorial quando quiser."
+            "value": "Seu perfil e os Ajustes ficam aqui, no alto à direita: lembretes, aparência, backup. Você pode rever este tutorial quando quiser."
           }
         }
       }
@@ -328856,6 +328950,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” já existe: a disciplina é completada, não adicionada uma segunda vez."
+          }
+        }
+      }
+    },
+    "« Auto » suit le réglage de ton iPhone. Tu pourras en changer à tout moment dans Réglages.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Automatisch“ folgt der Einstellung deines iPhones. Du kannst es jederzeit in den Einstellungen ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Auto” follows your iPhone’s setting. You can change it anytime in Settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Automático» sigue el ajuste de tu iPhone. Puedes cambiarlo cuando quieras en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Auto » suit le réglage de ton iPhone. Tu pourras en changer à tout moment dans Réglages."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Automatico» segue l'impostazione del tuo iPhone. Puoi cambiarlo quando vuoi nelle Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「自動」はiPhoneの設定に合わせます。設定からいつでも変更できます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Automático” segue o ajuste do seu iPhone. Você pode mudar quando quiser nos Ajustes."
           }
         }
       }

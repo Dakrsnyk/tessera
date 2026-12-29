@@ -38,6 +38,14 @@ final class ProfileTests: XCTestCase {
         XCTAssertEqual(profile.preferredCategories.first, .finance)
     }
 
+    /// Planning keeps its line in « Mes informations » but has no page at the first launch (PDG, 2026-12-29).
+    func testTheFirstLaunchHasNoPlanningPage() {
+        var profile = UserProfile()
+        profile.interests = [.productivity, .studies]
+        XCTAssertEqual(profile.topics, [.productivity, .studies])
+        XCTAssertEqual(profile.askedTopics, [.studies])
+    }
+
     /// Business leads to its page and to the finances page (Finance left the grid, 2026-11-22), once each.
     func testBusinessAlsoAsksTheFinances() {
         var profile = UserProfile()

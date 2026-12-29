@@ -39,6 +39,7 @@ struct MiniAppMosaic: View {
     let width: CGFloat
     let isPremiumUser: Bool
     let open: (WidgetDesign) -> Void
+    @Environment(\.showsPremiumSigns) private var showsPremiumSigns
 
     /// One tile: the design to draw (a widget, or several combined) and its size.
     struct Pick {
@@ -84,7 +85,7 @@ struct MiniAppMosaic: View {
         } label: {
             MosaicPicture(pick: pick, width: fitted)
                 .overlay(alignment: .topTrailing) {
-                    if locked {
+                    if locked && showsPremiumSigns {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 9, weight: .bold))
                             .foregroundStyle(Color.premiumInk)
@@ -98,7 +99,7 @@ struct MiniAppMosaic: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.pressable)
-        .accessibilityLabel(Text(verbatim: pick.name + (locked ? tr(", Premium") : "")))
+        .accessibilityLabel(Text(verbatim: pick.name + (locked && showsPremiumSigns ? tr(", Premium") : "")))
     }
 
     // MARK: - What each mini-app shows

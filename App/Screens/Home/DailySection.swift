@@ -1796,6 +1796,7 @@ private struct StepsWeekTile: View {
 /// a touch opens the offer. Dark brown on gold, readable in light and dark mode.
 private struct PremiumGoldBadge: View {
     let action: () -> Void
+    @Environment(\.showsPremiumSigns) private var isShown
 
     var body: some View {
         Button(action: action) {
@@ -1822,5 +1823,9 @@ private struct PremiumGoldBadge: View {
         .accessibilityLabel(Text(tr("Premium")))
         .accessibilityHint(Text(tr("Découvrir Premium")))
         .accessibilityIdentifier("daily-premium")
+        // Not during the first tour, which lights up this title.
+        .opacity(isShown ? 1 : 0)
+        .disabled(!isShown)
+        .accessibilityHidden(!isShown)
     }
 }

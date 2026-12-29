@@ -273,7 +273,7 @@ struct TopicForm: View {
     @Environment(AppModel.self) private var model
     @State private var newTask = ""
     @State private var newHabit = ""
-    /// Planning, first launch: « Importer mon emploi du temps » opened, or the tasks typed by hand shown.
+    /// Planning: « Importer mon emploi du temps » opened, or the tasks typed by hand shown.
     @State private var importsSchedule = false
     @State private var addsTasksByHand = false
     // Whether the page opened without the answer (nil until it appeared): the page keeps asking while the
@@ -580,15 +580,15 @@ struct TopicForm: View {
             }
         }
         WeightPlanRecap()
-        NutritionTargetsCard()
+        NutritionTargetsCard(freeOnly: compactKnown)
     }
 
     // MARK: Money
 
     private static let expenseChoices = [tr("Logement"), tr("Épicerie"), tr("Transport"), tr("Restaurants"), tr("Loisirs"), tr("Abonnements"), tr("Santé"), tr("Shopping"), tr("Voyages")]
 
-    /// The first launch asks only the income, the main expenses and the savings goal (PDG, 2026-11-22): the
-    /// monthly budget is set later, in « Mes informations » or the Finances mini-app.
+    /// The first launch asks only the income and the savings goal (PDG, 2026-11-22 and 2026-12-29): the monthly budget
+    /// and the main expenses are set later, in « Mes informations » or the Finances mini-app.
     @ViewBuilder private var money: some View {
         QuestionCard(title: tr("Chaque mois")) {
             if compactKnown {
@@ -610,19 +610,20 @@ struct TopicForm: View {
                 }
             }
         }
-        QuestionCard(title: tr("Tes principales dépenses")) {
-            FlowLayout {
-                ForEach(Self.expenseChoices, id: \.self) { expense in
-                    let isOn = profile.mainExpenses.contains(expense)
-                    ChoiceChip(title: expense, isSelected: isOn) {
-                        model.update(\.profile) { profile in
-                            if isOn { profile.mainExpenses.removeAll { $0 == expense } } else { profile.mainExpenses.append(expense) }
+        if !compactKnown {
+            QuestionCard(title: tr("Tes principales dépenses")) {
+                FlowLayout {
+                    ForEach(Self.expenseChoices, id: \.self) { expense in
+                        let isOn = profile.mainExpenses.contains(expense)
+                        ChoiceChip(title: expense, isSelected: isOn) {
+                            model.update(\.profile) { profile in
+                                if isOn { profile.mainExpenses.removeAll { $0 == expense } } else { profile.mainExpenses.append(expense) }
+                            }
                         }
                     }
                 }
             }
-        }
-        if compactKnown {
+        } else {
             QuestionCard(title: tr("Ton objectif d'épargne"), detail: tr("Ce que tu veux mettre de côté chaque mois.")) {
                 ProfileNumberField(title: tr("Épargne visée"), unit: currencySymbol, value: profileBinding(\.monthlySavingsGoal), decimals: false, identifier: "money-savings")
             }
@@ -657,11 +658,14 @@ struct TopicForm: View {
                     ),
                     decimals: false, identifier: "business-goal"
                 )
-                ProfileNumberField(
-                    title: tr("Clients"), unit: "",
-                    value: Binding(get: { model.profile.businessClients.map { Double($0) } }, set: { value in model.update(\.profile) { $0.businessClients = value.map { Int(safely: $0) } } }),
-                    decimals: false, identifier: "business-clients"
-                )
+                // Only shown in « Mes informations », so not asked at the first launch (PDG, 2026-12-29).
+                if !compactKnown {
+                    ProfileNumberField(
+                        title: tr("Clients"), unit: "",
+                        value: Binding(get: { model.profile.businessClients.map { Double($0) } }, set: { value in model.update(\.profile) { $0.businessClients = value.map { Int(safely: $0) } } }),
+                        decimals: false, identifier: "business-clients"
+                    )
+                }
             }
         }
     }
@@ -679,7 +683,7 @@ struct TopicForm: View {
         }
     }
 
-    /// « Pour commencer » of Planning (PDG, 2026-11-22): import the timetable (a photo or a PDF, read on the
+    /// « Pour commencer » of Planning, in « Mes informations » (PDG, 2026-11-22): import the timetable (a photo or a PDF, read on the
     /// iPhone) or type the tasks by hand, whichever suits the person.
     private var planningStart: some View {
         let openTasks = model.content.tasks.filter { !$0.isDone }.count
@@ -758,8 +762,11 @@ struct TopicForm: View {
     // MARK: Studies
 
     @ViewBuilder private var studies: some View {
-        QuestionCard(title: tr("Ce que tu étudies")) {
-            ProfileTextField(placeholder: tr("Filière, niveau…"), text: profileBinding(\.studyField), identifier: "study-field")
+        // Only shown in « Mes informations », so not asked at the first launch (PDG, 2026-12-29).
+        if !compactKnown {
+            QuestionCard(title: tr("Ce que tu étudies")) {
+                ProfileTextField(placeholder: tr("Filière, niveau…"), text: profileBinding(\.studyField), identifier: "study-field")
+            }
         }
         QuestionCard(title: tr("Ton rythme"), detail: tr("Tes cours, examens et notes s'ajoutent dans Créer › Études.")) {
             HStack(spacing: 8) {
@@ -826,13 +833,23 @@ struct TopicForm: View {
 
     // MARK: Well-being
 
+    /// The first launch stops at the free habits, without a word of Premium (PDG, 2026-12-29).
+    private var firstHabitsAreFull: Bool { compactKnown && !model.canAddHabit }
+
+    private var habitSuggestionsDetail: String {
+        compactKnown && !model.isPremium
+            ? tr("Choisis-en jusqu'à \(AppModel.freeHabitLimit) : elles arrivent dans Habitudes.")
+            : tr("Touche celles qui te parlent : elles arrivent dans Habitudes.")
+    }
+
     /// Habits to start with in one tap (PDG, 2026-11-22: Bien-être proposes the habits), each with its icon.
     @ViewBuilder private var wellbeing: some View {
         if !inMiniApp {
-            QuestionCard(title: tr("Des habitudes à suivre"), detail: tr("Touche celles qui te parlent : elles arrivent dans Habitudes.")) {
+            QuestionCard(title: tr("Des habitudes à suivre"), detail: habitSuggestionsDetail) {
                 FlowLayout {
                     ForEach(HabitSuggestions.all, id: \.self) { suggestion in
                         let existing = model.content.habits.first { $0.name.caseInsensitiveCompare(suggestion.name) == .orderedSame }
+                        let isFull = firstHabitsAreFull && existing == nil
                         ChoiceChip(title: suggestion.name, symbol: suggestion.symbol, isSelected: existing != nil) {
                             if let existing {
                                 // Only the habit this chip added, never checked, is taken back: a followed one, or one
@@ -845,6 +862,8 @@ struct TopicForm: View {
                                 paywall = .habitLimit
                             }
                         }
+                        .disabled(isFull)
+                        .opacity(isFull ? 0.4 : 1)
                         .accessibilityIdentifier("habit-suggestion-\(suggestion.symbol)")
                     }
                 }
@@ -852,6 +871,7 @@ struct TopicForm: View {
         }
         QuestionCard(title: inMiniApp ? tr("Une habitude à suivre") : tr("Une autre habitude"), detail: model.content.habits.isEmpty ? nil : Fmt.plural(model.content.habits.count, tr("habitude suivie"), tr("habitudes suivies"))) {
             quickAdd(placeholder: tr("Ex. : méditer, lire, marcher"), text: $newHabit, identifier: "first-habit") {
+                if firstHabitsAreFull { return }
                 // At the free limit: the paywall opens and the text typed stays.
                 guard model.addHabit(Habit(name: newHabit.trimmed, symbol: "checkmark.circle", colorHex: "7FA33A")) else {
                     paywall = .habitLimit
@@ -859,6 +879,8 @@ struct TopicForm: View {
                 }
                 newHabit = ""
             }
+            .disabled(firstHabitsAreFull)
+            .opacity(firstHabitsAreFull ? 0.4 : 1)
         }
     }
 }

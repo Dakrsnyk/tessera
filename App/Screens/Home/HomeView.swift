@@ -7,6 +7,7 @@ import WidgetKit
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.showsPremiumSigns) private var showsPremiumSigns
 
     var body: some View {
         @Bindable var router = router
@@ -87,7 +88,7 @@ struct HomeView: View {
                         .tutorialTarget(.daily)
                 }
                 MyInfoCard()
-                if !model.isPremium {
+                if !model.isPremium && showsPremiumSigns {
                     PremiumBanner { router.isPaywallPresented = true }
                 }
             }

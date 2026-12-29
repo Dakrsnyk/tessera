@@ -92,7 +92,7 @@ enum TutorialStep: String, CaseIterable, Identifiable {
         case .homeScreen:
             tr("Tes widgets t'attendent dans la galerie de widgets d'iOS :")
         case .finish:
-            tr("Ton profil et les Réglages sont ici, en haut à droite : rappels, Premium, sauvegarde. Tu pourras y revoir ce tutoriel quand tu veux.")
+            tr("Ton profil et les Réglages sont ici, en haut à droite : rappels, apparence, sauvegarde. Tu pourras y revoir ce tutoriel quand tu veux.")
         }
     }
 

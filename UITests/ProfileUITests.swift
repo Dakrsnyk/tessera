@@ -114,10 +114,10 @@ final class ProfileUITests: XCTestCase {
         XCTAssertTrue(waitForDisappearance(done), "La liste \(identifier) doit se fermer après OK", file: file, line: line)
     }
 
-    /// The Premium offer at the end of the first launch: shown, and left with « Plus tard ».
+    /// The Premium offer after the first tour of the app: shown, and left with « Plus tard ».
     private func passOffer(snapshotName: String? = nil, file: StaticString = #filePath, line: UInt = #line) {
         let later = app.buttons["onboarding-offer-later"]
-        XCTAssertTrue(later.waitForExistence(timeout: 10), "L'offre Premium doit suivre la dernière page de l'inscription", file: file, line: line)
+        XCTAssertTrue(later.waitForExistence(timeout: 10), "L'offre Premium doit suivre le premier tutoriel", file: file, line: line)
         if let snapshotName { snapshot(snapshotName) }
         later.tap()
         XCTAssertTrue(waitForDisappearance(later), "« Plus tard » doit fermer l'offre", file: file, line: line)
@@ -144,7 +144,11 @@ final class ProfileUITests: XCTestCase {
 
     func testFirstLaunchAsksOnlyWhatMattersAndFillsMesInformations() {
         launch(["-screenshotScreen", "onboarding"])
-        // Step 0: the style, as before.
+        // Step 0: light or dark only. The colors, Premium but one, are not offered before the person knows Premium.
+        XCTAssertTrue(app.staticTexts["Clair ou sombre ?"].waitForExistence(timeout: 10))
+        assertNothingPremium("écran d'apparence")
+        XCTAssertFalse(app.buttons["Style Cobalt"].exists, "Pas de couleur au premier lancement")
+        snapshot("style")
         tapButton("Continuer")
         // Step 1: the name.
         type("Mathys", into: "identity-first-name")
@@ -187,15 +191,14 @@ final class ProfileUITests: XCTestCase {
         if !targetsShown { attachHierarchy("diagnostic-nutrition-targets") }
         XCTAssertTrue(targetsShown, "Les besoins calculés doivent s'afficher")
         snapshot("nutrition-needs")
+        assertNothingPremium("page Nutrition")
         // Everything else can be skipped; the permissions page, now last, ends the questions.
         tapButton("onboarding-skip")
         tapButton("onboarding-skip")
-        // Then the Premium offer, once; « Plus tard » enters the app.
-        passOffer(snapshotName: "onboarding-offer")
-
         // Then the tour of the app, step by step, on the app itself.
         let step = app.staticTexts["tutorial-step"]
         XCTAssertTrue(step.waitForExistence(timeout: 10), "Le tutoriel doit suivre les premières questions")
+        XCTAssertFalse(app.buttons["onboarding-offer-later"].exists, "Pas d'offre Premium avant le tutoriel")
         XCTAssertEqual(step.label, "Étape 1 sur 8")
         // No first name on the welcome (2026-11-17): it greets on the second step, in the pill of « Mon Quotidien ».
         XCTAssertTrue(app.staticTexts["Bienvenue !"].exists, "Le tutoriel accueille par « Bienvenue ! »")
@@ -216,10 +219,15 @@ final class ProfileUITests: XCTestCase {
                 let bravo = app.descendants(matching: .any).matching(identifier: "tutorial-bravo").firstMatch
                 XCTAssertTrue(bravo.waitForExistence(timeout: 4), "Essayer une couleur doit être salué")
                 snapshot("tutorial-studio")
+                app.buttons["tutorial-look-nat-ocean"].tap()
+                snapshot("tutorial-studio-style")
             }
+            if number == 2 || number == 8 { assertNothingPremium("étape \(number) du tutoriel") }
         }
         app.buttons["tutorial-next"].tap()
         XCTAssertTrue(waitForDisappearance(step), "« Terminer » ferme le tutoriel")
+        // Then the Premium offer, once; « Plus tard » enters the app.
+        passOffer(snapshotName: "onboarding-offer")
 
         let info = app.buttons["home-info"]
         XCTAssertTrue(info.waitForExistence(timeout: 10), "« Mes informations » absent de l'accueil")
@@ -249,6 +257,43 @@ final class ProfileUITests: XCTestCase {
         XCTAssertTrue(label(of: "area-fitness").contains("70 kg"), "Revenir à Mes informations garde les valeurs")
     }
 
+    /// Planning has no page any more, Études, Finances and Business ask only what the app uses, and Bien-être stops at the
+    /// three free habits: nothing leads to the Premium page.
+    func testFirstLaunchOffersOnlyWhatIsFree() {
+        launch(["-screenshotScreen", "onboarding"])
+        tapButton("Continuer")
+        tapButton("onboarding-continue")
+        for interest in ["productivity", "studies", "business", "wellbeing"] { tapButton("interest-\(interest)") }
+        tapButton("onboarding-continue")
+        XCTAssertTrue(app.textFields["study-hours"].waitForExistence(timeout: 8), "Études doit suivre les catégories : Planning n'a plus de page")
+        XCTAssertFalse(app.buttons["first-import-schedule"].exists)
+        XCTAssertFalse(app.textFields["study-field"].exists)
+        snapshot("studies")
+        tapButton("onboarding-continue")
+        XCTAssertTrue(app.textFields["business-goal"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.textFields["business-clients"].exists)
+        snapshot("business")
+        tapButton("onboarding-continue")
+        XCTAssertTrue(app.textFields["money-income"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.staticTexts["Tes principales dépenses"].exists)
+        snapshot("money")
+        tapButton("onboarding-continue")
+        let walk = app.buttons["habit-suggestion-figure.walk"]
+        XCTAssertTrue(walk.waitForExistence(timeout: 8))
+        // The demo account already has its habits: at the free limit or past it, the others can't be added.
+        let journal = app.buttons["habit-suggestion-pencil.line"]
+        XCTAssertFalse(journal.isEnabled, "Au-delà de 3 habitudes, les autres ne se touchent plus")
+        assertNothingPremium("page Bien-être")
+        snapshot("wellbeing")
+        tapButton("onboarding-continue")
+        assertNothingPremium("page des notifications")
+    }
+
+    private func assertNothingPremium(_ place: String, file: StaticString = #filePath, line: UInt = #line) {
+        let found = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'premium'"))
+        XCTAssertEqual(found.count, 0, "Premium est cité : \(place)", file: file, line: line)
+    }
+
     func testSkippingEverythingShowsNothingMadeUp() {
         launch(["-screenshotScreen", "onboarding"])
         tapButton("Continuer")
@@ -256,12 +301,12 @@ final class ProfileUITests: XCTestCase {
         // No interest chosen: the interests step, then the permissions page, end the questions.
         tapButton("onboarding-skip")
         tapButton("onboarding-skip")
-        passOffer()
         // The tour can be skipped as a whole, from its first step.
         let skipAll = app.buttons["tutorial-skip-all"]
         XCTAssertTrue(skipAll.waitForExistence(timeout: 10), "Le tutoriel doit suivre les premières questions")
         skipAll.tap()
         XCTAssertTrue(waitForDisappearance(skipAll), "« Passer le tutoriel » le ferme")
+        passOffer()
         XCTAssertTrue(app.buttons["Choisir mes centres d'intérêt"].waitForExistence(timeout: 10), "L'accueil doit inviter à compléter")
         // No target and no budget given: « Mon Quotidien » never makes one up.
         XCTAssertFalse(nutritionShows("kcal restantes"), "Calories restantes sans objectif donné")
@@ -305,6 +350,7 @@ final class ProfileUITests: XCTestCase {
         snapshot("tutorial-store")
         app.buttons["tutorial-close"].tap()
         XCTAssertTrue(waitForDisappearance(step), "La croix quitte le tutoriel")
+        XCTAssertFalse(app.buttons["onboarding-offer-later"].waitForExistence(timeout: 2), "Revoir le tutoriel ne montre pas l'offre Premium")
         XCTAssertEqual(app.state, .runningForeground)
     }
 

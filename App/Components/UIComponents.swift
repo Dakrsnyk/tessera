@@ -96,6 +96,7 @@ struct WidgetPreview: View {
 /// style of the gold « Premium » of Home).
 struct PremiumBadge: View {
     var compact = false
+    @Environment(\.showsPremiumSigns) private var isShown
 
     var body: some View {
         HStack(spacing: 3) {
@@ -108,6 +109,21 @@ struct PremiumBadge: View {
         .padding(.vertical, 3)
         .background(Color.premiumGold, in: Capsule())
         .accessibilityLabel(Text(tr("Premium")))
+        // Its room is kept: nothing moves when the first tour ends.
+        .opacity(isShown ? 1 : 0)
+        .accessibilityHidden(!isShown)
+    }
+}
+
+private struct ShowsPremiumSignsKey: EnvironmentKey {
+    static let defaultValue = true
+}
+
+extension EnvironmentValues {
+    /// False during the first tour of the app: Premium is only presented after it (PDG, 2026-12-29).
+    var showsPremiumSigns: Bool {
+        get { self[ShowsPremiumSignsKey.self] }
+        set { self[ShowsPremiumSignsKey.self] = newValue }
     }
 }
 

@@ -107,13 +107,16 @@ struct RootView: View {
     /// Installs from before « Mes informations »: the questions about the user, once.
     @State private var showsPersonalization = false
     @State private var galleryMode: String?
-    /// The welcome offer, back once three days after the setup (`WelcomeOfferReturn`).
-    @State private var showsWelcomeOfferAgain = false
+    /// The welcome offer: at the end of the first tour (PDG, 2026-12-29; before, at the end of the questions), then once
+    /// more three days later (`WelcomeOfferReturn`).
+    @State private var showsWelcomeOffer = false
 
     var body: some View {
         @Bindable var router = router
         ZStack {
             MainTabView()
+                // Until the first tour is over, the person hasn't met Premium: its signs stay out of what the tour shows.
+                .environment(\.showsPremiumSigns, model.settings.hasSeenTutorial)
                 .scaleEffect(revealed ? 1 : 0.94)
                 .opacity(revealed ? 1 : 0)
                 .sheet(item: $router.editor) { request in
@@ -201,7 +204,11 @@ struct RootView: View {
             #endif
 
             if let step = router.tutorialStep {
-                TutorialOverlay(step: step)
+                TutorialOverlay(step: step) {
+                    guard !model.isPremium else { return }
+                    WelcomeOfferReturn.isPending = true
+                    showsWelcomeOffer = true
+                }
                     .transition(.opacity)
                     .zIndex(2.5)
             }
@@ -254,15 +261,19 @@ struct RootView: View {
                 showsStylePicker = true
             } else if !model.settings.hasCompletedProfileSetup {
                 showsPersonalization = true
-            } else if !model.isPremium && model.settings.hasSeenTutorial && WelcomeOfferReturn.takeIfDue() {
-                showsWelcomeOfferAgain = true
+            } else if !model.isPremium && model.settings.hasSeenTutorial && (WelcomeOfferReturn.isPending || WelcomeOfferReturn.takeIfDue()) {
+                showsWelcomeOffer = true
             } else {
                 // Left during the tour: it starts again, until it is finished or skipped.
                 startTutorialIfNeeded(after: 0.3)
             }
         }
-        .fullScreenCover(isPresented: $showsWelcomeOfferAgain) {
-            OnboardingOffer { showsWelcomeOfferAgain = false }
+        .fullScreenCover(isPresented: $showsWelcomeOffer) {
+            OnboardingOffer {
+                WelcomeOfferReturn.isPending = false
+                showsWelcomeOffer = false
+            }
+                .appStyle(model.settings, isPremium: model.isPremium)
         }
         .animation(.easeInOut(duration: 0.25), value: router.tutorialStep == nil)
         // A good moment (a workout finished, a goal reached, a widget made): perhaps a rating.
@@ -295,7 +306,7 @@ struct RootView: View {
     private var isCalmForReview: Bool {
         router.editor == nil && !router.isPaywallPresented && !router.isAddGuidePresented && router.saveFlight == nil
             && router.tutorialStep == nil && router.content == nil && !router.isFoodScanPresented && !router.isAddExpensePresented
-            && !showsOnboarding && !showsPersonalization && !showsStylePicker && !showsLaunch && !showsWelcomeOfferAgain
+            && !showsOnboarding && !showsPersonalization && !showsStylePicker && !showsLaunch && !showsWelcomeOffer
             && (model.fitness.active.map { $0.isFinished } ?? true)
     }
 

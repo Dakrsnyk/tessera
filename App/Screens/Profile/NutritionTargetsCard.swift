@@ -6,6 +6,8 @@ import SwiftUI
 /// Premium, only the calories and the three macronutrients show; the others are marked Premium (their
 /// values, typed by hand or not, are kept).
 struct NutritionTargetsCard: View {
+    /// The first launch: only the targets everyone has, without a word of Premium (PDG, 2026-12-29).
+    var freeOnly = false
     @Environment(AppModel.self) private var model
     @State private var editing: NutritionTarget?
     @State private var paywall: PaywallContext?
@@ -61,25 +63,8 @@ struct NutritionTargetsCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("nutrition-missing")
                 }
-                rows(NutritionTarget.allCases.filter { $0.group == .energy }, recommended: recommended, auto: auto)
-                groupTitle(NutritionTarget.Group.limits.title)
-                    .padding(.top, 4)
-                rows(NutritionTarget.allCases.filter { $0.group == .limits }, recommended: recommended, auto: auto)
-                DisclosureGroup(isExpanded: $showsMicronutrients) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        ForEach([NutritionTarget.Group.fats, .minerals, .vitamins], id: \.self) { group in
-                            groupTitle(group.title)
-                            rows(NutritionTarget.allCases.filter { $0.group == group }, recommended: recommended, auto: auto)
-                        }
-                    }
-                    .padding(.top, 6)
-                } label: {
-                    HStack(spacing: 6) {
-                        Text(tr("Acides gras, minéraux et vitamines")).font(.subheadline.weight(.semibold))
-                        if !model.isPremium { PremiumBadge(compact: true) }
-                    }
-                }
-                .accessibilityIdentifier("nutrition-micronutrients")
+                rows(NutritionTarget.allCases.filter { $0.group == .energy && !(freeOnly && $0.isPremium) }, recommended: recommended, auto: auto)
+                if !freeOnly { premiumTargets(recommended: recommended, auto: auto) }
                 DisclosureGroup(isExpanded: $showsMethod) {
                     Text(method)
                         .font(.footnote)
@@ -124,6 +109,28 @@ struct NutritionTargetsCard: View {
         // Targets added by an update follow the calculation at once.
         .onAppear { model.followCalculatedNutritionGoals() }
         }
+    }
+
+    /// What to limit, then the fats, the minerals and the vitamins: all of Premium.
+    @ViewBuilder private func premiumTargets(recommended: NutritionGoals?, auto: Bool) -> some View {
+        groupTitle(NutritionTarget.Group.limits.title)
+            .padding(.top, 4)
+        rows(NutritionTarget.allCases.filter { $0.group == .limits }, recommended: recommended, auto: auto)
+        DisclosureGroup(isExpanded: $showsMicronutrients) {
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach([NutritionTarget.Group.fats, .minerals, .vitamins], id: \.self) { group in
+                    groupTitle(group.title)
+                    rows(NutritionTarget.allCases.filter { $0.group == group }, recommended: recommended, auto: auto)
+                }
+            }
+            .padding(.top, 6)
+        } label: {
+            HStack(spacing: 6) {
+                Text(tr("Acides gras, minéraux et vitamines")).font(.subheadline.weight(.semibold))
+                if !model.isPremium { PremiumBadge(compact: true) }
+            }
+        }
+        .accessibilityIdentifier("nutrition-micronutrients")
     }
 
     /// « À LIMITER », « MINÉRAUX »…

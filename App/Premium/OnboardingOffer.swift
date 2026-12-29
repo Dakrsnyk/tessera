@@ -2,7 +2,7 @@ import StoreKit
 import SwiftUI
 import WidgetKit
 
-/// The offer at the end of the first launch, in the « modèle A » look chosen by the PDG on 2026-12-12 (mockup in
+/// The offer after the first tour of the app, finished or skipped (PDG, 2026-12-29; before, at the end of the questions), in the « modèle A » look chosen by the PDG on 2026-12-12 (mockup in
 /// docs/design/2026-12-12-paywall-essai/; before, the « Avant / Après » of 2026-12-02 laid out again on 2026-12-09): a gold
 /// header card (« Premium », the promise, a small still Avant / Après iPhone), the yearly and the monthly plan side by
 /// side with their amount billed as the biggest price, « Premium t'aide à : » and three advantages, then a bar fixed at the
@@ -10,7 +10,7 @@ import WidgetKit
 /// the short terms, and Restaurer · Code promo · Conditions · Confidentialité (App Review 3.1.2(c), refusal of 2026-12-08).
 /// The pieces under the header (`OfferPalette`, `OfferHeaderCard`, `OfferPlanCards`, `OfferBenefits`, `OfferPurchaseBar`) are
 /// shared with the Premium page (`PaywallView`). Black and gold (dark mode) or white and gold (light mode). Shown after the
-/// notifications page, never blocking: « Plus tard » enters the app. It comes back once, three days later, for someone still
+/// tour, never blocking: « Plus tard » enters the app. It comes back once, three days later, for someone still
 /// without Premium (`WelcomeOfferReturn`, PDG 2026-11-27).
 struct OnboardingOffer: View {
     /// Called once: « Plus tard », a purchase, or Premium found by « Restaurer ».
@@ -559,6 +559,13 @@ enum WelcomeOfferReturn {
     static let delay: TimeInterval = 3 * 86_400
     private static let sinceKey = "tessera.welcomeOffer.since"
     private static let returnedKey = "tessera.welcomeOffer.returned"
+    private static let pendingKey = "tessera.welcomeOffer.pending"
+
+    /// The first offer, from the end of the tour until it is answered: the app closed on it shows it again.
+    static var isPending: Bool {
+        get { UserDefaults.standard.bool(forKey: pendingKey) }
+        set { UserDefaults.standard.set(newValue, forKey: pendingKey) }
+    }
 
     /// The rule alone, tested: due once the delay has passed, and only if it has not come back yet.
     static func isDue(since: Date?, returned: Bool, now: Date) -> Bool {

@@ -192,3 +192,4 @@ Les choix déjà faits, avec leur date. Retour : [[Memoire]]
 - 2026-12-29 (PDG) : dans le Studio, un bouton qui demande Premium est doré (`Color.premiumGold`) ; toucher un élément de l'aperçu ouvre son outil.
 - 2026-12-29 : valeurs écrites aux deux bouts d'une courbe (`SeriesLineChart.labelPlaces`) : jamais sur la ligne ni l'une sur l'autre ; sans place, la valeur n'est pas écrite.
 - 2026-12-29 (PDG) : le Studio ne propose que les réglages de ce que le widget affiche ; en gratuit, les outils Premium restent ouverts et portent seulement le logo Premium.
+- 2026-12-29 (PDG) : **rien de Premium avant la fin du premier tutoriel** : ni couleur verrouillée, ni import, ni 4e habitude dans le questionnaire, ni logo Premium derrière le tutoriel ; l'offre vient juste après. Planning n'a plus de page au questionnaire, et une question qui ne sert qu'à « Mes informations » n'y est plus posée.
