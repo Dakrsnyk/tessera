@@ -335,6 +335,8 @@ final class StudioUITests: XCTestCase {
         chapter("content")
         let other = app.buttons["part-down-0"]
         XCTAssertTrue(other.waitForExistence(timeout: 8), "« Descendre » absent de l'ordre des widgets")
+        // Under the save bar at first on this screen: scrolled to as a person would, or the touch saves the widget.
+        reveal("part-down-0")
         let firstBefore = app.buttons["stage-part-0"].label
         let secondBefore = app.buttons["stage-part-1"].label
         XCTAssertNotEqual(firstBefore, secondBefore)

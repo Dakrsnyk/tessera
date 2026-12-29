@@ -1036,6 +1036,8 @@ struct SegmentsRoundChart: View {
     var hole: CGFloat = 0.6
     var showsLegend = false
     var legendLimit = 5
+    /// The largest side of the chart, when its names need the width.
+    var largest: CGFloat?
 
     var body: some View {
         let total = max(segments.reduce(0) { $0 + max(0, $1.value) }, 0.000_1)
@@ -1056,6 +1058,7 @@ struct SegmentsRoundChart: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .aspectRatio(1, contentMode: .fit)
+            .frame(maxWidth: largest, maxHeight: largest)
             if showsLegend {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(Array(segments.prefix(legendLimit).enumerated()), id: \.offset) { pair in
@@ -1065,11 +1068,14 @@ struct SegmentsRoundChart: View {
                                 .font(style.text(10))
                                 .foregroundStyle(style.primary)
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.75)
                             Spacer(minLength: 2)
                             // The share is always written: a donut without it explains nothing.
                             Text(Fmt.percent(max(0, pair.element.value) / total))
                                 .font(style.text(10, .semibold).monospacedDigit())
                                 .foregroundStyle(style.secondary)
+                                .lineLimit(1)
+                                .fixedSize()
                         }
                     }
                 }

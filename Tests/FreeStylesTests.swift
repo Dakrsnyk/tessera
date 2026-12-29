@@ -7,7 +7,8 @@ import XCTest
 /// dans une des 8 couleurs gratuites. Aucun mélange ne passe, ni à l'enregistrement ni sur l'écran d'accueil.
 @MainActor
 final class FreeStylesTests: XCTestCase {
-    private let kinds: [WidgetKind] = [.budgetLeft, .macros, .clock, .calendar]
+    /// Free kinds only: a Premium widget needs Premium whatever its style.
+    private let kinds: [WidgetKind] = [.budgetLeft, .savingsGoal, .clock, .calendar]
 
     private func plain(_ kind: WidgetKind = .budgetLeft) -> WidgetDesign { WidgetDesign(kind: kind) }
 
@@ -45,11 +46,11 @@ final class FreeStylesTests: XCTestCase {
     /// Le contenu reste à la personne : lignes masquées, nom, titre, taille.
     func testTheContentStaysOpen() {
         for look in StyleCatalog.closedFree {
-            var design = look.applied(to: plain(.macros))
+            var design = look.applied(to: plain(.caloriesLeft))
             design.name = "À moi"
             design.showsTitle = false
             design.showsDetails = false
-            design.style.hidden = ["caption", "row:protein"]
+            design.style.hidden = ["caption", "row:lunch"]
             design.format = .large
             XCTAssertFalse(design.usesPremiumFeatures, look.id)
             XCTAssertEqual(design.downgradedForFree(), design)
@@ -143,7 +144,7 @@ final class FreeStylesTests: XCTestCase {
     /// Réunis, deux widgets du même style gratuit restent dans ce style ; une icône choisie suit son widget.
     func testMergedWidgetsKeepTheFreeStyle() throws {
         let look = StyleCatalog.closedFree[0]
-        let small = [WidgetKind.caloriesLeft, .proteinLeft].map { look.applied(to: WidgetDesign(kind: $0, format: .small)) }
+        let small = [WidgetKind.budgetLeft, .savingsGoal].map { look.applied(to: WidgetDesign(kind: $0, format: .small)) }
         let merged = try XCTUnwrap(Fusion.merge(small))
         XCTAssertEqual(merged.freeLook?.id, look.id)
         XCTAssertFalse(merged.usesPremiumFeatures, "\(merged.premiumFeatures)")

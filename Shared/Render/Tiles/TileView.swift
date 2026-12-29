@@ -55,7 +55,8 @@ struct TileView: View {
         case .data: return AnyView(dataLayout)
         case .list: return AnyView(listLayout)
         case .progress: return AnyView(progressLayout)
-        case .graph: return AnyView(graphLayout)
+        // A ring under the title and the figure had 30 points left in a medium widget: beside them instead.
+        case .graph: return context.isMedium && hasValue && drawsRing && tile.buttons.isEmpty ? AnyView(verticalBesideChart) : AnyView(graphLayout)
         case .cards: return AnyView(cardsLayout)
         }
     }
@@ -119,7 +120,7 @@ struct TileView: View {
                 }
                 if let button {
                     TileActionButton(action: button.action, isEnabled: context.isInteractive) {
-                        TileHeaderButtonLabel(button: button, style: s, iconOnly: context.isSmall)
+                        TileHeaderButtonLabel(button: button, style: s, iconOnly: context.isSmall || effectiveLayout == .split)
                     }
                 }
             }
@@ -353,6 +354,13 @@ struct TileView: View {
         return standard
     }
 
+    /// A small widget: the strip of its chart, a round one no taller than what the title, the figure and the caption
+    /// leave (64 points pushed the title over the edge of the widget, seen on the captures of 2026-12-29).
+    private func smallChartHeight(_ standard: CGFloat, used: CGFloat) -> CGFloat {
+        let height = stripHeight(standard)
+        return chosenChartIsRound || isRing ? min(height, max(30, room - used)) : height
+    }
+
     private var hasValue: Bool {
         !tile.value.isEmpty || tile.timer != nil
     }
@@ -456,7 +464,8 @@ struct TileView: View {
                         .padding(.top, 6)
                 } else if hasVisual {
                     visual(compact: true)
-                        .frame(height: stripHeight(26))
+                        .frame(height: smallChartHeight(26, used: headerCost + valueCost(tile.value.count > 7 ? 26 : 34)
+                                                            + captionCost(hasValue ? 2 : 5) + 8 + 12 * sp))
                         .padding(.top, 6)
                 }
             }
@@ -597,13 +606,14 @@ struct TileView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
     }
 
-    /// Medium, with a round chart or the parts of a whole: the chart goes beside the figure. In the strip of 42 points
+    /// Medium, with a chart: it goes beside the figure. In the strip of 42 points
     /// under it, « 43 % » was wider than the hole of the ring, and the bar and its legend (74 points) covered the caption.
     /// For « Carte Noire » alone at first (2026-12-22), for every style since the 2026-12-29: the « progress » styles too,
     /// sent to this layout when the widget has lines (those never fitted under a chart in a medium widget).
+    /// The curves and the bars too: the title, the figure, two captions and a strip are taller than a medium widget, whose
+    /// title went over the edge. Only the week's schedule and a timer's thin line stay under the figure.
     private var putsChartBeside: Bool {
-        guard context.isMedium, hasValue, hasVisual, tile.buttons.isEmpty else { return false }
-        return drawsRing || isSegments
+        context.isMedium && hasValue && hasVisual && tile.buttons.isEmpty && !fillsHeight && !isTimer
     }
 
     /// A round chart is what the widget draws for a progress: its own ring, or the ring, pie or gauge picked.
@@ -650,7 +660,11 @@ struct TileView: View {
             // Wide enough for « 100 % » inside the ring: 92 points less its line on both sides.
             return AnyView(visual(compact: false).frame(width: 92).frame(maxHeight: .infinity))
         }
-        if drawsOtherParts { return AnyView(visual(compact: false).frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)) }
+        // The names of the parts and their shares beside a round chart: half the width cut them after three letters.
+        if isSegments && [.ring, .pie].contains(s.options.chart) {
+            return AnyView(visual(compact: false).frame(width: 160).frame(maxHeight: .infinity))
+        }
+        if !isSegments || drawsOtherParts { return AnyView(visual(compact: false).frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)) }
         // The bar starts at the height of the figure, not of its line's top; at the top when a long note needs the room.
         // `minHeight: 0`: the blank under the legend (8 points of spacing) never pushes the note out of the widget.
         // Half the width: a long name (« iShares Core Equity ») gets a little smaller before it is cut.
@@ -665,7 +679,8 @@ struct TileView: View {
     private var verticalStack: some View {
         let valueSize: CGFloat = context.isSmall ? 30 : (context.isLarge ? 46 : 34)
         // A large widget's chart gives height to its lines (the widget's own subject) instead of leaving a tall chart alone.
-        let chartHeight: CGFloat = context.isSmall ? stripHeight(30) : (context.isLarge ? (tile.rows.isEmpty ? 120 : 80) : 42)
+        let smallUsed = headerCost + valueCost(tile.value.count > 7 ? valueSize * 0.8 : valueSize) + captionCost(wordsLines(2)) + 21 * sp
+        let chartHeight: CGFloat = context.isSmall ? smallChartHeight(30, used: smallUsed) : (context.isLarge ? (tile.rows.isEmpty ? 120 : 80) : 42)
         let showsChart = hasVisual && (tile.buttons.isEmpty || !context.isSmall)
         let captionLines = wordsLines(context.isSmall || (context.isMedium && hasVisual) ? 2 : 3)
         // The lines (compact in small and medium) that fit under what is already shown, for a given chart height.
@@ -725,11 +740,15 @@ struct TileView: View {
                         .frame(width: context.isSmall ? 64 : 128, height: context.isSmall ? 42 : 58)
                         .styleDepth(s)
                         .marksElement(.chart)
+                } else if context.isMedium && hasVisual && isSegments && tile.buttons.isEmpty {
+                    // The parts of the month: the right half of the widget stayed empty.
+                    visual(compact: false).minimumScaleFactor(0.8).frame(width: 136, height: 72)
                 }
             }
             // The lines (the widget's subject) that fit under the title, the figure and the chart.
             let figureHeight = max(valueCost(context.isSmall ? 24 : (context.isLarge ? 38 : 30)) + captionCost(wordsLines(2)),
-                                   tile.visual.progressValue != nil ? 66 : (hasVisual && tile.visual.seriesValues != nil ? 58 : 0))
+                                   tile.visual.progressValue != nil ? 66 : (context.isMedium && isSegments && tile.buttons.isEmpty ? 72 : 0),
+                                   (hasVisual && tile.visual.seriesValues != nil ? 58 : 0))
             let aboveRows = headerCost + 32 * sp + figureHeight + buttonsCost
             if context.isLarge {
                 let drawsChart = hasVisual && progressFraction == nil && tile.visual.seriesValues == nil
@@ -1073,6 +1092,9 @@ struct TileView: View {
                     Text(Fmt.percent(progress))
                         .font(s.number(context.isSmall ? 15 : 20))
                         .foregroundStyle(s.numberColor)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .padding(.horizontal, context.isSmall ? 12 : 16)
                 }
                 .styleDepth(s)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1535,6 +1557,9 @@ struct TileVisualView: View {
     /// Names of parts: more of them where there is room (fixed by size, never measured).
     private var legendLimit: Int { legendLines ?? (compact ? 2 : (context.isMedium ? 3 : 5)) }
 
+    /// A medium widget: the round chart leaves the width of the names and the shares.
+    private var roundSide: CGFloat? { context.isMedium && !namedByRows ? 64 : nil }
+
     /// Labels under the bars. A small chart keeps them only when they are few and short (three letters).
     private func shownLabels(_ labels: [String]) -> [String] {
         guard compact else { return labels }
@@ -1725,9 +1750,9 @@ struct TileVisualView: View {
     @ViewBuilder private func parts(_ kind: ChartKind, segments: [TileSegment]) -> some View {
         switch kind {
         case .ring:
-            SegmentsRoundChart(segments: segments, style: s, hole: 0.62, showsLegend: !namedByRows, legendLimit: legendLimit)
+            SegmentsRoundChart(segments: segments, style: s, hole: 0.62, showsLegend: !namedByRows, legendLimit: legendLimit, largest: roundSide)
         case .pie:
-            SegmentsRoundChart(segments: segments, style: s, hole: 0, showsLegend: !namedByRows, legendLimit: legendLimit)
+            SegmentsRoundChart(segments: segments, style: s, hole: 0, showsLegend: !namedByRows, legendLimit: legendLimit, largest: roundSide)
         case .bars:
             if compact {
                 // Bars without names in a tiny strip: the colored strip with its names instead.

@@ -372,7 +372,7 @@ enum ScreenshotMode {
                 // -screenshotStudioFormat large -screenshotStudioTheme dark -screenshotStudioAccent 3FC8E0).
                 let defaults = UserDefaults.standard
                 let kind: WidgetKind = defaults.string(forKey: "screenshotStudioKind").flatMap { WidgetKind(rawValue: $0) }
-                    ?? (section == "chart" ? .nutritionWeek : (section == "note" ? .note : .macros))
+                    ?? (section == "chart" ? .nutritionWeek : (section == "note" ? .note : (section == "free" ? .savingsGoal : .macros)))
                 var design = WidgetDesign(kind: kind, themeID: .modern, accentHex: "2F8F7A", format: .medium)
                 if let raw = defaults.string(forKey: "screenshotStudioFormat"), let format = WidgetFormat(rawValue: raw) {
                     design.format = format
