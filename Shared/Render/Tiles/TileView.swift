@@ -664,6 +664,8 @@ struct TileView: View {
         if isSegments && [.ring, .pie].contains(s.options.chart) {
             return AnyView(visual(compact: false).frame(width: 160).frame(maxHeight: .infinity))
         }
+        // Seven squares a line take 112 points: the habits' names get what is left.
+        if case .grid = tile.visual { return AnyView(visual(compact: false).frame(width: 184).frame(maxHeight: .infinity)) }
         if !isSegments || drawsOtherParts { return AnyView(visual(compact: false).frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)) }
         // The bar starts at the height of the figure, not of its line's top; at the top when a long note needs the room.
         // `minHeight: 0`: the blank under the legend (8 points of spacing) never pushes the note out of the widget.
@@ -717,6 +719,12 @@ struct TileView: View {
 
     // MARK: Horizontal: icon | value | progress
 
+    /// Medium: the parts beside the figure, whose right half stayed empty, when none of the widget's lines fits under it.
+    private var horizontalShowsParts: Bool {
+        guard context.isMedium, hasVisual, isSegments, tile.buttons.isEmpty else { return false }
+        return fitted(1, compact: true, used: headerCost + 32 * sp + valueCost(30) + captionCost(wordsLines(2))).isEmpty
+    }
+
     private var horizontalLayout: some View {
         VStack(alignment: .leading, spacing: 8 * sp) {
             if s.showsTitle { WLabel(text: tile.title, style: s) }
@@ -740,14 +748,14 @@ struct TileView: View {
                         .frame(width: context.isSmall ? 64 : 128, height: context.isSmall ? 42 : 58)
                         .styleDepth(s)
                         .marksElement(.chart)
-                } else if context.isMedium && hasVisual && isSegments && tile.buttons.isEmpty {
-                    // The parts of the month: the right half of the widget stayed empty.
-                    visual(compact: false).minimumScaleFactor(0.8).frame(width: 136, height: 72)
+                } else if horizontalShowsParts {
+                    visual(compact: false).minimumScaleFactor(0.8)
+                        .frame(width: [.ring, .pie].contains(s.options.chart) ? 160 : 136, height: 72)
                 }
             }
             // The lines (the widget's subject) that fit under the title, the figure and the chart.
             let figureHeight = max(valueCost(context.isSmall ? 24 : (context.isLarge ? 38 : 30)) + captionCost(wordsLines(2)),
-                                   tile.visual.progressValue != nil ? 66 : (context.isMedium && isSegments && tile.buttons.isEmpty ? 72 : 0),
+                                   tile.visual.progressValue != nil ? 66 : (horizontalShowsParts ? 72 : 0),
                                    (hasVisual && tile.visual.seriesValues != nil ? 58 : 0))
             let aboveRows = headerCost + 32 * sp + figureHeight + buttonsCost
             if context.isLarge {
@@ -1817,7 +1825,9 @@ struct BarsChart: View {
             if !labels.isEmpty {
                 HStack(spacing: gap) {
                     ForEach(Array(labels.enumerated()), id: \.offset) { pair in
-                        let shown = labels.count <= 8 || pair.offset % 3 == 0 || pair.offset == highlight
+                        let shown = labels.count <= 8 || pair.offset == highlight
+                            // One in three, never against the highlighted day (« 12 » over « 13 »).
+                            || (pair.offset % 3 == 0 && abs(pair.offset - (highlight ?? -9)) >= 3)
                         // In an overlay: a label wider than its bar (a day among thirty) must not widen the row.
                         Color.clear
                             .frame(maxWidth: .infinity, minHeight: 11, maxHeight: 11)
