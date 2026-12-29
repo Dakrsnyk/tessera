@@ -76,6 +76,8 @@ struct WidgetStudio: View {
     @State private var partsPanel: StudioPartsPanel = .list
     /// Where « Fermer » of the choice of a widget goes back to (the list, or the widget it was opened from).
     @State private var pickerBack: StudioPartsPanel = .list
+    /// The widget inside opened last on the stage: its icon, text and chart can then be touched too.
+    @State private var stagePart: Int?
     /// After an edit of the widgets inside: the size that changed (with « Annuler »), or why nothing changed.
     @State private var comboNote: StudioComboNote?
     /// « Sur mon écran »: the widget on a Home Screen, at its real size.
@@ -87,6 +89,8 @@ struct WidgetStudio: View {
     /// back down under the large widget.
     @State private var panelRaised = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The person touched an element of the preview once: the tip about it goes away.
+    @AppStorage("tessera.studioKnowsStageTouch") private var knowsStageTouch = false
 
     private let isNew: Bool
     private let originals: [WidgetDesign]
@@ -132,7 +136,7 @@ struct WidgetStudio: View {
     // The body is split in parts so each is type-checked on its own.
     var body: some View {
         let input = studioInput
-        let sections = Self.sections(for: input)
+        let sections = Self.sections(for: input, design: design)
         observed(dialogs(screen(input, sections: sections)), sections: sections)
             .interactiveDismissDisabled(hasChanges && !isNew)
     }
@@ -140,7 +144,7 @@ struct WidgetStudio: View {
     private func screen(_ input: StudioInput, sections: [StudioSection]) -> some View {
         VStack(spacing: 0) {
             // Always in view: every change shows at once.
-            stage(input.payload)
+            stage(input.payload, sections: sections)
                 .padding(.horizontal, 20)
                 .padding(.top, 6)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { previewFrame.rect = $0 }
@@ -167,11 +171,13 @@ struct WidgetStudio: View {
         .toolbar { toolbarContent }
     }
 
-    /// The widget, which the person acts on: a touch on a widget inside opens it (not on the Lock Screen).
-    private func stage(_ payload: WidgetPayload) -> some View {
+    /// The widget, which the person acts on: a touch on its icon, its text, its chart, its border or its background opens
+    /// the tool that changes it; a touch on a widget inside opens it first (nothing on the Lock Screen).
+    private func stage(_ payload: WidgetPayload, sections: [StudioSection]) -> some View {
         StudioStage(
             design: design, family: $family, payload: payload, isExample: !model.hasOwnData(for: design),
             selectedPart: chapter == .content ? shownPanel.partIndex : nil, onPart: stagePartAction,
+            onElement: isLockScreen ? nil : { openElement($0, sections: sections) }, elementsPart: stagePart,
             isCompact: panelRaised, onExpand: { raisePanel(false) }
         ) {
             stageFooter
@@ -238,6 +244,15 @@ struct WidgetStudio: View {
             && old.options.parts.map(\.kind) == new.options.parts.map(\.kind)
     }
 
+    /// An element of the widget touched on the stage: its tool opens (a widget without a chart tool: the colors).
+    private func openElement(_ element: StudioElement, sections: [StudioSection]) {
+        let tool = element.section
+        withAnimation(.easeInOut(duration: 0.2)) {
+            section = sections.contains(tool) ? tool : .colors
+        }
+        if !knowsStageTouch { knowsStageTouch = true }
+    }
+
     private var stagePartAction: ((Int) -> Void)? {
         if isLockScreen { return nil }
         return { part in openPart(part) }
@@ -298,6 +313,10 @@ struct WidgetStudio: View {
                 } else if exceedsFreeLimit {
                     limitNotice
                 }
+                if !knowsStageTouch && !isLockScreen && !design.isCombo && section == .style {
+                    StudioNote(text: tr("Touche l'icône, le texte ou le graphique sur l'aperçu pour le changer directement."), symbol: "hand.tap")
+                        .accessibilityIdentifier("studio-touch-tip")
+                }
                 chapterContent(input)
             }
             .padding(.horizontal, 20)
@@ -355,6 +374,7 @@ struct WidgetStudio: View {
             .onChange(of: index) { _, _ in
                 showCurrent()
                 partsPanel = .list
+                stagePart = nil
                 comboNote = nil
             }
             .onChange(of: chapter) { _, opened in
@@ -402,10 +422,11 @@ struct WidgetStudio: View {
         onClose()
     }
 
-    /// « Graphique » only for widgets that draw one.
-    private static func sections(for input: StudioInput) -> [StudioSection] {
+    /// « Graphique » only for widgets that draw one, « Icône » only for those with an icon beside their title.
+    private static func sections(for input: StudioInput, design: WidgetDesign) -> [StudioSection] {
         let chart: ChartFamily = input.tile?.visual.chartFamily ?? ChartFamily.none
-        return StudioSection.allCases.filter { $0 != .chart || chart != ChartFamily.none }
+        let hasIcon = design.isCombo ? design.options.parts.contains { $0.kind.usesTileLayout } : design.kind.usesTileLayout
+        return StudioSection.allCases.filter { ($0 != .chart || chart != ChartFamily.none) && ($0 != .icon || hasIcon) }
     }
 
     /// The tools: every section but « Taille », « Contenu » last.
@@ -648,6 +669,8 @@ struct WidgetStudio: View {
             StudioColorsPanel(design: edited, input: input)
         case .text:
             StudioTextPanel(design: edited)
+        case .icon:
+            StudioIconPanel(design: edited, part: iconPart)
         case .background:
             backgroundSection
             textureSection
@@ -661,6 +684,13 @@ struct WidgetStudio: View {
         case .myStyles:
             StudioMyStylesPanel(design: edited, input: input)
         }
+    }
+
+    /// The widget inside whose icon « Icône » changes: the one opened last, else the first that has an icon.
+    private var iconPart: Int {
+        let parts = design.options.parts
+        if let stagePart, parts.indices.contains(stagePart), parts[stagePart].kind.usesTileLayout { return stagePart }
+        return parts.firstIndex { $0.kind.usesTileLayout } ?? 0
     }
 
     // MARK: Sections
@@ -678,14 +708,25 @@ struct WidgetStudio: View {
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
-            Button { paywall = .designs(designs.filter(\.usesPremiumFeatures)) } label: {
-                Text(tr("Débloquer")).foregroundStyle(.onAccent)
-            }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+            unlockButton { paywall = .designs(designs.filter(\.usesPremiumFeatures)) }
         }
         .padding(14)
         .background(Color.premiumFill.opacity(0.55), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    /// « Débloquer » in the gold of Premium.
+    private func unlockButton(_ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(tr("Débloquer"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.premiumGoldInk)
+                .padding(.horizontal, 12)
+                .frame(minHeight: 32)
+                .background(Color.premiumGold, in: Capsule())
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable)
     }
 
     /// More new widgets than the free plan keeps: the ones beyond the limit are locked, or none fits.
@@ -703,11 +744,7 @@ struct WidgetStudio: View {
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
-            Button { paywall = context } label: {
-                Text(tr("Débloquer")).foregroundStyle(.onAccent)
-            }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+            unlockButton { paywall = context }
         }
         .padding(14)
         .background(Color.premiumFill.opacity(0.55), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -883,25 +920,51 @@ struct WidgetStudio: View {
     private var saveBar: some View {
         VStack(spacing: 0) {
             Divider()
-            Button(action: save) {
-                Text(saveTitle)
-                    .font(.headline)
-                    .foregroundStyle(hasChanges ? AnyShapeStyle(.onAccent) : AnyShapeStyle(.secondary))
-                    .frame(maxWidth: .infinity, minHeight: 50)
+            Group {
+                if savesWithPremium { goldSaveButton } else { saveButton }
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.roundedRectangle(radius: 14))
-            .disabled(!hasChanges)
             .accessibilityIdentifier("studio-save")
             .padding(.horizontal, 20)
             .padding(.vertical, 10)
+            .animation(.easeInOut(duration: 0.25), value: savesWithPremium)
         }
         .background(.bar)
     }
 
+    private var saveButton: some View {
+        Button(action: save) {
+            Text(saveTitle)
+                .font(.headline)
+                .foregroundStyle(hasChanges ? AnyShapeStyle(.onAccent) : AnyShapeStyle(.secondary))
+                .frame(maxWidth: .infinity, minHeight: 50)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.roundedRectangle(radius: 14))
+        .disabled(!hasChanges)
+    }
+
+    /// Something chosen needs Premium: the button turns to Premium's gold, with its sign (PDG, 2026-12-29).
+    private var goldSaveButton: some View {
+        Button(action: save) {
+            HStack(spacing: 10) {
+                ArdaneGlyph(size: 15)
+                Text(saveTitle).font(.headline)
+            }
+            .foregroundStyle(Color.premiumGoldInk)
+            // As high as the other one, whose style adds 7 points above and below.
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .background(Color.premiumGold, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable)
+    }
+
+    /// This save opens the Premium page: a Premium setting is used, or there is no room left in the free plan.
+    private var savesWithPremium: Bool { needsPremium || savedDesigns.isEmpty }
+
     private var saveTitle: String {
         let count = savedDesigns.count
-        if needsPremium || count == 0 { return tr("Débloquer et enregistrer") }
+        if savesWithPremium { return tr("Débloquer et enregistrer") }
         if !isNew { return tr("Enregistrer") }
         // Beyond the free limit, only the widgets without a lock.
         return count > 1 ? tr("Enregistrer les \(count) widgets") : tr("Enregistrer le widget")
@@ -1053,6 +1116,7 @@ struct WidgetStudio: View {
         withAnimation(.easeInOut(duration: 0.2)) {
             section = .content
             partsPanel = isOpen ? .list : .part(part)
+            stagePart = isOpen ? nil : part
         }
     }
 

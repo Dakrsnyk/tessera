@@ -188,7 +188,7 @@ struct StudioStageZones: View {
     let selected: Int?
     let onPart: (Int) -> Void
 
-    private struct Zone: Identifiable {
+    struct Zone: Identifiable {
         let index: Int
         let frame: CGRect
         var id: Int { index }
@@ -196,7 +196,7 @@ struct StudioStageZones: View {
 
     var body: some View {
         GeometryReader { geo in
-            ForEach(zones(in: geo.size)) { zone in
+            ForEach(Self.frames(parts, family: family, in: geo.size)) { zone in
                 button(zone.index)
                     .frame(width: zone.frame.width, height: zone.frame.height)
                     .position(x: zone.frame.midX, y: zone.frame.midY)
@@ -204,7 +204,8 @@ struct StudioStageZones: View {
         }
     }
 
-    private func zones(in size: CGSize) -> [Zone] {
+    /// Where each widget inside is drawn.
+    static func frames(_ parts: [ComboPart], family: WidgetFamily, in size: CGSize) -> [Zone] {
         let rows = StudioPartRules.shownRows(parts, family: family)
         guard !rows.isEmpty else { return [] }
         let height = size.height / CGFloat(rows.count)

@@ -71,12 +71,14 @@ struct DesignOptions: Codable, Hashable {
     var quote: QuoteContent?
     /// « Un par jour » of a photo widget (its series) or a quote widget (its imported texts); nil when off.
     var daily: DailyRotation?
+    /// The icon picked in « Icône » (an SF Symbol) in place of the widget's own; Premium.
+    var iconSymbol: String?
 
     init() {}
 
     enum CodingKeys: String, CodingKey {
         case progressUnit, countdownTitle, countdownDate, countdownMode, countdownReminder, dayTitle, dayDate, dayRepeatsYearly
-        case cities, noteTitle, noteText, coinID, moneyMode, showsCompletedTasks, clockShowsDate, targetID, parts, photos, quote, daily
+        case cities, noteTitle, noteText, coinID, moneyMode, showsCompletedTasks, clockShowsDate, targetID, parts, photos, quote, daily, iconSymbol
     }
 
     init(from decoder: Decoder) throws {
@@ -103,5 +105,6 @@ struct DesignOptions: Codable, Hashable {
         photos = (try? c.decodeIfPresent([PhotoSlot].self, forKey: .photos)) ?? []
         quote = (try? c.decodeIfPresent(QuoteContent.self, forKey: .quote)) ?? nil
         daily = (try? c.decodeIfPresent(DailyRotation.self, forKey: .daily)) ?? nil
+        iconSymbol = (try? c.decodeIfPresent(String.self, forKey: .iconSymbol)) ?? nil
     }
 }

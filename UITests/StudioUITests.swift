@@ -432,7 +432,7 @@ final class StudioUITests: XCTestCase {
     // MARK: Chapters and tools
 
     /// The tools of « Style » (the row under the chapters): « Taille » and « Contenu » are in the chapter « Contenu ».
-    private static let styleTools = ["style", "colors", "text", "background", "border", "chart", "density", "myStyles"]
+    private static let styleTools = ["style", "colors", "text", "icon", "background", "border", "chart", "density", "myStyles"]
 
     /// The tools are in a horizontal bar that centers the tool chosen: going one tool at a time, the next one is
     /// always on screen. Opens the chapter « Style » first.
@@ -583,6 +583,34 @@ final class StudioUITests: XCTestCase {
         reveal("palette-neon")
         XCTAssertTrue(waitForSelection("palette-neon", selected: false), "Retour en arrière vaut pour tous les widgets")
         XCTAssertTrue(app.buttons["Enregistrer les 3 widgets"].exists, "Les widgets s'enregistrent ensemble")
+    }
+
+    /// The preview is a way in: its icon opens « Icône », its text « Texte » (colors and font). A Premium setting tried in
+    /// the free plan turns the save button to « Débloquer et enregistrer », and going back frees it.
+    func testTheElementsOfThePreviewOpenTheirToolAndPremiumTurnsTheButton() {
+        launch(["-screenshotScreen", "studio-free", "-screenshotStudioTheme", "light", "-screenshotStudioAccent", "3366FF"])
+        XCTAssertTrue(app.buttons["studio-style"].waitForExistence(timeout: 15))
+        let save = app.buttons["studio-save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertFalse(save.label.hasPrefix("Débloquer"), save.label)
+        snapshot("free-before")
+        let icon = app.buttons["stage-element-icon-0"]
+        XCTAssertTrue(icon.waitForExistence(timeout: 8), "L'icône de l'aperçu ne se touche pas")
+        icon.tap()
+        XCTAssertTrue(waitForSelection("studio-icon"), "L'icône n'ouvre pas « Icône »")
+        snapshot("free-icon")
+        let text = app.buttons["stage-element-text-0"]
+        XCTAssertTrue(text.waitForExistence(timeout: 5), "Le texte de l'aperçu ne se touche pas")
+        text.tap()
+        XCTAssertTrue(waitForSelection("studio-text"), "Le texte n'ouvre pas « Texte »")
+        snapshot("free-text")
+        app.buttons["stage-element-icon-0"].tap()
+        XCTAssertTrue(waitForSelection("studio-icon"))
+        tapButton("icon-heart.fill")
+        XCTAssertTrue(waitUntil { save.label.contains("Débloquer et enregistrer") }, save.label)
+        snapshot("free-gold")
+        tapButton("icon-original")
+        XCTAssertTrue(waitUntil { !save.label.contains("Débloquer") }, save.label)
     }
 
     /// A widget without a chart has no « Graphique » section.

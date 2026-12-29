@@ -155,6 +155,36 @@ enum ColorMath {
         return self.hex(c.r, c.g, c.b)
     }
 
+    /// The contrast of WCAG between two relative luminances.
+    static func contrast(_ a: Double, _ b: Double) -> Double { (max(a, b) + 0.05) / (min(a, b) + 0.05) }
+
+    /// The main color for an element of a style drawn on these surfaces: the color itself when it reads as well as the
+    /// style's own color there (4.5 at most is asked), else the same hue, just lighter or darker, on the same side of the surface.
+    static func tint(_ main: String, like original: String, on surfaces: [String]) -> String {
+        func light(_ hex: String) -> Double {
+            let (r, g, b) = rgb(hex)
+            return relativeLuminance(r, g, b)
+        }
+        let grounds = surfaces.map(light)
+        guard let low = grounds.min(), let high = grounds.max() else { return main }
+        let own = light(original), wanted = light(main)
+        let isLighter = own >= (low + high) / 2
+        let ground = isLighter ? high : low
+        let needed = min(4.5, contrast(own, ground))
+        let goal = isLighter ? max(wanted, needed * (ground + 0.05) - 0.05) : min(wanted, (ground + 0.05) / needed - 0.05)
+        guard abs(goal - wanted) > 0.0001 else { return main }
+        let target = hsl(main)
+        var bottom = 0.0, top = 1.0
+        for _ in 0..<16 {
+            let mid = (bottom + top) / 2
+            let c = fromHSL(target.h, target.s, mid)
+            if relativeLuminance(c.r, c.g, c.b) < goal { bottom = mid } else { top = mid }
+        }
+        // The end on the readable side, so that rounding never loses the contrast.
+        let c = fromHSL(target.h, target.s, isLighter ? top : bottom)
+        return hex(c.r, c.g, c.b)
+    }
+
     /// Colors for lines and parts of a whole (macros, categories) drawn from one main color:
     /// the color itself, then neighbouring hues and shades, all in the same family.
     static func series(from main: String, count: Int = 6) -> [String] {

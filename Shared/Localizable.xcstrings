@@ -30739,6 +30739,53 @@
         }
       }
     },
+    "Apparence de l'icône": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aussehen des Symbols"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon appearance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspecto del icono"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparence de l'icône"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aspetto dell'icona"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコンの見た目"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparência do ícone"
+          }
+        }
+      }
+    },
     "Apparence du graphique": {
       "extractionState": "manual",
       "localizations": {
@@ -68433,6 +68480,53 @@
         }
       }
     },
+    "Changer : %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changer : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更：%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterar: %@"
+          }
+        }
+      }
+    },
     "Changer d'icône": {
       "extractionState": "manual",
       "localizations": {
@@ -68758,53 +68852,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todo ano"
-          }
-        }
-      }
-    },
-    "Chaque couleur": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jede Farbe"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each color"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada color"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chaque couleur"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ogni colore"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "色を個別に設定"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada cor"
           }
         }
       }
@@ -84272,6 +84319,100 @@
         }
       }
     },
+    "Couleur de l'icône": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbolfarbe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon color"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color del icono"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleur de l'icône"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colore dell'icona"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコンの色"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cor do ícone"
+          }
+        }
+      }
+    },
+    "Couleur du texte": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Textfarbe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text color"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color del texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleur du texte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colore del testo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テキストの色"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cor do texto"
+          }
+        }
+      }
+    },
     "Couleur habituelle": {
       "extractionState": "manual",
       "localizations": {
@@ -84456,6 +84597,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cores"
+          }
+        }
+      }
+    },
+    "Couleurs de %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farben von %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ colors"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colores de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleurs de %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colori di %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のカラー"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cores de %@"
           }
         }
       }
@@ -111340,6 +111528,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apagar todos os seus dados?"
+          }
+        }
+      }
+    },
+    "Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie färbt Zahlen, Symbole, Diagramme und Rahmen. Der Hintergrund und der Rest des Stils bleiben gleich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It colors the figures, icons, charts and border. The background and the rest of the style stay the same."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colorea las cifras, los iconos, los gráficos y el borde. El fondo y el resto del estilo no cambian."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colora le cifre, le icone, i grafici e il bordo. Lo sfondo e il resto dello stile non cambiano."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字、アイコン、グラフ、枠線に色が付きます。背景とその他のスタイルは変わりません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ela colore os números, os ícones, os gráficos e a borda. O fundo e o resto do estilo não mudam."
           }
         }
       }
@@ -139779,6 +140014,53 @@
         }
       }
     },
+    "Icône d'origine": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Originalsymbol"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original icon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icono original"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icône d'origine"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icona originale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元のアイコン"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ícone original"
+          }
+        }
+      }
+    },
     "Icône de l'app": {
       "extractionState": "manual",
       "localizations": {
@@ -139822,6 +140104,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ícone do app"
+          }
+        }
+      }
+    },
+    "Icône personnalisée": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenes Symbol"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom icon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icono personalizado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icône personnalisée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icona personalizzata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタムアイコン"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ícone personalizado"
           }
         }
       }
@@ -139963,6 +140292,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ícones combinando · %@"
+          }
+        }
+      }
+    },
+    "Icônes, graphiques et surfaces": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbole, Diagramme und Flächen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icons, charts and surfaces"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iconos, gráficos y superficies"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icônes, graphiques et surfaces"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icone, grafici e superfici"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコン・グラフ・面"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ícones, gráficos e superfícies"
           }
         }
       }
@@ -144804,6 +145180,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jade"
+          }
+        }
+      }
+    },
+    "Jade poli": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polierte Jade"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polished jade"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jade pulido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jade poli"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giada levigata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "磨いたジェイド"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jade polido"
           }
         }
       }
@@ -151055,6 +151478,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "O horário do dia, a próxima prova e o semestre."
+          }
+        }
+      }
+    },
+    "L'icône est masquée sur ce widget.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Symbol ist in diesem Widget ausgeblendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The icon is hidden on this widget."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El icono está oculto en este widget."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'icône est masquée sur ce widget."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'icona è nascosta in questo widget."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このウィジェットではアイコンが非表示です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ícone está oculto neste widget."
           }
         }
       }
@@ -192368,6 +192838,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Novos clientes"
+          }
+        }
+      }
+    },
+    "Nouveaux styles gratuits": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue kostenlose Stile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New free styles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevos estilos gratuitos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveaux styles gratuits"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovi stili gratuiti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい無料スタイル"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novos estilos gratuitos"
           }
         }
       }
@@ -262355,6 +262872,53 @@
         }
       }
     },
+    "Style gratuit : il est à toi en entier, dans la couleur gratuite de ton choix. Ses autres réglages s'ouvrent avec Premium.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenloser Stil: Er gehört ganz dir, in der kostenlosen Farbe deiner Wahl. Die übrigen Einstellungen gibt es mit Premium."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free style: it's all yours, in the free color of your choice. Its other settings open with Premium."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo gratuito: es tuyo por completo, en el color gratuito que elijas. Sus demás ajustes se abren con Premium."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style gratuit : il est à toi en entier, dans la couleur gratuite de ton choix. Ses autres réglages s'ouvrent avec Premium."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stile gratuito: è tutto tuo, nel colore gratuito che preferisci. Le altre impostazioni si aprono con Premium."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料スタイル：好きな無料カラーでそのまま使えます。その他の設定はPremiumで使えます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo gratuito: ele é todo seu, na cor gratuita que você escolher. Os outros ajustes são liberados com o Premium."
+          }
+        }
+      }
+    },
     "Styles": {
       "extractionState": "manual",
       "localizations": {
@@ -285714,6 +286278,53 @@
         }
       }
     },
+    "Touche l'icône, le texte ou le graphique sur l'aperçu pour le changer directement.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe in der Vorschau auf Symbol, Text oder Diagramm, um es direkt zu ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the icon, text or chart on the preview to change it directly."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el icono, el texto o el gráfico en la vista previa para cambiarlo directamente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche l'icône, le texte ou le graphique sur l'aperçu pour le changer directement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca l'icona, il testo o il grafico nell'anteprima per modificarlo subito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレビューのアイコン、テキスト、グラフをタップすると、直接変更できます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque no ícone, no texto ou no gráfico da prévia para alterá-lo diretamente."
+          }
+        }
+      }
+    },
     "Touche le cœur sous un écran pour le retrouver ici.": {
       "extractionState": "manual",
       "localizations": {
@@ -291867,6 +292478,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Você não tem mais direito a esta oferta de teste."
+          }
+        }
+      }
+    },
+    "Tu peux essayer ce réglage. Pour l'enregistrer sur un style gratuit, il faut Premium.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst diese Einstellung ausprobieren. Um sie bei einem kostenlosen Stil zu sichern, brauchst du Premium."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can try this setting. Saving it on a free style requires Premium."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes probar este ajuste. Para guardarlo en un estilo gratuito necesitas Premium."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu peux essayer ce réglage. Pour l'enregistrer sur un style gratuit, il faut Premium."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi provare questa impostazione. Per salvarla su uno stile gratuito serve Premium."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この設定は試せます。無料スタイルに保存するにはPremiumが必要です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode testar este ajuste. Para salvá-lo em um estilo gratuito, é preciso ter o Premium."
           }
         }
       }

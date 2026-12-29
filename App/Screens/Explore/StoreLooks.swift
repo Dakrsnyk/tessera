@@ -121,6 +121,7 @@ struct StoreStylesSection: View {
                 grid(family)
             } else {
                 LazyVStack(alignment: .leading, spacing: 24) {
+                    row(title: tr("Nouveaux styles gratuits"), looks: StyleCatalog.closedFree.filter(filter.includes), family: nil, copy: "free")
                     row(title: tr("Originaux"), looks: StyleCatalog.originals.filter(filter.includes), family: nil)
                     ForEach(StyleCatalog.families) { family in
                         row(title: family.name, looks: StyleCatalog.looks(in: family.id).filter(filter.includes), family: family.id)
@@ -161,7 +162,7 @@ struct StoreStylesSection: View {
         }
     }
 
-    @ViewBuilder private func row(title: String, looks: [StyleLook], family: String?) -> some View {
+    @ViewBuilder private func row(title: String, looks: [StyleLook], family: String?, copy: String? = nil) -> some View {
         if !looks.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -187,7 +188,7 @@ struct StoreStylesSection: View {
                 .padding(.horizontal, 20)
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: 12) {
-                        ForEach(looks) { tile($0, width: tileWidth) }
+                        ForEach(looks) { tile($0, width: tileWidth, copy: copy) }
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 2)
@@ -219,7 +220,8 @@ struct StoreStylesSection: View {
         .padding(.horizontal, 20)
     }
 
-    private func tile(_ look: StyleLook, width: CGFloat) -> some View {
+    /// `copy`: the style is also in its family's row, its identifier must differ.
+    private func tile(_ look: StyleLook, width: CGFloat, copy: String? = nil) -> some View {
         let locked = look.isPremium && !isPremiumUser
         let pick = MiniAppMosaic.Pick(id: "style-\(look.id)", design: StoreLooks.sample(look), family: .systemSmall,
                                       name: look.name, isPremium: look.isPremium)
@@ -227,7 +229,11 @@ struct StoreStylesSection: View {
             VStack(spacing: 6) {
                 MosaicPicture(pick: pick, width: width)
                     .overlay(alignment: .topTrailing) {
-                        if locked { PremiumBadge(compact: true).padding(4) }
+                        if locked {
+                            PremiumBadge(compact: true).padding(4)
+                        } else if look.isClosed && !isPremiumUser {
+                            StoreFreeBadge().padding(4)
+                        }
                     }
                 Text(look.name)
                     .font(.caption)
@@ -240,7 +246,19 @@ struct StoreStylesSection: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(tr("Style \(look.name)") + (locked ? tr(", Premium") : "")))
         .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("store-style-\(look.id)")
+        .accessibilityIdentifier(copy.map { "store-style-\($0)-\(look.id)" } ?? "store-style-\(look.id)")
+    }
+}
+
+/// « Gratuit » on a style of the library given with the free plan.
+struct StoreFreeBadge: View {
+    var body: some View {
+        Text(tr("Gratuit"))
+            .font(.caption2.weight(.bold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(Color(hex: "1E7A4C"), in: Capsule())
     }
 }
 

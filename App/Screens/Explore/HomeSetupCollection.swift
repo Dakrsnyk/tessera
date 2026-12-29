@@ -89,7 +89,7 @@ extension HomeSetupCatalog {
     }
 
     /// The Home Screens of the Store, the free ones among the first.
-    static let all: [HomeSetup] = firstScreens + worldScreens + moreScreens
+    static let all: [HomeSetup] = firstScreens + videoScreens + worldScreens + moreScreens
 
     /// The old ids are kept (favorites, links). Free whole: « creme », « graphite », « blanc », « ardoise »,
     /// « topographie » and « tweed » (original styles, free wallpapers and free icons).
@@ -217,6 +217,45 @@ extension HomeSetupCatalog {
                look: "pivoine", clock: .serif, .air(.calendar, .birthday, .note, at: 1)),
         screen("ambre", tr("Ambre doré"), .fitness, [.colorful], photo: "wp-photo-verre-cannele-ambre-1", pack: .sand,
                look: "sirop-vitre", .air(.todaysWorkout, .trainingStreak, .caloriesLeft, at: 2)),
+    ]
+
+    /// The Home Screens of the styles seen in the videos that had none (2026-12-29), on the wallpapers added the same day.
+    /// « Salle de sport » is free whole: a free style, free wallpaper and free icons.
+    private static let videoScreens: [HomeSetup] = [
+        screen("salle", tr("Salle de sport"), .fitness, [.dark, .colorful], photo: "wp-photo-flammes-satin-1", pack: .black,
+               look: "sp-salle", .air(.todaysWorkout, .trainingStreak, .caloriesLeft, at: 0)),
+        screen("mercure", tr("Mercure"), .minimal, [.dark], photo: "wp-photo-metal-liquide-1", pack: .chrome, look: "mercure",
+               .smalls(.clock, .moonPhase)),
+        screen("lait-fraise", tr("Lait fraise"), .pastel, [.light, .colorful], photo: "wp-photo-collage-rose-1", ink: "6B2E48",
+               pack: .candy, look: "lait-fraise", clock: .rounded, .air(.calendar, .birthday, .countdown, at: 1)),
+        screen("cigare", tr("Cave à Cigares"), .study, [.dark], photo: "wp-photo-bibliotheque-1", pack: .leather, look: "luxe-cigare",
+               clock: .serif, .air(.studyHours, .clock, .note, at: 0)),
+        screen("coton-bleu", tr("Coton bleu"), .wellbeing, [.light, .pastel], photo: "wp-photo-bleu-flou-1", pack: .frost,
+               look: "coton-bleu", clock: .rounded, .air(.habitWeek, .habitStreak, .moonPhase, at: 2)),
+        screen("haute-horlogerie", tr("Haute Horlogerie"), .money, [.dark], photo: "wp-photo-cuir-gaufre-2", pack: .champagne,
+               look: "luxe-haute", clock: .serif, .air(.revenueTrend, .clock, .savingsGoal, at: 1)),
+        screen("opale", tr("Opale"), .colorful, [.pastel], photo: "wp-photo-holographique-1", ink: "33285C", pack: .holographic,
+               look: "aura-opale", clock: .serif, .smalls(.countdown, .moonPhase)),
+        screen("chrome-noir", tr("Chrome noir"), .productivity, [.dark, .minimal], photo: "wp-photo-courbes-noires-1",
+               pack: .blackSatin, look: "cyber-chrome-noir", clock: .monospaced, .air(.upNext, .focus, .worldClock, at: 0)),
+        screen("carnet", tr("Carnet à dessin"), .study, [.light], photo: "wp-photo-papier-ivoire-1", ink: "4A3A2C", pack: .cream,
+               look: "ill-carnet", .air(.tasks, .nextExam, .note, at: 2)),
+        screen("guilloche", tr("Guilloché"), .productivity, [.dark], photo: "wp-photo-foret-noire-or-2", pack: .blackMarble,
+               look: "luxe-guilloche", clock: .serif, .mediums(.upNext, .calendar)),
+        screen("joaillerie", tr("Joaillerie"), .money, [.dark, .colorful], photo: "wp-photo-aurore-verte-1", pack: .emerald,
+               look: "luxe-joaillerie", clock: .serif, .smalls(.savingsGoal, .netWorth)),
+        screen("menthe", tr("Menthe douce"), .wellbeing, [.light, .colorful], photo: "wp-photo-vagues-turquoise-1", pack: .matcha,
+               look: "menthe-douce", clock: .rounded, .air(.calendar, .caloriesLeft, .habitStreak, at: 0)),
+        screen("miroir", tr("Miroir argent"), .minimal, [.light], photo: "wp-photo-alu-brosse-1", ink: "2B2B2E", pack: .sequins,
+               look: "miroir-argent", .air(.weekView, .clock, .countdown, at: 0)),
+        screen("galerie", tr("Galerie d'art"), .minimal, [.light], photo: "wp-photo-peinture-epaisse-2", ink: "1C1C1E", pack: .white,
+               look: "nat-galerie", .large(.calendar)),
+        screen("grand-hotel", tr("Grand Hôtel"), .travel, [.dark], photo: "wp-photo-bibliotheque-2", pack: .walnut,
+               look: "riche-grand-hotel", clock: .serif, .air(.flight, .localTime, .tripCountdown, at: 2)),
+        screen("jade-poli", tr("Jade poli"), .wellbeing, [.dark], photo: "wp-photo-mousse-foret-2", pack: .forest, look: "riche-jade",
+               clock: .serif, .air(.habitWeek, .moonPhase, .clock, at: 1)),
+        screen("depoli", tr("Verre dépoli"), .productivity, [.dark], photo: "wp-photo-soie-marine-1", pack: .midnight,
+               look: "verre-depoli", .air(.tasks, .clock, .progress, at: 0)),
     ]
 }
 

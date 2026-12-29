@@ -3,7 +3,7 @@ import WidgetKit
 
 /// The Widget Studio's sections, in the order a widget is usually made.
 enum StudioSection: String, CaseIterable, Identifiable {
-    case size, content, style, colors, text, background, border, chart, density, myStyles
+    case size, content, style, colors, text, icon, background, border, chart, density, myStyles
     var id: String { rawValue }
 
     /// Also accepts the names of sections from earlier versions (« Thèmes », « Thème » : merged into « Style »).
@@ -22,6 +22,7 @@ enum StudioSection: String, CaseIterable, Identifiable {
         case .style: tr("Style")
         case .colors: tr("Couleurs")
         case .text: tr("Texte")
+        case .icon: tr("Icône")
         case .background: tr("Fond")
         case .border: tr("Bordure")
         case .chart: tr("Graphique")
@@ -37,6 +38,7 @@ enum StudioSection: String, CaseIterable, Identifiable {
         case .style: "swatchpalette"
         case .colors: "paintpalette"
         case .text: "textformat"
+        case .icon: "star.square"
         case .background: "photo"
         case .border: "square.dashed"
         case .chart: "chart.bar.xaxis"
@@ -347,6 +349,10 @@ struct StudioStage<Footer: View>: View {
     var selectedPart: Int?
     /// A touch on a widget inside a combined widget (nil: not touchable, as on the Lock Screen).
     var onPart: ((Int) -> Void)?
+    /// A touch on the icon, the text, the chart, the border or the background (nil: not touchable).
+    var onElement: ((StudioElement) -> Void)?
+    /// A combined widget: the widget inside opened last, whose elements can be touched (nil: none was opened).
+    var elementsPart: Int?
     /// The settings fill most of the screen: the widget shrinks to about the height of two buttons, the footer
     /// stands beside it, and a touch on the scene (not on a widget inside) calls `onExpand`.
     var isCompact: Bool
@@ -358,7 +364,8 @@ struct StudioStage<Footer: View>: View {
     static var compactHeight: CGFloat { 96 }
 
     init(design: WidgetDesign, family: Binding<WidgetFamily>, payload: WidgetPayload, isExample: Bool = false,
-         selectedPart: Int? = nil, onPart: ((Int) -> Void)? = nil, isCompact: Bool = false, onExpand: (() -> Void)? = nil,
+         selectedPart: Int? = nil, onPart: ((Int) -> Void)? = nil,
+         onElement: ((StudioElement) -> Void)? = nil, elementsPart: Int? = nil, isCompact: Bool = false, onExpand: (() -> Void)? = nil,
          @ViewBuilder footer: () -> Footer) {
         self.design = design
         self._family = family
@@ -366,6 +373,8 @@ struct StudioStage<Footer: View>: View {
         self.isExample = isExample
         self.selectedPart = selectedPart
         self.onPart = onPart
+        self.onElement = onElement
+        self.elementsPart = elementsPart
         self.isCompact = isCompact
         self.onExpand = onExpand
         self.footer = footer()
@@ -379,6 +388,7 @@ struct StudioStage<Footer: View>: View {
                     .shadow(color: Color.black.opacity(family.isAccessory ? 0 : 0.14), radius: isCompact ? 6 : 10, y: isCompact ? 3 : 5)
                     // Laid exactly over the widget, after the shadow (the rings aren't shadowed).
                     .overlay { zones }
+                    .overlayPreferenceValue(WidgetElementKey.self) { elementZones($0) }
                     // Room for the shadow inside the clipped scene (radius 10, 5 points down).
                     .padding(.top, isCompact ? 8 : 12)
                     .padding(.bottom, isCompact ? 10 : (family.isAccessory ? 6 : 14))
@@ -435,12 +445,26 @@ struct StudioStage<Footer: View>: View {
         }
     }
 
+    /// The elements of the widget over its background, or those of the widget inside opened last.
+    @ViewBuilder private func elementZones(_ marks: [WidgetElementMark]) -> some View {
+        if let onElement, !family.isAccessory {
+            if !design.isCombo {
+                StudioElementZones(marks: marks, showsSurface: !isCompact, hasBorder: design.effectiveStyle.border != .none,
+                                   isOneBlock: !design.kind.usesTileLayout, onElement: onElement)
+            } else if let elementsPart {
+                StudioElementZones(marks: marks, showsSurface: false, hasBorder: false, isOneBlock: false,
+                                   part: (design.options.parts, family, elementsPart), onElement: onElement)
+            }
+        }
+    }
+
     @ViewBuilder private var preview: some View {
         if family.isAccessory {
             WidgetPreview(design: design, family: family, payload: payload, width: previewWidth)
                 .padding(.vertical, isCompact ? 0 : 14)
         } else {
             WidgetPreview(design: design, family: family, payload: payload, width: previewWidth)
+                .environment(\.marksWidgetElements, onElement != nil)
         }
     }
 

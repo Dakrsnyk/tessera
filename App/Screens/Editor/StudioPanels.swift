@@ -147,7 +147,7 @@ struct StudioElementsPanel: View {
 // MARK: - Style
 
 /// Styles (« Thème » and « Style » until the 2026-11-26, now one tool): each one a complete look, the 4 originals
-/// free, every other one Premium. Only the look changes: the content, the lines and the parts hidden stay.
+/// and 15 closed models free, every other one Premium. Only the look changes: the content, the lines and the parts hidden stay.
 /// The Style tool: the 4 free originals, then one row per family that scrolls sideways, filters and « Au hasard ».
 /// The previews stay small even for a medium widget, so more styles are in view.
 struct StudioStylePanel: View {
@@ -181,16 +181,22 @@ struct StudioStylePanel: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
+        if !model.isPremium, design.freeLook != nil {
+            StudioNote(text: tr("Style gratuit : il est à toi en entier, dans la couleur gratuite de ton choix. Ses autres réglages s'ouvrent avec Premium."),
+                       symbol: "lock.open")
+        }
         filters
         if let id = openFamily, let family = StyleCatalog.families.first(where: { $0.id == id }) {
             familyGrid(family)
         } else {
             LazyVStack(alignment: .leading, spacing: 20) {
                 row(title: tr("Originaux"), detail: tr("gratuits"), looks: StyleCatalog.originals.filter(filter.includes), family: nil)
+                row(title: tr("Nouveaux styles gratuits"), detail: "\(StyleCatalog.closedFree.count)",
+                    looks: StyleCatalog.closedFree.filter(filter.includes), family: nil, copy: "free")
                 // The styles that suit this widget's mini-app, its families turn by turn (2026-12-20).
                 row(title: tr("Pour ce widget"), detail: design.kind.category.title,
                     looks: Array(StoreLooks.looks(for: design.kind.category).filter(filter.includes).prefix(16)), family: nil,
-                    isSuggested: true)
+                    copy: "suggested")
                 ForEach(StyleCatalog.families) { family in
                     let looks = StyleCatalog.looks(in: family.id).filter(filter.includes)
                     row(title: family.name, detail: Fmt.plural(looks.count, tr("style"), tr("styles")), looks: looks, family: family.id)
@@ -218,7 +224,7 @@ struct StudioStylePanel: View {
     }
 
     @ViewBuilder private func row(title: String, detail: String, looks: [StyleLook], family: String?,
-                                  isSuggested: Bool = false) -> some View {
+                                  copy: String? = nil) -> some View {
         if !looks.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -235,7 +241,7 @@ struct StudioStylePanel: View {
                 }
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: 10) {
-                        ForEach(looks) { tile($0, isSuggested: isSuggested) }
+                        ForEach(looks) { tile($0, copy: copy) }
                     }
                     // Room above and below for the borders, glows and selection ring of the previews.
                     .padding(.vertical, 8)
@@ -273,9 +279,10 @@ struct StudioStylePanel: View {
         }
     }
 
-    /// `isSuggested`: the style is also in its family's row, its identifier must differ.
-    private func tile(_ look: StyleLook, isSuggested: Bool = false) -> some View {
-        let isSelected = look.matches(design)
+    /// `copy`: the style is also in its family's row, its identifier must differ (« style-free-… », « style-suggested-… »).
+    private func tile(_ look: StyleLook, copy: String? = nil) -> some View {
+        // A free style given another free color is still that style.
+        let isSelected = look.matches(design) || (look.isClosed && design.freeLook?.id == look.id)
         return Button {
             Haptics.tap()
             withAnimation(.easeInOut(duration: 0.25)) { design = look.applied(to: design) }
@@ -291,7 +298,7 @@ struct StudioStylePanel: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(look.isPremium && !model.isPremium ? "\(look.name), Premium" : look.name))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityIdentifier(isSuggested ? "style-suggested-\(look.id)" : "style-\(look.id)")
+        .accessibilityIdentifier(copy.map { "style-\($0)-\(look.id)" } ?? "style-\(look.id)")
     }
 
     /// A style picked at random among those the filter shows.
@@ -300,7 +307,7 @@ struct StudioStylePanel: View {
         Haptics.tap()
         withAnimation(.easeInOut(duration: 0.25)) {
             design = look.applied(to: design)
-            if openFamily != nil { openFamily = look.isFree ? nil : look.family }
+            if openFamily != nil { openFamily = StyleCatalog.originals.contains(look) ? nil : look.family }
         }
     }
 }
@@ -314,6 +321,9 @@ struct StudioColorsPanel: View {
 
     private var style: ResolvedStyle { ResolvedStyle(design: design) }
 
+    /// A free style in the free plan: a free color goes to its figures, icons, charts and border, nothing else changes.
+    private var closed: StyleLook? { model.isPremium ? nil : design.freeLook }
+
     /// Whether the colors are the style's own (no main color, palette or color picked one by one).
     private var usesStyleColors: Bool {
         let s = design.style
@@ -323,6 +333,7 @@ struct StudioColorsPanel: View {
 
     /// What colors the widget now: the main color, a palette, colors picked one by one, or the style.
     private var colorsDetail: String {
+        if let closed { return design.freeTint.map { Palette.name(for: $0) } ?? tr("Couleurs de \(closed.name)") }
         if design.style.recolor { return Palette.name(for: design.accentHex) }
         if let palette = ColorPalette.all.first(where: { $0.matches(design) }) { return tr("Palette \(palette.name)") }
         return usesStyleColors ? tr("Couleurs du style") : tr("Personnalisées")
@@ -331,14 +342,16 @@ struct StudioColorsPanel: View {
     var body: some View {
         StudioGroup(title: tr("Couleur principale"), detail: colorsDetail) {
             VStack(alignment: .leading, spacing: 10) {
-                Text(tr("Elle repeint tout le widget : fond, cartes, texte, chiffres, icônes, graphiques et bordure."))
+                Text(closed == nil ? tr("Elle repeint tout le widget : fond, cartes, texte, chiffres, icônes, graphiques et bordure.")
+                     : tr("Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 6)], spacing: 6) {
                     ForEach(Palette.freeAccents) { swatch in
-                        ColorDot(hex: swatch.hex, isSelected: design.style.recolor && design.accentHex == swatch.hex) {
-                            design = design.recolored(to: swatch.hex)
+                        ColorDot(hex: swatch.hex, isSelected: closed == nil ? design.style.recolor && design.accentHex == swatch.hex
+                                 : design.freeTint == swatch.hex) {
+                            design = closed?.tinted(swatch.hex).applied(to: design) ?? design.recolored(to: swatch.hex)
                             Haptics.tap()
                         }
                         .accessibilityLabel(Text(swatch.name))
@@ -359,10 +372,10 @@ struct StudioColorsPanel: View {
                         }
                     }
                 }
-                if !usesStyleColors {
+                if (closed == nil && !usesStyleColors) || design.freeTint != nil && closed != nil {
                     Button {
                         Haptics.tap()
-                        withAnimation { design = design.withStyleColors() }
+                        withAnimation { design = closed?.applied(to: design) ?? design.withStyleColors() }
                     } label: {
                         Label(tr("Revenir aux couleurs du style"), systemImage: "arrow.uturn.backward")
                             .font(.subheadline.weight(.medium))
@@ -400,14 +413,9 @@ struct StudioColorsPanel: View {
                 }
             }
         }
-        StudioGroup(title: tr("Chaque couleur"), isPremium: !model.isPremium) {
+        StudioTextColors(design: $design)
+        StudioGroup(title: tr("Icônes, graphiques et surfaces"), isPremium: !model.isPremium) {
             VStack(spacing: 6) {
-                StudioColorRow(title: tr("Texte"), hex: $design.style.textHex, fallback: style.primary)
-                Divider()
-                StudioColorRow(title: tr("Texte secondaire"), hex: $design.style.secondaryHex, fallback: style.secondary)
-                Divider()
-                StudioColorRow(title: tr("Chiffres"), hex: $design.style.numberHex, fallback: style.numberColor)
-                Divider()
                 StudioColorRow(title: tr("Icônes"), hex: $design.style.iconHex, fallback: style.icon)
                 Divider()
                 StudioColorRow(title: tr("Graphiques"), hex: $design.style.chartHex, fallback: style.chart)
@@ -506,8 +514,11 @@ struct StudioChartPanel: View {
     @Environment(AppModel.self) private var model
 
     private var family: ChartFamily { input.tile?.visual.chartFamily ?? .none }
+    /// A free style in the free plan: every setting of its look is locked.
+    private var isLocked: Bool { !model.isPremium && design.freeLook != nil }
 
     var body: some View {
+        if isLocked { StudioLockedNote() }
         if family != .none {
             StudioPreviewGrid(
                 options: ChartKind.options(for: family),
@@ -523,7 +534,7 @@ struct StudioChartPanel: View {
                 select: { design.style.chart = $0 }
             )
         }
-        StudioGroup(title: tr("Apparence du graphique")) {
+        StudioGroup(title: tr("Apparence du graphique"), isPremium: isLocked) {
             VStack(spacing: 12) {
                 StudioSlider(title: tr("Épaisseur"), value: $design.style.chartThickness, range: 0.5...2.5, step: 0.1, format: { String(format: "×%.1f", $0) })
                 Toggle(tr("Remplissage"), isOn: $design.style.chartFill)
@@ -540,8 +551,10 @@ struct StudioChartPanel: View {
 struct StudioDensityPanel: View {
     @Binding var design: WidgetDesign
     let input: StudioInput
+    @Environment(AppModel.self) private var model
 
     var body: some View {
+        if !model.isPremium, design.freeLook != nil { StudioLockedNote() }
         StudioPreviewGrid(
             options: Density.allCases,
             input: input,
@@ -562,7 +575,7 @@ struct StudioDensityPanel: View {
 
 // MARK: - Texte
 
-/// « Texte »: the font of the whole widget, picked in a list of the fonts iOS brings (each name shown in its own
+/// « Texte »: the colors of the text (also in « Couleurs »), then the font of the whole widget, picked in a list of the fonts iOS brings (each name shown in its own
 /// font), by kind. The weight of the numbers and the titles follows the style: a font with a bold face uses it.
 struct StudioTextPanel: View {
     @Binding var design: WidgetDesign
@@ -572,6 +585,7 @@ struct StudioTextPanel: View {
     private var selectedID: String? { FontCatalog.entry(for: design.effectiveStyle.fontName)?.id }
 
     var body: some View {
+        StudioTextColors(design: $design)
         StudioGroup(title: tr("Police"), detail: "\(FontCatalog.available.count)", isPremium: !model.isPremium) {
             VStack(alignment: .leading, spacing: 12) {
                 FlowLayout(spacing: 8) {

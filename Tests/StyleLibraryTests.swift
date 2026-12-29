@@ -1,13 +1,13 @@
 import XCTest
 @testable import Ardane
 
-/// The Studio's « Style » tab (« Thème » and « Style » merged on the 2026-11-26): 500+ looks, 4 free.
+/// The Studio's « Style » tab (« Thème » and « Style » merged on the 2026-11-26): 500+ looks, 19 free (the 4 originals and 15 closed models).
 /// The 3-axes difference rule and the contrast are checked on the source by scripts/styles/library.py.
 final class StyleLibraryTests: XCTestCase {
-    func testTheLibraryHasFiveHundredStylesAndFourFree() {
+    func testTheLibraryHasFiveHundredStylesAndNineteenFree() {
         XCTAssertGreaterThanOrEqual(StyleCatalog.all.count, 504, "500 styles en plus des 4 d'origine")
-        XCTAssertEqual(StyleCatalog.all.filter(\.isFree).map(\.id), ["minimal", "light", "dark", "monochrome"])
-        XCTAssertEqual(StyleCatalog.premiumCount, StyleCatalog.all.count - 4)
+        XCTAssertEqual(Set(StyleCatalog.all.filter(\.isFree).map(\.id)), Set(["minimal", "light", "dark", "monochrome"] + StyleCatalog.closedFreeIDs))
+        XCTAssertEqual(StyleCatalog.premiumCount, StyleCatalog.all.count - 19)
     }
 
     func testIdsAndNamesAreUnique() {
@@ -73,7 +73,7 @@ final class StyleLibraryTests: XCTestCase {
         XCTAssertTrue(StyleFilter.dark.includes(dark))
         XCTAssertFalse(StyleFilter.dark.includes(light))
         XCTAssertTrue(StyleFilter.light.includes(light))
-        XCTAssertEqual(StyleCatalog.all.filter(StyleFilter.free.includes).count, 4)
+        XCTAssertEqual(StyleCatalog.all.filter(StyleFilter.free.includes).count, 19)
         for filter in StyleFilter.allCases where filter != .free {
             XCTAssertGreaterThan(StyleCatalog.all.filter(filter.includes).count, 20, "\(filter) montre trop peu de styles")
         }

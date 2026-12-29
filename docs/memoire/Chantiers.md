@@ -6,6 +6,12 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-29 : version 1.3.0 en préparation (branche `maj-1.3`)
+- « Go » du PDG le 2026-12-29 sur la liste de `docs/design/2026-12-29-mise-a-jour-1.3/README.md`. Rien ne part à la vérification d'Apple sans un autre accord.
+- 15 styles de la bibliothèque offerts en gratuit, en modèles fermés (`Shared/Model/FreeStyles.swift`) : entiers, dans leurs couleurs ou dans une des 8 couleurs gratuites ; tout autre réglage de look demande Premium, à l'enregistrement et à l'affichage.
+- Studio : bouton du bas doré quand il faut Premium ; aperçu cliquable (icône, texte, graphique, bordure, fond) ; outil « Icône » ; couleurs du texte dans « Texte » et dans « Couleurs ».
+- 45 fonds (141 en tout, 36 gratuits), 17 accueils (67), widgets moyens corrigés pour tous les styles (`TileView.putsChartBeside`), rangée « Nouveaux styles gratuits » dans le Store et le Studio.
+
 ## 2026-12-22 : Carte noire, widgets moyens illisibles
 - Épargne, Calories et Dépenses en moyen : l'anneau ou la barre des catégories passe à droite du chiffre, avec la hauteur qui reste sous le titre. Les autres anneaux et barres de Carte noire en moyen suivent (Protéines, Projet, Macros…), même dans une rangée moyenne d'un widget combiné. Petits et grands formats et autres styles : inchangés, `Tests/BlackCardMediumTests.swift` le vérifie pour les 504 styles.
 - **Vérifié par la CI** le 2026-12-23 : run 832 (compile), run 833 (1 857 tests logiques, 0 échec ; images en français, dont le plus petit iPhone, et exports en anglais). Les 3 widgets sont lisibles ; 13 images de contrôle (petits formats et autres moyens de Carte noire, Titane, Marbre, Blanc pur) identiques au pixel près. Grands formats : protégés par le code (moyen seulement), pas exportés. Pas encore dans un build TestFlight.

@@ -6,6 +6,7 @@ enum TileFactory {
     static func make(_ context: RenderContext) -> Tile {
         var tile = build(context)
         tile.isSensitive = isSensitive(context.design.kind)
+        if let symbol = context.options.iconSymbol { tile.symbol = symbol }
         return tile
     }
 

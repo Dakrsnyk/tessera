@@ -196,6 +196,7 @@ struct TileView: View {
         .styleDepth(s)
         .widgetAccentable()
         .privacySensitive(tile.isSensitive)
+        .marksElement(.text)
     }
 
     @ViewBuilder private func captionText(lines: Int, smallest: CGFloat = 0.85) -> some View {
@@ -209,6 +210,7 @@ struct TileView: View {
                 // The sign already says it: VoiceOver doesn't read the arrow's name before the figure.
                 .accessibilityLabel(Text(caption.replacingOccurrences(of: "▲ ", with: "").replacingOccurrences(of: "▼ ", with: "")))
                 .privacySensitive(tile.isSensitive)
+                .marksElement(.text)
         }
     }
 
@@ -219,6 +221,7 @@ struct TileView: View {
                 .foregroundStyle(s.secondary)
                 .lineLimit(2)
                 .privacySensitive(tile.isSensitive)
+                .marksElement(.text)
         }
     }
 
@@ -368,6 +371,7 @@ struct TileView: View {
         TileVisualView(visual: tile.visual, context: context, compact: compact, ringHex: tile.ringHex, namedByRows: namedByRows, legendLines: legendLines)
             .privacySensitive(tile.isSensitive)
             .styleDepth(s)
+            .marksElement(.chart)
     }
 
     /// A card inside the widget, with the shape and depth of the style.
@@ -404,6 +408,7 @@ struct TileView: View {
                     .padding(.horizontal, 14)
                 }
                 .frame(width: 88, height: 88)
+                .marksElement(.chart)
                 if let caption = tile.caption {
                     Text(caption)
                         .font(s.text(11))
@@ -591,20 +596,22 @@ struct TileView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
     }
 
-    /// « Carte Noire », medium, with a ring or a bar of parts: the chart goes beside the figure. In the strip of 42 points
+    /// Medium, with a round chart or the parts of a whole: the chart goes beside the figure. In the strip of 42 points
     /// under it, « 43 % » was wider than the hole of the ring, and the bar and its legend (74 points) covered the caption.
+    /// For « Carte Noire » alone at first (2026-12-22), for every style since the 2026-12-29: the « progress » styles too,
+    /// sent to this layout when the widget has lines (those never fitted under a chart in a medium widget).
     private var putsChartBeside: Bool {
-        guard context.isMedium, hasValue, hasVisual, tile.buttons.isEmpty, LayoutKind.putsMediumChartBeside(s.options) else { return false }
-        return drawsRing || (isSegments && !drawsOtherParts)
+        guard context.isMedium, hasValue, hasVisual, tile.buttons.isEmpty else { return false }
+        return drawsRing || isSegments
     }
 
-    /// A ring is what the widget draws: its own, or the one the person picked for a progress.
+    /// A round chart is what the widget draws for a progress: its own ring, or the ring, pie or gauge picked.
     private var drawsRing: Bool {
         guard tile.visual.progressValue != nil else { return false }
-        return s.options.chart == .ring || (isRing && !prefersChosenChart)
+        return [.ring, .pie, .gauge].contains(s.options.chart) || (isRing && !prefersChosenChart)
     }
 
-    /// The person picked a round chart or bars for the parts: they keep their place under the figure.
+    /// A round chart or bars for the parts, not their bar with its names under it.
     private var drawsOtherParts: Bool { [.ring, .pie, .bars].contains(s.options.chart) }
 
     /// « Cours de 14:05 · Yahoo Finance · CoinGecko · Sans prix : compté au prix payé » takes two lines on the smallest
@@ -642,6 +649,7 @@ struct TileView: View {
             // Wide enough for « 100 % » inside the ring: 92 points less its line on both sides.
             return AnyView(visual(compact: false).frame(width: 92).frame(maxHeight: .infinity))
         }
+        if drawsOtherParts { return AnyView(visual(compact: false).frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)) }
         // The bar starts at the height of the figure, not of its line's top; at the top when a long note needs the room.
         // `minHeight: 0`: the blank under the legend (8 points of spacing) never pushes the note out of the widget.
         // Half the width: a long name (« iShares Core Equity ») gets a little smaller before it is cut.
@@ -710,10 +718,12 @@ struct TileView: View {
                 if let progress = tile.visual.progressValue {
                     miniProgress(progress)
                         .frame(width: context.isSmall ? 50 : 66, height: context.isSmall ? 50 : 66)
+                        .marksElement(.chart)
                 } else if hasVisual, let values = tile.visual.seriesValues {
                     SeriesLineChart(values: values, style: s, fillOpacity: 0, lineWidth: 2, showsEndDot: true, showsEndValue: true, showsStartValue: true)
                         .frame(width: context.isSmall ? 64 : 128, height: context.isSmall ? 42 : 58)
                         .styleDepth(s)
+                        .marksElement(.chart)
                 }
             }
             // The lines (the widget's subject) that fit under the title, the figure and the chart.
@@ -958,6 +968,7 @@ struct TileView: View {
                 }
             }
         }
+        .marksElement(.text)
     }
 
     // MARK: List: the lines first
@@ -1020,6 +1031,7 @@ struct TileView: View {
             }
             BarView(progress: progress, color: s.chart, track: s.options.chartFill ? s.track : s.track.opacity(0.4), height: height, radius: s.radius(height / 2))
                 .styleDepth(s)
+                .marksElement(.chart)
             captionText(lines: context.isSmall ? 1 : 2)
             if context.isLarge {
                 let withProgress = tile.rows.filter { $0.progress != nil }
@@ -1062,6 +1074,7 @@ struct TileView: View {
                 }
                 .styleDepth(s)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .marksElement(.chart)
             } else if hasVisual && !(named && context.isMedium) {
                 visual(compact: context.isSmall || named, namedByRows: named)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -1220,6 +1233,7 @@ struct TileView: View {
                     .lineLimit(context.isLarge ? 2 : 1)
                     .minimumScaleFactor(0.5)
                     .privacySensitive(tile.isSensitive)
+                    .marksElement(.text)
                 Spacer(minLength: 0)
             }
         }
@@ -1241,6 +1255,7 @@ struct TileRowsView: View {
                 rowView(row)
             }
         }
+        .marksElement(.text)
     }
 
     @ViewBuilder private func rowView(_ row: TileRow) -> some View {
@@ -2421,12 +2436,5 @@ extension LayoutKind {
         case .progress: return isSmall || isMedium ? .vertical : layout
         default: return layout
         }
-    }
-
-    /// The styles whose medium widget puts a ring or a bar of parts beside the figure instead of under it: « Carte Noire »
-    /// (2026-12-22), known by its material (vertical, brushed metal, thin inner rule, straight corners) so that a widget
-    /// already placed, or whose colors were changed, follows too. The other vertical styles keep the chart under the figure.
-    static func putsMediumChartBeside(_ options: StyleOptions) -> Bool {
-        options.layout == .vertical && options.texture == .brushed && options.border == .inset && options.shape == .square
     }
 }

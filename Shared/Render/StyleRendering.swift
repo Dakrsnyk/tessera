@@ -58,7 +58,7 @@ struct StyledIcon: View {
     var color: Color?
 
     var body: some View {
-        icon.widgetAccentable()
+        icon.widgetAccentable().marksElement(.icon)
     }
 
     @ViewBuilder private var icon: some View {

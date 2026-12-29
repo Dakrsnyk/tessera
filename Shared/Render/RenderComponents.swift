@@ -36,6 +36,7 @@ struct WLabel: View {
             .foregroundStyle(color ?? style.secondary)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
+            .marksElement(.text)
     }
 }
 

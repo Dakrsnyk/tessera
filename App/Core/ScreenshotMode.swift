@@ -87,7 +87,7 @@ enum ScreenshotMode {
         }
         // The offer is captured as a free user sees it (and Home with its gold « Premium » sign, `home-free`);
         // every other screen with Premium unlocked.
-        model.setDebugPremium(screen != "paywall" && screen != "setups-free" && screen != "home-free")
+        model.setDebugPremium(screen != "paywall" && screen != "setups-free" && screen != "home-free" && screen != "studio-free")
         // `-screenshotStyle ocean -screenshotAppearance dark`: the app style to capture with (default otherwise).
         let defaults = UserDefaults.standard
         // Ads: `-screenshotCourseColors forest`, the demo courses drawn in the greens of a Home Screen.

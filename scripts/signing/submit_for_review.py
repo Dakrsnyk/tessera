@@ -22,18 +22,18 @@ import urllib.parse
 from check_internal_build import call, token
 
 WHATS_NEW = {
-    "fr": "Nouveautés de la 1.2 :\n"
-          "• Packs d'icônes : 40 packs de 40 icônes originales pour habiller tes apps (clairs, sombres, métal, nature, matières, couleurs vives). 10 packs sont gratuits.\n"
-          "• Un guide pas à pas pour poser tes icônes avec Raccourcis, et des icônes assorties à chaque écran d'accueil.\n"
-          "• Store et Studio aux nouveaux styles : 50 écrans d'accueil sur des fonds photo, des styles rangés par familles, et les fonds d'écran d'Ardane directement dans le Studio.\n"
-          "• Store plus rapide à parcourir : des raccourcis en haut mènent directement aux widgets, écrans d'accueil, icônes, fonds d'écran, styles et packs.\n"
-          "• Améliorations et corrections.",
-    "en": "What's new in 1.2:\n"
-          "• Icon packs: 40 packs of 40 original icons to dress up your apps (light, dark, metal, nature, textures, bright colors). 10 packs are free.\n"
-          "• A step-by-step guide to add your icons with Shortcuts, and icons that match every Home Screen.\n"
-          "• Store and Studio in the new styles: 50 Home Screens on photo wallpapers, styles sorted into families, and Ardane's wallpapers right in the Studio.\n"
-          "• A faster Store: shortcuts at the top take you straight to widgets, Home Screens, icons, wallpapers, styles and packs.\n"
-          "• Improvements and fixes.",
+    "fr": "Nouveautés de la 1.3 :\n"
+          "• 15 styles de plus sont gratuits : Halo, Carte Noire, Noir et Or, 8 bits, Néon pluie, Océan, Forêt profonde et d'autres, chacun dans 8 couleurs.\n"
+          "• Modifie ton widget en le touchant : l'icône, le texte, le graphique, la bordure ou le fond ouvre directement son réglage.\n"
+          "• Choisis l'icône de chaque widget, sa couleur, sa forme et sa taille.\n"
+          "• 17 nouveaux écrans d'accueil et 45 nouveaux fonds d'écran.\n"
+          "• Widgets moyens plus lisibles dans de nombreux styles, et corrections.",
+    "en": "What's new in 1.3:\n"
+          "• 15 more styles are free: Halo, Black Card, Black and Gold, 8-bit, Neon rain, Ocean, Deep forest and more, each in 8 colors.\n"
+          "• Edit your widget by touching it: its icon, text, chart, border or background opens the right setting.\n"
+          "• Choose the icon of each widget, its color, shape and size.\n"
+          "• 17 new Home Screens and 45 new wallpapers.\n"
+          "• Medium widgets are easier to read in many styles, plus fixes.",
 }
 # States of a version that can still take a build and be submitted.
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}

@@ -3,7 +3,7 @@ import UIKit
 
 /// One style of the Studio's « Style » tab: a complete look (base, colors, background, font and every setting at
 /// once). Only the look changes: the widget's content, structure and functions stay. Applying one keeps the parts the
-/// person hid. The 4 original styles are free; every other one is Premium.
+/// person hid. The 4 original styles are free, and 15 of the library as closed models (FreeStyles.swift); the others are Premium.
 struct StyleLook: Identifiable, Hashable {
     let id: String
     let name: String
@@ -44,8 +44,8 @@ struct StyleLook: Identifiable, Hashable {
 }
 
 enum StyleCatalog {
-    /// The 4 original styles, the only free ones.
-    static let freeIDs: Set<String> = ["minimal", "light", "dark", "monochrome"]
+    /// The free styles: the 4 originals, whose settings stay open, and the closed models (`closedFreeIDs`).
+    static let freeIDs: Set<String> = Set(["minimal", "light", "dark", "monochrome"] + closedFreeIDs)
 
     static let originals: [StyleLook] = [ThemeID.minimal, .light, .dark, .monochrome].map { id in
         let theme = ThemeCatalog.theme(id)
@@ -62,8 +62,8 @@ enum StyleCatalog {
 
     static var premiumCount: Int { all.count - freeIDs.count }
 
-    /// The style a design is in, if it was applied and left unchanged.
-    static func current(for design: WidgetDesign) -> StyleLook? { all.first { $0.matches(design) } }
+    /// The style a design is in, if it was applied and left unchanged (a closed free style: in any free color).
+    static func current(for design: WidgetDesign) -> StyleLook? { all.first { $0.matches(design) } ?? design.freeLook }
 }
 
 /// A family of styles: one row of the Style tool, named above it.

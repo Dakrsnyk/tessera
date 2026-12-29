@@ -159,6 +159,9 @@ struct WidgetDesign: Codable, Identifiable, Hashable {
         for part in partDesigns where part.kind.isPremium {
             features.append(tr("Widget \(part.kind.title)"))
         }
+        if usesCustomIcon { features.append(tr("Icône personnalisée")) }
+        // A free style of the library, whole (in its colors or a free one): nothing in its look needs Premium.
+        if usesPremiumLook, freeLook != nil { return features }
         if theme.isPremium { features.append(tr("Style \(theme.name)")) }
         if background.isPremium { features.append(tr("Fond \(background.title.lowercased())")) }
         if font.isPremium { features.append(tr("Police \(font.title)")) }
@@ -169,9 +172,22 @@ struct WidgetDesign: Codable, Identifiable, Hashable {
 
     var usesPremiumFeatures: Bool { !premiumFeatures.isEmpty }
 
-    /// What a free user sees when a design uses Premium styling: same content, free look.
+    /// Whether something in the look needs Premium, taken setting by setting. Quick: asked before the closed free styles
+    /// (`freeLook`) are looked through, which the free widgets of the original styles never need.
+    private var usesPremiumLook: Bool {
+        theme.isPremium || background.isPremium || font.isPremium
+            || !Palette.freeAccents.contains { $0.hex == accentHex } || !style.premiumFeatures.isEmpty
+    }
+
+    /// Whether the person picked the icon of the widget, or of one of the widgets inside.
+    private var usesCustomIcon: Bool { options.iconSymbol != nil || options.parts.contains { $0.options.iconSymbol != nil } }
+
+    /// What a free user sees when a design uses Premium styling: same content, free look. A closed free style stays whole.
     func downgradedForFree() -> WidgetDesign {
         var copy = self
+        copy.options.iconSymbol = nil
+        for index in copy.options.parts.indices { copy.options.parts[index].options.iconSymbol = nil }
+        if usesPremiumLook, freeLook != nil { return copy }
         if theme.isPremium { copy.themeID = .minimal }
         if background.isPremium { copy.background = .theme }
         if font.isPremium { copy.font = .theme }

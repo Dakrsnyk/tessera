@@ -7,26 +7,6 @@ import WidgetKit
 /// bande de 42 points sous le chiffre, « 43 % » dépassait de l'anneau et la barre cachait la ligne « décembre · 6 catégories ».
 @MainActor
 final class BlackCardMediumTests: XCTestCase {
-    private func style(_ look: StyleLook) -> StyleOptions {
-        look.applied(to: WidgetDesign(kind: .savingsGoal)).effectiveStyle
-    }
-
-    func testOnlyTheBlackCardPutsItsMediumChartBesideTheFigure() {
-        let moved = StyleCatalog.all.filter { LayoutKind.putsMediumChartBeside(style($0)) }.map(\.id)
-        XCTAssertEqual(moved, ["prime-carte-noire"])
-    }
-
-    func testAWidgetWhoseColorsWereChangedFollows() throws {
-        let look = try XCTUnwrap(StyleCatalog.look("prime-carte-noire"))
-        var options = style(look)
-        options.numberHex = "FFD700"
-        options.chartHex = "FFD700"
-        options.density = .balanced
-        XCTAssertTrue(LayoutKind.putsMediumChartBeside(options))
-        options.layout = .split
-        XCTAssertFalse(LayoutKind.putsMediumChartBeside(options))
-    }
-
     /// Images « carte-noire-… » dans report/tests/ : en français, à la taille des aperçus et à celle du plus petit iPhone.
     func testCapturesTheMediumWidgets() throws {
         for kind in [WidgetKind.savingsGoal, .caloriesLeft, .spendingByCategory, .allocation, .investments] {
