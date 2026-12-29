@@ -298,7 +298,7 @@ struct TutorialStudioDemo: View {
                 HStack(spacing: 6) {
                     ForEach(Self.colors, id: \.self) { hex in
                         Button {
-                            change { Self.colored($0, hex) }
+                            change { $0.recolored(to: hex) }
                         } label: {
                             Circle()
                                 .fill(Color(hex: hex))
@@ -336,11 +336,6 @@ struct TutorialStudioDemo: View {
             }
         }
         .animation(.snappy, value: tried)
-    }
-
-    /// A closed style keeps everything but its color, as in the Studio.
-    static func colored(_ design: WidgetDesign, _ hex: String) -> WidgetDesign {
-        design.freeLook?.tinted(hex).applied(to: design) ?? design.recolored(to: hex)
     }
 
     private func isChosen(_ hex: String) -> Bool {

@@ -315,8 +315,8 @@ struct StudioStylePanel: View {
 
     /// `copy`: the style is also in its family's row, its identifier must differ (« style-free-… », « style-suggested-… »).
     private func tile(_ look: StyleLook, copy: String? = nil) -> some View {
-        // A free style given another free color is still that style.
-        let isSelected = look.matches(design) || (look.isClosed && design.freeLook?.id == look.id)
+        // A style given one of the free colors is still that style.
+        let isSelected = look.matches(design) || (design.wornLook?.id == look.id && design.wornTint != nil)
         return Button {
             Haptics.tap()
             withAnimation(.easeInOut(duration: 0.25)) { design = look.applied(to: design) }
@@ -352,14 +352,18 @@ struct StudioColorsPanel: View {
     @Binding var design: WidgetDesign
     let input: StudioInput
     @Environment(AppModel.self) private var model
+    /// The color picked by hand, and the accent it gave: a repainted style shifts it to stay readable, the picker keeps
+    /// showing the one picked.
+    @State private var picked: (hex: String, accent: String)?
 
     private var style: ResolvedStyle { ResolvedStyle(design: design) }
 
-    /// A free style in the free plan: a free color goes to its figures, icons, charts and border, nothing else changes.
-    private var closed: StyleLook? { model.isPremium ? nil : design.freeLook }
+    /// The style of the library it wears: the main color repaints it from its own design.
+    private var worn: StyleLook? { design.wornLook }
 
     /// Whether the colors are the style's own (no main color, palette or color picked one by one).
     private var usesStyleColors: Bool {
+        if let worn { return worn.matches(design) }
         let s = design.style
         return !s.recolor && s.seriesHexes.isEmpty && s.panelHex == nil && s.textHex == nil && s.secondaryHex == nil
             && s.numberHex == nil && s.iconHex == nil && s.chartHex == nil && s.rowColors.isEmpty
@@ -367,33 +371,44 @@ struct StudioColorsPanel: View {
 
     /// What colors the widget now: the main color, a palette, colors picked one by one, or the style.
     private var colorsDetail: String {
-        if let closed { return design.freeTint.map { Palette.name(for: $0) } ?? tr("Couleurs de \(closed.name)") }
+        if let worn {
+            if worn.matches(design) { return tr("Couleurs de \(worn.name)") }
+            if let tint = design.wornTint { return Palette.name(for: tint) }
+        }
         if design.style.recolor { return Palette.name(for: design.accentHex) }
         if let palette = ColorPalette.all.first(where: { $0.matches(design) }) { return tr("Palette \(palette.name)") }
         return usesStyleColors ? tr("Couleurs du style") : tr("Personnalisées")
     }
 
     var body: some View {
+        let chosen = worn == nil ? (design.style.recolor ? design.accentHex : nil) : design.wornTint
         StudioGroup(title: tr("Couleur principale"), detail: colorsDetail) {
             VStack(alignment: .leading, spacing: 10) {
-                Text(closed == nil ? tr("Elle repeint tout le widget : fond, cartes, texte, chiffres, icônes, graphiques et bordure.")
-                     : tr("Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas."))
+                Text(worn == nil ? tr("Elle repeint tout le widget : fond, cartes, texte, chiffres, icônes, graphiques et bordure.")
+                     : tr("Elle repeint le style en harmonie : le fond, puis le texte, les chiffres et les graphiques. Ses matières, son or ou son argent restent."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 6)], spacing: 6) {
                     ForEach(Palette.freeAccents) { swatch in
-                        ColorDot(hex: swatch.hex, isSelected: closed == nil ? design.style.recolor && design.accentHex == swatch.hex
-                                 : design.freeTint == swatch.hex) {
-                            design = closed?.tinted(swatch.hex).applied(to: design) ?? design.recolored(to: swatch.hex)
+                        ColorDot(hex: swatch.hex, isSelected: chosen == swatch.hex) {
+                            design = design.recolored(to: swatch.hex)
                             Haptics.tap()
                         }
                         .accessibilityLabel(Text(swatch.name))
                         .accessibilityIdentifier("main-\(swatch.hex)")
                     }
                     ColorPicker(tr("Couleur personnalisée"), selection: Binding(
-                        get: { Color(hex: design.accentHex) },
-                        set: { design = design.recolored(to: $0.hexString) }
+                        get: {
+                            if let picked, picked.accent == design.accentHex { return Color(hex: picked.hex) }
+                            return Color(hex: chosen ?? design.accentHex)
+                        },
+                        set: {
+                            let hex = $0.hexString
+                            let repainted = design.recolored(to: hex)
+                            picked = (hex, repainted.accentHex)
+                            design = repainted
+                        }
                     ), supportsOpacity: false)
                     .labelsHidden()
                     .frame(minWidth: 44, minHeight: 44)
@@ -406,10 +421,10 @@ struct StudioColorsPanel: View {
                         }
                     }
                 }
-                if (closed == nil && !usesStyleColors) || design.freeTint != nil && closed != nil {
+                if !usesStyleColors {
                     Button {
                         Haptics.tap()
-                        withAnimation { design = closed?.applied(to: design) ?? design.withStyleColors() }
+                        withAnimation { design = design.withStyleColors() }
                     } label: {
                         Label(tr("Revenir aux couleurs du style"), systemImage: "arrow.uturn.backward")
                             .font(.subheadline.weight(.medium))

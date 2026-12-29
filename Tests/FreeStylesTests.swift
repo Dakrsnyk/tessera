@@ -23,20 +23,20 @@ final class FreeStylesTests: XCTestCase {
     func testAClosedStyleIsFreeWholeAndInEveryFreeColor() {
         for look in StyleCatalog.closedFree {
             for kind in kinds {
-                let worn = look.applied(to: plain(kind))
+                let base = plain(kind)
+                let worn = look.applied(to: base)
                 XCTAssertFalse(worn.usesPremiumFeatures, "\(look.id) : \(worn.premiumFeatures)")
                 XCTAssertEqual(worn.downgradedForFree(), worn, look.id)
                 XCTAssertEqual(worn.freeLook?.id, look.id)
                 XCTAssertNil(worn.freeTint)
                 for swatch in Palette.freeAccents {
-                    let tinted = look.tinted(swatch.hex).applied(to: plain(kind))
+                    let tinted = look.tinted(swatch.hex).applied(to: base)
                     XCTAssertFalse(tinted.usesPremiumFeatures, "\(look.id) en \(swatch.name)")
                     XCTAssertEqual(tinted.downgradedForFree(), tinted)
                     XCTAssertEqual(tinted.freeLook?.id, look.id)
                     XCTAssertEqual(tinted.freeTint, swatch.hex)
-                    XCTAssertEqual(tinted.background, worn.background, "La couleur ne touche pas le fond")
-                    XCTAssertEqual(tinted.style.gradient, worn.style.gradient)
-                    XCTAssertEqual(tinted.style.textHex, worn.style.textHex)
+                    XCTAssertNotEqual(look.tinted(swatch.hex).grounds, look.grounds, "\(look.id) : le fond prend la couleur")
+                    XCTAssertEqual(worn.recolored(to: swatch.hex), tinted, "Le Studio repeint le même modèle")
                     XCTAssertEqual(StyleCatalog.current(for: tinted)?.id, look.id)
                 }
             }
@@ -170,22 +170,102 @@ final class FreeStylesTests: XCTestCase {
 
     /// Les 8 couleurs se lisent sur chaque style : contraste de 4,5, ou celui du style quand il est plus bas.
     func testTheFreeColorsStayReadable() {
-        func light(_ hex: String) -> Double {
-            let (r, g, b) = ColorMath.rgb(hex)
-            return ColorMath.relativeLuminance(r, g, b)
-        }
         for look in StyleCatalog.closedFree {
-            var surfaces: [String] = []
-            if case let .color(hex) = look.background { surfaces = [hex] }
-            if let gradient = look.style.gradient { surfaces = [gradient.startHex, gradient.endHex] }
-            XCTAssertFalse(surfaces.isEmpty, look.id)
-            func worst(_ hex: String) -> Double { surfaces.map { ColorMath.contrast(light(hex), light($0)) }.min() ?? 0 }
-            for swatch in Palette.freeAccents {
-                let tinted = look.tinted(swatch.hex)
-                for (own, new) in [(look.style.numberHex, tinted.style.numberHex), (look.style.chartHex, tinted.style.chartHex)] {
-                    guard let own, let new else { continue }
-                    XCTAssertGreaterThanOrEqual(worst(new), min(4.5, worst(own)) - 0.15, "\(look.id) en \(swatch.name)")
+            check(look)
+        }
+    }
+
+    // MARK: Every style of the library (PDG, 2026-12-29 : « pour tous les widgets présents dans l'application »)
+
+    /// Les styles à fond uni ou dégradé, gratuits et Premium : la couleur choisie repeint le fond, tout reste lisible.
+    func testEveryStyleOfTheLibraryIsRepaintedAndReadable() {
+        let looks = StyleCatalog.all.filter { !$0.grounds.isEmpty }
+        XCTAssertGreaterThan(looks.count, 480)
+        for look in looks { check(look) }
+    }
+
+    /// Chaque style se reconnaît quelle que soit sa couleur ; passer d'une couleur à l'autre ne l'use pas.
+    func testAStyleIsToldFromItsShapeAndNeverWearsOut() {
+        let looks = StyleCatalog.all.filter { !$0.grounds.isEmpty }
+        XCTAssertEqual(StyleCatalog.shapeCount, looks.count, "Deux styles ont la même forme")
+        for look in looks {
+            let worn = look.applied(to: plain())
+            XCTAssertEqual(worn.wornLook?.id, look.id)
+            XCTAssertNil(worn.wornTint)
+            let twice = worn.recolored(to: "FF6B57").recolored(to: "3366FF")
+            XCTAssertEqual(twice, worn.recolored(to: "3366FF"), look.id)
+            XCTAssertEqual(twice.wornTint, "3366FF", look.id)
+            XCTAssertEqual(StyleCatalog.current(for: twice)?.id, look.id)
+            XCTAssertEqual(twice.withStyleColors(), worn, look.id)
+        }
+        // A setting changed: no longer the style, the main color tints it as a whole.
+        var changed = looks[0].applied(to: plain())
+        changed.style.borderWidth += 1
+        XCTAssertNil(changed.wornLook)
+        XCTAssertTrue(changed.recolored(to: "3366FF").style.recolor)
+    }
+
+    /// Changer de thème : la couleur donnée suit vers un style d'origine, l'or ou le néon du style quitté ne reste pas.
+    func testLeavingAStyleKeepsThePersonsColorOnly() throws {
+        let velvet = try XCTUnwrap(StyleCatalog.look("riche-velours"))
+        let minimal = try XCTUnwrap(StyleCatalog.look("minimal"))
+        let worn = velvet.applied(to: plain())
+        XCTAssertEqual(minimal.applied(to: worn).accentHex, Palette.defaultAccent)
+        XCTAssertEqual(minimal.applied(to: worn.recolored(to: "3366FF")).accentHex, "3366FF")
+        XCTAssertEqual(velvet.applied(to: worn.recolored(to: "3366FF")), worn)
+        // The velvet turns blue, its gold thread stays gold.
+        let blue = velvet.tinted("3366FF")
+        XCTAssertEqual(blue.style.numberHex, velvet.style.numberHex)
+        for hex in blue.grounds { XCTAssertEqual(ColorMath.hsl(hex).h, ColorMath.hsl("3366FF").h, accuracy: 0.08) }
+    }
+
+    private func light(_ hex: String) -> Double {
+        let (r, g, b) = ColorMath.rgb(hex)
+        return ColorMath.relativeLuminance(r, g, b)
+    }
+
+    /// Text, figures and charts read on the new background as well as they did on the style's (4.5 at most is asked).
+    private func check(_ look: StyleLook) {
+        func worst(_ hex: String, _ surfaces: [String]) -> Double {
+            surfaces.map { ColorMath.contrast(light(hex), light($0)) }.min() ?? 0
+        }
+        XCTAssertFalse(look.grounds.isEmpty, look.id)
+        for swatch in Palette.freeAccents {
+            let tinted = look.tinted(swatch.hex)
+            // Two styles are already slate gray: slate leaves their background as it is.
+            if swatch.hex != "6B7280" { XCTAssertNotEqual(tinted.grounds, look.grounds, "\(look.id) en \(swatch.name) : le fond") }
+            for (own, new) in [(look.style.textHex, tinted.style.textHex), (look.style.secondaryHex, tinted.style.secondaryHex),
+                               (look.style.numberHex, tinted.style.numberHex), (look.style.chartHex, tinted.style.chartHex)] {
+                guard let own, let new else { continue }
+                XCTAssertGreaterThanOrEqual(worst(new, tinted.grounds), min(4.5, worst(own, look.grounds)) - 0.15,
+                                            "\(look.id) en \(swatch.name)")
+            }
+        }
+    }
+
+    /// Images « couleurs-gratuits-<n> » et « couleurs-premium-<n> » : le style, puis les 8 couleurs.
+    func testCapturesTheColors() throws {
+        let premium = StyleCatalog.all.filter { !$0.grounds.isEmpty && !$0.isFree }
+        let sample = stride(from: 0, to: premium.count, by: premium.count / 20).map { premium[$0] }
+        for (name, looks) in [("gratuits", StyleCatalog.closedFree), ("premium", sample)] {
+            for page in 0..<((looks.count + 4) / 5) {
+                let kinds: [WidgetKind] = [.caloriesLeft, .macros, .budgetLeft, .savingsGoal, .habitStreak]
+                let sheet = VStack(spacing: 8) {
+                    ForEach(Array(looks.dropFirst(page * 5).prefix(5).enumerated()), id: \.offset) { index, look in
+                        HStack(spacing: 8) {
+                            self.widget(look, kinds[index], .systemSmall)
+                            ForEach(Palette.freeAccents.map(\.hex), id: \.self) { self.widget(look.tinted($0), kinds[index], .systemSmall) }
+                        }
+                    }
                 }
+                .padding(10)
+                .background(Color(white: 0.55))
+                let renderer = ImageRenderer(content: sheet)
+                renderer.scale = 1.4
+                let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+                attachment.name = "couleurs-\(name)-\(page + 1)"
+                attachment.lifetime = .keepAlways
+                add(attachment)
             }
         }
     }
@@ -254,5 +334,16 @@ final class FreeStylesTests: XCTestCase {
             .containerShape(shape)
             .background(DesignBackground(design: design))
             .clipShape(shape)
+    }
+}
+
+private extension StyleLook {
+    /// The colors of the background: one, or the two of a gradient.
+    var grounds: [String] {
+        switch background {
+        case let .color(hex): [hex]
+        case .gradient: style.gradient.map { [$0.startHex, $0.endHex] } ?? []
+        default: []
+        }
     }
 }

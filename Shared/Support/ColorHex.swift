@@ -158,31 +158,98 @@ enum ColorMath {
     /// The contrast of WCAG between two relative luminances.
     static func contrast(_ a: Double, _ b: Double) -> Double { (max(a, b) + 0.05) / (min(a, b) + 0.05) }
 
-    /// The main color for an element of a style drawn on these surfaces: the color itself when it reads as well as the
-    /// style's own color there (4.5 at most is asked), else the same hue, just lighter or darker, on the same side of the surface.
-    static func tint(_ main: String, like original: String, on surfaces: [String]) -> String {
-        func light(_ hex: String) -> Double {
-            let (r, g, b) = rgb(hex)
-            return relativeLuminance(r, g, b)
-        }
-        let grounds = surfaces.map(light)
-        guard let low = grounds.min(), let high = grounds.max() else { return main }
-        let own = light(original), wanted = light(main)
-        let isLighter = own >= (low + high) / 2
-        let ground = isLighter ? high : low
-        let needed = min(4.5, contrast(own, ground))
-        let goal = isLighter ? max(wanted, needed * (ground + 0.05) - 0.05) : min(wanted, (ground + 0.05) / needed - 0.05)
-        guard abs(goal - wanted) > 0.0001 else { return main }
-        let target = hsl(main)
+    /// Relative luminance of a hex color, without UIKit.
+    static func light(_ hex: String) -> Double {
+        let (r, g, b) = rgb(hex)
+        return relativeLuminance(r, g, b)
+    }
+
+    /// The color of this hue and saturation that has this luminance (`lighter`: the end just above it).
+    private static func color(hue: Double, saturation: Double, luminance goal: Double, lighter: Bool = true) -> String {
         var bottom = 0.0, top = 1.0
-        for _ in 0..<16 {
+        for _ in 0..<18 {
             let mid = (bottom + top) / 2
-            let c = fromHSL(target.h, target.s, mid)
+            let c = fromHSL(hue, saturation, mid)
             if relativeLuminance(c.r, c.g, c.b) < goal { bottom = mid } else { top = mid }
         }
-        // The end on the readable side, so that rounding never loses the contrast.
-        let c = fromHSL(target.h, target.s, isLighter ? top : bottom)
+        let c = fromHSL(hue, saturation, lighter ? top : bottom)
         return hex(c.r, c.g, c.b)
+    }
+
+    /// A color for an element of a style whose surfaces went from `former` to `surfaces`: the color itself when it reads as
+    /// well there as the style's own color did (`limit` at most is asked), else the same hue, just lighter or darker, on the
+    /// same side of the surface.
+    static func tint(_ main: String, like original: String, from former: [String], on surfaces: [String], limit: Double = 4.5) -> String {
+        let before = former.map(light), now = surfaces.map(light)
+        guard let low = before.min(), let high = before.max(), let nowLow = now.min(), let nowHigh = now.max() else { return main }
+        let own = light(original), wanted = light(main)
+        let isLighter = own >= (low + high) / 2
+        let needed = min(limit, contrast(own, isLighter ? high : low))
+        let goal = isLighter ? max(wanted, needed * (nowHigh + 0.05) - 0.05) : min(wanted, (nowLow + 0.05) / needed - 0.05)
+        guard abs(goal - wanted) > 0.0001 else { return main }
+        let target = hsl(main)
+        // The end on the readable side, so that rounding never loses the contrast.
+        return color(hue: target.h, saturation: target.s, luminance: min(max(goal, 0), 1), lighter: isLighter)
+    }
+
+    /// Whites, blacks, grays and silver: they go with every color.
+    static func isNeutral(_ hex: String) -> Bool {
+        let c = hsl(hex)
+        return c.s < 0.08 || c.l > 0.95 || c.l < 0.06 || (c.l > 0.72 && c.s < 0.2)
+    }
+
+    /// Gold, brass and bronze (not a fluo yellow).
+    static func isGold(_ hex: String) -> Bool {
+        let c = hsl(hex)
+        return c.h >= 0.083 && c.h <= 0.142 && c.s >= 0.3 && c.l >= 0.45 && (c.s <= 0.86 || (c.h > 0.11 && c.l > 0.6))
+    }
+
+    /// A flat, bright background (a poster yellow), which stays as bright in another color.
+    static func isVividSurface(_ hex: String) -> Bool {
+        let c = hsl(hex)
+        return c.s > 0.8 && c.l < 0.75 && light(hex) > 0.42
+    }
+
+    /// The background of a style in another color: as dark or as light as it was, so that the style keeps its mood, but
+    /// clearly of that color, blacks and whites included. `shift` moves the hue a little (the second color of a gradient).
+    static func surface(_ hex: String, in main: String, shift: Double = 0) -> String {
+        let own = hsl(hex), target = hsl(main), luminance = light(hex)
+        let isGray = target.s < 0.2
+        var goal = luminance
+        var saturation: Double
+        if luminance < 0.18 {
+            goal = max(luminance, 0.014)
+            saturation = own.s > 0.14 && own.l > 0.05 ? min(max((own.s + target.s) / 2, 0.55), 0.8) : 0.55
+        } else if isVividSurface(hex) {
+            goal = max(light(main), 0.34)
+            saturation = target.s
+        } else {
+            goal = min(luminance, 0.8)
+            saturation = own.s < 0.14 ? target.s * 0.45 : max(own.s * 0.6, 0.6) * target.s.squareRoot()
+        }
+        if isGray { saturation = target.s }
+        let hue = isGray ? target.h : (target.h + shift + 1).truncatingRemainder(dividingBy: 1)
+        return color(hue: hue, saturation: saturation, luminance: goal)
+    }
+
+    /// The text of a style whose background took another color: as light as it was, with a touch of that color.
+    static func text(_ hex: String, in main: String, from former: [String], on surfaces: [String]) -> String {
+        let own = hsl(hex), target = hsl(main)
+        var ink = hex
+        if own.l > 0.001, own.l < 0.999 {
+            let saturation = target.s * (own.l > 0.85 || own.l < 0.2 ? 0.55 : 0.3)
+            ink = color(hue: target.h, saturation: saturation, luminance: light(hex))
+        }
+        return tint(ink, like: hex, from: former, on: surfaces, limit: 7)
+    }
+
+    /// The hue that goes with the main color, for the second color of a two-color style: its neighbour, never a clash.
+    static func companion(of main: String) -> String {
+        let c = hsl(main)
+        let isWarm = c.h < 0.17 || c.h > 0.97
+        let hue = (c.h + (isWarm ? -0.09 : 0.11) + 1).truncatingRemainder(dividingBy: 1)
+        let color = fromHSL(hue, c.s, c.l)
+        return hex(color.r, color.g, color.b)
     }
 
     /// Colors for lines and parts of a whole (macros, categories) drawn from one main color:

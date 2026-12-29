@@ -25,7 +25,13 @@ struct StyleLook: Identifiable, Hashable {
     func applied(to design: WidgetDesign) -> WidgetDesign {
         var copy = design
         copy.themeID = themeID
-        if let accentHex { copy.accentHex = accentHex }
+        if let accentHex {
+            copy.accentHex = accentHex
+        } else if let worn = design.wornLook {
+            // Leaving a style of the library: its accent (a gold, a neon) is not the person's color and doesn't stay behind.
+            // The color they gave it does.
+            if let tint = design.wornTint { copy.accentHex = tint } else if worn.matches(design) { copy.accentHex = Palette.defaultAccent }
+        }
         copy.background = background
         copy.font = font
         var look = style
@@ -62,8 +68,10 @@ enum StyleCatalog {
 
     static var premiumCount: Int { all.count - freeIDs.count }
 
-    /// The style a design is in, if it was applied and left unchanged (a closed free style: in any free color).
-    static func current(for design: WidgetDesign) -> StyleLook? { all.first { $0.matches(design) } ?? design.freeLook }
+    /// The style a design is in, if it was applied and left unchanged but for one of the free colors.
+    static func current(for design: WidgetDesign) -> StyleLook? {
+        all.first { $0.matches(design) } ?? (design.wornTint == nil ? nil : design.wornLook)
+    }
 }
 
 /// A family of styles: one row of the Style tool, named above it.

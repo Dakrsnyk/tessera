@@ -118,7 +118,9 @@ extension WidgetDesign {
     /// The whole style in one main color: background, surfaces, text, charts, icons, border and lines
     /// all take its hue, each keeping the brightness the style gave it, so the widget stays readable.
     /// The colors set one by one (or by a palette) give way to it; they can be set again afterwards.
+    /// A style of the library is repainted from its own design (`StyleLook.tinted`).
     func recolored(to hex: String) -> WidgetDesign {
+        if let look = wornLook { return look.tinted(hex).applied(to: self) }
         var copy = self
         copy.accentHex = hex
         var style = copy.style
@@ -152,6 +154,7 @@ extension WidgetDesign {
     /// Back to the style's own colors: no main color, palette or color picked one by one.
     /// A photo or glass background stays; a flat color or gradient gives way to the style's.
     func withStyleColors() -> WidgetDesign {
+        if let look = wornLook { return look.applied(to: self) }
         var copy = self
         var style = copy.style
         style.textHex = nil

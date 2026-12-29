@@ -111673,53 +111673,6 @@
         }
       }
     },
-    "Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sie färbt Zahlen, Symbole, Diagramme und Rahmen. Der Hintergrund und der Rest des Stils bleiben gleich."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It colors the figures, icons, charts and border. The background and the rest of the style stay the same."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Colorea las cifras, los iconos, los gráficos y el borde. El fondo y el resto del estilo no cambian."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Colora le cifre, le icone, i grafici e il bordo. Lo sfondo e il resto dello stile non cambiano."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "数字、アイコン、グラフ、枠線に色が付きます。背景とその他のスタイルは変わりません。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ela colore os números, os ícones, os gráficos e a borda. O fundo e o resto do estilo não mudam."
-          }
-        }
-      }
-    },
     "Elle lit le code-barres d'un aliment, ou photographie ton plat pour en estimer le contenu.": {
       "extractionState": "manual",
       "localizations": {
@@ -111810,6 +111763,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ela fotografa seu horário, no papel ou em uma tela, para ler as aulas e os horários."
+          }
+        }
+      }
+    },
+    "Elle repeint le style en harmonie : le fond, puis le texte, les chiffres et les graphiques. Ses matières, son or ou son argent restent.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie färbt den Stil harmonisch um: den Hintergrund, dann Text, Zahlen und Diagramme. Seine Materialien, sein Gold oder Silber bleiben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It repaints the style in harmony: the background, then the text, figures and charts. Its materials, its gold or silver stay."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repinta el estilo en armonía: el fondo y luego el texto, las cifras y los gráficos. Sus materiales, su oro o su plata se mantienen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle repeint le style en harmonie : le fond, puis le texte, les chiffres et les graphiques. Ses matières, son or ou son argent restent."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricolora lo stile in armonia: lo sfondo, poi il testo, le cifre e i grafici. I suoi materiali, il suo oro o argento restano."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スタイル全体を調和させて塗り替えます。まず背景、次にテキスト、数字、グラフです。素材感や金・銀の色はそのまま残ります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ela repinta o estilo em harmonia: o fundo, depois o texto, os números e os gráficos. Seus materiais, seu dourado ou prateado permanecem."
           }
         }
       }

@@ -9,13 +9,13 @@ final class TutorialStudioTests: XCTestCase {
         XCTAssertEqual(TutorialStudioDemo.looks.count, 3)
         for hex in TutorialStudioDemo.colors {
             XCTAssertTrue(Palette.freeAccents.contains { $0.hex == hex }, "\(hex) is not a free color")
-            XCTAssertTrue(TutorialStudioDemo.colored(start, hex).premiumFeatures.isEmpty)
+            XCTAssertTrue(start.recolored(to: hex).premiumFeatures.isEmpty)
         }
         for look in TutorialStudioDemo.looks {
             let styled = look.applied(to: start)
             XCTAssertEqual(styled.freeLook?.id, look.id)
             for hex in TutorialStudioDemo.colors {
-                let colored = TutorialStudioDemo.colored(styled, hex)
+                let colored = styled.recolored(to: hex)
                 XCTAssertTrue(colored.premiumFeatures.isEmpty, "\(look.id) in \(hex) is Premium")
                 XCTAssertEqual(colored.freeTint, hex)
             }
