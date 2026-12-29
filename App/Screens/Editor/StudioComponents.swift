@@ -46,6 +46,14 @@ enum StudioSection: String, CaseIterable, Identifiable {
         case .myStyles: "bookmark"
         }
     }
+
+    /// Its settings need Premium, all or most of them: the tool carries Premium's sign in the free plan.
+    var isPremium: Bool {
+        switch self {
+        case .text, .icon, .background, .border: true
+        default: false
+        }
+    }
 }
 
 /// What the Studio's panel shows, derived from the tool open: « Contenu » (what the widget shows, the widgets inside)
@@ -133,6 +141,8 @@ struct StudioRoundButton: View {
 struct StudioSectionBar: View {
     let sections: [StudioSection]
     @Binding var selection: StudioSection
+    /// The free plan: the tools whose settings need Premium carry its sign. They open all the same.
+    var marksPremium = false
     @Environment(\.appStyle) private var style
 
     var body: some View {
@@ -158,9 +168,13 @@ struct StudioSectionBar: View {
                             .frame(minWidth: 68, minHeight: 60)
                             .background(isSelected ? CristalPalette.of(style.id).tint2Color : Color.clear,
                                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .overlay(alignment: .topTrailing) {
+                                if marksPremium && section.isPremium { PremiumMark(size: 18).padding(.top, 3).padding(.trailing, 9) }
+                            }
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.pressable)
+                        .accessibilityValue(marksPremium && section.isPremium ? tr("Premium") : "")
                         .accessibilityIdentifier("studio-\(section.rawValue)")
                         .accessibilityAddTraits(isSelected ? .isSelected : [])
                         .id(section)
@@ -353,6 +367,8 @@ struct StudioStage<Footer: View>: View {
     var onElement: ((StudioElement) -> Void)?
     /// A combined widget: the widget inside opened last, whose elements can be touched (nil: none was opened).
     var elementsPart: Int?
+    /// Told what the preview draws, each time it changes.
+    var onDrawn: ((StudioDrawn) -> Void)?
     /// The settings fill most of the screen: the widget shrinks to about the height of two buttons, the footer
     /// stands beside it, and a touch on the scene (not on a widget inside) calls `onExpand`.
     var isCompact: Bool
@@ -365,7 +381,7 @@ struct StudioStage<Footer: View>: View {
 
     init(design: WidgetDesign, family: Binding<WidgetFamily>, payload: WidgetPayload, isExample: Bool = false,
          selectedPart: Int? = nil, onPart: ((Int) -> Void)? = nil,
-         onElement: ((StudioElement) -> Void)? = nil, elementsPart: Int? = nil, isCompact: Bool = false, onExpand: (() -> Void)? = nil,
+         onElement: ((StudioElement) -> Void)? = nil, elementsPart: Int? = nil, onDrawn: ((StudioDrawn) -> Void)? = nil, isCompact: Bool = false, onExpand: (() -> Void)? = nil,
          @ViewBuilder footer: () -> Footer) {
         self.design = design
         self._family = family
@@ -375,6 +391,7 @@ struct StudioStage<Footer: View>: View {
         self.onPart = onPart
         self.onElement = onElement
         self.elementsPart = elementsPart
+        self.onDrawn = onDrawn
         self.isCompact = isCompact
         self.onExpand = onExpand
         self.footer = footer()
@@ -447,6 +464,12 @@ struct StudioStage<Footer: View>: View {
 
     /// The elements of the widget over its background, or those of the widget inside opened last.
     @ViewBuilder private func elementZones(_ marks: [WidgetElementMark]) -> some View {
+        if onElement != nil, !family.isAccessory {
+            Color.clear
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+                .onChange(of: StudioDrawn(widget: design.id, elements: Set(marks.map(\.element))), initial: true) { _, drawn in onDrawn?(drawn) }
+        }
         // Shrunk, the parts are too small for a finger: a touch brings the large widget back.
         if let onElement, !family.isAccessory, !isCompact {
             if !design.isCombo {

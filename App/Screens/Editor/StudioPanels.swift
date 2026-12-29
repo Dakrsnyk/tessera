@@ -9,6 +9,17 @@ struct StudioInput {
     /// The widget's content, for the settings that depend on it (lines, chart). Nil for widgets with
     /// their own arrangement (clock, calendar…) and combined widgets.
     let tile: Tile?
+    /// What the preview draws (nil until it has said it): the settings of the rest aren't offered.
+    let drawn: Set<WidgetElement>?
+
+    /// Whether the widget shows this part, so that its settings make sense.
+    func draws(_ element: WidgetElement) -> Bool { drawn?.contains(element) ?? true }
+
+    /// Whether the widget has figures to color (a note, a quote or photos have none).
+    func hasFigures(_ design: WidgetDesign) -> Bool {
+        if let tile { return !tile.value.isEmpty || tile.timer != nil || !tile.rows.isEmpty }
+        return design.isCombo || ![.note, .quote, .photos].contains(design.kind)
+    }
 
     var columns: Int { family == .systemMedium ? 2 : 3 }
 
@@ -62,10 +73,21 @@ struct StudioElementsPanel: View {
     @Binding var design: WidgetDesign
     let tile: Tile?
 
+    /// The widgets with their own arrangement whose title can be hidden.
+    private static let titled: Set<WidgetKind> = [.clock, .calendar, .progress, .countdown, .yearDots, .tasks, .habits, .note, .moneyFlow]
+
+    private var hasTitle: Bool { tile != nil || design.isCombo || Self.titled.contains(design.kind) }
+
     var body: some View {
+        // Photos and quotes have no part to hide.
+        if tile != nil || design.isCombo || ![.photos, .quote].contains(design.kind) { elements }
+        linesAndParts
+    }
+
+    private var elements: some View {
         StudioGroup(title: tr("Éléments affichés")) {
             VStack(alignment: .leading, spacing: 12) {
-                Toggle(tr("Titre"), isOn: $design.showsTitle)
+                if hasTitle { Toggle(tr("Titre"), isOn: $design.showsTitle) }
                 if let tile {
                     Toggle(tr("Icône"), isOn: shown("icon"))
                     if !tile.value.isEmpty || tile.timer != nil { Toggle(tr("Valeur principale"), isOn: shown("value")) }
@@ -81,6 +103,9 @@ struct StudioElementsPanel: View {
             }
             .font(.subheadline)
         }
+    }
+
+    @ViewBuilder private var linesAndParts: some View {
         if let tile {
             let lines = tile.rows.filter { UUID(uuidString: $0.id) == nil }
             if !lines.isEmpty && !design.style.isHidden("rows") {
@@ -144,6 +169,14 @@ struct StudioElementsPanel: View {
     }
 }
 
+/// The width of the tiles of a horizontal row.
+enum StudioRowWidth {
+    /// Three whole tiles, then 40 % of the fourth at the edge of the screen (20 points of margin on the left).
+    @MainActor static func tile(spacing: CGFloat) -> CGFloat {
+        ((UIScreen.main.bounds.width - 20 - 3 * spacing) / 3.4).rounded(.down)
+    }
+}
+
 // MARK: - Style
 
 /// Styles (« Thème » and « Style » until the 2026-11-26, now one tool): each one a complete look, the 4 originals
@@ -158,7 +191,8 @@ struct StudioStylePanel: View {
     /// The family opened with « Voir tout »; nil shows the rows.
     @State private var openFamily: String?
 
-    private let tileWidth: CGFloat = 104
+    /// Three styles and the start of the next one across the screen, so that the row visibly goes on (PDG, 2026-12-29).
+    private let tileWidth: CGFloat = StudioRowWidth.tile(spacing: 10) - 6
 
     var body: some View {
         // One header for both cases (no swap between two views: they overlapped while changing style).
@@ -413,21 +447,15 @@ struct StudioColorsPanel: View {
                 }
             }
         }
-        StudioTextColors(design: $design)
-        StudioGroup(title: tr("Icônes, graphiques et surfaces"), isPremium: !model.isPremium) {
-            VStack(spacing: 6) {
-                StudioColorRow(title: tr("Icônes"), hex: $design.style.iconHex, fallback: style.icon)
-                Divider()
-                StudioColorRow(title: tr("Graphiques"), hex: $design.style.chartHex, fallback: style.chart)
-                Divider()
-                StudioColorRow(title: tr("Cartes et surfaces"), hex: $design.style.panelHex, fallback: style.panel)
-            }
-        }
-        StudioGroup(title: tr("Hausse et baisse"), isPremium: !model.isPremium) {
-            VStack(spacing: 6) {
-                StudioColorRow(title: tr("Positif"), hex: $design.style.positiveHex, fallback: style.positive, detail: tr("Gains, progression"))
-                Divider()
-                StudioColorRow(title: tr("Négatif"), hex: $design.style.negativeHex, fallback: style.negative, detail: tr("Pertes, dépassement"))
+        StudioTextColors(design: $design, input: input)
+        // Only what this widget draws.
+        if input.draws(.icon) || input.draws(.chart) || input.draws(.surface) {
+            StudioGroup(title: tr("Autres couleurs"), isPremium: !model.isPremium) {
+                VStack(spacing: 10) {
+                    if input.draws(.icon) { StudioColorRow(title: tr("Icônes"), hex: $design.style.iconHex, fallback: style.icon) }
+                    if input.draws(.chart) { StudioColorRow(title: tr("Graphiques"), hex: $design.style.chartHex, fallback: style.chart) }
+                    if input.draws(.surface) { StudioColorRow(title: tr("Cartes et surfaces"), hex: $design.style.panelHex, fallback: style.panel) }
+                }
             }
         }
         if input.tile.map({ !$0.rows.isEmpty }) == true {
@@ -579,13 +607,14 @@ struct StudioDensityPanel: View {
 /// font), by kind. The weight of the numbers and the titles follows the style: a font with a bold face uses it.
 struct StudioTextPanel: View {
     @Binding var design: WidgetDesign
+    let input: StudioInput
     @Environment(AppModel.self) private var model
     @State private var category: FontCategory?
 
     private var selectedID: String? { FontCatalog.entry(for: design.effectiveStyle.fontName)?.id }
 
     var body: some View {
-        StudioTextColors(design: $design)
+        StudioTextColors(design: $design, input: input)
         StudioGroup(title: tr("Police"), detail: "\(FontCatalog.available.count)", isPremium: !model.isPremium) {
             VStack(alignment: .leading, spacing: 12) {
                 FlowLayout(spacing: 8) {

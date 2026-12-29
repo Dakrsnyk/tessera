@@ -24,7 +24,7 @@ struct ClockWidgetView: View {
                         .foregroundStyle(s.secondary)
                 }
                 if s.showsDetails {
-                    BarView(progress: dayProgress, color: s.chart, track: s.track, height: 4)
+                    BarView(progress: dayProgress, color: s.chart, track: s.track, height: 4).marksElement(.chart)
                         .padding(.top, 8)
                 }
             }
@@ -45,7 +45,7 @@ struct ClockWidgetView: View {
                 if s.showsDetails {
                     VStack(spacing: 6) {
                         ZStack {
-                            RingView(progress: dayProgress, lineWidth: 7, color: s.chart, track: s.track)
+                            RingView(progress: dayProgress, lineWidth: 7, color: s.chart, track: s.track).marksElement(.chart)
                             Text(Fmt.percent(dayProgress))
                                 .font(s.number(15))
                                 .foregroundStyle(s.numberColor)
@@ -238,7 +238,7 @@ struct WorldClockWidgetView: View {
             HStack(spacing: 4) {
                 Image(systemName: WorldCities.isDaytime(in: zone, at: context.date) ? "sun.max.fill" : "moon.fill")
                     .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(s.icon)
+                    .foregroundStyle(s.icon).marksElement(.icon)
                 WLabel(text: WorldCities.name(for: id), style: s)
             }
             Text(Fmt.time(context.date, uses24Hour: context.settings.uses24HourClock, timeZone: zone))
@@ -260,7 +260,7 @@ struct WorldClockWidgetView: View {
         return VStack(spacing: 6) {
             Image(systemName: WorldCities.isDaytime(in: zone, at: context.date) ? "sun.max.fill" : "moon.fill")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(s.icon)
+                .foregroundStyle(s.icon).marksElement(.icon)
             Text(WorldCities.name(for: id))
                 .font(s.text(12, .semibold))
                 .foregroundStyle(s.secondary)
@@ -370,7 +370,7 @@ struct ProgressWidgetView: View {
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
                     .widgetAccentable()
-                BarView(progress: value, color: s.chart, track: s.track, height: 6)
+                BarView(progress: value, color: s.chart, track: s.track, height: 6).marksElement(.chart)
                 if s.showsDetails {
                     Text(ProgressText.remaining(unit, at: context.date))
                         .font(s.text(11))
@@ -510,7 +510,7 @@ struct CountdownWidgetView: View {
                             .foregroundStyle(s.secondary)
                     }
                     if s.showsDetails, options.countdownMode == .until, !info.isPast {
-                        BarView(progress: elapsedFraction, color: s.chart, track: s.track, height: 5)
+                        BarView(progress: elapsedFraction, color: s.chart, track: s.track, height: 5).marksElement(.chart)
                             .padding(.top, 4)
                     }
                 }
@@ -534,7 +534,7 @@ struct CountdownWidgetView: View {
         if info.isToday {
             Image(systemName: "sparkles")
                 .font(.system(size: size * 0.7, weight: .semibold))
-                .foregroundStyle(s.icon)
+                .foregroundStyle(s.icon).marksElement(.icon)
                 .widgetAccentable()
         } else {
             Text(Fmt.number(info.days))

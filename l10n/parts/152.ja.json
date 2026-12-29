@@ -1,7 +1,6 @@
 {
  "Touche l'icône, le texte ou le graphique sur l'aperçu pour le changer directement.": "プレビューのアイコン、テキスト、グラフをタップすると、直接変更できます。",
  "Changer : %@": "変更：%@",
- "L'icône est masquée sur ce widget.": "このウィジェットではアイコンが非表示です。",
  "Icône d'origine": "元のアイコン",
  "Couleur de l'icône": "アイコンの色",
  "Apparence de l'icône": "アイコンの見た目",
@@ -11,7 +10,7 @@
  "Nouveaux styles gratuits": "新しい無料スタイル",
  "Couleurs de %@": "%@のカラー",
  "Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas.": "数字、アイコン、グラフ、枠線に色が付きます。背景とその他のスタイルは変わりません。",
- "Icônes, graphiques et surfaces": "アイコン・グラフ・面",
  "Jade poli": "磨いたジェイド",
- "Icône personnalisée": "カスタムアイコン"
+ "Icône personnalisée": "カスタムアイコン",
+ "Autres couleurs": "その他のカラー"
 }

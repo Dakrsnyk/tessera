@@ -112,7 +112,8 @@ struct StoreStylesSection: View {
     @State private var filter: StyleFilter = .all
     @State private var openFamily: String?
 
-    private let tileWidth: CGFloat = 112
+    /// Three styles and the start of the next one, as in the Studio.
+    private let tileWidth: CGFloat = StudioRowWidth.tile(spacing: 12)
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {

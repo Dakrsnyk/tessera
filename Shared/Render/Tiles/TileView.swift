@@ -381,6 +381,7 @@ struct TileView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(s.panel, in: RoundedRectangle(cornerRadius: s.blockRadius(12), style: .continuous))
             .styleDepth(s)
+            .marksElement(.surface)
     }
 
     @ViewBuilder private func buttonsRow(_ limit: Int) -> some View {
@@ -833,6 +834,7 @@ struct TileView: View {
             if context.isLarge, let progress = progressFraction {
                 BarView(progress: progress, color: s.chart, track: s.track, height: 8 * CGFloat(s.options.chartThickness), radius: s.radius(4))
                     .frame(maxWidth: 200)
+                    .marksElement(.chart)
                     .padding(.top, 8)
             }
             Spacer(minLength: 0)
@@ -1159,6 +1161,7 @@ struct TileView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(s.panel, in: RoundedRectangle(cornerRadius: s.blockRadius(12), style: .continuous))
                 .styleDepth(s)
+                .marksElement(.surface)
             } else {
                 mainCard
                 if context.isLarge && hasVisual {
@@ -1400,7 +1403,7 @@ struct TileButtonLabel: View {
             if button.isProminent {
                 shape.textBackdrop(style.accent, isAccented: style.isAccented, isProminent: true)
             } else {
-                shape.fill(style.panel)
+                shape.fill(style.panel).marksElement(.surface)
             }
         }
     }

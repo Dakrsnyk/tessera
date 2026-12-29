@@ -61,6 +61,7 @@ struct WidgetCanvas: View {
                     ContainerRelativeShape()
                         .fill(style.panel)
                         .styleDepth(style)
+                        .marksElement(.surface)
                 }
                 .padding(7)
         } else {

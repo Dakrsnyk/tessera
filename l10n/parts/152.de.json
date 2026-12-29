@@ -1,7 +1,6 @@
 {
  "Touche l'icône, le texte ou le graphique sur l'aperçu pour le changer directement.": "Tippe in der Vorschau auf Symbol, Text oder Diagramm, um es direkt zu ändern.",
  "Changer : %@": "Ändern: %@",
- "L'icône est masquée sur ce widget.": "Das Symbol ist in diesem Widget ausgeblendet.",
  "Icône d'origine": "Originalsymbol",
  "Couleur de l'icône": "Symbolfarbe",
  "Apparence de l'icône": "Aussehen des Symbols",
@@ -11,7 +10,7 @@
  "Nouveaux styles gratuits": "Neue kostenlose Stile",
  "Couleurs de %@": "Farben von %@",
  "Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas.": "Sie färbt Zahlen, Symbole, Diagramme und Rahmen. Der Hintergrund und der Rest des Stils bleiben gleich.",
- "Icônes, graphiques et surfaces": "Symbole, Diagramme und Flächen",
  "Jade poli": "Polierte Jade",
- "Icône personnalisée": "Eigenes Symbol"
+ "Icône personnalisée": "Eigenes Symbol",
+ "Autres couleurs": "Weitere Farben"
 }

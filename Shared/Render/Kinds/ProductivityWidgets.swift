@@ -173,7 +173,7 @@ struct HabitsWidgetView: View {
         }
         .padding(.trailing, 6)
         .frame(height: Self.headerHeight)
-        .background { RoundedRectangle(cornerRadius: s.radius(6), style: .continuous).fill(s.panel) }
+        .background { RoundedRectangle(cornerRadius: s.radius(6), style: .continuous).fill(s.panel).marksElement(.surface) }
     }
 
     /// The check of today: a filled disc when done, a ring when to do. It is the widget's button (its intent

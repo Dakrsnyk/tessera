@@ -593,6 +593,8 @@ final class StudioUITests: XCTestCase {
         let save = app.buttons["studio-save"]
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         XCTAssertFalse(save.label.hasPrefix("Débloquer"), save.label)
+        XCTAssertEqual(app.buttons["studio-text"].value as? String, "Premium", "« Texte » ne porte pas le logo Premium")
+        XCTAssertNotEqual(app.buttons["studio-colors"].value as? String, "Premium")
         snapshot("free-before")
         let icon = app.buttons["stage-element-icon-0"]
         XCTAssertTrue(icon.waitForExistence(timeout: 8), "L'icône de l'aperçu ne se touche pas")

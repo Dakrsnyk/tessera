@@ -13,6 +13,7 @@ enum StudioElement: String {
         case .icon: self = .icon
         case .text: self = .text
         case .chart: self = .chart
+        case .surface: self = .background
         }
     }
 
@@ -26,6 +27,12 @@ enum StudioElement: String {
         case .icon: .icon
         }
     }
+}
+
+/// What the preview draws of a widget: the Studio only offers the settings of what is there.
+struct StudioDrawn: Equatable {
+    let widget: UUID
+    let elements: Set<WidgetElement>
 }
 
 /// The touch zones over the preview, the smallest things on top: background, border, text, chart, icon. The one touched
@@ -161,17 +168,6 @@ struct StudioIconPanel: View {
             : design.options.iconSymbol
     }
 
-    private var isShown: Bool {
-        design.showsTitle && !design.style.isHidden("icon") && !design.style.isHidden("title") && design.effectiveStyle.iconStyle != .none
-    }
-
-    /// Shows the icon in a style that has none, or when it was hidden.
-    private func show() {
-        design.showsTitle = true
-        design.style.hidden.subtract(["icon", "title"])
-        if design.effectiveStyle.iconStyle == .none { design.style.iconStyle = .plain }
-    }
-
     private func pick(_ symbol: String?) {
         Haptics.tap()
         if design.isCombo {
@@ -180,22 +176,9 @@ struct StudioIconPanel: View {
         } else {
             design.options.iconSymbol = symbol
         }
-        if symbol != nil && !isShown { show() }
     }
 
     var body: some View {
-        if !isShown {
-            HStack(spacing: 12) {
-                StudioNote(text: tr("L'icône est masquée sur ce widget."), symbol: "eye.slash")
-                Spacer(minLength: 0)
-                Button(tr("Afficher")) {
-                    Haptics.tap()
-                    withAnimation { show() }
-                }
-                .font(.subheadline.weight(.semibold))
-                .accessibilityIdentifier("icon-show")
-            }
-        }
         StudioGroup(title: tr("Icône"), detail: partName, isPremium: !model.isPremium) {
             VStack(alignment: .leading, spacing: 12) {
                 FilterChip(title: tr("Icône d'origine"), symbol: "arrow.uturn.backward", isSelected: symbol == nil) { pick(nil) }
@@ -239,6 +222,7 @@ struct StudioIconPanel: View {
 /// The colors of the text, the same in « Texte » and in « Couleurs ».
 struct StudioTextColors: View {
     @Binding var design: WidgetDesign
+    let input: StudioInput
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -248,8 +232,10 @@ struct StudioTextColors: View {
                 StudioColorRow(title: tr("Texte"), hex: $design.style.textHex, fallback: style.primary)
                 Divider()
                 StudioColorRow(title: tr("Texte secondaire"), hex: $design.style.secondaryHex, fallback: style.secondary)
-                Divider()
-                StudioColorRow(title: tr("Chiffres"), hex: $design.style.numberHex, fallback: style.numberColor)
+                if input.hasFigures(design) {
+                    Divider()
+                    StudioColorRow(title: tr("Chiffres"), hex: $design.style.numberHex, fallback: style.numberColor)
+                }
             }
         }
     }

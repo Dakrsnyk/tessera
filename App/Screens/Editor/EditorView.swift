@@ -78,6 +78,8 @@ struct WidgetStudio: View {
     @State private var pickerBack: StudioPartsPanel = .list
     /// The widget inside opened last on the stage: its icon, text and chart can then be touched too.
     @State private var stagePart: Int?
+    /// What the preview draws of the widget.
+    @State private var drawn: StudioDrawn?
     /// After an edit of the widgets inside: the size that changed (with « Annuler »), or why nothing changed.
     @State private var comboNote: StudioComboNote?
     /// « Sur mon écran »: the widget on a Home Screen, at its real size.
@@ -159,7 +161,7 @@ struct WidgetStudio: View {
             // On the Lock Screen, iOS draws widgets in its own colors: « Contenu » alone, without the tools.
             // No steps: the tools only, « Contenu » being the last one (PDG, 2026-11-26).
             if !isLockScreen {
-                StudioSectionBar(sections: Self.styleTools(sections), selection: $section)
+                StudioSectionBar(sections: Self.styleTools(sections), selection: $section, marksPremium: !model.isPremium)
             }
             Divider()
             settings(input)
@@ -178,6 +180,7 @@ struct WidgetStudio: View {
             design: design, family: $family, payload: payload, isExample: !model.hasOwnData(for: design),
             selectedPart: chapter == .content ? shownPanel.partIndex : nil, onPart: stagePartAction,
             onElement: isLockScreen ? nil : { openElement($0, sections: sections) }, elementsPart: stagePart,
+            onDrawn: { if drawn != $0 { drawn = $0 } },
             isCompact: panelRaised, onExpand: { raisePanel(false) }
         ) {
             stageFooter
@@ -422,11 +425,12 @@ struct WidgetStudio: View {
         onClose()
     }
 
-    /// « Graphique » only for widgets that draw one, « Icône » only for those with an icon beside their title.
+    /// Only the tools of what the widget shows: « Graphique » when it draws one, « Icône » when it has one.
     private static func sections(for input: StudioInput, design: WidgetDesign) -> [StudioSection] {
         let chart: ChartFamily = input.tile?.visual.chartFamily ?? ChartFamily.none
-        let hasIcon = design.isCombo ? design.options.parts.contains { $0.kind.usesTileLayout } : design.kind.usesTileLayout
-        return StudioSection.allCases.filter { ($0 != .chart || chart != ChartFamily.none) && ($0 != .icon || hasIcon) }
+        let hasIcon = (design.isCombo ? design.options.parts.contains { $0.kind.usesTileLayout } : design.kind.usesTileLayout) && input.draws(.icon)
+        let hasChart = chart != ChartFamily.none && input.draws(.chart)
+        return StudioSection.allCases.filter { ($0 != .chart || hasChart) && ($0 != .icon || hasIcon) }
     }
 
     /// The tools: every section but « Taille », « Contenu » last.
@@ -517,7 +521,7 @@ struct WidgetStudio: View {
             let made = TileFactory.make(context)
             tile = made.empty == nil ? made : nil
         }
-        return StudioInput(payload: payload, family: gridFamily, tile: tile)
+        return StudioInput(payload: payload, family: gridFamily, tile: tile, drawn: drawn?.widget == design.id ? drawn?.elements : nil)
     }
 
     // MARK: Tools
@@ -668,7 +672,7 @@ struct WidgetStudio: View {
         case .colors:
             StudioColorsPanel(design: edited, input: input)
         case .text:
-            StudioTextPanel(design: edited)
+            StudioTextPanel(design: edited, input: input)
         case .icon:
             StudioIconPanel(design: edited, part: iconPart)
         case .background:

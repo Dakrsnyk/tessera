@@ -7,6 +7,8 @@ import SwiftUI
 /// A part of a widget that has its own tool in the Studio.
 enum WidgetElement: String, CaseIterable {
     case icon, text, chart
+    /// A card or a button of the widget: not touched on the preview, but its color is offered only when there is one.
+    case surface
 }
 
 struct WidgetElementMark {

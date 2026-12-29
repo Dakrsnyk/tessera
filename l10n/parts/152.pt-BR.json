@@ -1,7 +1,6 @@
 {
  "Touche l'icône, le texte ou le graphique sur l'aperçu pour le changer directement.": "Toque no ícone, no texto ou no gráfico da prévia para alterá-lo diretamente.",
  "Changer : %@": "Alterar: %@",
- "L'icône est masquée sur ce widget.": "O ícone está oculto neste widget.",
  "Icône d'origine": "Ícone original",
  "Couleur de l'icône": "Cor do ícone",
  "Apparence de l'icône": "Aparência do ícone",
@@ -11,7 +10,7 @@
  "Nouveaux styles gratuits": "Novos estilos gratuitos",
  "Couleurs de %@": "Cores de %@",
  "Elle colore les chiffres, les icônes, les graphiques et la bordure. Le fond et le reste du style ne changent pas.": "Ela colore os números, os ícones, os gráficos e a borda. O fundo e o resto do estilo não mudam.",
- "Icônes, graphiques et surfaces": "Ícones, gráficos e superfícies",
  "Jade poli": "Jade polido",
- "Icône personnalisée": "Ícone personalizado"
+ "Icône personnalisée": "Ícone personalizado",
+ "Autres couleurs": "Outras cores"
 }

@@ -467,7 +467,7 @@ private struct SizeSilhouette: View {
     }
 }
 
-/// Page 2: the categories of Ardane, with how many widgets each has at the size chosen.
+/// Page 2: the categories of Ardane that have widgets at the size chosen, by their name alone (PDG, 2026-12-29).
 private struct CreateCategoryPage: View {
     let format: WidgetFormat
     let onCategory: (CreateCategory) -> Void
@@ -486,7 +486,7 @@ private struct CreateCategoryPage: View {
                     ForEach(CreateCategory.all(preferred: model.profile.preferredSpaces)) { category in
                         let count = category == .photos ? 2 : category.kinds(for: format).count
                         if count > 0 {
-                            CategoryCard(category: category, count: count) { onCategory(category) }
+                            CategoryCard(category: category) { onCategory(category) }
                         }
                     }
                 }
@@ -501,7 +501,6 @@ private struct CreateCategoryPage: View {
 
 private struct CategoryCard: View {
     let category: CreateCategory
-    let count: Int
     let action: () -> Void
 
     var body: some View {
@@ -516,17 +515,13 @@ private struct CategoryCard: View {
                     .frame(width: 36, height: 36)
                     .background(Color(hex: category.colorHex), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(category.title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.primary)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.85)
-                    Text(Fmt.plural(count, tr("widget"), tr("widgets")))
-                        .font(.caption)
-                        .foregroundStyle(Color.secondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(category.title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.primary)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, 10)
             .frame(minHeight: 58)
