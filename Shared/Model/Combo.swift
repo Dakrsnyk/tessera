@@ -154,7 +154,7 @@ enum Fusion {
         guard let result = result(for: designs), let first = designs.first, let lead = result.parts.first else { return nil }
         var options = DesignOptions()
         options.parts = result.parts
-        return WidgetDesign(
+        var merged = WidgetDesign(
             name: result.parts.map(\.name).joined(separator: " + "),
             kind: lead.kind,
             themeID: first.themeID,
@@ -167,6 +167,9 @@ enum Fusion {
             options: options,
             format: result.format
         )
+        // The whole look: a free style merged without its settings would be a mix, which needs Premium.
+        merged.style = first.style.look
+        return merged
     }
 
     /// A background photo is copied under a new name: deleting the original widgets (which erases their
@@ -529,6 +532,8 @@ extension WidgetDesign {
         } else if let lead = outcome.parts.first {
             design.kind = lead.kind
             design.options.parts = outcome.parts
+            // The icon picked on the widget alone went with its part.
+            design.options.iconSymbol = nil
             design.format = outcome.format
             if followsParts { design.name = autoName(outcome.parts) }
         }

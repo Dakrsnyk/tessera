@@ -180,7 +180,9 @@ struct WidgetDesign: Codable, Identifiable, Hashable {
     }
 
     /// Whether the person picked the icon of the widget, or of one of the widgets inside.
-    private var usesCustomIcon: Bool { options.iconSymbol != nil || options.parts.contains { $0.options.iconSymbol != nil } }
+    private var usesCustomIcon: Bool {
+        isCombo ? options.parts.contains { $0.options.iconSymbol != nil } : options.iconSymbol != nil
+    }
 
     /// What a free user sees when a design uses Premium styling: same content, free look. A closed free style stays whole.
     func downgradedForFree() -> WidgetDesign {

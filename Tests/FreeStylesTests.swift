@@ -140,6 +140,21 @@ final class FreeStylesTests: XCTestCase {
         XCTAssertNil(design.downgradedForFree().options.iconSymbol)
     }
 
+    /// Réunis, deux widgets du même style gratuit restent dans ce style ; une icône choisie suit son widget.
+    func testMergedWidgetsKeepTheFreeStyle() throws {
+        let look = StyleCatalog.closedFree[0]
+        let small = [WidgetKind.caloriesLeft, .proteinLeft].map { look.applied(to: WidgetDesign(kind: $0, format: .small)) }
+        let merged = try XCTUnwrap(Fusion.merge(small))
+        XCTAssertEqual(merged.freeLook?.id, look.id)
+        XCTAssertFalse(merged.usesPremiumFeatures, "\(merged.premiumFeatures)")
+        var combo = merged
+        combo.options.parts[0].options.iconSymbol = "heart.fill"
+        XCTAssertTrue(combo.usesPremiumFeatures)
+        combo.options.parts[0].options.iconSymbol = nil
+        combo.options.iconSymbol = "heart.fill"
+        XCTAssertFalse(combo.usesPremiumFeatures, "L'icône du widget seul ne compte plus une fois réuni")
+    }
+
     /// Un style gratuit gardé dans « Mes styles », enregistré puis relu, reste gratuit.
     func testSavedAndReadAgain() throws {
         for look in StyleCatalog.closedFree {

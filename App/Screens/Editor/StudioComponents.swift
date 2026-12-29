@@ -447,9 +447,10 @@ struct StudioStage<Footer: View>: View {
 
     /// The elements of the widget over its background, or those of the widget inside opened last.
     @ViewBuilder private func elementZones(_ marks: [WidgetElementMark]) -> some View {
-        if let onElement, !family.isAccessory {
+        // Shrunk, the parts are too small for a finger: a touch brings the large widget back.
+        if let onElement, !family.isAccessory, !isCompact {
             if !design.isCombo {
-                StudioElementZones(marks: marks, showsSurface: !isCompact, hasBorder: design.effectiveStyle.border != .none,
+                StudioElementZones(marks: marks, showsSurface: true, hasBorder: design.effectiveStyle.border != .none,
                                    isOneBlock: !design.kind.usesTileLayout, onElement: onElement)
             } else if let elementsPart {
                 StudioElementZones(marks: marks, showsSurface: false, hasBorder: false, isOneBlock: false,

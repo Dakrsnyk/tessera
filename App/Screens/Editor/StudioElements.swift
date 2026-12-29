@@ -32,8 +32,7 @@ enum StudioElement: String {
 /// is ringed for a moment.
 struct StudioElementZones: View {
     let marks: [WidgetElementMark]
-    /// The background and the border can be touched too (not on the shrunk preview, where a touch beside the text brings
-    /// the large widget back, nor on a combined widget, whose background opens the widget touched).
+    /// The background and the border can be touched too (not on a combined widget, whose background opens the widget touched).
     let showsSurface: Bool
     let hasBorder: Bool
     /// A widget with its own arrangement (clock, calendar…) is one block of text.
@@ -151,6 +150,11 @@ struct StudioIconPanel: View {
     /// A free style in the free plan: every setting of its look is locked.
     private var isLocked: Bool { !model.isPremium && design.freeLook != nil }
 
+    /// A combined widget: which widget inside the icon is on.
+    private var partName: String? {
+        design.isCombo && design.options.parts.indices.contains(part) ? design.options.parts[part].name : nil
+    }
+
     private var symbol: String? {
         design.isCombo
             ? (design.options.parts.indices.contains(part) ? design.options.parts[part].options.iconSymbol : nil)
@@ -192,7 +196,7 @@ struct StudioIconPanel: View {
                 .accessibilityIdentifier("icon-show")
             }
         }
-        StudioGroup(title: tr("Icône"), isPremium: !model.isPremium) {
+        StudioGroup(title: tr("Icône"), detail: partName, isPremium: !model.isPremium) {
             VStack(alignment: .leading, spacing: 12) {
                 FilterChip(title: tr("Icône d'origine"), symbol: "arrow.uturn.backward", isSelected: symbol == nil) { pick(nil) }
                     .accessibilityIdentifier("icon-original")

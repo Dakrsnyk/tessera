@@ -409,7 +409,8 @@ enum ScreenshotMode {
                     model.saveStyle(named: "Mon thème", from: StylePreset.preset("midnight")?.applied(to: design) ?? design)
                 }
                 let opened = section.hasPrefix("main-") || section.hasPrefix("palette-") ? "colors" : section
-                router.openEditor(design, isNew: true, section: opened)
+                // « studio-free »: a widget already saved, since the free plan has no room left for a new one.
+                router.openEditor(design, isNew: section != "free", section: opened)
             }
             if screen.hasPrefix("pack-") {
                 router.tab = .explore

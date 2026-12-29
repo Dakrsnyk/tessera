@@ -63,7 +63,8 @@ extension StyleLook {
 
 extension WidgetDesign {
     private var closedVariant: StyleCatalog.ClosedVariant? {
-        StyleCatalog.closedVariants.first { $0.model.matches(self) }
+        // `matches` lets a person's photo stand for the background of the style: not here, a photo is Premium.
+        StyleCatalog.closedVariants.first { $0.model.background == background && $0.model.matches(self) }
     }
 
     /// The closed free style this widget wears, untouched but for its free color. Nil for every other look, the 4
