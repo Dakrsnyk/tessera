@@ -1790,7 +1790,10 @@ struct BarsChart: View {
         VStack(spacing: 4) {
             GeometryReader { geo in
                 // The values above the bars only when the chart is tall enough to keep real bars under them.
-                let labelled = showsValues && values.count <= 10 && geo.size.height >= 56
+                // And only when the longest one fits over its bar (« 94,9G » over eight bars in half a medium widget was cut).
+                let barWidth = (geo.size.width + gap) / CGFloat(max(values.count, 1)) - gap
+                let widest = values.map { ChartText.width(ChartText.short($0), size: 8) }.max() ?? 0
+                let labelled = showsValues && values.count <= 10 && geo.size.height >= 56 && widest * 0.6 <= barWidth
                 HStack(alignment: .bottom, spacing: gap) {
                     ForEach(Array(values.enumerated()), id: \.offset) { pair in
                         let ratio = max(0, pair.element) / top
@@ -1823,25 +1826,43 @@ struct BarsChart: View {
                 .lineLimit(1)
             }
             if !labels.isEmpty {
-                HStack(spacing: gap) {
-                    ForEach(Array(labels.enumerated()), id: \.offset) { pair in
-                        let shown = labels.count <= 8 || pair.offset == highlight
-                            // One in three, never against the highlighted day (« 12 » over « 13 »).
-                            || (pair.offset % 3 == 0 && abs(pair.offset - (highlight ?? -9)) >= 3)
-                        // In an overlay: a label wider than its bar (a day among thirty) must not widen the row.
-                        Color.clear
-                            .frame(maxWidth: .infinity, minHeight: 11, maxHeight: 11)
-                            .overlay {
-                                Text(shown ? pair.element : " ")
-                                    .font(style.text(9, pair.offset == highlight ? .bold : .regular))
-                                    .foregroundStyle(pair.offset == highlight ? style.primary : style.secondary)
-                                    .lineLimit(1)
-                                    .fixedSize()
-                            }
+                GeometryReader { geo in
+                    let step = labelStep(pitch: (geo.size.width + gap) / CGFloat(labels.count))
+                    HStack(spacing: gap) {
+                        ForEach(Array(labels.enumerated()), id: \.offset) { pair in
+                            // In an overlay: a label wider than its bar (a day among thirty) must not widen the row.
+                            Color.clear
+                                .frame(maxWidth: .infinity, minHeight: 11, maxHeight: 11)
+                                .overlay {
+                                    Text(showsLabel(pair.offset, step: step) ? pair.element : " ")
+                                        .font(style.text(9, pair.offset == highlight ? .bold : .regular))
+                                        .foregroundStyle(pair.offset == highlight ? style.primary : style.secondary)
+                                        .lineLimit(1)
+                                        .fixedSize()
+                                }
+                        }
                     }
                 }
+                .frame(height: 11)
             }
         }
+    }
+
+    /// Up to eight labels: all of them, or one in two (three…) when they are wider than their bar (« T1 24 », « janv. » in
+    /// half a medium widget). More: one in three.
+    private func labelStep(pitch: CGFloat) -> Int {
+        guard labels.count <= 8 else { return 3 }
+        let widest = labels.map { ChartText.width($0, size: 9) }.max() ?? 0
+        guard pitch > 0, widest > pitch else { return 1 }
+        return min(labels.count, Int((widest / pitch).rounded(.up)))
+    }
+
+    private func showsLabel(_ index: Int, step: Int) -> Bool {
+        if index == highlight { return true }
+        // Up to eight, counted from the highlighted one, or from the last (the most recent).
+        guard labels.count > 8 else { return abs(index - (highlight ?? labels.count - 1)) % step == 0 }
+        // One in three, never against the highlighted day (« 12 » over « 13 »).
+        return index % step == 0 && abs(index - (highlight ?? -9)) >= step
     }
 
     @ViewBuilder private func bar(isHighlight: Bool, radius: CGFloat) -> some View {

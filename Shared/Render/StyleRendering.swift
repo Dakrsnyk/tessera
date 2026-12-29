@@ -757,10 +757,20 @@ enum ChartText {
     /// A short number for chart labels: 1 234 → "1,2k", 12.5 → "12,5".
     static func short(_ value: Double) -> String {
         let magnitude = abs(value)
+        if magnitude >= 1_000_000_000 { return decimal(value / 1_000_000_000) + "G" }
         if magnitude >= 1_000_000 { return decimal(value / 1_000_000) + "M" }
         if magnitude >= 1_000 { return decimal(value / 1_000) + "k" }
         if magnitude >= 100 || value == value.rounded() { return String(Int(value.rounded())) }
         return decimal(value)
+    }
+
+    /// About how wide a label is, estimated and never measured: a Japanese sign is as wide as its size, a letter or a
+    /// figure a little over half of it, a point or a space less.
+    static func width(_ text: String, size: CGFloat) -> CGFloat {
+        text.unicodeScalars.reduce(0) { total, scalar in
+            let share: CGFloat = scalar.value >= 0x2E80 ? 1 : (".,' \u{00A0}\u{202F}".unicodeScalars.contains(scalar) ? 0.3 : 0.56)
+            return total + share * size
+        }
     }
 
     private static func decimal(_ value: Double) -> String {

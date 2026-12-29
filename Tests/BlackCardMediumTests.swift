@@ -53,25 +53,67 @@ final class BlackCardMediumTests: XCTestCase {
         XCTAssertEqual(SegmentsChart.named(Array(parts.prefix(1)), limit: 3, largest: true), [0])
     }
 
+    /// Les graphiques en demi-largeur les plus serrés, au plus petit iPhone (2026-12-29) : huit trimestres d'une grande
+    /// société, des montants longs, quatre habitudes. Une image par style : « serre-… ».
+    func testCapturesTheTightestCharts() throws {
+        let looks = [("sombre", "dark"), ("noire", "prime-carte-noire"), ("hud", "jeu-hud"),
+                     ("ocean", "nat-ocean"), ("jaune", "brut-jaune")]
+        for (name, id) in looks {
+            let look = try XCTUnwrap(StyleCatalog.look(id), id)
+            var pictures: [UIImage] = []
+            for kind in [WidgetKind.companyRevenue, .companySnapshot, .mrr, .revenueTrend, .habits, .spendingByCategory] {
+                let design = look.applied(to: WidgetDesign(kind: kind))
+                var payload = SamplePayload.make(for: design)
+                for index in payload.domains.companies.indices {
+                    payload.domains.companies[index].quarterlyRevenue = (0..<8).map { quarter in
+                        FinancialPeriod(label: "T\(quarter % 4 + 1) 20\(24 + quarter / 4)", end: Date(), value: 94_900_000_000 + Double(quarter) * 7_300_000_000)
+                    }
+                }
+                pictures.append(try picture(design, payload, size: CGSize(width: 321, height: 148)))
+            }
+            let sheet = VStack(spacing: 6) { ForEach(pictures.indices, id: \.self) { Image(uiImage: pictures[$0]).resizable().frame(width: 321, height: 148) } }
+                .padding(6).background(Color.gray)
+            let renderer = ImageRenderer(content: sheet)
+            renderer.scale = 2
+            let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+            attachment.name = "serre-\(name)"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
+    /// Les étiquettes des graphiques : un milliard s'écrit « G », et une étiquette longue prend plus de place qu'un jour.
+    func testChartLabelsStayShort() {
+        XCTAssertEqual(ChartText.short(94_900_000_000).last, "G")
+        XCTAssertEqual(ChartText.short(94_900_000).last, "M")
+        XCTAssertLessThan(ChartText.short(94_900_000_000).count, 6)
+        XCTAssertGreaterThan(ChartText.width("T1 24", size: 9), 18)
+        XCTAssertLessThan(ChartText.width("L", size: 9), 18)
+    }
+
     private func blackCard(_ kind: WidgetKind) throws -> WidgetDesign {
         try XCTUnwrap(StyleCatalog.look("prime-carte-noire")).applied(to: WidgetDesign(kind: kind))
     }
 
     private func capture(_ design: WidgetDesign, _ payload: WidgetPayload, name: String) throws {
         for size in [CGSize(width: 364, height: 170), CGSize(width: 321, height: 148)] {
-            let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
-            let widget = WidgetCanvas(design: design, family: .systemMedium, date: Date(), payload: payload,
-                                      isPremium: true, isInteractive: false)
-                .frame(width: size.width, height: size.height)
-                .containerShape(shape)
-                .background(DesignBackground(design: design))
-                .clipShape(shape)
-            let renderer = ImageRenderer(content: widget)
-            renderer.scale = 3
-            let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+            let attachment = XCTAttachment(image: try picture(design, payload, size: size))
             attachment.name = "carte-noire-\(name)-\(Int(size.width))"
             attachment.lifetime = .keepAlways
             add(attachment)
         }
+    }
+
+    private func picture(_ design: WidgetDesign, _ payload: WidgetPayload, size: CGSize) throws -> UIImage {
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        let widget = WidgetCanvas(design: design, family: .systemMedium, date: Date(), payload: payload,
+                                  isPremium: true, isInteractive: false)
+            .frame(width: size.width, height: size.height)
+            .containerShape(shape)
+            .background(DesignBackground(design: design))
+            .clipShape(shape)
+        let renderer = ImageRenderer(content: widget)
+        renderer.scale = 3
+        return try XCTUnwrap(renderer.uiImage)
     }
 }
