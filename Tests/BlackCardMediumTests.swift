@@ -114,6 +114,8 @@ final class BlackCardMediumTests: XCTestCase {
                 let places = SeriesLineChart.labelPlaces(values, first: texts.0, last: texts.1, in: rect, height: size.height)
                 let boxes = [places.first.map { SeriesLineChart.labelBox(texts.0, at: $0) },
                              places.last.map { SeriesLineChart.labelBox(texts.1, at: $0) }].compactMap { $0 }
+                let frame = CGRect(origin: .zero, size: size).insetBy(dx: -0.6, dy: -0.6)
+                XCTAssertTrue(boxes.allSatisfy { frame.contains($0) }, "Une valeur sort du cadre : \(values)")
                 if boxes.count == 2 { XCTAssertFalse(boxes[0].intersects(boxes[1]), "Les deux valeurs se chevauchent : \(values)") }
                 let low = values.min() ?? 0, range = max((values.max() ?? 0) - low, 0.000_001)
                 for step in 0...600 {
