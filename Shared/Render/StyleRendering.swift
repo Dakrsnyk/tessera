@@ -817,6 +817,9 @@ struct SeriesLineChart: View {
             }
             GeometryReader { geo in
                 let rect = CGRect(origin: .zero, size: geo.size).insetBy(dx: showsEndDot || showsEndValue ? 4 : 0, dy: lineWidth)
+                let firstText = showsStartValue ? values.first.map { ChartText.short($0) } : nil
+                let lastText = showsEndValue ? values.last.map { ChartText.short($0) } : nil
+                let places = Self.labelPlaces(values, first: firstText, last: lastText, in: rect, height: geo.size.height)
                 ZStack(alignment: .topLeading) {
                     if fillOpacity > 0 {
                         SparklineShape(values: values, closed: true)
@@ -833,19 +836,17 @@ struct SeriesLineChart: View {
                             .fill(style.chart)
                             .frame(width: lineWidth * 2.6, height: lineWidth * 2.6)
                             .position(end)
-                        if showsEndValue, let last = values.last {
-                            Text(ChartText.short(last))
-                                .font(style.text(9, .bold).monospacedDigit())
-                                .foregroundStyle(style.primary)
-                                .fixedSize()
-                                .position(labelPoint(ChartText.short(last), at: end, towards: -1, in: rect, height: geo.size.height)
-                                          ?? CGPoint(x: max(12, end.x - 12), y: max(6, end.y - 9)))
-                        }
                     }
-                    // Beside the start of the line, never on the line itself; not written when there is no such place.
-                    if showsStartValue, let start = startPoint(in: rect), let first = values.first,
-                       let place = labelPoint(ChartText.short(first), at: start, towards: 1, in: rect, height: geo.size.height) {
-                        Text(ChartText.short(first))
+                    // Beside the ends of the line, never on the line itself nor on each other; not written without such a place.
+                    if let last = lastText, let place = places.last {
+                        Text(last)
+                            .font(style.text(9, .bold).monospacedDigit())
+                            .foregroundStyle(style.primary)
+                            .fixedSize()
+                            .position(place)
+                    }
+                    if let first = firstText, let place = places.first {
+                        Text(first)
                             .font(style.text(9, .medium).monospacedDigit())
                             .foregroundStyle(style.secondary)
                             .fixedSize()
@@ -864,37 +865,49 @@ struct SeriesLineChart: View {
         return last
     }
 
-    /// The place of a value near one end of the line, clear of the line over the whole width of the text: above or under
-    /// the end, else a little further (`towards`: 1 to the right, −1 to the left) where the line has moved away.
-    private func labelPoint(_ text: String, at end: CGPoint, towards side: CGFloat, in rect: CGRect, height: CGFloat) -> CGPoint? {
-        let half = ChartText.width(text, size: 9) / 2 + 1
-        let bottom = max(6, height - 6)
-        for step in 0...9 {
-            let x = end.x + side * (half + CGFloat(step) * 4)
-            guard x - half >= rect.minX - 4, x + half <= rect.maxX + 4 else { return nil }
-            let line = [-1, -0.5, 0, 0.5, 1].compactMap { lineHeight(at: x + half * $0, in: rect) }
-            guard let top = line.min(), let low = line.max() else { return nil }
-            // Just above or just under the line there, the nearest to its end.
-            let free = [top - 7, low + 7].filter { $0 >= 6 && $0 <= bottom }
-            if let y = free.min(by: { abs($0 - end.y) < abs($1 - end.y) }) { return CGPoint(x: x, y: y) }
+    /// The places of the first and the last value: clear of the line and of each other, nil when there is no such place.
+    static func labelPlaces(_ values: [Double], first: String?, last: String?, in rect: CGRect, height: CGFloat) -> (first: CGPoint?, last: CGPoint?) {
+        guard values.count > 1, rect.width > 0, rect.height > 0, let low = values.min(), let high = values.max() else { return (nil, nil) }
+        let range = max(high - low, 0.000_001)
+        let spacing = rect.width / CGFloat(values.count - 1)
+        let heights = values.map { rect.maxY - CGFloat(($0 - low) / range) * rect.height }
+
+        /// The height of the line at an abscissa, straight between its points.
+        func line(at x: CGFloat) -> CGFloat {
+            let position = min(max(0, (x - rect.minX) / spacing), CGFloat(values.count - 1))
+            let index = min(Int(position), values.count - 2)
+            return heights[index] + (heights[index + 1] - heights[index]) * (position - CGFloat(index))
         }
-        return nil
+
+        /// Above or under the end, else a little further (`side`: 1 to the right, −1 to the left) where the line has moved away.
+        func place(_ text: String, from end: CGPoint, side: CGFloat, avoiding other: CGRect?) -> CGPoint? {
+            let half = ChartText.width(text, size: 9) / 2 + 1
+            for step in 0...9 {
+                let x = end.x + side * (half + CGFloat(step) * 4)
+                guard x - half >= rect.minX - 4, x + half <= rect.maxX + 4 else { return nil }
+                // Straight between its points, the line is highest and lowest at the sides of the text or at a point between them.
+                let between = heights.indices.filter { abs(rect.minX + CGFloat($0) * spacing - x) < half }.map { heights[$0] }
+                let under = between + [line(at: x - half), line(at: x + half)]
+                guard let top = under.min(), let bottom = under.max() else { return nil }
+                let free = [top - 7, bottom + 7].filter { y in
+                    y >= 6 && y <= max(6, height - 6) && !(other?.intersects(labelBox(text, at: CGPoint(x: x, y: y))) ?? false)
+                }
+                if let y = free.min(by: { abs($0 - end.y) < abs($1 - end.y) }) { return CGPoint(x: x, y: y) }
+            }
+            return nil
+        }
+
+        let lastPlace = last.flatMap { place($0, from: CGPoint(x: rect.maxX, y: heights[heights.count - 1]), side: -1, avoiding: nil) }
+        var taken: CGRect?
+        if let last, let lastPlace { taken = labelBox(last, at: lastPlace) }
+        let firstPlace = first.flatMap { place($0, from: CGPoint(x: rect.minX, y: heights[0]), side: 1, avoiding: taken) }
+        return (firstPlace, lastPlace)
     }
 
-    /// The height of the line at an abscissa, straight between its points.
-    private func lineHeight(at x: CGFloat, in rect: CGRect) -> CGFloat? {
-        guard values.count > 1, rect.width > 0, let low = values.min(), let high = values.max() else { return nil }
-        let range = max(high - low, 0.000_001)
-        let position = min(max(0, (x - rect.minX) / rect.width), 1) * CGFloat(values.count - 1)
-        let index = min(Int(position), values.count - 2)
-        let value = values[index] + (values[index + 1] - values[index]) * Double(position - CGFloat(index))
-        return rect.maxY - CGFloat((value - low) / range) * rect.height
-    }
-
-    private func startPoint(in rect: CGRect) -> CGPoint? {
-        guard values.count > 1, let low = values.min(), let high = values.max(), let first = values.first else { return nil }
-        let range = max(high - low, 0.000_001)
-        return CGPoint(x: rect.minX, y: rect.maxY - CGFloat((first - low) / range) * rect.height)
+    /// The room a value takes around its center.
+    static func labelBox(_ text: String, at center: CGPoint) -> CGRect {
+        let width = ChartText.width(text, size: 9) + 2
+        return CGRect(x: center.x - width / 2, y: center.y - 5.5, width: width, height: 11)
     }
 
     private func endPoint(in rect: CGRect) -> CGPoint? {
