@@ -11,6 +11,9 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 - 15 styles de la bibliothèque offerts en gratuit, en modèles fermés (`Shared/Model/FreeStyles.swift`) : entiers, dans leurs couleurs ou dans une des 8 couleurs gratuites ; tout autre réglage de look demande Premium, à l'enregistrement et à l'affichage.
 - Studio : bouton du bas doré quand il faut Premium ; aperçu cliquable (icône, texte, graphique, bordure, fond) ; outil « Icône » ; couleurs du texte dans « Texte » et dans « Couleurs ».
 - 45 fonds (141 en tout, 36 gratuits), 17 accueils (67), widgets moyens corrigés pour tous les styles (`TileView.putsChartBeside`), rangée « Nouveaux styles gratuits » dans le Store et le Studio.
+- Sur TestFlight le 2026-12-29 : build 870 (interne, Premium débloqué) et build 872 (sans Premium), même code d'app. Le build 867 est remplacé.
+- **Vérifié par la CI** : run 52567276297, 1 919 tests réussis, 0 échec, dont la visite de tout le Store sans Premium ; captures du Store, du Studio et des widgets moyens relues.
+- Reste : captures dans les 6 langues ; essai du PDG sur iPhone (dont la mémoire de l'extension widget, non mesurée) ; soumission à Apple seulement à son accord.
 
 ## 2026-12-22 : Carte noire, widgets moyens illisibles
 - Épargne, Calories et Dépenses en moyen : l'anneau ou la barre des catégories passe à droite du chiffre, avec la hauteur qui reste sous le titre. Les autres anneaux et barres de Carte noire en moyen suivent (Protéines, Projet, Macros…), même dans une rangée moyenne d'un widget combiné. Petits et grands formats et autres styles : inchangés, `Tests/BlackCardMediumTests.swift` le vérifie pour les 504 styles.
