@@ -28,25 +28,70 @@ final class BlackCardMediumTests: XCTestCase {
     }
 
     /// Images « carte-noire-… » dans report/tests/ : en français, à la taille des aperçus et à celle du plus petit iPhone.
-    func testCapturesTheThreeMediumWidgets() throws {
-        let look = try XCTUnwrap(StyleCatalog.look("prime-carte-noire"))
-        for kind in [WidgetKind.savingsGoal, .caloriesLeft, .spendingByCategory] {
-            let design = look.applied(to: WidgetDesign(kind: kind))
-            for size in [CGSize(width: 364, height: 170), CGSize(width: 321, height: 148)] {
-                let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
-                let widget = WidgetCanvas(design: design, family: .systemMedium, date: Date(), payload: SamplePayload.make(for: design),
-                                          isPremium: true, isInteractive: false)
-                    .frame(width: size.width, height: size.height)
-                    .containerShape(shape)
-                    .background(DesignBackground(design: design))
-                    .clipShape(shape)
-                let renderer = ImageRenderer(content: widget)
-                renderer.scale = 3
-                let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
-                attachment.name = "carte-noire-\(kind.rawValue)-\(Int(size.width))"
-                attachment.lifetime = .keepAlways
-                add(attachment)
+    func testCapturesTheMediumWidgets() throws {
+        for kind in [WidgetKind.savingsGoal, .caloriesLeft, .spendingByCategory, .allocation, .investments] {
+            let design = try blackCard(kind)
+            try capture(design, SamplePayload.make(for: design), name: kind.rawValue)
+        }
+    }
+
+    /// « Placements » et « Répartition » tels qu'un utilisateur les remplit (2026-12-23) : un nom long, un gain de plus d'un
+    /// million, un placement sans prix, des prix jamais chargés. La note de « Placements » passe alors sur deux lignes au
+    /// plus petit iPhone.
+    func testCapturesThePlacementsOfAPerson() throws {
+        let holdings = [
+            Holding(kind: .etf, name: "Vanguard S&P 500 UCITS ETF", symbol: "VFV", quantity: 12_000, costBasis: 480_000, manualPrice: 165.4),
+            Holding(kind: .crypto, name: "Bitcoin", symbol: "bitcoin", quantity: 4.2, costBasis: 150_000),
+            Holding(kind: .stock, name: "Exemple Inc.", symbol: "SANSPRIX", quantity: 100, costBasis: 82_000),
+            Holding(kind: .cash, name: "Liquidités", symbol: "CAD", quantity: 21_500, costBasis: 21_500),
+        ]
+        for kind in [WidgetKind.investments, .allocation] {
+            let design = try blackCard(kind)
+            var payload = SamplePayload.make(for: design)
+            payload.domains.portfolio.holdings = holdings
+            try capture(design, payload, name: "\(kind.rawValue)-sans-prix")
+            payload.domains.prices = PriceBook()
+            try capture(design, payload, name: "\(kind.rawValue)-jamais-charge")
+            if kind == .investments {
+                // La note de deux lignes est bien celle que ces captures montrent.
+                let note = try XCTUnwrap(MoneyTiles.investments(payload.domains, currency: "CAD").footnote)
+                XCTAssertGreaterThan(note.count, 60)
+                // « Épaisseur » du Studio au maximum : deux noms sous la barre au lieu de trois, jamais sur la note.
+                var thick = design
+                thick.style.chartThickness = 2.5
+                try capture(thick, payload, name: "investments-barre-epaisse")
             }
+        }
+    }
+
+    /// « 70 %, en crypto » : la légende nomme toujours la part dont parle le chiffre. Ailleurs, l'ordre ne change pas.
+    func testTheLegendNamesTheLargestParts() {
+        let parts = [10.0, 20, 70, 5].map { TileSegment(label: "\($0)", value: $0, colorHex: "3366FF") }
+        XCTAssertEqual(SegmentsChart.named(parts, limit: 2, largest: true), [1, 2])
+        XCTAssertEqual(SegmentsChart.named(parts, limit: 3, largest: true), [0, 1, 2])
+        XCTAssertEqual(SegmentsChart.named(parts, limit: 2, largest: false), [0, 1])
+        XCTAssertEqual(SegmentsChart.named(Array(parts.prefix(1)), limit: 3, largest: true), [0])
+    }
+
+    private func blackCard(_ kind: WidgetKind) throws -> WidgetDesign {
+        try XCTUnwrap(StyleCatalog.look("prime-carte-noire")).applied(to: WidgetDesign(kind: kind))
+    }
+
+    private func capture(_ design: WidgetDesign, _ payload: WidgetPayload, name: String) throws {
+        for size in [CGSize(width: 364, height: 170), CGSize(width: 321, height: 148)] {
+            let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+            let widget = WidgetCanvas(design: design, family: .systemMedium, date: Date(), payload: payload,
+                                      isPremium: true, isInteractive: false)
+                .frame(width: size.width, height: size.height)
+                .containerShape(shape)
+                .background(DesignBackground(design: design))
+                .clipShape(shape)
+            let renderer = ImageRenderer(content: widget)
+            renderer.scale = 3
+            let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+            attachment.name = "carte-noire-\(name)-\(Int(size.width))"
+            attachment.lifetime = .keepAlways
+            add(attachment)
         }
     }
 }
