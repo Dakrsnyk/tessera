@@ -838,16 +838,18 @@ struct SeriesLineChart: View {
                                 .font(style.text(9, .bold).monospacedDigit())
                                 .foregroundStyle(style.primary)
                                 .fixedSize()
-                                .position(x: max(12, end.x - 12), y: max(6, end.y - 9))
+                                .position(labelPoint(ChartText.short(last), at: end, towards: -1, in: rect, height: geo.size.height)
+                                          ?? CGPoint(x: max(12, end.x - 12), y: max(6, end.y - 9)))
                         }
                     }
-                    if showsStartValue, let start = startPoint(in: rect), let first = values.first {
-                        // Under the line when it starts high, above it when it starts low: never on the line itself.
+                    // Beside the start of the line, never on the line itself; not written when there is no such place.
+                    if showsStartValue, let start = startPoint(in: rect), let first = values.first,
+                       let place = labelPoint(ChartText.short(first), at: start, towards: 1, in: rect, height: geo.size.height) {
                         Text(ChartText.short(first))
                             .font(style.text(9, .medium).monospacedDigit())
                             .foregroundStyle(style.secondary)
                             .fixedSize()
-                            .position(x: start.x + 12, y: min(max(6, start.y < rect.midY ? start.y + 9 : start.y - 9), max(6, geo.size.height - 6)))
+                            .position(place)
                     }
                 }
             }
@@ -860,6 +862,33 @@ struct SeriesLineChart: View {
         guard let last = values.last else { return nil }
         if last == 0, values.count > 2, let lastData = values.dropLast().last(where: { $0 != 0 }) { return lastData }
         return last
+    }
+
+    /// The place of a value near one end of the line, clear of the line over the whole width of the text: above or under
+    /// the end, else a little further (`towards`: 1 to the right, −1 to the left) where the line has moved away.
+    private func labelPoint(_ text: String, at end: CGPoint, towards side: CGFloat, in rect: CGRect, height: CGFloat) -> CGPoint? {
+        let half = ChartText.width(text, size: 9) / 2 + 1
+        let bottom = max(6, height - 6)
+        let heights = [end.y - 9, end.y + 9].map { min(max(6, $0), bottom) }
+        for step in 0...9 {
+            let x = end.x + side * (half + CGFloat(step) * 4)
+            guard x - half >= rect.minX - 4, x + half <= rect.maxX + 4 else { return nil }
+            let line = [-1, -0.5, 0, 0.5, 1].compactMap { lineHeight(at: x + half * $0, in: rect) }
+            for y in heights where line.allSatisfy({ $0 >= y + 7 }) || line.allSatisfy({ $0 <= y - 7 }) {
+                return CGPoint(x: x, y: y)
+            }
+        }
+        return nil
+    }
+
+    /// The height of the line at an abscissa, straight between its points.
+    private func lineHeight(at x: CGFloat, in rect: CGRect) -> CGFloat? {
+        guard values.count > 1, rect.width > 0, let low = values.min(), let high = values.max() else { return nil }
+        let range = max(high - low, 0.000_001)
+        let position = min(max(0, (x - rect.minX) / rect.width), 1) * CGFloat(values.count - 1)
+        let index = min(Int(position), values.count - 2)
+        let value = values[index] + (values[index + 1] - values[index]) * Double(position - CGFloat(index))
+        return rect.maxY - CGFloat((value - low) / range) * rect.height
     }
 
     private func startPoint(in rect: CGRect) -> CGPoint? {
