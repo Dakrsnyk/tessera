@@ -1852,7 +1852,8 @@ struct BarsChart: View {
     /// half a medium widget). More: one in three.
     private func labelStep(pitch: CGFloat) -> Int {
         guard labels.count <= 8 else { return 3 }
-        let widest = labels.map { ChartText.width($0, size: 9) }.max() ?? 0
+        // Three points between two labels, so that they never touch.
+        let widest = (labels.map { ChartText.width($0, size: 9) }.max() ?? 0) + 3
         guard pitch > 0, widest > pitch else { return 1 }
         return min(labels.count, Int((widest / pitch).rounded(.up)))
     }
