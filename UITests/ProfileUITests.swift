@@ -370,13 +370,15 @@ final class ProfileUITests: XCTestCase {
         for name in ["widgets", "screens", "icons", "wallpapers", "styles", "themes", "packs", "combos"] {
             let shortcut = app.buttons["store-go-\(name)"]
             var swipes = 0
-            // The row of shortcuts scrolls sideways.
-            while swipes < 6, !(shortcut.exists && shortcut.isHittable) {
+            // The row of shortcuts scrolls sideways. A shortcut outside the screen is told by its frame: asking whether
+            // it is hittable fails the test.
+            func isOnScreen() -> Bool { shortcut.exists && shortcut.frame.midX > 20 && shortcut.frame.midX < app.frame.width - 20 }
+            while swipes < 8, !isOnScreen() {
                 let row = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 330, dy: shortcut.frame.midY))
                 row.press(forDuration: 0.05, thenDragTo: row.withOffset(CGVector(dx: -220, dy: 0)))
                 swipes += 1
             }
-            XCTAssertTrue(shortcut.isHittable, "Raccourci « \(name) » introuvable")
+            XCTAssertTrue(isOnScreen(), "Raccourci « \(name) » introuvable")
             shortcut.tap()
             sleep(3)
             XCTAssertEqual(app.state, .runningForeground, "L'app s'est fermée dans « \(name) »")
