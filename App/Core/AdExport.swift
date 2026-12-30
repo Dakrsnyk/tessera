@@ -83,7 +83,13 @@ enum AdExport {
     private static func perform(_ job: AdJob) async throws -> AdOutcome {
         // `courses=forest`: the demo courses drawn in other colors for this job only (StudentState.adCourseColors).
         if let name = job.string("courses") {
-            guard let colors = StudentState.adCourseColors(named: name) else { throw AdFailure("unknown course colors « \(name) »") }
+            // `courses=HEX|HEX|HEX|HEX` (launch film, 2026-12-29): the color of each demo course, in the order of the sample, as picked
+            // for it in the app.
+            let picked = name.split(separator: "|").map { String($0).uppercased() }
+            let demo = ["3366FF", "D6409F", "F2A33A", "1E9E75"]
+            let custom: [String: String]? = picked.count == demo.count && picked.allSatisfy { isHex($0) }
+                ? Dictionary(uniqueKeysWithValues: zip(demo, picked)) : nil
+            guard let colors = custom ?? StudentState.adCourseColors(named: name) else { throw AdFailure("unknown course colors « \(name) »") }
             StudentState.adCourseColors = colors
         }
         defer { StudentState.adCourseColors = nil }
@@ -370,6 +376,13 @@ enum AdExport {
         if let goals = job.string("goals") {
             guard goals == "app" else { throw AdFailure("unknown goals « \(goals) » (app)") }
             payload.domains.nutrition.goals = SharedStore.shared.state(NutritionState.self).goals
+        }
+        // favorites=banana|latte|almonds (launch film, 2026-12-29): the favorite foods of the person, first on the buttons of « Quick add ».
+        if let list = job.string("favorites") {
+            let ids = list.split(separator: "|").map(String.init)
+            let foods = ids.compactMap { FoodDatabase.item($0) ?? FoodDatabase.item("builtin.\($0)") }
+            guard !foods.isEmpty, foods.count == ids.count else { throw AdFailure("favorites « \(list) »: ids of FoodDatabase, separated by |") }
+            payload.domains.nutrition.favorites = foods
         }
         // meals=none (ads, 2026-12-07): the day without any meal; food=id:g|id:g: then this lunch of the food table noted now
         // (AdMeals), so that two meals of the same calories leave the same « Calories left » (« Same calories. Not the same protein. »).
