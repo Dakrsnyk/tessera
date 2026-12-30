@@ -135,7 +135,7 @@ struct TileView: View {
             if layout == .vertical || layout == .list { return true }
             if tile.footnote != nil || hasButtons { return false }
             switch layout {
-            case .minimal, .centered, .split: return true
+            case .minimal, .centered, .split: return linesFitInAColumn
             case .data: return linesFitAsFigures(.data) && !(hasDetail && tile.rows.count > 3)
             case .cards: return hasRows ? linesFitAsFigures(.cards) && mainCardHoldsItsTexts : !(hasVisual && hasDetail)
             case .horizontal: return !hasRows && !hasDetail && (!hasVisual || tile.visual.progressValue != nil || tile.visual.seriesValues != nil)
@@ -144,6 +144,7 @@ struct TileView: View {
         }
         if layout == .vertical { return true }
         if fillsHeight && hasRows { return false }
+        if [.minimal, .centered, .split].contains(layout), !linesFitInAColumn { return false }
         switch layout {
         case .data:
             // Two figures a row, then the detail, the chart, the buttons and the note.
@@ -158,6 +159,18 @@ struct TileView: View {
             return used <= room
         case .cards: return ownLines <= 4 && tile.footnote == nil && !hasButtons && linesFitAsFigures(.cards) && !(hasVisual && hasDetail && !hasRows)
         default: return true
+        }
+    }
+
+    /// Half the width (Minimal, Focus, Deux colonnes) holds the names of the lines whole. Up to three lines have a second
+    /// one for a long name; more don't (« iShares Cor… »).
+    private var linesFitInAColumn: Bool {
+        guard tile.rows.count > 3 else { return true }
+        let size: CGFloat = context.isLarge || (s.showsDetails && tile.rows.contains { $0.detail != nil }) ? 13 : 12
+        let letter = CGFloat(s.options.textScale) * face.letter
+        return tile.rows.prefix(max(ownLines, 4)).allSatisfy { row in
+            let mark: CGFloat = row.isDone != nil || row.symbol != nil ? 25 : (row.colorHex != nil ? 14 : 0)
+            return Self.units(row.title) * size * letter * 0.85 + Self.units(row.value ?? "") * (size - 1) * letter * 0.9 + 6 + mark <= 130
         }
     }
 
@@ -222,7 +235,8 @@ struct TileView: View {
             used = 21 + (tile.buttons.isEmpty ? 0 : buttonsCost + (hasVisual && isTimer ? 13 : 0))
         } else {
             limit = hasVisual ? 5 : 8
-            used = 37 + (hasValue ? 48 : 0) + (tile.caption == nil ? 0 : 15) + (tile.detail != nil && s.showsDetails ? 14 : 0)
+            used = 37 + (!hasValue ? 0 : (valueIsWords ? 34.5 * CGFloat(min(3, max(1, (tile.value.count + 11) / 12))) : 48))
+                + (tile.caption == nil ? 0 : 15) + (tile.detail != nil && s.showsDetails ? 14 : 0)
                 + (hasVisual ? (isSegments ? 24 : 96) : 0) + buttonsCost + footnoteCost
         }
         var left = (context.isLarge ? 296 : 118) - used
@@ -267,7 +281,13 @@ struct TileView: View {
     private func figureHeight(_ size: CGFloat, width: CGFloat) -> CGFloat {
         guard hasValue else { return 0 }
         let points = size * CGFloat(s.options.valueScale) * (valueIsWords ? 0.72 : 1)
-        guard valueIsWords, tile.timer == nil else { return points * face.line }
+        if tile.timer != nil { return points * face.line }
+        guard valueIsWords else {
+            // A number is whole on its line, with its unit (« 17… », « 1 1… kcal »).
+            let number = Self.units(tile.value) * points * face.letter * 1.08
+            let unit = tile.unit.map { Self.units($0) * max(11, size * 0.38) * CGFloat(s.options.textScale) * face.letter * 1.15 + unitGap } ?? 0
+            return number + unit > width ? .infinity : points * face.line
+        }
         let letter = points * face.letter * 1.15
         var lines: CGFloat = 1
         var x: CGFloat = 0
@@ -614,6 +634,7 @@ struct TileView: View {
         return TileVisualView(visual: tile.visual, context: context, compact: compact, ringHex: tile.ringHex,
                               // A large widget's lines name the parts whatever the chart: its legend covered them.
                               namedByRows: namedByRows || (context.isLarge && isSegments && !tile.rows.isEmpty), legendLines: legendLines)
+            .frame(idealHeight: TileProbe.chartHeight)
             .privacySensitive(tile.isSensitive)
             .styleDepth(s)
             .marksElement(.chart)
@@ -985,7 +1006,7 @@ struct TileView: View {
         // The chart gives height to the widget's own lines, then the figure does.
         let smallUsed = headerCost + valueCost(largest) + captionCost(captionLines) + 4 * gap
         let standard: CGFloat = context.isSmall ? smallChartHeight(30, used: smallUsed) : (context.isLarge ? (tile.rows.isEmpty ? 120 : 80) : 42)
-        let chartHeight: CGFloat = !showsChart ? 0 : (named ? 14 : (context.isLarge ? min(standard, max(48, room - fixed - 36)) : standard))
+        let chartHeight: CGFloat = !showsChart ? 0 : (named ? 14 : min(standard, max(context.isLarge ? 48 : 26, room - fixed - (context.isLarge ? 36 : 26))))
         let size = figureSize(largest, width: width, height: max(20, room - fixed - chartHeight))
         let used = headerCost + figureHeight(size, width: width) + captionCost(captionLines) + (context.isSmall ? 0 : detailCost + footnoteCost)
             + chartHeight + buttonsCost + gap * 6
@@ -1507,6 +1528,7 @@ struct TileView: View {
                         .padding(.horizontal, context.isSmall ? 12 : 16)
                 })
                 .styleDepth(s)
+                .frame(idealHeight: TileProbe.chartHeight)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .marksElement(.chart)
             } else if hasVisual {
@@ -2947,6 +2969,15 @@ enum TileProbe {
     nonisolated(unsafe) static var isOn = false
     nonisolated(unsafe) static var parts: Set<String> = []
     #endif
+
+    /// A ring without a height takes its width: the tests measure the texts with a chart as short as it can be read.
+    static var chartHeight: CGFloat? {
+        #if DEBUG
+        return isOn ? 26 : nil
+        #else
+        return nil
+        #endif
+    }
 
     static func note(_ part: Part) {
         #if DEBUG
