@@ -4326,3 +4326,10 @@ live fv-live-1 from=90 to=84 routine=Upper%20body exercise=Bench%20press set=4 s
 live fv-live-orchid-0 state=ready routine=Upper%20body exercise=Bench%20press set=3 sets=4 load=8%20%C3%97%20135%20lb done=5 total=12 restTotal=90 bg=real scheme=dark style=orchid scale=6
 live fv-live-clear-0 state=ready routine=Upper%20body exercise=Bench%20press set=3 sets=4 load=8%20%C3%97%20135%20lb done=5 total=12 restTotal=90 bg=clear scheme=dark style=amethyst scale=6
 only fv-cal-s-0 fv-cal-s-1 fv-cal-m-0 fv-cal-m-1 fv-ajout-m-0 fv-ajout-m-1 fv-voyage-m fv-serie-s fv-semaine-l fv-semaine-m fv-seance-m fv-v-cours fv-v-semaine fv-v-cal fv-v-cal-rond fv-v-macros fv-v-cours-ligne fv-live-0 fv-live-1 fv-live-orchid-0 fv-live-clear-0
+# Film de lancement (30 déc.) : la même matinée à 10 h 41 (cours suivant à 13 h, séance en cours), et les deux widgets moyens en deux colonnes.
+widget fw-v-semaine kind=timetable family=rect scale=8 scheme=dark date=2026-11-19 time=10:41 clock=12
+widget fw-v-cours kind=nextClass family=rect scale=8 scheme=dark date=2026-11-19 time=10:41 clock=12
+widget fw-voyage-split kind=savingsGoal family=medium scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=10:41 clock=12 saved=2150 layout=split
+widget fw-ajout-split-0 kind=quickFood family=medium scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds layout=split
+widget fw-ajout-split-1 kind=quickFood family=medium scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=banana:120 foodmeal=snack layout=split
+only fw-v-semaine fw-v-cours fw-voyage-split fw-ajout-split-0 fw-ajout-split-1
