@@ -526,3 +526,10 @@ q4-studio-aura-matcha studio-style -screenshotStudioKind habits -screenshotStudi
 q4-studio-ballet-rose studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioLook ballet-rose -screenshotLights 1 -screenshotAppearance dark
 q4-studio-carbon studio-style -screenshotStudioKind habits -screenshotStudioFormat medium -screenshotStudioTheme carbon -screenshotLights 1 -screenshotAppearance dark
 only q4-create q4-creator q4-studio-plain q4-studio-aura-matcha q4-studio-ballet-rose q4-studio-carbon
+
+# Film de lancement avec voix off (demande du PDG, 2026-12-29) : le scan d'un croissant, écran de résultat et caméra de la version 1.3.0
+film-scan-croissant-sombre scan-recap-photo -screenshotScanFood croissant:60 -screenshotAppearance dark
+film-scan-croissant scan-recap-photo -screenshotScanFood croissant:60
+film-scan-camera-sombre scan-frame -screenshotAppearance dark
+film-scan-camera-blanc-sombre scan-frame -marketingScreen white -screenshotAppearance dark
+only film-scan-croissant-sombre film-scan-croissant film-scan-camera-sombre film-scan-camera-blanc-sombre

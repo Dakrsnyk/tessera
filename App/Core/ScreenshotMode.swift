@@ -644,6 +644,12 @@ struct NutritionScreenshotStage: View {
     /// thigh on rice with eggplant and a tomato-cucumber salad of the Nutrition ad (Pexels 34453034, 2026-11-20).
     static func demoRecap(photo: Bool) -> ScanRecap {
         if photo {
+            // `-screenshotScanFood apple:180` (launch film, 2026-12-29): these foods of the table instead of the dish below.
+            if let text = UserDefaults.standard.string(forKey: "screenshotScanFood"), let items = AdMeals.items(text) {
+                return ScanRecap(proposals: items.map { item in
+                    MealProposal(food: item.food, grams: item.grams, confidence: 0.94, label: item.food.id.replacingOccurrences(of: "builtin.", with: ""))
+                })
+            }
             var proposals: [MealProposal] = []
             for (id, grams, confidence) in [("chickenthigh", 180.0, 0.94), ("rice", 180.0, 0.91), ("eggplant", 60.0, 0.87), ("tomato", 90.0, 0.89), ("cucumber", 70.0, 0.86)] {
                 // The ids of the table are « builtin.<id> » (a bare id finds nothing: the recap was empty).
