@@ -320,6 +320,12 @@ enum AdExport {
                 payload.content.habits[index].colorHex = hex.uppercased()
             }
         }
+        // habitnames=A|B|C (launch film, 2026-12-29): the name of each habit of the sample, as typed for it in the app.
+        if let names = job.string("habitnames") {
+            for (index, name) in names.split(separator: "|").map(String.init).enumerated() where payload.content.habits.indices.contains(index) {
+                payload.content.habits[index].name = name
+            }
+        }
         // todo=N (ads, 2026-11-20): the last N habits done today unchecked, the Habits widget as it is just before a tap.
         if let todo = job.args["todo"].flatMap(Int.init), todo > 0 {
             for index in payload.content.habits.indices.filter({ payload.content.habits[$0].isDone(on: MK.now) }).suffix(todo) {
@@ -373,7 +379,9 @@ enum AdExport {
         }
         if let list = job.string("food") {
             guard let items = AdMeals.items(list) else { throw AdFailure("food « \(list) »: id:grams of FoodDatabase, separated by |") }
-            AdMeals.log(items, into: &payload.domains.nutrition, now: MK.now)
+            // foodmeal=breakfast (launch film, 2026-12-29): in this meal of the day instead of the lunch.
+            guard let slot = MealType(rawValue: job.string("foodmeal") ?? "lunch") else { throw AdFailure("foodmeal: breakfast, lunch, dinner or snack") }
+            AdMeals.log(items, into: &payload.domains.nutrition, now: MK.now, meal: slot)
         }
         // units=imperial (ads, 2026-12-26): the loads in pounds, as the app shows them once set so (metric, the sample's default).
         if let raw = job.string("units") {
@@ -1084,8 +1092,8 @@ enum AdMeals {
         state.entries.removeAll { DateMath.isSameDay($0.date, now) }
     }
 
-    static func log(_ items: [(food: FoodItem, grams: Double)], into state: inout NutritionState, now: Date) {
-        for item in items { state.log(item.food, grams: item.grams, meal: .lunch, at: now) }
+    static func log(_ items: [(food: FoodItem, grams: Double)], into state: inout NutritionState, now: Date, meal: MealType = .lunch) {
+        for item in items { state.log(item.food, grams: item.grams, meal: meal, at: now) }
     }
 }
 

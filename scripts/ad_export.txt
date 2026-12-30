@@ -4253,44 +4253,44 @@ widget k4-gla-clock13-m kind=clock family=medium scale=4 look=glacier date=2026-
 widget k4-opa-clock13-m kind=clock family=medium scale=4 look=opale date=2026-12-28 time=13:00 clock=12
 widget k4-mad-clock13-m kind=clock family=medium scale=4 look=mademoiselle date=2026-12-28 time=13:00 clock=12
 only k4-rub-clock05-m k4-rub-clock06-m k4-rub-clock07-m k4-rub-clock08-m k4-rub-clock09-m k4-rub-clock10-m k4-rub-clock11-m k4-rub-clock14-m k4-rub-clock11-s k4-rub-workout-s k4-rub-habits-s k4-rub-timetable-s k4-rub-calendar-s k4-lai-clock05-m k4-lai-clock06-m k4-lai-clock07-m k4-lai-clock08-m k4-lai-clock09-m k4-lai-clock10-m k4-lai-clock11-m k4-lai-clock14-m k4-lai-clock12-s k4-lai-workout-s k4-lai-habits-s k4-lai-timetable-s k4-lai-calendar-s k4-opa-clock05-m k4-opa-clock06-m k4-opa-clock07-m k4-opa-clock08-m k4-opa-clock09-m k4-opa-clock11-m k4-opa-clock12-m k4-opa-clock14-m k4-opa-clock10-s k4-opa-workout-s k4-opa-habits-s k4-opa-timetable-s k4-opa-calendar-s k4-mad-clock05-m k4-mad-clock06-m k4-mad-clock07-m k4-mad-clock08-m k4-mad-clock09-m k4-mad-clock10-m k4-mad-clock11-m k4-mad-clock12-m k4-mad-clock14-s k4-mad-workout-s k4-mad-habits-s k4-mad-timetable-s k4-mad-calendar-s k4-cig-clock05-m k4-cig-clock06-m k4-cig-clock07-m k4-cig-clock09-m k4-cig-clock10-m k4-cig-clock11-m k4-cig-clock12-m k4-cig-clock14-m k4-cig-clock08-s k4-cig-workout-s k4-cig-habits-s k4-cig-timetable-s k4-cig-calendar-s k4-joa-clock05-m k4-joa-clock06-m k4-joa-clock07-m k4-joa-clock08-m k4-joa-clock09-m k4-joa-clock10-m k4-joa-clock12-m k4-joa-clock14-m k4-joa-clock11-s k4-joa-workout-s k4-joa-habits-s k4-joa-timetable-s k4-joa-calendar-s k4-cri-clock05-m k4-cri-clock06-m k4-cri-clock07-m k4-cri-clock08-m k4-cri-clock09-m k4-cri-clock10-m k4-cri-clock11-m k4-cri-clock12-m k4-cri-clock14-m k4-cri-clock10-s k4-cri-workout-s k4-cri-habits-s k4-cri-timetable-s k4-cri-calendar-s k4-gal-clock05-m k4-gal-clock06-m k4-gal-clock07-m k4-gal-clock08-m k4-gal-clock09-m k4-gal-clock10-m k4-gal-clock11-m k4-gal-clock12-m k4-gal-clock07-s k4-gal-workout-s k4-gal-habits-s k4-gal-timetable-s k4-gal-calendar-s k4-gui-clock05-m k4-gui-clock07-m k4-gui-clock08-m k4-gui-clock09-m k4-gui-clock10-m k4-gui-clock11-m k4-gui-clock12-m k4-gui-clock14-m k4-gui-clock06-s k4-gui-workout-s k4-gui-habits-s k4-gui-timetable-s k4-gui-calendar-s k4-gla-clock05-m k4-gla-clock06-m k4-gla-clock08-m k4-gla-clock09-m k4-gla-clock10-m k4-gla-clock11-m k4-gla-clock12-m k4-gla-clock14-m k4-gla-clock07-s k4-gla-workout-s k4-gla-habits-s k4-gla-timetable-s k4-gla-calendar-s k4-lav-clock05-m k4-lav-clock06-m k4-lav-clock07-m k4-lav-clock08-m k4-lav-clock10-m k4-lav-clock11-m k4-lav-clock12-m k4-lav-clock14-m k4-lav-clock09-s k4-lav-workout-s k4-lav-habits-s k4-lav-timetable-s k4-lav-calendar-s k4-gal-clock0709-m k4-gal-clock0718-m k4-gal-clock0727-m k4-gal-clock0736-m k4-cri-clock0709-m k4-cri-clock0718-m k4-cri-clock0727-m k4-cri-clock0736-m k4-mad-clock0709-m k4-mad-clock0718-m k4-mad-clock0727-m k4-mad-clock0736-m k4-gla-clock0709-m k4-gla-clock0718-m k4-gla-clock0727-m k4-gla-clock0736-m k4-lai-clock13-m k4-rub-clock13-m k4-cig-clock13-m k4-gui-clock13-m k4-gla-clock13-m k4-opa-clock13-m k4-mad-clock13-m
-# Film de lancement avec voix off (demande du PDG, 2026-12-29) : un seul style noir a filet argent, avant et apres chaque appui, tres haute definition
-widget film-cal-m-0 kind=caloriesLeft family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=15:40
-widget film-cal-m-1 kind=caloriesLeft family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=15:40 food=apple:180
-widget film-cal-s-0 kind=caloriesLeft family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=15:40
-widget film-cal-s-1 kind=caloriesLeft family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=15:40 food=apple:180
-widget film-macros-m-0 kind=macros family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=15:40
-widget film-macros-m-1 kind=macros family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=15:40 food=apple:180
-widget film-set-m-0 kind=nextSet family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper setsdone=1 rest=0
-widget film-set-m-1 kind=nextSet family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper setsdone=2 rest=120 frames=3
-widget film-set-l-0 kind=nextSet family=large scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper setsdone=1 rest=0
-widget film-set-l-1 kind=nextSet family=large scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper setsdone=2 rest=120 frames=3
-widget film-rest-s kind=restTimer family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper setsdone=2 rest=120 frames=10
-widget film-rest-m kind=restTimer family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper setsdone=2 rest=120 frames=6
-widget film-workout-m kind=todaysWorkout family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10
-widget film-workout-m-go kind=todaysWorkout family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper
-widget film-wmonth-s kind=workoutMonth family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial
-widget film-tstreak-s kind=trainingStreak family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial
-widget film-habits-s-0 kind=habits family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=21:30 todo=1
-widget film-habits-s-1 kind=habits family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=21:30
-widget film-habits-m-0 kind=habits family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=21:30 todo=1
-widget film-habits-m-1 kind=habits family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=21:30
-widget film-habits-l-0 kind=habits family=large scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=21:30 todo=1
-widget film-habits-l-1 kind=habits family=large scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=21:30
-widget film-tasks-s-0 kind=tasks family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41
-widget film-tasks-s-1 kind=tasks family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41 done=1
-widget film-tasks-m-0 kind=tasks family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41
-widget film-tasks-m-1 kind=tasks family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41 done=1
-widget film-hstreak-s kind=habitStreak family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial
-widget film-tt-l kind=timetable family=large scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41 courses=steel
-widget film-tt-l-mono kind=timetable family=large scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41 courses=mono
-widget film-tt-m kind=timetable family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41 courses=steel
-widget film-next-s kind=nextClass family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41 courses=steel
-widget film-upnext-m kind=upNext family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41
-widget film-calendar-l kind=calendar family=large scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41
-widget film-save-s kind=savingsGoal family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial
-widget film-budget-s kind=budgetLeft family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial
-widget film-focus-s kind=focus family=small scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=09:41
-widget film-cal-m-acc kind=caloriesLeft family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=15:40 accent=E0559A
-widget film-habits-m-acc kind=habits family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=21:30 accent=E0559A
-widget film-set-m-acc kind=nextSet family=medium scale=8 look=prime-carte-noire date=2026-12-30 clock=12 units=imperial time=18:10 fitness=upper setsdone=1 rest=0 accent=E0559A
-only film-cal-m-0 film-cal-m-1 film-cal-s-0 film-cal-s-1 film-macros-m-0 film-macros-m-1 film-set-m-0 film-set-m-1 film-set-l-0 film-set-l-1 film-rest-s film-rest-m film-workout-m film-workout-m-go film-wmonth-s film-tstreak-s film-habits-s-0 film-habits-s-1 film-habits-m-0 film-habits-m-1 film-habits-l-0 film-habits-l-1 film-tasks-s-0 film-tasks-s-1 film-tasks-m-0 film-tasks-m-1 film-hstreak-s film-tt-l film-tt-l-mono film-tt-m film-next-s film-upnext-m film-calendar-l film-save-s film-budget-s film-focus-s film-cal-m-acc film-habits-m-acc film-set-m-acc
+
+# Film de lancement avec voix off (demande du PDG, 2026-12-29) : un seul style, « Black chrome », la même journée du réveil au soir, avant et après chaque appui
+widget film-cal-m-matin-0 kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 meals=none
+widget film-cal-m-matin-1 kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:05 meals=none food=avocado:100 foodmeal=breakfast
+widget film-cal-m-soir kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30
+widget film-cal-s-matin-0 kind=caloriesLeft family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 meals=none
+widget film-cal-s-matin-1 kind=caloriesLeft family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:05 meals=none food=avocado:100 foodmeal=breakfast
+widget film-cal-s-soir kind=caloriesLeft family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30
+widget film-macros-m-1 kind=macros family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:05 meals=none food=avocado:100 foodmeal=breakfast
+widget film-habits-s-matin kind=habits family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF todo=3
+widget film-habits-s-soir-0 kind=habits family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF todo=1
+widget film-habits-s-soir-1 kind=habits family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF
+widget film-tasks-s-0 kind=tasks family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 tasks=*Buy%20groceries|*Book%20the%20dentist|Call%20Mom
+widget film-tasks-s-1 kind=tasks family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 tasks=*Buy%20groceries|*Book%20the%20dentist|*Call%20Mom
+widget film-habits-m-matin kind=habits family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF todo=3
+widget film-habits-m-soir-0 kind=habits family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF todo=1
+widget film-habits-m-soir-1 kind=habits family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF
+widget film-tasks-m-0 kind=tasks family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 tasks=*Buy%20groceries|*Book%20the%20dentist|Call%20Mom
+widget film-tasks-m-1 kind=tasks family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 tasks=*Buy%20groceries|*Book%20the%20dentist|*Call%20Mom
+widget film-set-m-0 kind=nextSet family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=1 rest=0
+widget film-set-m-1 kind=nextSet family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=2 rest=120 frames=4
+widget film-set-s-0 kind=nextSet family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=1 rest=0
+widget film-rest-s kind=restTimer family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=2 rest=120 frames=8
+widget film-rest-s-pret kind=restTimer family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=1 rest=0
+widget film-rest-m kind=restTimer family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=2 rest=120 frames=4
+widget film-workout-m kind=todaysWorkout family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:05 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25
+widget film-wmonth-s kind=workoutMonth family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20
+widget film-tstreak-s kind=trainingStreak family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20
+widget film-semaine-l-indigo kind=timetable family=large scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=17:05 courses=indigo
+widget film-semaine-l-steel kind=timetable family=large scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=17:05 courses=steel
+widget film-semaine-l-mono kind=timetable family=large scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=17:05 courses=mono
+widget film-semaine-m kind=timetable family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 courses=indigo
+widget film-cours-s kind=nextClass family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 courses=indigo
+widget film-upnext-m kind=upNext family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02
+widget film-upnext-s kind=upNext family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02
+widget film-hstreak-s kind=habitStreak family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF
+widget film-save-s kind=savingsGoal family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial
+widget film-budget-s kind=budgetLeft family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial
+widget film-focus-s kind=focus family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02
+widget film-clock-s kind=clock family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02
+only film-cal-m-matin-0 film-cal-m-matin-1 film-cal-m-soir film-cal-s-matin-0 film-cal-s-matin-1 film-cal-s-soir film-macros-m-1 film-habits-s-matin film-habits-s-soir-0 film-habits-s-soir-1 film-tasks-s-0 film-tasks-s-1 film-habits-m-matin film-habits-m-soir-0 film-habits-m-soir-1 film-tasks-m-0 film-tasks-m-1 film-set-m-0 film-set-m-1 film-set-s-0 film-rest-s film-rest-s-pret film-rest-m film-workout-m film-wmonth-s film-tstreak-s film-semaine-l-indigo film-semaine-l-steel film-semaine-l-mono film-semaine-m film-cours-s film-upnext-m film-upnext-s film-hstreak-s film-save-s film-budget-s film-focus-s film-clock-s
