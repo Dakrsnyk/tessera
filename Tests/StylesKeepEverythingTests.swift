@@ -33,6 +33,7 @@ final class StylesKeepEverythingTests: XCTestCase {
         XCTAssertGreaterThan(looks.count, 20)
         var missing: [String] = []
         var tall: [String] = []
+        var tight: [(over: CGFloat, kind: WidgetKind, look: StyleLook)] = []
         var checked = 0
         for kind in WidgetKind.allCases {
             let base = WidgetDesign(kind: kind)
@@ -48,7 +49,10 @@ final class StylesKeepEverythingTests: XCTestCase {
                     let styled = draw(look.applied(to: base), payload, family)
                     let lost = own.parts.subtracting(styled.parts).sorted()
                     if !lost.isEmpty { missing.append("\(kind.rawValue) · \(look.id) (\(look.style.layout.rawValue)) : \(lost.joined(separator: ", "))") }
-                    if styled.height > limit { tall.append("\(kind.rawValue) · \(look.id) (\(look.style.layout.rawValue)) : \(Int(styled.height)) > \(Int(limit))") }
+                    if styled.height > limit {
+                        tall.append("\(kind.rawValue) · \(look.id) (\(look.style.layout.rawValue)) : \(Int(styled.height)) > \(Int(limit))")
+                        tight.append((styled.height - limit, kind, look))
+                    }
                 }
             }
         }
@@ -58,6 +62,38 @@ final class StylesKeepEverythingTests: XCTestCase {
         list.name = "infos-liste-\(family)"
         list.lifetime = .keepAlways
         add(list)
+        // Les plus serrés, dessinés à la taille du plus petit iPhone : c'est l'image qui dit si un texte est coupé.
+        let sorted = tight.sorted { $0.over > $1.over }
+        let others = Array(sorted.dropFirst(30))
+        let step = max(1, others.count / 30)
+        for (name, items) in [("pires", Array(sorted.prefix(30))), ("autres", Array(stride(from: 0, to: others.count, by: step).prefix(30).map { others[$0] }))] where !items.isEmpty {
+            let size = CGSize(width: family == .systemSmall ? 148 : 321, height: family == .systemLarge ? 332 : 148)
+            let pictures = try items.map { item -> UIImage in
+                let base = WidgetDesign(kind: item.kind)
+                return try picture(item.look.applied(to: base), SamplePayload.make(for: base), family, size)
+            }
+            let names = items.map { "\($0.kind.rawValue) · \($0.look.id) +\(Int($0.over))" }
+            let columns = family == .systemSmall ? 6 : 4
+            let sheet = VStack(alignment: .leading, spacing: 6) {
+                ForEach(Array(stride(from: 0, to: pictures.count, by: columns)), id: \.self) { start in
+                    HStack(alignment: .top, spacing: 6) {
+                        ForEach(Array(start..<min(start + columns, pictures.count)), id: \.self) { index in
+                            VStack(alignment: .leading, spacing: 1) {
+                                Image(uiImage: pictures[index]).resizable().frame(width: size.width, height: size.height)
+                                Text(names[index]).font(.system(size: 8)).lineLimit(1).frame(width: size.width, alignment: .leading)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(6).background(Color.gray)
+            let renderer = ImageRenderer(content: sheet)
+            renderer.scale = 1.5
+            let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+            attachment.name = "infos-serres-\(name)-\(family)"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
         XCTAssertTrue(missing.isEmpty, "\(missing.count) informations perdues, dont \(missing.prefix(8))")
         XCTAssertTrue(tall.isEmpty, "\(tall.count) widgets plus hauts que leur place, dont \(tall.prefix(8))")
     }

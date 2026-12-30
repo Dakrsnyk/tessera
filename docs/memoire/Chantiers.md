@@ -6,7 +6,14 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
-## 2026-12-29 : version 1.3.0 soumise à Apple (build 880, en attente de vérification)
+## 2026-12-30 : toutes les informations restent dans chaque style (version 1.3.1 en préparation)
+- Demande du PDG (captures : « Séance du jour » sans ses exercices en Océan et Carte Noire, « Calories » sans ses repas, « Full b… » coupé), pour tous les types de widgets et les 3 tailles.
+- `TileView` : `keepsEverything` compare chaque mise en page à ce que le widget montre par lui-même (`ownLines`, légende, détail, graphique, boutons, note) ; sinon la version complète (`completeMedium`, `verticalStack`). Tailles calculées d'après la police et les marges du style (`FaceSize`, `room`), jamais mesurées par SwiftUI.
+- Étiquette « Exemple » sortie du widget dans le Studio, les packs et les espaces.
+- Test `Tests/StylesKeepEverythingTests.swift` : tous les widgets × 3 tailles × les 10 mises en page ; planches « infos-… » dans le rapport CI.
+- Reste : tests sans échec, planches relues, TestFlight. Envoi à Apple seulement à l'accord du PDG.
+
+## 2026-12-29 : version 1.3.0 en vente (build 880, visible sur l'App Store le 2026-12-30)
 - « Go » du PDG le 2026-12-29 sur la liste de `docs/design/2026-12-29-mise-a-jour-1.3/README.md`. Accord d'envoi du PDG le 29 déc. ; 1926 tests réussis ; sortie automatique dès qu'Apple accepte. Ensuite : prévenir la session Marketing (description de la pub violette, fond « Night and storm 19 »).
 - 15 styles de la bibliothèque offerts en gratuit, en modèles fermés (`Shared/Model/FreeStyles.swift`) : entiers, dans leurs couleurs ou repeints dans une des 8 couleurs gratuites, fond compris ; tout autre réglage de look demande Premium, à l'enregistrement et à l'affichage.
 - Studio : bouton du bas doré quand il faut Premium ; aperçu cliquable (icône, texte, graphique, bordure, fond) ; outil « Icône » ; couleurs du texte dans « Texte » et dans « Couleurs ».
