@@ -23,13 +23,13 @@ from check_internal_build import call, token
 
 WHATS_NEW = {
     "fr": "Nouveautés de la 1.3 :\n"
-          "• 15 styles de plus sont gratuits : Halo, Carte Noire, Noir et Or, 8 bits, Néon pluie, Océan, Forêt profonde et d'autres, chacun dans 8 couleurs.\n"
+          "• 15 styles de plus sont gratuits : Halo, Carte Noire, Noir et Or, 8 bits, Néon pluie, Océan, Forêt profonde et d'autres, chacun dans 8 couleurs qui changent tout le widget.\n"
           "• Modifie ton widget en le touchant : l'icône, le texte, le graphique, la bordure ou le fond ouvre directement son réglage.\n"
           "• Choisis l'icône de chaque widget, sa couleur, sa forme et sa taille.\n"
           "• 17 nouveaux écrans d'accueil et 45 nouveaux fonds d'écran.\n"
           "• Widgets moyens plus lisibles dans de nombreux styles, et corrections.",
     "en": "What's new in 1.3:\n"
-          "• 15 more styles are free: Halo, Black Card, Black and Gold, 8-bit, Neon rain, Ocean, Deep forest and more, each in 8 colors.\n"
+          "• 15 more styles are free: Halo, Black Card, Black and Gold, 8-bit, Neon rain, Ocean, Deep forest and more, each in 8 colors that change the whole widget.\n"
           "• Edit your widget by touching it: its icon, text, chart, border or background opens the right setting.\n"
           "• Choose the icon of each widget, its color, shape and size.\n"
           "• 17 new Home Screens and 45 new wallpapers.\n"
