@@ -379,9 +379,16 @@ enum AdExport {
         }
         if let list = job.string("food") {
             guard let items = AdMeals.items(list) else { throw AdFailure("food « \(list) »: id:grams of FoodDatabase, separated by |") }
-            // foodmeal=breakfast (launch film, 2026-12-29): in this meal of the day instead of the lunch.
-            guard let slot = MealType(rawValue: job.string("foodmeal") ?? "lunch") else { throw AdFailure("foodmeal: breakfast, lunch, dinner or snack") }
-            AdMeals.log(items, into: &payload.domains.nutrition, now: MK.now, meal: slot)
+            // foodmeal=breakfast (launch film, 2026-12-29): in this meal of the day instead of the lunch; one meal for every food, or one
+            // per food (foodmeal=breakfast|lunch|dinner), for a whole day of meals.
+            let names = (job.string("foodmeal") ?? "lunch").split(separator: "|")
+            let slots = names.compactMap { MealType(rawValue: String($0)) }
+            guard slots.count == names.count, slots.count == 1 || slots.count == items.count else {
+                throw AdFailure("foodmeal: breakfast, lunch, dinner or snack, one for all or one per food")
+            }
+            for (index, item) in items.enumerated() {
+                AdMeals.log([item], into: &payload.domains.nutrition, now: MK.now, meal: slots.count == 1 ? slots[0] : slots[index])
+            }
         }
         // units=imperial (ads, 2026-12-26): the loads in pounds, as the app shows them once set so (metric, the sample's default).
         if let raw = job.string("units") {

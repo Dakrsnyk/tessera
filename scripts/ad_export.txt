@@ -4256,7 +4256,7 @@ only k4-rub-clock05-m k4-rub-clock06-m k4-rub-clock07-m k4-rub-clock08-m k4-rub-
 
 # Film de lancement avec voix off (demande du PDG, 2026-12-29) : un seul style, « Black chrome », la même journée du réveil au soir, avant et après chaque appui
 widget film-cal-m-matin-0 kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 meals=none
-widget film-cal-m-matin-1 kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:05 meals=none food=avocado:100 foodmeal=breakfast
+widget film-cal-m-matin-1 kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:41 meals=none food=croissant:60 foodmeal=breakfast
 widget film-cal-m-soir kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30
 widget film-cal-s-matin-0 kind=caloriesLeft family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02 meals=none
 widget film-cal-s-matin-1 kind=caloriesLeft family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:05 meals=none food=avocado:100 foodmeal=breakfast
@@ -4293,4 +4293,11 @@ widget film-save-s kind=savingsGoal family=small scale=8 look=cyber-chrome-noir 
 widget film-budget-s kind=budgetLeft family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial
 widget film-focus-s kind=focus family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02
 widget film-clock-s kind=clock family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=07:02
-only film-cal-m-matin-0 film-cal-m-matin-1 film-cal-m-soir film-cal-s-matin-0 film-cal-s-matin-1 film-cal-s-soir film-macros-m-1 film-habits-s-matin film-habits-s-soir-0 film-habits-s-soir-1 film-tasks-s-0 film-tasks-s-1 film-habits-m-matin film-habits-m-soir-0 film-habits-m-soir-1 film-tasks-m-0 film-tasks-m-1 film-set-m-0 film-set-m-1 film-set-s-0 film-rest-s film-rest-s-pret film-rest-m film-workout-m film-wmonth-s film-tstreak-s film-semaine-l-indigo film-semaine-l-steel film-semaine-l-mono film-semaine-m film-cours-s film-upnext-m film-upnext-s film-hstreak-s film-save-s film-budget-s film-focus-s film-clock-s
+widget film-cal-m-nuit kind=caloriesLeft family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 meals=none food=croissant:60|chicken:150|rice:200|broccoli:100|salmon:150|potato:200|greenbeans:100 foodmeal=breakfast|lunch|lunch|lunch|dinner|dinner|dinner
+widget film-set-s-1 kind=nextSet family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=2 rest=120 frames=4
+widget film-workout-m-1 kind=todaysWorkout family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=1 rest=0
+widget film-workout-m-2 kind=todaysWorkout family=medium scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=12:20 fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25 setsdone=2 rest=120 frames=2
+widget film-cours-s-nuit kind=nextClass family=small scale=8 look=cyber-chrome-noir date=2026-12-14 clock=12 units=imperial time=21:30 courses=indigo
+widget film-cours-s-demain kind=nextClass family=small scale=8 look=cyber-chrome-noir date=2026-12-15 clock=12 units=imperial time=07:02 courses=indigo
+widget film-habits-s-demain kind=habits family=small scale=8 look=cyber-chrome-noir date=2026-12-15 clock=12 units=imperial time=07:02 habitnames=Meditate|Reading|Call%20Mom habitcolors=5B7CFF|A06BFF|C9C6FF todo=3
+only film-cal-m-matin-1 film-cal-m-nuit film-set-s-1 film-workout-m-1 film-workout-m-2 film-cours-s-nuit film-cours-s-demain film-habits-s-demain
