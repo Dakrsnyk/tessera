@@ -6,8 +6,8 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
-## 2026-12-29 : version 1.3.0 en préparation (branche `maj-1.3`)
-- « Go » du PDG le 2026-12-29 sur la liste de `docs/design/2026-12-29-mise-a-jour-1.3/README.md`. Rien ne part à la vérification d'Apple sans un autre accord.
+## 2026-12-29 : version 1.3.0 soumise à Apple (build 880, en attente de vérification)
+- « Go » du PDG le 2026-12-29 sur la liste de `docs/design/2026-12-29-mise-a-jour-1.3/README.md`. Accord d'envoi du PDG le 29 déc. ; 1926 tests réussis ; sortie automatique dès qu'Apple accepte. Ensuite : prévenir la session Marketing (description de la pub violette, fond « Night and storm 19 »).
 - 15 styles de la bibliothèque offerts en gratuit, en modèles fermés (`Shared/Model/FreeStyles.swift`) : entiers, dans leurs couleurs ou repeints dans une des 8 couleurs gratuites, fond compris ; tout autre réglage de look demande Premium, à l'enregistrement et à l'affichage.
 - Studio : bouton du bas doré quand il faut Premium ; aperçu cliquable (icône, texte, graphique, bordure, fond) ; outil « Icône » ; couleurs du texte dans « Texte » et dans « Couleurs ».
 - 45 fonds (141 en tout, 36 gratuits), 17 accueils (67), widgets moyens corrigés pour tous les styles (`TileView.putsChartBeside`), rangée « Nouveaux styles gratuits » dans le Store et le Studio.
