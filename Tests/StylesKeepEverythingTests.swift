@@ -53,8 +53,11 @@ final class StylesKeepEverythingTests: XCTestCase {
             }
         }
         XCTAssertGreaterThan(checked, 30)
-        for line in missing { print("PERDU \(family) \(line)") }
-        for line in tall { print("COUPE \(family) \(line)") }
+        // La liste complète dans report/tests/.
+        let list = XCTAttachment(string: (missing.map { "PERDU \($0)" } + tall.map { "HAUT \($0)" }).joined(separator: "\n"))
+        list.name = "infos-liste-\(family)"
+        list.lifetime = .keepAlways
+        add(list)
         XCTAssertTrue(missing.isEmpty, "\(missing.count) informations perdues, dont \(missing.prefix(8))")
         XCTAssertTrue(tall.isEmpty, "\(tall.count) widgets plus hauts que leur place, dont \(tall.prefix(8))")
     }

@@ -35,7 +35,7 @@ struct WLabel: View {
             .tracking(style.labelTracking)
             .foregroundStyle(color ?? style.secondary)
             .lineLimit(1)
-            .minimumScaleFactor(0.75)
+            .minimumScaleFactor(0.6)
             .marksElement(.text)
     }
 }
