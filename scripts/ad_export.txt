@@ -4333,3 +4333,11 @@ widget fw-voyage-split kind=savingsGoal family=medium scale=8 look=prime-carte-n
 widget fw-ajout-split-0 kind=quickFood family=medium scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds layout=split
 widget fw-ajout-split-1 kind=quickFood family=medium scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=banana:120 foodmeal=snack layout=split
 only fw-v-semaine fw-v-cours fw-voyage-split fw-ajout-split-0 fw-ajout-split-1
+# Film de lancement (30 déc., version 12) : le petit widget Habitudes en noir et violet, avant et après la dernière coche ; trois jeux de violets.
+widget fx-habits-s-a0 kind=habits family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=10:41 clock=12 habitnames=Meditate|Reading|Call%20Mom habitcolors=7F5AC0|A882DC|9468D0 todo=1
+widget fx-habits-s-a1 kind=habits family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=10:41 clock=12 habitnames=Meditate|Reading|Call%20Mom habitcolors=7F5AC0|A882DC|9468D0
+widget fx-habits-s-b0 kind=habits family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=10:41 clock=12 habitnames=Meditate|Reading|Call%20Mom habitcolors=9A72D4|9A72D4|9A72D4 todo=1
+widget fx-habits-s-b1 kind=habits family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=10:41 clock=12 habitnames=Meditate|Reading|Call%20Mom habitcolors=9A72D4|9A72D4|9A72D4
+widget fx-habits-s-c0 kind=habits family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=10:41 clock=12 habitnames=Meditate|Reading|Call%20Mom habitcolors=755399|A17EC2|B79DD6 todo=1
+widget fx-habits-s-c1 kind=habits family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=10:41 clock=12 habitnames=Meditate|Reading|Call%20Mom habitcolors=755399|A17EC2|B79DD6
+only fx-habits-s-a0 fx-habits-s-a1 fx-habits-s-b0 fx-habits-s-b1 fx-habits-s-c0 fx-habits-s-c1
