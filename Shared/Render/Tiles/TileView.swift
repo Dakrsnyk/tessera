@@ -116,12 +116,14 @@ struct TileView: View {
             if showsLinesOnly { return layout == .list }
             if layout == .vertical { return true }
             if hasButtons || (layout == .cards && tile.headerButton != nil) { return false }
+            // The second text beside the figure is never cut (« Prochaine révi… »).
+            if layout == .data || layout == .cards, !detailFitsAsFigure(size: 17, width: layout == .cards ? 100 : 126) { return false }
             if hasRows {
                 guard !hasVisual else { return false }
                 switch layout {
                 case .list: return true
                 case .data: return linesFitAsFigures(.data)
-                case .cards: return tile.rows.count > 1 && linesFitAsFigures(.cards)
+                // Two cards with lines were taller than the widget (« Hôtel », « Vol »).
                 default: return false
                 }
             }
@@ -135,8 +137,8 @@ struct TileView: View {
             if layout == .vertical || layout == .list { return true }
             if tile.footnote != nil || hasButtons { return false }
             switch layout {
-            case .minimal, .centered, .split: return linesFitInAColumn
-            case .data: return linesFitAsFigures(.data) && !(hasDetail && tile.rows.count > 3)
+            case .minimal, .centered, .split: return linesFitInAColumn && columnHoldsItsTexts(layout)
+            case .data: return linesFitAsFigures(.data) && !(hasDetail && tile.rows.count > 3) && detailFitsAsFigure(size: 20, width: 138)
             case .cards: return hasRows ? linesFitAsFigures(.cards) && mainCardHoldsItsTexts : !(hasVisual && hasDetail)
             case .horizontal: return !hasRows && !hasDetail && (!hasVisual || tile.visual.progressValue != nil || tile.visual.seriesValues != nil)
             default: return !hasRows && !hasDetail
@@ -152,30 +154,71 @@ struct TileView: View {
             let used = headerCost + rows * (39 + 21 * sp) + detailCost + (hasVisual ? 60 + 8 * sp : 0) + buttonsCost + footnoteCost + 16 * sp
             return hasValue && ownLines <= 7 && used <= room && linesFitAsFigures(.data)
         case .progress: return !hasVisual || tile.visual.progressValue != nil
+        case .horizontal: return !hasRows || horizontalUsed + ownLinesCost(compact: false) <= room
         case .graph:
             guard hasRows, hasVisual else { return true }
             let used = headerCost + valueCost(28) + captionCost(wordsLines(2)) + detailCost + buttonsCost + footnoteCost
                 + ownLinesCost(compact: false) + (segmentsWithRows ? 30 : 76) + 36 * min(1, sp)
             return used <= room
-        case .cards: return ownLines <= 4 && tile.footnote == nil && !hasButtons && linesFitAsFigures(.cards) && !(hasVisual && hasDetail && !hasRows)
+        // A round chart above two rows of cards was smaller than its own percentage.
+        case .cards: return ownLines <= 4 && !(drawsRing && ownLines > 2) && tile.footnote == nil && !hasButtons && linesFitAsFigures(.cards) && !(hasVisual && hasDetail && !hasRows)
         default: return true
         }
     }
 
+    /// Without lines, Données and Cartes write the detail as a second figure, on one line.
+    private func detailFitsAsFigure(size: CGFloat, width: CGFloat) -> Bool {
+        guard tile.rows.isEmpty, s.showsDetails, let detail = tile.detail else { return true }
+        let letter: CGFloat = size * 0.36 * CGFloat(s.options.valueScale)
+        return Self.units(detail) * letter <= width
+    }
+
     /// Half the width (Minimal, Focus, Deux colonnes) holds the names of the lines whole. Up to three lines have a second
-    /// one for a long name; more don't (« iShares Cor… »).
+    /// one for a long name of several words; more don't (« iShares Cor… »), nor do a medium widget's lines of two texts.
     private var linesFitInAColumn: Bool {
-        guard tile.rows.count > 3 else { return true }
-        let size: CGFloat = context.isLarge || (s.showsDetails && tile.rows.contains { $0.detail != nil }) ? 13 : 12
+        let hasSecondText = s.showsDetails && tile.rows.contains { $0.detail != nil }
+        let size: CGFloat = context.isLarge || hasSecondText ? 13 : 12
         let letter = CGFloat(s.options.textScale) * face.letter
         let nameSize: CGFloat = size * letter * 0.85
         let valueSize: CGFloat = (size - 1) * letter * 0.9
+        let takesTwoLines = tile.rows.count <= 3 && (context.isLarge || !hasSecondText)
         return tile.rows.prefix(max(ownLines, 4)).allSatisfy { (row: TileRow) -> Bool in
             let mark: CGFloat = row.isDone != nil || row.symbol != nil ? 25 : (row.colorHex != nil ? 14 : 0)
-            let name: CGFloat = Self.units(row.title) * nameSize
             let value: CGFloat = Self.units(row.value ?? "") * valueSize
-            return name + value + mark <= 124
+            let left: CGFloat = 124 - mark - value
+            let second: CGFloat = hasSecondText ? Self.units(row.detail ?? "") * 10 * letter * 0.85 : 0
+            guard second <= left else { return false }
+            let name: CGFloat = Self.units(row.title) * nameSize
+            guard takesTwoLines, name > left else { return name <= left }
+            let longest: CGFloat = row.title.split(separator: " ").map { Self.units($0) * nameSize }.max() ?? 0
+            return longest <= left && name <= left * 1.7
         }
+    }
+
+    /// Medium: the title, the figure, the caption and the detail are whole in the figure's column of Minimal, Focus and
+    /// Deux colonnes (« Échéance : Lundi 11… », « Actifs 21 250 $ · Det… »).
+    private func columnHoldsItsTexts(_ layout: LayoutKind) -> Bool {
+        let width: CGFloat = columnWidth - (layout == .centered ? 8 : 0)
+        let detail = s.showsDetails ? tile.detail : nil
+        let caption: CGFloat = textCost(tile.caption, size: 12, width: width, most: 9)
+        let second: CGFloat = textCost(detail, size: 11, width: width, most: 9)
+        guard caption <= line(12) * (hasValue ? 2.1 : 4.1), second <= line(11) * 2.1 else { return false }
+        let used: CGFloat = headerCost + figureHeight(20, width: width) + caption + second + (layout == .centered ? 26 : 16) * sp
+        return used <= room
+    }
+
+    /// The title, the figure, the chart and the space of Horizontal above its lines.
+    private var horizontalUsed: CGFloat {
+        let figure: CGFloat = valueCost(context.isSmall ? 24 : (context.isLarge ? 38 : 30)) + captionCost(wordsLines(2)) + (context.isLarge ? detailCost : 0)
+        let round: CGFloat = tile.visual.progressValue != nil ? 66 : 0
+        let curve: CGFloat = hasVisual && tile.visual.seriesValues != nil ? 58 : 0
+        return headerCost + 32 * sp + max(figure, round, curve) + buttonsCost + footnoteCost + (horizontalChart > 0 ? horizontalChart + 8 : 0)
+    }
+
+    /// The chart a large widget in Horizontal has under its figure (a progress or a curve is beside it).
+    private var horizontalChart: CGFloat {
+        guard context.isLarge, hasVisual, tile.visual.progressValue == nil, tile.visual.seriesValues == nil else { return 0 }
+        return segmentsWithRows ? 14 : (tile.rows.isEmpty ? 110 : 80)
     }
 
     /// Medium cards: the caption on two lines and the detail on one or two, under the figure of the main card.
@@ -199,15 +242,19 @@ struct TileView: View {
         let width: CGFloat
         let size: CGFloat
         if context.isSmall {
-            width = isCards ? 110 : 56
-            size = isCards ? 11 : 15
-            if !isCards, Self.units(tile.caption ?? "") * 5.5 * CGFloat(s.options.titleScale) * 0.7 > 126 { return false }
+            width = 56
+            size = 15
+            if Self.units(tile.caption ?? "") * 5.5 * CGFloat(s.options.titleScale) * 0.7 > 126 { return false }
         } else if context.isMedium {
             let columns = count + 1 <= 4 ? count + 1 : 3
             width = isCards ? (count > 2 ? 48 : (277 / CGFloat(count + 1)) - 16) : (289 - 12 * CGFloat(columns - 1)) / CGFloat(columns)
             size = isCards ? (count > 2 ? 14 : 16) : 18
             // The caption is the name of the main figure, on one line.
             if !isCards, Self.units(tile.caption ?? "") * 5.5 * CGFloat(s.options.titleScale) * 0.7 > width { return false }
+            // So is the main figure (« 180 co… »).
+            let main: CGFloat = Self.units(tile.value) + Self.units(tile.unit ?? "") + (tile.unit == nil ? 0 : 1)
+            let mainLetter: CGFloat = 22 * 0.36 * CGFloat(s.options.valueScale)
+            if !isCards, main * mainLetter > width { return false }
             // A session's name in a narrow column was cut.
             if valueIsWords && !isCards && columns > 3 { return false }
         } else {
@@ -219,7 +266,6 @@ struct TileView: View {
             if row.detail != nil, row.value != nil || row.progress != nil, s.showsDetails, !context.isSmall { return false }
             let name = Self.units(row.title) * 10 * 0.55 * CGFloat(s.options.titleScale)
             let number = Self.units(figure) * size * 0.6 * CGFloat(s.options.valueScale)
-            if context.isSmall && isCards { return name + number * 0.7 <= width }
             return name * 0.8 <= width * (isCards && !context.isSmall && count <= 2 ? 1.6 : 1) && number * 0.55 <= width
         }
     }
@@ -453,7 +499,7 @@ struct TileView: View {
         .marksElement(.text)
     }
 
-    @ViewBuilder private func captionText(lines: Int, smallest: CGFloat = 0.85) -> some View {
+    @ViewBuilder private func captionText(lines: Int, smallest: CGFloat = 0.7) -> some View {
         if let caption = tile.caption {
             noted(.caption, Text(caption))
                 .font(s.text(12))
@@ -474,6 +520,7 @@ struct TileView: View {
                 .font(s.text(11, .medium))
                 .foregroundStyle(s.secondary)
                 .lineLimit(2)
+                .minimumScaleFactor(0.7)
                 .privacySensitive(tile.isSensitive)
                 .marksElement(.text)
         }
@@ -485,7 +532,7 @@ struct TileView: View {
                 .font(s.text(9))
                 .foregroundStyle(s.secondary.opacity(0.8))
                 .lineLimit(2)
-                .minimumScaleFactor(0.9)
+                .minimumScaleFactor(0.7)
         }
     }
 
@@ -543,7 +590,7 @@ struct TileView: View {
 
     /// The parts bar of a widget that also has its lines (Macros): the lines are its legend, with the amounts.
     private var segmentsWithRows: Bool {
-        isSegments && !tile.rows.isEmpty && !prefersChosenChart
+        isSegments && !tile.rows.isEmpty && !drawsOtherParts
     }
 
     private var valueIsWords: Bool {
@@ -609,11 +656,15 @@ struct TileView: View {
     /// The height of a small chart in a widget that gives it a strip: the days under bars, the names under parts.
     private func stripHeight(_ standard: CGFloat) -> CGFloat {
         if chosenChartIsRound { return 64 }
+        // Two bars with their names: under 46 points they covered the caption (« Valeur nette »).
+        if drawsComparison { return 46 }
         if isRing { return 44 }
         if isSegments { return 36 }
         if case let .bars(_, labels, _) = tile.visual, !labels.isEmpty { return max(standard, 38) }
         return standard
     }
+
+    private var drawsComparison: Bool { prefersChosenChart && s.options.chart == .comparison }
 
     /// A small widget: the strip of its chart, a round one no taller than what the title, the figure and the caption
     /// leave (64 points pushed the title over the edge of the widget, seen on the captures of 2026-12-29).
@@ -1074,18 +1125,12 @@ struct TileView: View {
                 }
             }
             // The lines (the widget's subject) that fit under the title, the figure and the chart.
-            let figureCost: CGFloat = max(valueCost(context.isSmall ? 24 : (context.isLarge ? 38 : 30)) + captionCost(wordsLines(2)) + (context.isLarge ? detailCost : 0),
-                                   tile.visual.progressValue != nil ? 66 : 0,
-                                   (hasVisual && tile.visual.seriesValues != nil ? 58 : 0))
-            let aboveRows = headerCost + 32 * sp + figureCost + buttonsCost + footnoteCost
             if context.isLarge {
-                let drawsChart = hasVisual && tile.visual.progressValue == nil && tile.visual.seriesValues == nil
-                let chartHeight: CGFloat = segmentsWithRows ? 14 : (tile.rows.isEmpty ? 110 : 80)
-                if drawsChart {
-                    visual(compact: segmentsWithRows, namedByRows: segmentsWithRows).chartHeight(chartHeight, fills: fillsHeight)
+                if horizontalChart > 0 {
+                    visual(compact: segmentsWithRows, namedByRows: segmentsWithRows).chartHeight(horizontalChart, fills: fillsHeight)
                 }
                 if !tile.rows.isEmpty {
-                    TileRowsView(rows: kept(5 + s.rowDelta, compact: false, used: aboveRows + (drawsChart ? chartHeight + 8 : 0)), context: context, compact: false)
+                    TileRowsView(rows: kept(5 + s.rowDelta, compact: false, used: horizontalUsed), context: context, compact: false)
                 }
             }
             Spacer(minLength: 0)
@@ -1140,7 +1185,7 @@ struct TileView: View {
     private var columnChart: CGFloat {
         guard hasVisual, context.isSmall || (context.isLarge && !tile.rows.isEmpty) else { return 0 }
         if context.isLarge { return segmentsWithRows ? 14 : 96 }
-        return min(38, stripHeight(28))
+        return min(drawsComparison ? 46 : 38, stripHeight(28))
     }
 
     private var columnWords: CGFloat {
@@ -1219,7 +1264,7 @@ struct TileView: View {
             || (context.isMedium && tile.detail != nil && s.showsDetails)
         let icon: CGFloat = showsIcon && !givesIcon ? (context.isSmall ? 22 : 27) : 0
         let largest: CGFloat = context.isSmall ? 30 : (context.isLarge ? 52 : 38)
-        let size = figureSize(largest, width: columnWidth - 8, height: max(20, columnHeight - headerCost - icon - columnWords - columnChart - 20 * sp))
+        let size = figureSize(largest, width: columnWidth - 8, height: max(20, columnHeight - headerCost - icon - columnWords - columnChart - 26 * sp))
         return VStack(spacing: (columnChart > 0 ? 3 : 5) * sp) {
             Spacer(minLength: 0)
             if icon > 0 {
@@ -1539,14 +1584,15 @@ struct TileView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .marksElement(.chart)
             } else if hasVisual {
+                // A thin parts bar has its names right under it, not after the height of a chart.
                 visual(compact: context.isSmall || named, namedByRows: named)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: named ? 24 : .infinity)
             }
             if context.isLarge, !tile.rows.isEmpty {
                 // Under the chart (which keeps the height left): the lines that fit, whole.
                 TileRowsView(rows: kept((hasVisual ? 3 : 8) + s.rowDelta, compact: false, used: fixed + figureHeight(size, width: 293)),
                              context: context, compact: false)
-                if !hasVisual { Spacer(minLength: 0) }
+                if !hasVisual || named { Spacer(minLength: 0) }
             }
             if context.isLarge {
                 buttonsRow(3)
@@ -1586,42 +1632,6 @@ struct TileView: View {
                         card { visual(compact: true) }
                     }
                 }
-            } else if context.isSmall && tile.rows.count > 1 {
-                // A small widget: the main card, then as many lines as its height holds (two with bars, three without,
-                // one more when dense), in a plain list at its own height. ViewThatFits, fixedSize on a card and
-                // TileRowsView here froze the rendering (runs 603 to 608).
-                let withBars = tile.rows.contains { $0.progress != nil }
-                let lines = Array(tile.rows.prefix((withBars ? 2 : 3) + (s.rowDelta > 0 ? 1 : 0)))
-                mainCard
-                noted(lines, VStack(alignment: .leading, spacing: 4 * sp) {
-                    ForEach(lines) { row in
-                        HStack(spacing: 5) {
-                            statCheck(Stat(id: row.id, label: row.title, value: "", isDone: row.isDone))
-                            if let hex = row.colorHex, !s.isAccented {
-                                Circle().fill(Color(hex: hex)).frame(width: 5, height: 5)
-                            }
-                            Text(row.title)
-                                .font(s.text(11))
-                                .foregroundStyle(s.primary)
-                                .lineLimit(1)
-                                .layoutPriority(1)
-                            Spacer(minLength: 4)
-                            if let value = row.value {
-                                Text(value)
-                                    .font(s.text(11, .semibold).monospacedDigit())
-                                    .foregroundStyle(s.secondary)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.6)
-                                    .privacySensitive(row.isSensitive)
-                            }
-                        }
-                    }
-                })
-                .padding(8 * sp)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(s.panel, in: RoundedRectangle(cornerRadius: s.blockRadius(12), style: .continuous))
-                .styleDepth(s)
-                .marksElement(.surface)
             } else {
                 mainCard
                 if context.isLarge && hasVisual {
@@ -1663,7 +1673,7 @@ struct TileView: View {
                                          height: context.isSmall ? 44 : (context.isLarge ? 60 : 48)))
                         .layoutPriority(1)
                 }
-                captionText(lines: context.isSmall && !tile.rows.isEmpty ? 1 : 2)
+                captionText(lines: 2)
                 if !context.isSmall, !stats.contains(where: { $0.id == "detail" }) { detailText }
                 Spacer(minLength: 0)
             }
@@ -1766,13 +1776,15 @@ struct TileRowsView: View {
                             .foregroundStyle(row.isDone == true ? s.secondary : s.primary)
                             .strikethrough(row.isDone == true, color: s.secondary)
                             // Short lists have room for a second line.
-                            .lineLimit(rows.count <= 3 ? 2 : 1)
-                            .minimumScaleFactor(0.8)
+                            // A single word gets smaller: on two lines it was broken (« Consomm-ation »).
+                            .lineLimit(rows.count <= 3 && row.title.contains(" ") ? 2 : 1)
+                            .minimumScaleFactor(0.7)
                         if let detail = row.detail, !compact, s.showsDetails {
                             Text(detail)
                                 .font(s.text(10))
                                 .foregroundStyle(s.secondary)
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                         }
                     }
                     if let value = row.value {
@@ -1780,7 +1792,7 @@ struct TileRowsView: View {
                             .font(s.text(compact ? 11 : 12, .semibold).monospacedDigit())
                             .foregroundStyle(row.isHighlighted ? s.accent : s.secondary)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.6)
+                            .minimumScaleFactor(0.55)
                             .privacySensitive(row.isSensitive)
                     }
                 }
@@ -1862,7 +1874,7 @@ struct TileButtonLabel: View {
                 Text(button.title)
                     .font(style.text(12, .semibold))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(0.6)
             }
         }
         .foregroundStyle(button.isProminent ? style.onAccent : style.primary)
