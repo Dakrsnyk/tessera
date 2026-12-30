@@ -1,0 +1,1 @@
+New: 15 more free styles, 17 Home Screens and 45 wallpapers. Change the color and the whole widget follows. No account, no ads, no tracking.

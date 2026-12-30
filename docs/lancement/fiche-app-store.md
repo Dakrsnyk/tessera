@@ -1,6 +1,6 @@
 # Fiche App Store d'Ardane (App Store Connect › Distribution › version 1.0)
 
-Rédigée le 2026-11-07 (chantier 12.A). Chaque texte est vérifié contre le code : 12 espaces de `Shared/Model/KindCatalog.swift`, limites gratuites de `App/Core/AppModel.swift` (3 widgets, 3 habitudes depuis le 2026-11-16) et `Shared/Domains/ScanQuota.swift` (10 analyses de plat), produits vendus (mensuel et annuel avec essai de 7 jours ; pas d'achat à vie au lancement, décision du 2026-11-08, même si `Config/Ardane.storekit` le garde pour les tests). À mettre à jour si l'un d'eux change.
+Rédigée le 2026-11-07 (chantier 12.A). Chaque texte est vérifié contre le code : 12 espaces de `Shared/Model/KindCatalog.swift`, limites gratuites de `App/Core/AppModel.swift` (3 widgets, 3 habitudes depuis le 2026-11-16) et `Shared/Domains/ScanQuota.swift` (10 analyses de plat), produits vendus (mensuel et annuel avec essai de 7 jours ; pas d'achat à vie au lancement, décision du 2026-11-08, même si `Config/Ardane.storekit` le garde pour les tests). À mettre à jour si l'un d'eux change. **Textes en ligne depuis la 1.3.0 : `1.3.0/` (description et texte promotionnel, 2026-12-29).**
 
 ## Français
 
