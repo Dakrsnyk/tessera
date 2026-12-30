@@ -168,9 +168,13 @@ struct TileView: View {
         guard tile.rows.count > 3 else { return true }
         let size: CGFloat = context.isLarge || (s.showsDetails && tile.rows.contains { $0.detail != nil }) ? 13 : 12
         let letter = CGFloat(s.options.textScale) * face.letter
-        return tile.rows.prefix(max(ownLines, 4)).allSatisfy { row in
+        let nameSize: CGFloat = size * letter * 0.85
+        let valueSize: CGFloat = (size - 1) * letter * 0.9
+        return tile.rows.prefix(max(ownLines, 4)).allSatisfy { (row: TileRow) -> Bool in
             let mark: CGFloat = row.isDone != nil || row.symbol != nil ? 25 : (row.colorHex != nil ? 14 : 0)
-            return Self.units(row.title) * size * letter * 0.85 + Self.units(row.value ?? "") * (size - 1) * letter * 0.9 + 6 + mark <= 130
+            let name: CGFloat = Self.units(row.title) * nameSize
+            let value: CGFloat = Self.units(row.value ?? "") * valueSize
+            return name + value + mark <= 124
         }
     }
 
@@ -284,9 +288,12 @@ struct TileView: View {
         if tile.timer != nil { return points * face.line }
         guard valueIsWords else {
             // A number is whole on its line, with its unit (« 17… », « 1 1… kcal »).
-            let number = Self.units(tile.value) * points * face.letter * 1.08
-            let unit = tile.unit.map { Self.units($0) * max(11, size * 0.38) * CGFloat(s.options.textScale) * face.letter * 1.15 + unitGap } ?? 0
-            return number + unit > width ? .infinity : points * face.line
+            var wide: CGFloat = Self.units(tile.value) * points * face.letter * 1.08
+            if let unit = tile.unit {
+                let unitSize: CGFloat = max(11, size * 0.38) * CGFloat(s.options.textScale)
+                wide += Self.units(unit) * unitSize * face.letter * 1.15 + unitGap
+            }
+            return wide > width ? .infinity : points * face.line
         }
         let letter = points * face.letter * 1.15
         var lines: CGFloat = 1
