@@ -213,6 +213,7 @@ struct SpaceBuilderView: View {
             CristalPalette.of(style.id).well2Color
             previewContent
                 .padding(20)
+                .padding(.top, showsExample ? 18 : 0)
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: selection)
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: format)
         }

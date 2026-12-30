@@ -47,13 +47,18 @@ struct TileView: View {
             if context.isLarge { return AnyView(large) }
             if context.isMedium { return AnyView(medium) }
             return AnyView(small)
-        case .vertical: return putsChartBeside ? AnyView(verticalBesideChart) : AnyView(verticalLayout)
+        case .vertical:
+            // Medium: what stands beside the figure (its lines, its buttons, its chart) never fitted under it.
+            if context.isMedium, !tile.rows.isEmpty || !tile.buttons.isEmpty || (hasVisual && !putsChartBeside) {
+                return AnyView(completeMedium(linesFirst: false))
+            }
+            return putsChartBeside ? AnyView(verticalBesideChart) : AnyView(verticalStack)
         case .horizontal: return AnyView(horizontalLayout)
         case .minimal: return AnyView(besideLines(minimalLayout))
         case .centered: return AnyView(besideLines(centeredLayout))
         case .split: return AnyView(splitLayout)
         case .data: return AnyView(dataLayout)
-        case .list: return AnyView(listLayout)
+        case .list: return context.isMedium ? AnyView(completeMedium(linesFirst: true)) : AnyView(listLayout)
         case .progress: return AnyView(progressLayout)
         // A ring under the title and the figure had 30 points left in a medium widget: beside them instead.
         case .graph: return context.isMedium && hasValue && drawsRing && tile.buttons.isEmpty ? AnyView(verticalBesideChart) : AnyView(graphLayout)
@@ -65,6 +70,12 @@ struct TileView: View {
     /// 2026-11-26): a widget with buttons keeps them (a counter without « +1 » is useless), a widget of words (an AI
     /// summary, a note) is never left with its title alone, and two columns never squeeze a small widget.
     private var effectiveLayout: LayoutKind {
+        let layout = closestLayout
+        guard layout != .auto, !keepsEverything(layout) else { return layout }
+        return context.isSmall && showsLinesOnly ? .list : .vertical
+    }
+
+    private var closestLayout: LayoutKind {
         let layout = LayoutKind.keepingLines(s.options.layout, isSmall: context.isSmall, isMedium: context.isMedium, hasRows: !tile.rows.isEmpty)
         let hasButtons = !tile.buttons.isEmpty
         switch layout {
@@ -78,10 +89,173 @@ struct TileView: View {
         case .split: return context.isSmall || (tile.rows.isEmpty && !hasVisual) ? .vertical : .split
         case .data: return stats.count < 2 || tile.timer != nil || (context.isSmall && hasButtons) ? .vertical : .data
         case .cards: return !hasValue || tile.timer != nil || (!context.isLarge && hasButtons) ? .vertical : .cards
-        case .centered, .minimal: return !hasValue || (!context.isLarge && hasButtons) ? .vertical : layout
+        case .centered, .minimal:
+            guard hasValue, context.isLarge || !hasButtons else { return .vertical }
+            // The button of the title line (« Commencer ») has no place under a centered figure.
+            return tile.headerButton == nil ? layout : .minimal
         case .horizontal: return context.isSmall && hasButtons ? .vertical : .horizontal
         default: return layout
         }
+    }
+
+    // MARK: Nothing lost (PDG, 2026-12-30: a style changes the look, every information of the widget stays)
+
+    /// A small widget made of its lines (a checklist, the meals): its own arrangement shows them without the figure.
+    private var showsLinesOnly: Bool { context.isSmall && tile.compactRows && !tile.rows.isEmpty }
+
+    /// Whether this layout has a place for everything the widget shows by itself in this size: the caption, the detail,
+    /// the lines, the chart, the buttons and the note. The ones that don't give way to the vertical one, which does.
+    private func keepsEverything(_ layout: LayoutKind) -> Bool {
+        let hasRows = !tile.rows.isEmpty
+        let hasButtons = !tile.buttons.isEmpty
+        let hasDetail = tile.detail != nil && s.showsDetails
+        if context.isSmall {
+            if showsLinesOnly { return layout == .list }
+            if layout == .vertical { return true }
+            if hasButtons || (layout == .cards && tile.headerButton != nil) { return false }
+            if hasRows {
+                guard !hasVisual else { return false }
+                switch layout {
+                case .list: return true
+                case .data: return linesFitAsFigures(.data)
+                case .cards: return tile.rows.count > 1 && linesFitAsFigures(.cards)
+                default: return false
+                }
+            }
+            switch layout {
+            case .horizontal: return !hasVisual || tile.visual.progressValue != nil || tile.visual.seriesValues != nil
+            case .data, .cards: return !hasVisual
+            default: return true
+            }
+        }
+        if context.isMedium {
+            if layout == .vertical || layout == .list { return true }
+            if tile.footnote != nil || hasButtons { return false }
+            switch layout {
+            case .minimal, .centered, .split: return true
+            case .data: return linesFitAsFigures(.data) && !(hasDetail && tile.rows.count > 3)
+            case .cards: return hasRows ? linesFitAsFigures(.cards) : !(hasVisual && hasDetail)
+            case .horizontal: return !hasRows && !hasDetail && (!hasVisual || tile.visual.progressValue != nil || tile.visual.seriesValues != nil)
+            default: return !hasRows && !hasDetail
+            }
+        }
+        if layout == .vertical { return true }
+        if fillsHeight && hasRows { return false }
+        switch layout {
+        case .data: return ownLines <= 7 && linesFitAsFigures(.data)
+        case .cards: return ownLines <= 4 && tile.footnote == nil && !hasButtons && linesFitAsFigures(.cards) && !(hasVisual && hasDetail && !hasRows)
+        default: return true
+        }
+    }
+
+    /// The lines as figures with their names (Données, Cartes): only when nothing of a line is lost (its button, its
+    /// second text) and its name and its figure are wide enough to be read whole.
+    private func linesFitAsFigures(_ layout: LayoutKind) -> Bool {
+        let shown = Array(tile.rows.prefix(max(1, ownLines)))
+        guard !shown.isEmpty else { return true }
+        let count = shown.count
+        let isCards = layout == .cards
+        // The width of one figure, the size of its text, and the lines its name may take.
+        let width: CGFloat
+        let size: CGFloat
+        if context.isSmall {
+            width = isCards ? 110 : 56
+            size = isCards ? 11 : 15
+        } else if context.isMedium {
+            let columns = count + 1 <= 4 ? count + 1 : 3
+            width = isCards ? (count > 2 ? 48 : (277 / CGFloat(count + 1)) - 16) : (289 - 12 * CGFloat(columns - 1)) / CGFloat(columns)
+            size = isCards ? (count > 2 ? 14 : 16) : 18
+            // A session's name in a narrow column was cut.
+            if valueIsWords && !isCards && columns > 3 { return false }
+        } else {
+            width = isCards ? 125 : 140
+            size = 18
+        }
+        return shown.allSatisfy { row in
+            guard row.action == nil, let figure = row.value ?? row.progress.map({ Fmt.percent($0) }) ?? row.detail else { return false }
+            if row.detail != nil, row.value != nil || row.progress != nil, s.showsDetails, !context.isSmall { return false }
+            let name = Self.units(row.title) * 10 * 0.55 * CGFloat(s.options.titleScale)
+            let number = Self.units(figure) * size * 0.6 * CGFloat(s.options.valueScale)
+            if context.isSmall && isCards { return name + number * 0.7 <= width }
+            return name * 0.8 <= width * (isCards && !context.isSmall && count <= 2 ? 1.6 : 1) && number * 0.55 <= width
+        }
+    }
+
+    /// The lines the widget's own arrangement shows in this size: no style shows fewer.
+    private var ownLines: Int {
+        guard !tile.rows.isEmpty else { return 0 }
+        if context.isSmall {
+            if showsLinesOnly { return min(4, tile.rows.count) }
+            return tile.buttons.isEmpty && !hasVisual ? min(2, tile.rows.count) : 0
+        }
+        let used: CGFloat
+        let limit: Int
+        if context.isMedium {
+            limit = mediumRowLimit
+            used = 21 + (tile.buttons.isEmpty ? 0 : buttonsCost + (hasVisual && isTimer ? 13 : 0))
+        } else {
+            limit = hasVisual ? 5 : 8
+            used = 37 + valueCost(40 / max(1, CGFloat(s.options.valueScale))) + captionCost(hasValue ? 3 : 6) + detailCost
+                + (hasVisual ? (isSegments ? 24 : 96) : 0) + buttonsCost + footnoteCost
+        }
+        return fitted(limit, compact: false, used: used).count
+    }
+
+    /// The lines that fit, and never fewer than the widget shows by itself.
+    private func kept(_ limit: Int, compact: Bool, used: CGFloat) -> [TileRow] {
+        let own = ownLines
+        let fit = fitted(max(limit, own), compact: compact, used: used)
+        return fit.count >= own ? fit : Array(tile.rows.prefix(own))
+    }
+
+    /// The height of the lines no style may drop.
+    private func ownLinesCost(compact: Bool) -> CGFloat {
+        let own = tile.rows.prefix(ownLines)
+        return own.reduce(0) { $0 + rowCost($1, compact: compact) } + CGFloat(max(0, own.count - 1)) * (compact ? 5 : 7) * min(1, sp)
+    }
+
+    /// The width of a text in letters: a Japanese sign is almost as wide as two.
+    private static func units<T: StringProtocol>(_ text: T) -> CGFloat {
+        text.unicodeScalars.reduce(CGFloat(0)) { $0 + ($1.value >= 0x2E80 ? 1.7 : 1) }
+    }
+
+    /// The height a text takes in this width (estimated, never measured).
+    private func textCost(_ text: String?, size: CGFloat, width: CGFloat, most: Int) -> CGFloat {
+        guard let text, !text.isEmpty else { return 0 }
+        let scaled = size * CGFloat(s.options.textScale)
+        let lines = max(1, (Self.units(text) * scaled * 0.54 / width).rounded(.up))
+        return min(CGFloat(most), lines) * scaled * 1.22
+    }
+
+    /// The height of the figure at this size in this width, word by word when it is made of words. Infinite when a word
+    /// is wider than its column (« Full b… », 2026-12-30).
+    private func figureHeight(_ size: CGFloat, width: CGFloat) -> CGFloat {
+        guard hasValue else { return 0 }
+        let points = size * CGFloat(s.options.valueScale) * (valueIsWords ? 0.72 : 1)
+        guard valueIsWords, tile.timer == nil else { return points * 1.2 }
+        let letter = points * 0.62
+        var lines: CGFloat = 1
+        var x: CGFloat = 0
+        for word in tile.value.split(separator: " ") {
+            let wide = Self.units(word) * letter
+            if wide > width { return .infinity }
+            if x == 0 {
+                x = wide
+            } else if x + letter * 0.5 + wide <= width {
+                x += letter * 0.5 + wide
+            } else {
+                lines += 1
+                x = wide
+            }
+        }
+        return lines > 3 ? .infinity : lines * points * 1.2
+    }
+
+    /// The largest size, up to `largest`, at which the figure is whole in this room.
+    private func figureSize(_ largest: CGFloat, width: CGFloat, height: CGFloat) -> CGFloat {
+        var size = largest
+        while size > 17, figureHeight(size, width: width) > height { size -= 1 }
+        return size
     }
 
     private var isBarOnly: Bool {
@@ -119,9 +293,9 @@ struct TileView: View {
                     StyledIcon(symbol: tile.symbol, style: s)
                 }
                 if let button {
-                    TileActionButton(action: button.action, isEnabled: context.isInteractive) {
-                        TileHeaderButtonLabel(button: button, style: s, iconOnly: context.isSmall || effectiveLayout == .split)
-                    }
+                    noted(button, TileActionButton(action: button.action, isEnabled: context.isInteractive) {
+                        TileHeaderButtonLabel(button: button, style: s, iconOnly: context.isSmall || [.split, .minimal].contains(effectiveLayout))
+                    })
                 }
             }
         }
@@ -165,8 +339,25 @@ struct TileView: View {
         hasValue ? normal : (context.isSmall ? 5 : (context.isLarge ? 8 : 3))
     }
 
-    @ViewBuilder private func valueText(_ size: CGFloat, showsUnit: Bool = true) -> some View {
-        Group {
+    /// Notes for the tests what is about to be drawn (nothing in Release).
+    private func noted<Content: View>(_ part: TileProbe.Part, _ content: Content) -> Content {
+        TileProbe.note(part)
+        return content
+    }
+
+    private func noted<Content: View>(_ button: TileButton, _ content: Content) -> Content {
+        TileProbe.note(buttons: [button])
+        return content
+    }
+
+    private func noted<Content: View>(_ rows: [TileRow], _ content: Content) -> Content {
+        TileProbe.note(rows.map(\.id), caption: nil)
+        return content
+    }
+
+    private func valueText(_ size: CGFloat, showsUnit: Bool = true) -> some View {
+        TileProbe.note(.value)
+        return Group {
             if let timer = tile.timer {
                 Text(timerInterval: timer, countsDown: true)
                     .font(s.number(size))
@@ -202,7 +393,7 @@ struct TileView: View {
 
     @ViewBuilder private func captionText(lines: Int, smallest: CGFloat = 0.85) -> some View {
         if let caption = tile.caption {
-            Text(caption)
+            noted(.caption, Text(caption))
                 .font(s.text(12))
                 .foregroundStyle(s.secondary)
                 .lineLimit(lines)
@@ -217,7 +408,7 @@ struct TileView: View {
 
     @ViewBuilder private var detailText: some View {
         if let detail = tile.detail, s.showsDetails {
-            Text(detail)
+            noted(.detail, Text(detail))
                 .font(s.text(11, .medium))
                 .foregroundStyle(s.secondary)
                 .lineLimit(2)
@@ -228,7 +419,7 @@ struct TileView: View {
 
     @ViewBuilder private var footnoteText: some View {
         if let footnote = tile.footnote {
-            Text(footnote)
+            noted(.footnote, Text(footnote))
                 .font(s.text(9))
                 .foregroundStyle(s.secondary.opacity(0.8))
                 .lineLimit(2)
@@ -236,9 +427,9 @@ struct TileView: View {
         }
     }
 
-    /// The note at the bottom, in large; in medium too for a price that moves (« Cours de 14:05 »).
+    /// The note at the bottom, in medium and large, as the widget shows it by itself.
     private var showsFootnote: Bool {
-        context.isLarge || (context.isMedium && LivePrices.follows(context.design.kind))
+        !context.isSmall
     }
 
     private var isRing: Bool {
@@ -303,12 +494,13 @@ struct TileView: View {
     private var room: CGFloat { context.isLarge ? 296 : 118 }
 
     private var headerCost: CGFloat {
-        (s.showsTitle || tile.headerButton != nil ? 17 : 0) + (s.showsTitle && showsIcon && s.options.iconPosition == .top ? 19 : 0)
+        // « Scanner » and « Commencer » are taller than the title.
+        (tile.headerButton != nil && !context.isSmall ? 24 : (s.showsTitle || tile.headerButton != nil ? 17 : 0)) + (s.showsTitle && showsIcon && s.options.iconPosition == .top ? 19 : 0)
     }
 
     private func valueCost(_ size: CGFloat) -> CGFloat {
         guard hasValue else { return 0 }
-        return size * (valueIsWords ? 0.72 * 1.2 * CGFloat(min(3, max(1, (tile.value.count + 11) / 12))) : 1.2)
+        return size * max(1, CGFloat(s.options.valueScale)) * (valueIsWords ? 0.72 * 1.2 * CGFloat(min(3, max(1, (tile.value.count + 11) / 12))) : 1.2)
     }
 
     private func captionCost(_ lines: Int) -> CGFloat {
@@ -332,11 +524,11 @@ struct TileView: View {
     }
 
     /// The first `limit` lines that fit in what is left under `used` points of the widget: never a line cut at the bottom.
-    private func fitted(_ limit: Int, compact: Bool, used: CGFloat, from source: [TileRow]? = nil) -> [TileRow] {
-        let gap = (compact ? 5 : 7) * sp
+    private func fitted(_ limit: Int, compact: Bool, used: CGFloat) -> [TileRow] {
+        let gap = (compact ? 5 : 7) * min(1, sp)
         var left = room - used
         var result: [TileRow] = []
-        for row in (source ?? tile.rows).prefix(max(0, limit)) {
+        for row in tile.rows.prefix(max(0, limit)) {
             let cost = rowCost(row, compact: compact) + (result.isEmpty ? 0 : gap)
             guard cost <= left else { break }
             left -= cost
@@ -376,7 +568,8 @@ struct TileView: View {
 
     private func visual(compact: Bool, namedByRows: Bool = false, legendLines: Int? = nil) -> some View {
         // The values written on a chart (end value, change, bar values) are amounts on money widgets.
-        TileVisualView(visual: tile.visual, context: context, compact: compact, ringHex: tile.ringHex, namedByRows: namedByRows, legendLines: legendLines)
+        TileProbe.note(.chart)
+        return TileVisualView(visual: tile.visual, context: context, compact: compact, ringHex: tile.ringHex, namedByRows: namedByRows, legendLines: legendLines)
             .privacySensitive(tile.isSensitive)
             .styleDepth(s)
             .marksElement(.chart)
@@ -580,30 +773,78 @@ struct TileView: View {
 
     // MARK: Vertical: title, value, then the chart below
 
-    @ViewBuilder private var verticalLayout: some View {
-        if context.isMedium && !tile.buttons.isEmpty {
-            verticalMediumWithButtons
-        } else {
-            verticalStack
+    /// Medium, everything the widget shows by itself: the title, then the figure, its caption, its detail and its note in
+    /// one column, its lines (or its buttons, or its chart) in the other. The chart of a widget that has lines is added
+    /// where a strip is free (its own arrangement shows the lines alone). « Liste » has its lines first.
+    /// Fixed by size, never measured (Build 354).
+    private func completeMedium(linesFirst: Bool) -> some View {
+        let gap: CGFloat = 14 * min(1, sp)
+        let side: CGFloat = 164
+        let width = 289 - side - gap
+        let height = room - headerCost - 4
+        let withTimer = hasVisual && isTimer && !tile.buttons.isEmpty
+        let lines = kept(mediumRowLimit + max(0, s.rowDelta), compact: false,
+                         used: headerCost + 4 + (tile.buttons.isEmpty ? 0 : buttonsCost + (withTimer ? 13 : 0)))
+        let words = textCost(tile.caption, size: 12, width: width, most: hasValue ? 2 : 5)
+            + textCost(s.showsDetails ? tile.detail : nil, size: 11, width: width, most: 2)
+            + textCost(tile.footnote, size: 9, width: width, most: 2) + 9
+        let size = figureSize(30, width: width, height: max(18, height - words))
+        let left = height - words - figureHeight(size, width: width)
+        let linesHeight = lines.reduce(CGFloat(0)) { $0 + rowCost($1, compact: false) + 7 }
+        let canStrip = !lines.isEmpty && tile.buttons.isEmpty
+        let under = canStrip ? stripUnder(left) : nil
+        let underLines = canStrip && under == nil ? stripUnder(height - linesHeight) : nil
+        let figure = VStack(alignment: s.horizontalAlignment, spacing: 3) {
+            if hasValue { valueText(size).layoutPriority(1) }
+            captionText(lines: hasValue ? 2 : 5)
+            detailText
+            if let under {
+                Spacer(minLength: 0)
+                under
+            }
+            footnoteText
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
+        let panel = completePanel(lines, strip: underLines, withTimer: withTimer)
+            .frame(width: side)
+            .frame(maxHeight: .infinity)
+        return VStack(alignment: s.horizontalAlignment, spacing: 4) {
+            headerBlock
+            HStack(alignment: .top, spacing: gap) {
+                if linesFirst { panel }
+                figure
+                if !linesFirst { panel }
+            }
         }
     }
 
-    /// A medium widget with buttons (« Prochaine série », « Repos », a counter…): the title, the figure and
-    /// one line of caption, then the buttons, as in the small widget (no chart, no detail: they don't fit
-    /// the smallest iPhone, 148 pt high). Stacked as in the other sizes, the chart (42 pt) and the buttons were
-    /// taller than the widget: its title and its last line were cut off (the Éditorial theme is vertical).
-    /// A fixed choice, not a ViewThatFits: the app stopped responding on screens with many widgets (Build 354).
-    private var verticalMediumWithButtons: some View {
-        VStack(alignment: s.horizontalAlignment, spacing: 4 * sp) {
-            headerBlock
-            VStack(alignment: s.horizontalAlignment, spacing: 2 * sp) {
-                if hasValue { valueText(tile.value.count > 7 ? 24 : 28) }
-                captionText(lines: 1)
-            }
-            Spacer(minLength: 0)
-            buttonsRow(3)
+    /// Erased, as `mediumPanel`.
+    private func completePanel(_ lines: [TileRow], strip: AnyView?, withTimer: Bool) -> AnyView {
+        guard !lines.isEmpty else { return mediumPanel }
+        guard let strip else {
+            return AnyView(MediumRowsPanel(rows: lines, buttons: Array(tile.buttons.prefix(2)), context: context,
+                                           rest: withTimer ? AnyView(visual(compact: true)) : nil))
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
+        return AnyView(VStack(alignment: .leading, spacing: 0) {
+            TileRowsView(rows: lines, context: context, compact: false)
+            Spacer(minLength: 0)
+            strip
+        })
+    }
+
+    /// The chart of a widget that shows its lines, as a strip in the height left; nil when it can't be read there.
+    private func stripUnder(_ left: CGFloat) -> AnyView? {
+        guard hasVisual, !fillsHeight, !isTimer else { return nil }
+        let needed: CGFloat
+        switch tile.visual {
+        case .grid, .month, .sun, .symbol: return nil
+        case .segments: needed = segmentsWithRows ? 14 : 46
+        case .bar: needed = chosenChartIsRound ? 34 : 14
+        case .ring: needed = 34
+        default: needed = 34
+        }
+        guard left >= needed + 4 else { return nil }
+        return AnyView(visual(compact: true, namedByRows: segmentsWithRows).frame(height: min(left - 4, max(needed, 40))))
     }
 
     /// Medium, with a chart: it goes beside the figure. In the strip of 42 points
@@ -636,11 +877,15 @@ struct TileView: View {
     /// the chart on the right with the height left (77 points at least, on the smallest iPhone), and the note under both
     /// (the time of the prices of « Placements », « pas un conseil financier » of « Répartition »).
     private var verticalBesideChart: some View {
-        VStack(alignment: s.horizontalAlignment, spacing: 4 * sp) {
+        let width: CGFloat = drawsRing ? 183 : 137
+        let words = textCost(tile.caption, size: 12, width: width, most: noteTakesTwoLines ? 1 : 2)
+            + textCost(s.showsDetails ? tile.detail : nil, size: 11, width: width, most: 2) + 6 * sp
+        let height = room - headerCost - 4 * sp - words - (tile.footnote == nil ? 0 : (noteTakesTwoLines ? 26 : 15))
+        return VStack(alignment: s.horizontalAlignment, spacing: 4 * sp) {
             headerBlock
             HStack(alignment: .top, spacing: 14 * sp) {
                 VStack(alignment: s.horizontalAlignment, spacing: 3 * sp) {
-                    valueText(tile.value.count > 7 ? 27 : 34)
+                    valueText(figureSize(tile.value.count > 7 ? 27 : 34, width: width, height: height))
                     // The words first: on the smallest iPhone the figure gets smaller, never « until August 20, 2027 » cut.
                     // Above a note of two lines, one line: « +1 234 567 $US (+250,0 %) » smaller, not on two lines nor cut.
                     captionText(lines: noteTakesTwoLines ? 1 : 2, smallest: noteTakesTwoLines ? 0.7 : 0.85).layoutPriority(1)
@@ -679,32 +924,34 @@ struct TileView: View {
     }
 
     private var verticalStack: some View {
-        let valueSize: CGFloat = context.isSmall ? 30 : (context.isLarge ? 46 : 34)
-        // A large widget's chart gives height to its lines (the widget's own subject) instead of leaving a tall chart alone.
-        let smallUsed = headerCost + valueCost(tile.value.count > 7 ? valueSize * 0.8 : valueSize) + captionCost(wordsLines(2)) + 21 * sp
-        let chartHeight: CGFloat = context.isSmall ? smallChartHeight(30, used: smallUsed) : (context.isLarge ? (tile.rows.isEmpty ? 120 : 80) : 42)
+        let gap = 5 * min(1, sp)
+        let width: CGFloat = context.isSmall ? 126 : (context.isLarge ? 293 : 289)
+        let largest: CGFloat = (context.isSmall ? 30 : (context.isLarge ? 46 : 34)) * (tile.value.count > 7 ? 0.8 : 1)
+        // A small widget keeps its lines under one line of caption, as it does by itself.
+        let captionLines = wordsLines(context.isSmall ? (ownLines > 0 ? 1 : 2) : 3)
         let showsChart = hasVisual && (tile.buttons.isEmpty || !context.isSmall)
-        let captionLines = wordsLines(context.isSmall || (context.isMedium && hasVisual) ? 2 : 3)
-        // The lines (compact in small and medium) that fit under what is already shown, for a given chart height.
-        func rowsFor(chart: CGFloat) -> [TileRow] {
-            guard !tile.rows.isEmpty, context.isLarge || tile.buttons.isEmpty else { return [] }
-            let used = headerCost + valueCost(tile.value.count > 7 ? valueSize * 0.8 : valueSize) + captionCost(captionLines)
-                + (context.isSmall ? 0 : detailCost) + (showsChart ? chart : 0) + buttonsCost + (showsFootnote ? footnoteCost : 0) + 21 * sp
-            return fitted((context.isLarge ? (hasVisual ? 4 : 7) : 4) + s.rowDelta, compact: !context.isLarge, used: used)
-        }
-        // A parts bar whose lines fit under it is named by them (with their amounts), as a thin bar.
-        let thinRows = segmentsWithRows && showsChart ? rowsFor(chart: 14) : []
-        let named = !thinRows.isEmpty
-        let shownRows = named ? thinRows : rowsFor(chart: chartHeight)
-        return VStack(alignment: s.horizontalAlignment, spacing: 5 * sp) {
+        // A parts bar whose lines are under it is named by them (with their amounts), as a thin bar.
+        let named = segmentsWithRows && showsChart
+        let fixed = headerCost + captionCost(captionLines) + (context.isSmall ? 0 : detailCost + footnoteCost) + buttonsCost
+            + ownLinesCost(compact: !context.isLarge) + gap * 6
+        // The chart gives height to the widget's own lines, then the figure does.
+        let smallUsed = headerCost + valueCost(largest) + captionCost(captionLines) + 4 * gap
+        let standard: CGFloat = context.isSmall ? smallChartHeight(30, used: smallUsed) : (context.isLarge ? (tile.rows.isEmpty ? 120 : 80) : 42)
+        let chartHeight: CGFloat = !showsChart ? 0 : (named ? 14 : (context.isLarge ? min(standard, max(48, room - fixed - 36)) : standard))
+        let size = figureSize(largest, width: width, height: max(20, room - fixed - chartHeight))
+        let used = headerCost + figureHeight(size, width: width) + captionCost(captionLines) + (context.isSmall ? 0 : detailCost + footnoteCost)
+            + chartHeight + buttonsCost + gap * 6
+        let shownRows: [TileRow] = tile.rows.isEmpty || (context.isSmall && !tile.buttons.isEmpty) ? []
+            : kept((context.isLarge ? (hasVisual ? 5 : 8) : 4) + s.rowDelta, compact: !context.isLarge, used: used)
+        return VStack(alignment: s.horizontalAlignment, spacing: gap) {
             headerBlock
-            if hasValue { valueText(tile.value.count > 7 ? valueSize * 0.8 : valueSize) }
+            if hasValue { valueText(size).layoutPriority(1) }
             captionText(lines: captionLines)
             if !context.isSmall { detailText }
             if showsChart {
                 visual(compact: context.isSmall || named, namedByRows: named)
                     // A large widget's chart takes the height left (bars on a third, two thirds empty below).
-                    .chartHeight(named ? 14 : chartHeight, fills: fillsHeight || growsInRoom || (context.isLarge && tile.rows.isEmpty))
+                    .chartHeight(chartHeight, fills: fillsHeight || (growsInRoom && !named) || (context.isLarge && tile.rows.isEmpty))
                     .frame(maxWidth: .infinity)
             }
             if !shownRows.isEmpty {
@@ -719,23 +966,22 @@ struct TileView: View {
 
     // MARK: Horizontal: icon | value | progress
 
-    /// Medium: the parts beside the figure, whose right half stayed empty, when none of the widget's lines fits under it.
-    private var horizontalShowsParts: Bool {
-        guard context.isMedium, hasVisual, isSegments, tile.buttons.isEmpty else { return false }
-        return fitted(1, compact: true, used: headerCost + 32 * sp + valueCost(30) + captionCost(wordsLines(2))).isEmpty
-    }
-
     private var horizontalLayout: some View {
         VStack(alignment: .leading, spacing: 8 * sp) {
-            if s.showsTitle { WLabel(text: tile.title, style: s) }
+            titleLine
             Spacer(minLength: 0)
             HStack(alignment: .center, spacing: 10 * sp) {
                 if showsIcon && !context.isSmall {
                     StyledIcon(symbol: tile.symbol, style: s, size: context.isLarge ? 20 : 16)
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    if hasValue { valueText(context.isSmall ? 24 : (context.isLarge ? 38 : 30)) }
+                    if hasValue {
+                        valueText(figureSize(context.isSmall ? 24 : (context.isLarge ? 38 : 30), width: context.isSmall ? 66 : 150,
+                                             height: context.isSmall ? 60 : (context.isLarge ? 70 : 46)))
+                            .layoutPriority(1)
+                    }
                     captionText(lines: wordsLines(2))
+                    if context.isLarge { detailText }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // The widget's own progress only: the progress of one of its lines drew a ring that said nothing (« Ma journée »).
@@ -744,40 +990,47 @@ struct TileView: View {
                         .frame(width: context.isSmall ? 50 : 66, height: context.isSmall ? 50 : 66)
                         .marksElement(.chart)
                 } else if hasVisual, let values = tile.visual.seriesValues {
-                    SeriesLineChart(values: values, style: s, fillOpacity: 0, lineWidth: 2, showsEndDot: true, showsEndValue: true, showsStartValue: true)
+                    noted(.chart, SeriesLineChart(values: values, style: s, fillOpacity: 0, lineWidth: 2, showsEndDot: true, showsEndValue: true, showsStartValue: true))
                         .frame(width: context.isSmall ? 64 : 128, height: context.isSmall ? 42 : 58)
                         .styleDepth(s)
                         .marksElement(.chart)
-                } else if horizontalShowsParts {
-                    visual(compact: false).minimumScaleFactor(0.8)
-                        .frame(width: [.ring, .pie].contains(s.options.chart) ? 160 : 136, height: 72)
                 }
             }
             // The lines (the widget's subject) that fit under the title, the figure and the chart.
-            let figureHeight = max(valueCost(context.isSmall ? 24 : (context.isLarge ? 38 : 30)) + captionCost(wordsLines(2)),
-                                   tile.visual.progressValue != nil ? 66 : (horizontalShowsParts ? 72 : 0),
+            let figureHeight = max(valueCost(context.isSmall ? 24 : (context.isLarge ? 38 : 30)) + captionCost(wordsLines(2)) + (context.isLarge ? detailCost : 0),
+                                   tile.visual.progressValue != nil ? 66 : 0,
                                    (hasVisual && tile.visual.seriesValues != nil ? 58 : 0))
-            let aboveRows = headerCost + 32 * sp + figureHeight + buttonsCost
+            let aboveRows = headerCost + 32 * sp + figureHeight + buttonsCost + footnoteCost
             if context.isLarge {
-                let drawsChart = hasVisual && progressFraction == nil && tile.visual.seriesValues == nil
+                let drawsChart = hasVisual && tile.visual.progressValue == nil && tile.visual.seriesValues == nil
+                let chartHeight: CGFloat = segmentsWithRows ? 14 : (tile.rows.isEmpty ? 110 : 80)
                 if drawsChart {
-                    visual(compact: false).chartHeight(110, fills: fillsHeight)
+                    visual(compact: segmentsWithRows, namedByRows: segmentsWithRows).chartHeight(chartHeight, fills: fillsHeight)
                 }
                 if !tile.rows.isEmpty {
-                    TileRowsView(rows: fitted(5 + s.rowDelta, compact: false, used: aboveRows + (drawsChart ? 118 : 0)), context: context, compact: false)
+                    TileRowsView(rows: kept(5 + s.rowDelta, compact: false, used: aboveRows + (drawsChart ? chartHeight + 8 : 0)), context: context, compact: false)
                 }
-            } else if context.isMedium && !tile.rows.isEmpty && tile.buttons.isEmpty {
-                // As many lines as the room under the figure holds (a bigger iPhone shows more than one), none cut.
-                TileRowsView(rows: fitted(3 + s.rowDelta, compact: true, used: aboveRows), context: context, compact: true)
             }
             Spacer(minLength: 0)
             if !context.isSmall { buttonsRow(3) }
+            if context.isLarge { footnoteText }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
+    /// The title alone; with the icon and the button when the widget has one (« Commencer »).
+    @ViewBuilder private var titleLine: some View {
+        if tile.headerButton != nil {
+            headerBlock
+        } else if s.showsTitle {
+            WLabel(text: tile.title, style: s)
+        }
+    }
+
     /// A small ring (or the chosen progress chart) next to the value.
-    @ViewBuilder private func miniProgress(_ progress: Double) -> some View {
+    private func miniProgress(_ progress: Double) -> some View { noted(.chart, miniProgressChart(progress)) }
+
+    @ViewBuilder private func miniProgressChart(_ progress: Double) -> some View {
         switch s.options.chart {
         case .pie: ProgressPieChart(progress: progress, style: s, showsValue: true)
         case .gauge: GaugeArcChart(progress: progress, style: s, lineWidth: 6 * CGFloat(s.options.chartThickness), showsValue: true)
@@ -798,29 +1051,65 @@ struct TileView: View {
 
     // MARK: Minimal: one big value
 
+    /// The width and the height of the figure's column in Minimal and Focus.
+    private var columnWidth: CGFloat {
+        if context.isSmall { return 126 }
+        return tile.rows.isEmpty && !hasVisual ? 289 : 130
+    }
+    private var columnHeight: CGFloat { room - (context.isLarge ? buttonsCost + footnoteCost : 0) }
+
+    /// The chart of Minimal and Focus when it has no place beside the figure: in a small widget, and in a large one whose
+    /// lines are beside.
+    private var columnChart: CGFloat {
+        guard hasVisual, context.isSmall || (context.isLarge && !tile.rows.isEmpty) else { return 0 }
+        if context.isLarge { return segmentsWithRows ? 14 : 96 }
+        return min(38, stripHeight(28))
+    }
+
+    private var columnWords: CGFloat {
+        textCost(tile.caption, size: 12, width: columnWidth, most: 2)
+            + (context.isSmall || !s.showsDetails ? 0 : textCost(tile.detail, size: 11, width: columnWidth, most: 2))
+    }
+
+    @ViewBuilder private var columnChartStrip: some View {
+        if columnChart > 0 {
+            visual(compact: context.isSmall || segmentsWithRows, namedByRows: segmentsWithRows)
+                .frame(height: columnChart)
+        }
+    }
+
     private var minimalLayout: some View {
-        let size: CGFloat = context.isSmall ? 46 : (context.isLarge ? 84 : 58)
+        let largest: CGFloat = context.isSmall ? 46 : (context.isLarge ? 84 : 58)
+        let size = figureSize(largest, width: columnWidth, height: max(20, columnHeight - headerCost - columnWords - columnChart - 16 * sp))
         return VStack(alignment: s.horizontalAlignment, spacing: 4 * sp) {
-            if s.showsTitle { WLabel(text: tile.title, style: s) }
+            titleLine
             Spacer(minLength: 0)
             if hasValue {
-                valueText(size)
-                    .minimumScaleFactor(0.4)
-            } else {
-                captionText(lines: 4)
+                // The figure takes its height before the empty space does (« Full b… », 2026-12-30).
+                valueText(size).layoutPriority(1)
             }
-            if hasValue {
-                captionText(lines: 2)
-            }
+            captionText(lines: hasValue ? 2 : 4)
+            if !context.isSmall { detailText }
+            columnChartStrip
             if context.isLarge { Spacer(minLength: 0) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .center : .bottomLeading)
     }
 
-    /// A medium widget in Minimal or Focus: the figure on the left, the lines (the three macros, the session's
-    /// exercises) or the chart on the right, instead of two thirds left empty.
-    @ViewBuilder private func besideLines<Figure: View>(_ figure: Figure) -> some View {
+    /// A medium or large widget in Minimal or Focus: the figure on the left, the lines (the three macros, the session's
+    /// exercises) or the chart on the right, instead of two thirds left empty; the buttons and the note under both.
+    private func besideLines<Figure: View>(_ figure: Figure) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            besideColumns(figure)
+            if context.isLarge { buttonsRow(3) }
+            if showsFootnote { footnoteText }
+        }
+    }
+
+    @ViewBuilder private func besideColumns<Figure: View>(_ figure: Figure) -> some View {
         if !context.isSmall && (!tile.rows.isEmpty || hasVisual) {
+            // A line's second text is only written in the full lines.
+            let compact = context.isMedium && !(s.showsDetails && tile.rows.contains { $0.detail != nil })
             HStack(alignment: .center, spacing: 14 * sp) {
                 figure
                     .frame(maxWidth: .infinity)
@@ -831,8 +1120,8 @@ struct TileView: View {
                 Group {
                     if !tile.rows.isEmpty {
                         // The whole height is the lines' (the title sits in the figure's column): whole lines only.
-                        TileRowsView(rows: fitted((context.isLarge ? 8 : 4) + s.rowDelta, compact: !context.isLarge, used: 0),
-                                     context: context, compact: !context.isLarge)
+                        TileRowsView(rows: kept((context.isLarge ? 8 : 4) + s.rowDelta, compact: compact, used: room - columnHeight),
+                                     context: context, compact: compact)
                     } else {
                         // Half the width and the whole height: room for the days, the values and the names of the parts.
                         visual(compact: false)
@@ -848,17 +1137,24 @@ struct TileView: View {
     // MARK: Focus: icon and value at the center
 
     private var centeredLayout: some View {
-        // A small widget with a long caption gives its icon's line to a second caption line (fixed by the text, not measured).
-        let longCaption = context.isSmall && (tile.caption?.count ?? 0) > 20
-        return VStack(spacing: 5 * sp) {
+        // A small widget with a long caption or a chart gives its icon's line to them (fixed by the text, not measured).
+        let givesIcon = (context.isSmall && ((tile.caption?.count ?? 0) > 20 || columnChart > 0))
+            || (context.isMedium && tile.detail != nil && s.showsDetails)
+        let icon: CGFloat = showsIcon && !givesIcon ? (context.isSmall ? 22 : 27) : 0
+        let largest: CGFloat = context.isSmall ? 30 : (context.isLarge ? 52 : 38)
+        let size = figureSize(largest, width: columnWidth - 8, height: max(20, columnHeight - headerCost - icon - columnWords - columnChart - 20 * sp))
+        return VStack(spacing: (columnChart > 0 ? 3 : 5) * sp) {
             Spacer(minLength: 0)
-            if showsIcon && !longCaption {
+            if icon > 0 {
                 StyledIcon(symbol: tile.symbol, style: s, size: context.isSmall ? 16 : 20)
             }
-            if hasValue { valueText(context.isSmall ? 30 : (context.isLarge ? 52 : 38)) }
+            if hasValue { valueText(size).layoutPriority(1) }
             if s.showsTitle { WLabel(text: tile.title, style: s) }
-            captionText(lines: longCaption ? 2 : (context.isSmall ? 1 : 2))
-            if context.isLarge, let progress = progressFraction {
+            captionText(lines: 2)
+            if !context.isSmall { detailText }
+            if columnChart > 0 {
+                columnChartStrip
+            } else if context.isLarge, !hasVisual, let progress = progressFraction {
                 BarView(progress: progress, color: s.chart, track: s.track, height: 8 * CGFloat(s.options.chartThickness), radius: s.radius(4))
                     .frame(maxWidth: 200)
                     .marksElement(.chart)
@@ -873,41 +1169,55 @@ struct TileView: View {
 
     // MARK: Two columns
 
+    /// Medium and large only (a small widget goes to the vertical layout).
     private var splitLayout: some View {
-        HStack(alignment: .top, spacing: 10 * sp) {
-            // The figure right under the title, not at the bottom of an empty column.
-            VStack(alignment: .leading, spacing: 3 * sp) {
-                headerBlock
-                if hasValue { valueText(context.isSmall ? 22 : (context.isLarge ? 36 : 30)) }
-                captionText(lines: hasValue ? (context.isLarge ? 4 : 3) : (context.isLarge ? 10 : 5))
-                if context.isLarge { detailText }
-                // A large widget has room under the figure for the widget's chart (its lines are in the other column).
-                if context.isLarge && hasVisual && !tile.rows.isEmpty && !fillsHeight {
-                    visual(compact: false)
-                        .frame(height: isSegments ? 120 : 90)
-                        .clipped()
-                        .padding(.top, 6)
+        let width: CGFloat = 132
+        let chart: CGFloat = context.isLarge && hasVisual && !tile.rows.isEmpty ? (isSegments ? 120 : 90) : 0
+        // Without lines or chart the detail has the other column.
+        let detailBeside = tile.rows.isEmpty && !hasVisual
+        let detail = detailBeside || !s.showsDetails ? nil : tile.detail
+        let bottom = context.isLarge ? buttonsCost + footnoteCost : 0
+        let words = textCost(tile.caption, size: 12, width: width, most: hasValue ? 3 : 8) + textCost(detail, size: 11, width: width, most: 2)
+        let size = figureSize(context.isLarge ? 36 : 30, width: width, height: max(20, room - bottom - headerCost - words - chart - 15 * sp))
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 10 * sp) {
+                // The figure right under the title, not at the bottom of an empty column.
+                VStack(alignment: .leading, spacing: 3 * sp) {
+                    headerBlock
+                    if hasValue { valueText(size).layoutPriority(1) }
+                    captionText(lines: hasValue ? (context.isLarge ? 4 : 3) : (context.isLarge ? 10 : 5))
+                    if !detailBeside { detailText }
+                    // A large widget has room under the figure for the widget's chart (its lines are in the other column).
+                    if chart > 0 {
+                        visual(compact: false)
+                            .frame(height: chart)
+                            .clipped()
+                            .padding(.top, 6)
+                    }
+                    Spacer(minLength: 0)
                 }
-                Spacer(minLength: 0)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            Rectangle()
-                .fill(s.secondary.opacity(0.25))
-                .frame(width: 1)
-            VStack(alignment: .leading, spacing: 6 * sp) {
-                if !tile.rows.isEmpty {
-                    TileRowsView(rows: fitted((context.isSmall ? 3 : (context.isLarge ? 9 : 4)) + s.rowDelta, compact: !context.isLarge,
-                                              used: context.isSmall ? 0 : buttonsCost),
-                                 context: context, compact: !context.isLarge)
-                } else if hasVisual {
-                    visual(compact: context.isSmall)
-                } else if let detail = tile.detail {
-                    Text(detail).font(s.text(11)).foregroundStyle(s.secondary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                Rectangle()
+                    .fill(s.secondary.opacity(0.25))
+                    .frame(width: 1)
+                VStack(alignment: .leading, spacing: 6 * sp) {
+                    if !tile.rows.isEmpty {
+                        let compact = context.isMedium && !(s.showsDetails && tile.rows.contains { $0.detail != nil })
+                        TileRowsView(rows: kept((context.isLarge ? 9 : 4) + s.rowDelta, compact: compact, used: bottom),
+                                     context: context, compact: compact)
+                    } else if hasVisual {
+                        visual(compact: false)
+                    } else {
+                        detailText
+                    }
+                    Spacer(minLength: 0)
                 }
-                Spacer(minLength: 0)
-                if !context.isSmall { buttonsRow(2) }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            if context.isLarge {
+                buttonsRow(3)
+                footnoteText
+            }
         }
     }
 
@@ -918,6 +1228,8 @@ struct TileView: View {
         let label: String
         let value: String
         var color: Color?
+        var progress: Double?
+        var isDone: Bool?
     }
 
     private var stats: [Stat] {
@@ -928,10 +1240,11 @@ struct TileView: View {
         for row in tile.rows {
             let value = row.value ?? row.progress.map { Fmt.percent($0) } ?? row.detail
             if let value {
-                result.append(Stat(id: row.id, label: row.title, value: value, color: row.colorHex.map { Color(hex: $0) }))
+                result.append(Stat(id: row.id, label: row.title, value: value, color: row.colorHex.map { Color(hex: $0) },
+                                   progress: row.value == nil ? nil : row.progress, isDone: row.isDone))
             }
         }
-        if result.count < 2, let detail = tile.detail {
+        if result.count < 2, let detail = tile.detail, s.showsDetails {
             result.append(Stat(id: "detail", label: tr("Détail"), value: detail))
         }
         return result
@@ -940,17 +1253,20 @@ struct TileView: View {
     private var dataLayout: some View {
         // A medium widget shows every figure that fits in two rows (the three macros, the session's exercises), not two.
         // Medium: one row of figures (four at most) under a chart, two rows without (a second row under the chart was cut off).
-        let limit = max(1, (context.isSmall ? 2 : (context.isLarge ? 8 : (hasVisual ? 4 : 6))) + (context.isLarge ? s.rowDelta : 0))
+        // The chart of a medium widget leaves its height to the lines and to the detail, as in its own arrangement.
+        let writesDetail = tile.detail != nil && s.showsDetails && !context.isSmall && !stats.contains { $0.id == "detail" }
+        let drawsChart = hasVisual && !(context.isMedium && !tile.rows.isEmpty && (writesDetail || tile.rows.count > 3))
+        let limit = max(1, (context.isSmall ? 2 : (context.isLarge ? 8 : (drawsChart ? 4 : 6))) + (context.isLarge ? max(0, s.rowDelta) : 0))
         let named = isSegments && !tile.rows.isEmpty && s.options.chart == .auto
         let shown = Array(stats.prefix(limit))
         let columns = context.isSmall ? 1 : (context.isLarge ? 2 : (shown.count <= 4 ? max(1, shown.count) : 3))
         let chunks = stride(from: 0, to: shown.count, by: columns).map { Array(shown[$0..<min($0 + columns, shown.count)]) }
         // One row of figures in a medium widget has the room for larger figures.
-        let oneRow = context.isMedium && chunks.count == 1 && !hasVisual
+        let oneRow = context.isMedium && chunks.count == 1 && !drawsChart
         return VStack(alignment: .leading, spacing: 8 * sp) {
             headerBlock
             // Without a chart below them, the figures sit at the bottom: no empty half under one row of figures.
-            if context.isSmall || (context.isMedium && !hasVisual) { Spacer(minLength: 0) }
+            if context.isSmall || (context.isMedium && !drawsChart) { Spacer(minLength: 0) }
             if context.isSmall && stats.count > 2 {
                 // Small: the main figure, then the others two by two (one row, two when dense).
                 let others = Array(stats.dropFirst().prefix(s.rowDelta > 0 ? 4 : 2))
@@ -959,7 +1275,8 @@ struct TileView: View {
             } else {
                 statGrid(chunks, value: context.isSmall ? 26 : (oneRow ? 26 : 22), other: context.isSmall ? 17 : (oneRow ? 20 : 18))
             }
-            if !context.isSmall, hasVisual {
+            if writesDetail { detailText }
+            if !context.isSmall, drawsChart {
                 visual(compact: context.isMedium, namedByRows: named)
                     .frame(minHeight: fillsHeight ? 110 : (growsInRoom ? 40 : nil),
                            maxHeight: fillsHeight || growsInRoom ? .infinity : (context.isLarge ? 110 : (isSegments && !named ? 36 : 30)))
@@ -972,8 +1289,25 @@ struct TileView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
+    /// The bar a line has under it, kept under its figure.
+    @ViewBuilder private func statProgress(_ stat: Stat) -> some View {
+        if let progress = stat.progress {
+            BarView(progress: progress, color: s.isAccented ? s.chart : (stat.color ?? s.chart), track: s.track, height: 3, radius: s.radius(1.5))
+        }
+    }
+
+    /// The check of a line (an exercise done), kept before its name.
+    @ViewBuilder private func statCheck(_ stat: Stat) -> some View {
+        if let done = stat.isDone {
+            Image(systemName: done ? "checkmark.circle.fill" : "circle")
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(done ? s.accent : s.secondary)
+        }
+    }
+
     private func statGrid(_ chunks: [[Stat]], value: CGFloat, other: CGFloat) -> some View {
-        Grid(alignment: .leading, horizontalSpacing: 12 * sp, verticalSpacing: (context.isSmall ? 6 : 10) * sp) {
+        TileProbe.note(chunks.joined().map(\.id), caption: tile.caption)
+        return Grid(alignment: .leading, horizontalSpacing: 12 * sp, verticalSpacing: (context.isSmall ? 6 : 10) * sp) {
             ForEach(Array(chunks.enumerated()), id: \.offset) { chunk in
                 GridRow {
                     ForEach(chunk.element) { stat in
@@ -986,6 +1320,7 @@ struct TileView: View {
                                 .minimumScaleFactor(0.5)
                                 .styleDepth(s)
                                 .privacySensitive(tile.isSensitive)
+                            statProgress(stat)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         // The main figure alone on its row spans the two columns of the pairs below it.
@@ -1002,45 +1337,54 @@ struct TileView: View {
 
     // MARK: List: the lines first
 
+    /// Small and large (medium: `completeMedium`).
     private var listLayout: some View {
-        VStack(alignment: .leading, spacing: 7 * sp) {
+        let gap = 7 * min(1, sp)
+        let figure = [tile.value, tile.unit].compactMap { $0 }.joined(separator: " ")
+        // A small widget made of its lines writes its figure only when they leave it the room.
+        let showsFigure = hasValue && (!showsLinesOnly || headerCost + ownLinesCost(compact: true) + 24 + 2 * gap <= room)
+        let showsCaption = !showsLinesOnly
+        let captionLines = context.isLarge ? (hasValue ? 2 : 4) : (hasValue ? 1 : 2)
+        let chart: CGFloat = context.isLarge && hasVisual ? (segmentsWithRows ? 14 : 80) : 0
+        let used = headerCost + (context.isSmall && showsFigure ? 24 + gap : 0) + (showsCaption ? captionCost(captionLines) + gap : 0)
+            + (context.isLarge ? detailCost + buttonsCost + footnoteCost + chart + 3 * gap : 0) + gap
+        let compact = context.isSmall
+        return VStack(alignment: .leading, spacing: gap) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 headerBlock
-                Spacer(minLength: 4)
                 // A small widget keeps its width for the title and the lines.
-                if hasValue && tile.timer == nil && !context.isSmall {
-                    Text([tile.value, tile.unit].compactMap { $0 }.joined(separator: " "))
-                        .font(s.number(context.isSmall ? 15 : 18))
-                        .foregroundStyle(valueColor)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .fixedSize()
-                        .privacySensitive(tile.isSensitive)
+                if showsFigure && !context.isSmall { listFigure(figure, size: 18).fixedSize(horizontal: Self.units(figure) <= 14, vertical: false) }
+            }
+            if context.isSmall && showsFigure { listFigure(figure, size: 20) }
+            if showsCaption { captionText(lines: captionLines) }
+            if context.isLarge {
+                detailText
+                if chart > 0 {
+                    visual(compact: segmentsWithRows, namedByRows: segmentsWithRows).chartHeight(chart, fills: fillsHeight)
                 }
             }
-            if context.isSmall && hasValue && tile.timer == nil {
-                Text([tile.value, tile.unit].compactMap { $0 }.joined(separator: " "))
-                    .font(s.number(20))
-                    .foregroundStyle(valueColor)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .privacySensitive(tile.isSensitive)
-            }
             // Dense styles add lines, never more than the size holds (the sixth line was cut off).
-            let cap = min(context.isSmall ? (hasValue ? 3 : 4) : (context.isLarge ? 10 : 4), max(1, (context.isLarge ? 10 : 4) + s.rowDelta))
-            if !hasValue && tile.caption != nil {
-                // A widget of words (an AI sentence): the sentence first, then the lines that fit under it.
-                let lines = context.isLarge ? 4 : 2
-                captionText(lines: lines)
-                TileRowsView(rows: fitted(cap, compact: context.isSmall, used: headerCost + 14 * sp + captionCost(lines)),
-                             context: context, compact: context.isSmall)
-            } else {
-                TileRowsView(rows: Array(tile.rows.prefix(cap)), context: context, compact: context.isSmall)
-            }
+            TileRowsView(rows: kept((context.isLarge ? 10 : 4) + s.rowDelta, compact: compact, used: used), context: context, compact: compact)
             Spacer(minLength: 0)
-            if !context.isSmall { buttonsRow(3) }
+            if context.isLarge {
+                buttonsRow(3)
+                footnoteText
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    @ViewBuilder private func listFigure(_ figure: String, size: CGFloat) -> some View {
+        if tile.timer != nil {
+            valueText(size)
+        } else {
+            noted(.value, Text(figure)
+                .font(s.number(size))
+                .foregroundStyle(valueColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .privacySensitive(tile.isSensitive))
+        }
     }
 
     // MARK: Progress: a big bar
@@ -1052,50 +1396,59 @@ struct TileView: View {
             headerBlock
             Spacer(minLength: 0)
             HStack(alignment: .firstTextBaseline) {
-                if hasValue { valueText(context.isSmall ? 24 : (context.isLarge ? 40 : 32)) }
+                if hasValue {
+                    valueText(figureSize(context.isSmall ? 24 : (context.isLarge ? 40 : 32), width: context.isSmall ? 86 : 230,
+                                         height: context.isSmall ? 44 : (context.isLarge ? 60 : 46)))
+                        .layoutPriority(1)
+                }
                 Spacer(minLength: 4)
                 Text(Fmt.percent(progress))
                     .font(s.text(context.isSmall ? 12 : 14, .bold).monospacedDigit())
                     .foregroundStyle(s.chart)
             }
-            BarView(progress: progress, color: s.chart, track: s.options.chartFill ? s.track : s.track.opacity(0.4), height: height, radius: s.radius(height / 2))
+            noted(.chart, BarView(progress: progress, color: s.chart, track: s.options.chartFill ? s.track : s.track.opacity(0.4), height: height, radius: s.radius(height / 2)))
                 .styleDepth(s)
                 .marksElement(.chart)
-            captionText(lines: context.isSmall ? 1 : 2)
+            captionText(lines: 2)
             if context.isLarge {
-                let withProgress = tile.rows.filter { $0.progress != nil }
+                detailText
                 // Whole lines under the figure, the bar and the caption, above the buttons.
-                let used = headerCost + valueCost(40) + height + captionCost(2) + 30 * sp + 6 + buttonsCost
-                if !withProgress.isEmpty {
-                    TileRowsView(rows: fitted(4 + s.rowDelta, compact: false, used: used, from: withProgress), context: context, compact: false)
-                        .padding(.top, 6)
-                } else if !tile.rows.isEmpty {
-                    TileRowsView(rows: fitted(4 + s.rowDelta, compact: false, used: used), context: context, compact: false)
+                let used = headerCost + valueCost(40) + height + captionCost(2) + detailCost + 36 * sp + 6 + buttonsCost + footnoteCost
+                if !tile.rows.isEmpty {
+                    TileRowsView(rows: kept(4 + s.rowDelta, compact: false, used: used), context: context, compact: false)
                         .padding(.top, 6)
                 }
                 Spacer(minLength: 0)
             }
             if !context.isSmall { buttonsRow(3) }
+            if context.isLarge { footnoteText }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     // MARK: Graph: the value and a large chart
 
+    /// A small or medium widget has no lines here (`keepsEverything`); a large one keeps all it shows by itself.
     private var graphLayout: some View {
         // A parts bar is named by the widget's own lines (the macros with their grams) when there are some.
-        let named = segmentsWithRows && !context.isSmall
-        return VStack(alignment: .leading, spacing: 6 * sp) {
+        let named = segmentsWithRows
+        let largest: CGFloat = context.isSmall ? 22 : (context.isLarge ? 36 : 26)
+        let captionBelow = context.isSmall || context.isLarge
+        let chart: CGFloat = !hasVisual ? 0 : (named ? 30 : 86)
+        let fixed = headerCost + captionCost(wordsLines(2)) + detailCost + buttonsCost + footnoteCost + chart + 36 * min(1, sp)
+        let size = context.isLarge ? figureSize(largest, width: 293, height: max(20, room - fixed - ownLinesCost(compact: false)))
+            : figureSize(largest, width: context.isSmall ? 126 : 180, height: 44)
+        return VStack(alignment: .leading, spacing: 6 * min(1, sp)) {
             headerBlock
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                if hasValue { valueText(context.isSmall ? 22 : (context.isLarge ? 36 : 26)) }
-                if !context.isSmall {
-                    captionText(lines: hasValue ? 1 : wordsLines(1))
-                }
+                if hasValue { valueText(size).layoutPriority(1) }
+                if !captionBelow { captionText(lines: wordsLines(2)) }
             }
+            if captionBelow { captionText(lines: wordsLines(2)) }
+            if context.isLarge { detailText }
             if let progress = tile.visual.progressValue, s.options.chart == .auto {
                 // A single value as a large ring.
-                ZStack {
+                noted(.chart, ZStack {
                     RingView(progress: progress, lineWidth: (context.isSmall ? 8 : 12) * CGFloat(s.options.chartThickness), color: s.chart, track: s.options.chartFill ? s.track : .clear)
                     Text(Fmt.percent(progress))
                         .font(s.number(context.isSmall ? 15 : 20))
@@ -1103,26 +1456,23 @@ struct TileView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                         .padding(.horizontal, context.isSmall ? 12 : 16)
-                }
+                })
                 .styleDepth(s)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .marksElement(.chart)
-            } else if hasVisual && !(named && context.isMedium) {
+            } else if hasVisual {
                 visual(compact: context.isSmall || named, namedByRows: named)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                // No room for a chart and its legend in a medium widget: its own lines (with the amounts) instead of the bar.
-                TileRowsView(rows: fitted((context.isLarge ? 8 : 3) + s.rowDelta, compact: !context.isLarge,
-                                          used: headerCost + valueCost(context.isSmall ? 22 : (context.isLarge ? 36 : 26)) + 12 * sp
-                                              + (hasValue ? 0 : captionCost(wordsLines(1)))),
-                             context: context, compact: !context.isLarge)
-                Spacer(minLength: 0)
             }
-            if context.isLarge, hasVisual, !tile.rows.isEmpty {
+            if context.isLarge, !tile.rows.isEmpty {
                 // Under the chart (which keeps the height left): the lines that fit, whole.
-                TileRowsView(rows: fitted(named ? 6 + s.rowDelta : 3, compact: !named,
-                                          used: headerCost + valueCost(36) + (named ? 30 : 90) + 18 * sp),
-                             context: context, compact: !named)
+                TileRowsView(rows: kept((hasVisual ? 3 : 8) + s.rowDelta, compact: false, used: fixed + figureHeight(size, width: 293)),
+                             context: context, compact: false)
+                if !hasVisual { Spacer(minLength: 0) }
+            }
+            if context.isLarge {
+                buttonsRow(3)
+                footnoteText
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -1132,7 +1482,8 @@ struct TileView: View {
 
     private var cardsLayout: some View {
         // A medium widget shows up to 4 figures beside the main one (the three macros, the session's exercises).
-        let others = Array(stats.filter { $0.id != "value" }.prefix(max(0, (context.isLarge ? 4 + s.rowDelta / 2 : (context.isMedium ? 4 : 1)))))
+        let others = Array(stats.filter { $0.id != "value" }.prefix(max(0, (context.isLarge ? 4 + max(0, s.rowDelta / 2) : (context.isMedium ? 4 : 1)))))
+        TileProbe.note(others.map(\.id), caption: nil)
         return VStack(alignment: .leading, spacing: 6 * sp) {
             if !context.isSmall { headerBlock }
             if context.isMedium {
@@ -1164,9 +1515,10 @@ struct TileView: View {
                 let withBars = tile.rows.contains { $0.progress != nil }
                 let lines = Array(tile.rows.prefix((withBars ? 2 : 3) + (s.rowDelta > 0 ? 1 : 0)))
                 mainCard
-                VStack(alignment: .leading, spacing: 4 * sp) {
+                noted(lines, VStack(alignment: .leading, spacing: 4 * sp) {
                     ForEach(lines) { row in
                         HStack(spacing: 5) {
+                            statCheck(Stat(id: row.id, label: row.title, value: "", isDone: row.isDone))
                             if let hex = row.colorHex, !s.isAccented {
                                 Circle().fill(Color(hex: hex)).frame(width: 5, height: 5)
                             }
@@ -1186,7 +1538,7 @@ struct TileView: View {
                             }
                         }
                     }
-                }
+                })
                 .padding(8 * sp)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(s.panel, in: RoundedRectangle(cornerRadius: s.blockRadius(12), style: .continuous))
@@ -1228,8 +1580,13 @@ struct TileView: View {
                     }
                 }
                 // The figure at the top of its card, under its name, not at the bottom of an empty card.
-                if hasValue { valueText(context.isSmall ? 26 : (context.isLarge ? 34 : 24)) }
-                captionText(lines: context.isLarge ? 2 : 1)
+                if hasValue {
+                    valueText(figureSize(context.isSmall ? 26 : (context.isLarge ? 34 : 24), width: context.isSmall ? 110 : (context.isLarge ? 277 : 85),
+                                         height: context.isSmall ? 44 : (context.isLarge ? 60 : 48)))
+                        .layoutPriority(1)
+                }
+                captionText(lines: context.isSmall && !tile.rows.isEmpty ? 1 : 2)
+                if !context.isSmall, !stats.contains(where: { $0.id == "detail" }) { detailText }
                 Spacer(minLength: 0)
             }
         }
@@ -1238,7 +1595,8 @@ struct TileView: View {
     /// A stat's name, after a dot of its line's color: the amount keeps the style's number color (readable on its panels).
     private func statLabel(_ stat: Stat) -> some View {
         HStack(spacing: 4) {
-            if let color = stat.color { Circle().fill(color).frame(width: 5, height: 5) }
+            statCheck(stat)
+            if stat.isDone == nil, let color = stat.color { Circle().fill(color).frame(width: 5, height: 5) }
             Text(s.labelText(stat.label))
                 .font(s.label(10))
                 .foregroundStyle(s.secondary)
@@ -1253,7 +1611,8 @@ struct TileView: View {
             VStack(alignment: .leading, spacing: small ? 1 : 2) {
                 HStack(spacing: 4) {
                     // The line's own color as a dot: on the style's panels the amount keeps the style's number color.
-                    if let color = stat.color { Circle().fill(color).frame(width: 6, height: 6) }
+                    statCheck(stat)
+                    if stat.isDone == nil, let color = stat.color { Circle().fill(color).frame(width: 6, height: 6) }
                     Text(stat.label)
                         .font(s.text(10, .medium))
                         .foregroundStyle(s.secondary)
@@ -1267,6 +1626,7 @@ struct TileView: View {
                     .minimumScaleFactor(0.5)
                     .privacySensitive(tile.isSensitive)
                     .marksElement(.text)
+                statProgress(stat)
                 Spacer(minLength: 0)
             }
         }
@@ -1283,7 +1643,8 @@ struct TileRowsView: View {
     private var s: ResolvedStyle { context.style }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: (compact ? 5 : 7) * s.spacing) {
+        TileProbe.note(rows.map(\.id), caption: nil)
+        return VStack(alignment: .leading, spacing: (compact ? 5 : 7) * min(1, s.spacing)) {
             ForEach(rows) { row in
                 rowView(row)
             }
@@ -1479,7 +1840,8 @@ struct TileButtonsRow: View {
     private var ordered: [TileButton] { buttons.filter(\.isIconOnly) + buttons.filter { !$0.isIconOnly } }
 
     var body: some View {
-        HStack(spacing: 6) {
+        TileProbe.note(buttons: buttons)
+        return HStack(spacing: 6) {
             ForEach(Array(ordered.enumerated()), id: \.offset) { pair in
                 let iconOnly = pair.element.isIconOnly || (isTight && !pair.element.isProminent)
                 TileActionButton(action: pair.element.action, isEnabled: context.isInteractive) {
@@ -1524,7 +1886,8 @@ struct TileButtonsColumn: View {
     var body: some View {
         let icons = buttons.filter(\.isIconOnly)
         let texts = buttons.filter { !$0.isIconOnly }
-        VStack(spacing: 6) {
+        TileProbe.note(buttons: buttons)
+        return VStack(spacing: 6) {
             ForEach(Array(texts.dropLast().enumerated()), id: \.offset) { pair in
                 button(pair.element, expands: true)
             }
@@ -2498,5 +2861,38 @@ extension LayoutKind {
         case .progress: return isSmall || isMedium ? .vertical : layout
         default: return layout
         }
+    }
+}
+
+/// What the last widget drew, written by `TileView` for the tests: every style is compared with the widget's own
+/// arrangement (`Tests/StylesKeepEverythingTests`). Off by default, and empty in Release.
+enum TileProbe {
+    enum Part: String { case value, caption, detail, chart, footnote }
+
+    #if DEBUG
+    nonisolated(unsafe) static var isOn = false
+    nonisolated(unsafe) static var parts: Set<String> = []
+    #endif
+
+    static func note(_ part: Part) {
+        #if DEBUG
+        if isOn { parts.insert(part.rawValue) }
+        #endif
+    }
+
+    /// The lines drawn, by their id. A grid of figures writes the caption as the name of its main one.
+    static func note(_ rows: [String], caption: String?) {
+        #if DEBUG
+        guard isOn else { return }
+        for id in rows { parts.insert(id == "value" || id == "detail" ? id : "row:" + id) }
+        if caption != nil, rows.contains("value") { parts.insert(Part.caption.rawValue) }
+        #endif
+    }
+
+    static func note(buttons: [TileButton]) {
+        #if DEBUG
+        guard isOn else { return }
+        for button in buttons { parts.insert("button:" + button.title) }
+        #endif
     }
 }

@@ -400,6 +400,14 @@ struct StudioStage<Footer: View>: View {
     var body: some View {
         let palette = CristalPalette.of(style.id)
         VStack(spacing: 0) {
+            // On its own line: laid over the widget, it hid its title (2026-12-30).
+            if isExample {
+                ExampleBadge()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 10)
+                    .padding(.top, 8)
+                    .allowsHitTesting(false)
+            }
             HStack(spacing: 12) {
                 preview
                     .shadow(color: Color.black.opacity(family.isAccessory ? 0 : 0.14), radius: isCompact ? 6 : 10, y: isCompact ? 3 : 5)
@@ -407,7 +415,7 @@ struct StudioStage<Footer: View>: View {
                     .overlay { zones }
                     .overlayPreferenceValue(WidgetElementKey.self) { elementZones($0) }
                     // Room for the shadow inside the clipped scene (radius 10, 5 points down).
-                    .padding(.top, isCompact ? 8 : 12)
+                    .padding(.top, isExample ? 6 : (isCompact ? 8 : 12))
                     .padding(.bottom, isCompact ? 10 : (family.isAccessory ? 6 : 14))
                     .frame(maxWidth: .infinity)
                     .animation(.easeInOut(duration: 0.25), value: design)
@@ -446,10 +454,6 @@ struct StudioStage<Footer: View>: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: palette.radius, style: .continuous))
-        .overlay(alignment: .topLeading) {
-            // Over a corner of the widget: the touch goes through to the widget inside.
-            if isExample { ExampleBadge().padding(10).allowsHitTesting(false) }
-        }
         .onChange(of: design.kind) { _, _ in
             if !design.families.contains(family) { family = design.families.first ?? .systemSmall }
         }

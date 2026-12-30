@@ -899,12 +899,11 @@ struct PackSheet: View {
     private func packItem(_ design: WidgetDesign, family: WidgetFamily) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             WidgetPreview(design: design, family: family, payload: model.previewPayload(for: design))
-                .overlay(alignment: .topTrailing) {
-                    if !model.hasOwnData(for: design) {
-                        ExampleBadge().scaleEffect(0.85).padding(6)
-                    }
-                }
-            Text(design.kind.title).font(.caption.weight(.semibold)).lineLimit(1)
+            // Under the widget, not over its title.
+            HStack(spacing: 6) {
+                Text(design.kind.title).font(.caption.weight(.semibold)).lineLimit(1)
+                if !model.hasOwnData(for: design) { ExampleBadge().fixedSize().scaleEffect(0.85) }
+            }
         }
     }
 }
