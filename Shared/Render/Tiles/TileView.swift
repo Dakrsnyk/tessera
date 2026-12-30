@@ -759,7 +759,7 @@ struct TileView: View {
             VStack(alignment: .leading, spacing: 3 * sp) {
                 headerBlock
                 if hasValue { valueText(tile.value.count > 7 ? 22 : 28) }
-                captionText(lines: 1)
+                captionText(lines: 1, smallest: 0.6)
                 TileRowsView(rows: fitted(2 + s.rowDelta, compact: true,
                                           used: headerCost + valueCost(tile.value.count > 7 ? 22 : 28) + captionCost(1) + 13 * sp + 4),
                              context: context, compact: true)
@@ -917,19 +917,21 @@ struct TileView: View {
             + textCost(tile.footnote, size: 9, width: width, most: 2) + 9
         let size = figureSize(30, width: width, height: max(18, height - words))
         let left = height - words - figureHeight(size, width: width)
+        // When they fit, the texts keep their size and their two lines: the empty space shrank the note.
+        let keepsSize = left >= 0
         let linesHeight = lines.reduce(CGFloat(0)) { $0 + rowCost($1, compact: compact) + 7 }
         let canStrip = !lines.isEmpty && tile.buttons.isEmpty
         let under = canStrip ? stripUnder(left) : nil
         let underLines = canStrip && under == nil ? stripUnder(height - linesHeight) : nil
         let figure = VStack(alignment: s.horizontalAlignment, spacing: 3) {
             if hasValue { valueText(size).layoutPriority(1) }
-            captionText(lines: hasValue ? 2 : 5)
-            detailText
+            captionText(lines: hasValue ? 2 : 5).fixedSize(horizontal: false, vertical: keepsSize)
+            detailText.fixedSize(horizontal: false, vertical: keepsSize)
             if let under {
                 Spacer(minLength: 0)
                 under
             }
-            footnoteText
+            footnoteText.fixedSize(horizontal: false, vertical: keepsSize)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
         let panel = completePanel(lines, compact: compact, strip: underLines, withTimer: withTimer)
@@ -966,9 +968,9 @@ struct TileView: View {
         switch tile.visual {
         case .grid, .month, .sun, .symbol: return nil
         case .segments: needed = segmentsWithRows ? 14 : 46
-        case .bar: needed = chosenChartIsRound ? 34 : 14
+        case .bar: needed = drawsComparison ? 46 : (chosenChartIsRound ? 34 : 14)
         case .ring: needed = 34
-        default: needed = 34
+        default: needed = drawsComparison ? 46 : 34
         }
         guard left >= needed + 4 else { return nil }
         return AnyView(visual(compact: true, namedByRows: segmentsWithRows).frame(height: min(left - 4, max(needed, 40))))
@@ -1064,7 +1066,9 @@ struct TileView: View {
         // The chart gives height to the widget's own lines, then the figure does.
         let smallUsed = headerCost + valueCost(largest) + captionCost(captionLines) + 4 * gap
         let standard: CGFloat = context.isSmall ? smallChartHeight(30, used: smallUsed) : (context.isLarge ? (tile.rows.isEmpty ? 120 : 80) : 42)
-        let chartHeight: CGFloat = !showsChart ? 0 : (named ? 14 : min(standard, max(context.isLarge ? 48 : 26, room - fixed - (context.isLarge ? 36 : 26))))
+        // Under these heights a chart covers the caption or can't be read.
+        let least: CGFloat = context.isLarge ? 48 : (drawsComparison ? 46 : (context.isSmall && !isRing && !chosenChartIsRound ? 36 : 28))
+        let chartHeight: CGFloat = !showsChart ? 0 : (named ? 14 : min(standard, max(least, room - fixed - (context.isLarge ? 36 : 26))))
         let size = figureSize(largest, width: width, height: max(20, room - fixed - chartHeight))
         let used = headerCost + figureHeight(size, width: width) + captionCost(captionLines) + (context.isSmall ? 0 : detailCost + footnoteCost)
             + chartHeight + buttonsCost + gap * 6
@@ -1073,7 +1077,7 @@ struct TileView: View {
         return VStack(alignment: s.horizontalAlignment, spacing: gap) {
             headerBlock
             if hasValue { valueText(size).layoutPriority(1) }
-            captionText(lines: captionLines)
+            captionText(lines: captionLines, smallest: context.isSmall ? 0.6 : 0.7)
             if !context.isSmall { detailText }
             if showsChart {
                 visual(compact: context.isSmall || named, namedByRows: named)
@@ -1740,6 +1744,11 @@ struct TileRowsView: View {
         .marksElement(.text)
     }
 
+    /// One word that fits a line once smaller. Japanese has no spaces and breaks anywhere: it keeps its second line.
+    private static func isShortWord(_ text: String) -> Bool {
+        text.count <= 16 && !text.contains(" ") && !text.unicodeScalars.contains { $0.value >= 0x2E80 }
+    }
+
     @ViewBuilder private func rowView(_ row: TileRow) -> some View {
         if let action = row.action {
             TileActionButton(action: action, isEnabled: context.isInteractive) {
@@ -1777,7 +1786,7 @@ struct TileRowsView: View {
                             .strikethrough(row.isDone == true, color: s.secondary)
                             // Short lists have room for a second line.
                             // A single word gets smaller: on two lines it was broken (« Consomm-ation »).
-                            .lineLimit(rows.count <= 3 && row.title.contains(" ") ? 2 : 1)
+                            .lineLimit(rows.count <= 3 && !Self.isShortWord(row.title) ? 2 : 1)
                             .minimumScaleFactor(0.7)
                         if let detail = row.detail, !compact, s.showsDetails {
                             Text(detail)
@@ -1875,6 +1884,7 @@ struct TileButtonLabel: View {
                     .font(style.text(12, .semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
+                    .layoutPriority(1)
             }
         }
         .foregroundStyle(button.isProminent ? style.onAccent : style.primary)
@@ -2917,6 +2927,9 @@ struct RowSplit: Layout {
         let room = max(0, width - gap)
         guard room > 0 else { return (0, 0) }
         if title + value <= room { return (room - value, value) }
+        // Nearly fitting: both a little smaller (the texts go down to 0.7), rather than a name cut (« BTC +2,4… »).
+        let ratio = room / (title + value)
+        if ratio >= 0.74 { return (title * ratio, value * ratio) }
         let valueWidth = min(value, max(room - min(title, room * 0.5), room * 0.3))
         return (room - valueWidth, valueWidth)
     }

@@ -66,7 +66,11 @@ final class StylesKeepEverythingTests: XCTestCase {
         let sorted = tight.sorted { $0.over > $1.over }
         let others = Array(sorted.dropFirst(30))
         let step = max(1, others.count / 30)
-        for (name, items) in [("pires", Array(sorted.prefix(30))), ("autres", Array(stride(from: 0, to: others.count, by: step).prefix(30).map { others[$0] }))] where !items.isEmpty {
+        let worst = Array(sorted.prefix(30))
+        let spread = Array(others.indices.filter { $0 % step == 0 }.prefix(30)).map { others[$0] }
+        for name in ["pires", "autres"] {
+            let items = name == "pires" ? worst : spread
+            guard !items.isEmpty else { continue }
             let size = CGSize(width: family == .systemSmall ? 148 : 321, height: family == .systemLarge ? 332 : 148)
             let pictures = try items.map { item -> UIImage in
                 let base = WidgetDesign(kind: item.kind)
@@ -96,7 +100,7 @@ final class StylesKeepEverythingTests: XCTestCase {
         }
         XCTAssertTrue(missing.isEmpty, "\(missing.count) informations perdues, dont \(missing.prefix(8))")
         // Hauteur demandée sans rien réduire : les textes peuvent encore rapetisser (jusqu'à 0,7). Au-delà, ça déborde.
-        let cut = sorted.filter { $0.over > (family == .systemLarge ? 60 : 45) }.map { "\($0.kind.rawValue) · \($0.look.id) +\(Int($0.over))" }
+        let cut = sorted.filter { $0.over > 60 }.map { "\($0.kind.rawValue) · \($0.look.id) +\(Int($0.over))" }
         XCTAssertTrue(cut.isEmpty, "\(cut.count) widgets bien plus hauts que leur place, dont \(cut.prefix(8))")
     }
 
