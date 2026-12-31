@@ -332,6 +332,13 @@ enum AdExport {
                 payload.content.habits[index].name = name
             }
         }
+        // streak=NAME:K (ads, 2026-12-31): one habit alone, done on each of the last K days (« Gym », 1 day), for a streak widget.
+        if let spec = job.string("streak") {
+            let parts = spec.split(separator: ":").map(String.init)
+            guard parts.count == 2, let count = Int(parts[1]), (0...60).contains(count) else { throw AdFailure("streak « \(spec) »: NAME:days") }
+            let days = (0..<count).map { DateMath.dayKey(DateMath.calendar.date(byAdding: .day, value: -$0, to: MK.now) ?? MK.now) }
+            payload.content.habits = [Habit(name: parts[0], symbol: "dumbbell.fill", colorHex: "A7ADC4", completedDays: days)]
+        }
         // todo=N (ads, 2026-11-20): the last N habits done today unchecked, the Habits widget as it is just before a tap.
         if let todo = job.args["todo"].flatMap(Int.init), todo > 0 {
             for index in payload.content.habits.indices.filter({ payload.content.habits[$0].isDone(on: MK.now) }).suffix(todo) {

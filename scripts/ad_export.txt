@@ -4448,4 +4448,15 @@ widget ry-cal-guilloche-centered kind=caloriesLeft family=small scale=6 look=ric
 widget ry-cal-guilloche-graph kind=caloriesLeft family=small scale=6 look=riche-velours layout=graph date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
 widget ry-focus-cerises kind=focus family=small scale=6 look=cerises date=2026-11-19 clock=12
 widget ry-focus-cerises-c kind=focus family=small scale=6 look=cerises layout=centered date=2026-11-19 clock=12
-only ry-cal-soleil-auto ry-cal-soleil-progress ry-cal-soleil-graph ry-cal-soleil-centered ry-cal-soleil-minimal ry-cal-soleil-data ry-cal-soleil-vertical ry-cal-soleil-cards ry-cal-guilloche-progress ry-cal-guilloche-centered ry-cal-guilloche-graph ry-focus-cerises ry-focus-cerises-c
+# « Face down? We need to talk. » (31 déc. 2026) : cours en cours sans minuterie, série « Gym » d’un jour, budget du mois ; présentation Carte noire
+widget pa-class-s kind=nextClass family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-19 time=09:41 hide=visual layout=auto
+widget pa-gym-s kind=habitStreak family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-19 streak=Gym:1 layout=auto
+widget pa-class-s-c kind=nextClass family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-19 time=09:41 hide=visual layout=centered
+widget pa-gym-s-c kind=habitStreak family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-19 streak=Gym:1 layout=centered
+widget pa-class-s-m kind=nextClass family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-19 time=09:41 hide=visual layout=minimal
+widget pa-gym-s-m kind=habitStreak family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-19 streak=Gym:1 layout=minimal
+widget pa-budget-m kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21
+widget pa-budget-m-n kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=minimal hide=rows|visual
+widget pa-budget-m-b kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=minimal hide=rows|visual|detail
+widget pa-budget-s kind=budgetLeft family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21
+only pa-class-s pa-gym-s pa-class-s-c pa-gym-s-c pa-class-s-m pa-gym-s-m pa-budget-m pa-budget-m-n pa-budget-m-b pa-budget-s
