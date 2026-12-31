@@ -4459,4 +4459,10 @@ widget pa-budget-m kind=budgetLeft family=medium scale=6 look=prime-carte-noire 
 widget pa-budget-m-n kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=minimal hide=rows|visual
 widget pa-budget-m-b kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=minimal hide=rows|visual|detail
 widget pa-budget-s kind=budgetLeft family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21
-only pa-class-s pa-gym-s pa-class-s-c pa-gym-s-c pa-class-s-m pa-gym-s-m pa-budget-m pa-budget-m-n pa-budget-m-b pa-budget-s
+# « Face down? We need to talk. » (31 déc. 2026) : cours en cours sans minuterie, série « Gym » d’un jour, budget du mois ; présentation Carte noire
+widget pa-class-v kind=nextClass family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 time=09:41 hide=visual courses=steel layout=auto
+widget pa-class-v-x kind=nextClass family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 time=09:41 hide=rows|visual layout=auto
+widget pa-class-v-m kind=nextClass family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 time=09:41 hide=rows|visual layout=minimal
+widget pa-gym-v kind=habitStreak family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 streak=Gym:1 layout=auto
+widget pa-budget-v kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 layout=minimal hide=rows|visual|detail
+only pa-class-v pa-class-v-x pa-class-v-m pa-gym-v pa-budget-v
