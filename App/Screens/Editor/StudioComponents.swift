@@ -397,11 +397,14 @@ struct StudioStage<Footer: View>: View {
         self.footer = footer()
     }
 
+    /// Not while the settings are raised: their page says it already (« Aperçu avec des données d'exemple »).
+    private var badgeHasItsLine: Bool { isExample && family != .systemSmall && !isCompact }
+
     var body: some View {
         let palette = CristalPalette.of(style.id)
         VStack(spacing: 0) {
-            // On its own line: laid over the widget, it hid its title (2026-12-30).
-            if isExample {
+            // On its own line above a wide widget: laid over it, it hid its title (2026-12-30).
+            if badgeHasItsLine {
                 ExampleBadge()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 10)
@@ -415,7 +418,7 @@ struct StudioStage<Footer: View>: View {
                     .overlay { zones }
                     .overlayPreferenceValue(WidgetElementKey.self) { elementZones($0) }
                     // Room for the shadow inside the clipped scene (radius 10, 5 points down).
-                    .padding(.top, isExample ? 6 : (isCompact ? 8 : 12))
+                    .padding(.top, badgeHasItsLine ? 6 : (isCompact ? 8 : 12))
                     .padding(.bottom, isCompact ? 10 : (family.isAccessory ? 6 : 14))
                     .frame(maxWidth: .infinity)
                     .animation(.easeInOut(duration: 0.25), value: design)
@@ -454,6 +457,10 @@ struct StudioStage<Footer: View>: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: palette.radius, style: .continuous))
+        .overlay(alignment: .topLeading) {
+            // A small widget leaves the corner free: the badge takes no height from the settings below.
+            if isExample && family == .systemSmall { ExampleBadge().padding(10).allowsHitTesting(false) }
+        }
         .onChange(of: design.kind) { _, _ in
             if !design.families.contains(family) { family = design.families.first ?? .systemSmall }
         }
