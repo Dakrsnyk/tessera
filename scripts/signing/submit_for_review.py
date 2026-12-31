@@ -23,14 +23,16 @@ from check_internal_build import call, token
 
 # To rewrite for each version; this text was approved by the PDG on 2026-12-31.
 WHATS_NEW = {
-    "fr": "Nouveautés de la 1.3.1 :\n"
-          "• Change de style sans rien perdre : toutes les informations de ton widget restent affichées.\n"
-          "• Les textes longs sont mieux affichés dans les petits et moyens widgets.\n"
-          "• Dans l'aperçu, l'étiquette « Exemple » ne cache plus le titre du widget.",
-    "en": "What's new in 1.3.1:\n"
-          "• Change styles without losing anything: all the information in your widget stays visible.\n"
-          "• Long texts display better in small and medium widgets.\n"
-          "• In the preview, the “Example” label no longer covers the widget's title.",
+    "fr": "Nouveautés de la 1.4.0 :\n"
+          "• Les événements de ton calendrier Apple apparaissent dans les widgets Calendrier, Ma semaine et Horaire.\n"
+          "• Choisis tes exercices dans la bibliothèque gratuitement pour construire tes séances.\n"
+          "• La page Habitudes montre tes séries et ta régularité d'un coup d'œil.\n"
+          "• Les heures suivent partout le format choisi, 12 h ou 24 h.",
+    "en": "What's new in 1.4.0:\n"
+          "• Your Apple Calendar events now appear in the Calendar, My week and Schedule widgets.\n"
+          "• Pick exercises from the library for free to build your workouts.\n"
+          "• The Habits page shows your streaks and consistency at a glance.\n"
+          "• Times follow the format you chose everywhere, 12-hour or 24-hour.",
 }
 # States of a version that can still take a build and be submitted.
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
