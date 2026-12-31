@@ -472,7 +472,7 @@
 				INFOPLIST_FILE = "Config/App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Ardane;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche tes prochains rendez-vous dans le widget À venir et dans Planning. Rien ne quitte ton iPhone.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche les événements de ton calendrier dans tes widgets et dans Planning. Rien ne quitte ton iPhone.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "La caméra sert uniquement à scanner le code-barres d'un aliment, à photographier ton plat ou à scanner ton horaire. L'analyse se fait sur ton iPhone : aucune photo n'est enregistrée ni envoyée.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Ardane lit tes pas, ta distance et tes étages avec le capteur de ton iPhone, pour Mon Quotidien et Fitness. Rien ne quitte ton iPhone.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Ardane enregistre dans Photos les fonds d'écran et les icônes que tu choisis dans le Store.";
@@ -484,7 +484,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -520,7 +520,7 @@
 				INFOPLIST_FILE = "Config/App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Ardane;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche tes prochains rendez-vous dans le widget À venir et dans Planning. Rien ne quitte ton iPhone.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche les événements de ton calendrier dans tes widgets et dans Planning. Rien ne quitte ton iPhone.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "La caméra sert uniquement à scanner le code-barres d'un aliment, à photographier ton plat ou à scanner ton horaire. L'analyse se fait sur ton iPhone : aucune photo n'est enregistrée ni envoyée.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Ardane lit tes pas, ta distance et tes étages avec le capteur de ton iPhone, pour Mon Quotidien et Fitness. Rien ne quitte ton iPhone.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Ardane enregistre dans Photos les fonds d'écran et les icônes que tu choisis dans le Store.";
@@ -532,7 +532,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -553,14 +553,14 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Widgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Ardane;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche tes prochains rendez-vous dans le widget À venir. Rien ne quitte ton iPhone.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche les événements de ton calendrier dans tes widgets et dans Planning. Rien ne quitte ton iPhone.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -583,14 +583,14 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Widgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Ardane;
-				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche tes prochains rendez-vous dans le widget À venir. Rien ne quitte ton iPhone.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Ardane affiche les événements de ton calendrier dans tes widgets et dans Planning. Rien ne quitte ton iPhone.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -609,7 +609,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -627,7 +627,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -644,7 +644,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -661,7 +661,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dakrsnyk.ardane.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

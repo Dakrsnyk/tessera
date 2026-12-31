@@ -103,6 +103,47 @@ struct ScheduleBlock: Hashable {
     var time: String?
     /// Where it takes place (a classroom, an address), written under the title when there is room.
     var room: String? = nil
+    /// An event of the whole day: in the band under the dates, not in the hours.
+    var isWholeDay = false
+    /// Events at the same time share the day's column: its place, and how many there are.
+    var lane = 0
+    var lanes = 1
+
+    /// Gives each group of overlapping blocks its places side by side (three at most).
+    static func placed(_ blocks: [ScheduleBlock]) -> [ScheduleBlock] {
+        var result = blocks.filter(\.isWholeDay)
+        for day in 0..<7 {
+            let sorted = blocks.filter { !$0.isWholeDay && $0.day == day }.sorted { ($0.start, $1.end) < ($1.start, $0.end) }
+            var group: [ScheduleBlock] = []
+            var ends: [Double] = []
+            func close() {
+                result += group.map { block in
+                    var block = block
+                    block.lanes = max(1, ends.count)
+                    return block
+                }
+                group = []
+                ends = []
+            }
+            for block in sorted {
+                if let last = ends.max(), block.start >= last { close() }
+                var block = block
+                if let free = ends.firstIndex(where: { $0 <= block.start }) {
+                    block.lane = free
+                    ends[free] = block.end
+                } else if ends.count < 3 {
+                    block.lane = ends.count
+                    ends.append(block.end)
+                } else {
+                    block.lane = 2
+                    ends[2] = max(ends[2], block.end)
+                }
+                group.append(block)
+            }
+            close()
+        }
+        return result
+    }
 }
 
 struct TileEmpty: Hashable {
@@ -138,6 +179,8 @@ struct Tile: Hashable {
     var footnote: String? = nil
     /// Small widgets show the rows (a checklist or a list) instead of the big value.
     var compactRows = false
+    /// « Ma semaine »: the color of a day's first event (Monday first), a dot on the day.
+    var weekMarks: [String?] = []
     /// Lock Screen rectangular widget: a few figures side by side under the title, each with its bar
     /// (title = a short label, value, progress).
     var lockColumns: [TileRow] = []

@@ -17861,6 +17861,53 @@
         }
       }
     },
+    "Accès autorisé. Les événements de ton calendrier Apple s'affichent dans le widget.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff erlaubt. Die Termine deines Apple Kalenders erscheinen im Widget."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access allowed. The events in your Apple Calendar show in the widget."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso permitido. Los eventos de tu Calendario de Apple aparecen en el widget."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès autorisé. Les événements de ton calendrier Apple s'affichent dans le widget."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso consentito. Gli eventi del tuo Calendario Apple appaiono nel widget."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスが許可されています。Appleカレンダーの予定がウィジェットに表示されます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acesso permitido. Os eventos do seu Calendário da Apple aparecem no widget."
+          }
+        }
+      }
+    },
     "Accès autorisé. Tes 48 prochaines heures s'affichent dans le widget.": {
       "extractionState": "manual",
       "localizations": {
@@ -159284,49 +159331,49 @@
         }
       }
     },
-    "Le mois en un coup d'œil, aujourd'hui mis en avant.": {
+    "Le mois en un coup d'œil, avec les événements de ton calendrier Apple.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Monat auf einen Blick, heute hervorgehoben."
+            "value": "Der Monat auf einen Blick, mit den Terminen deines Apple Kalenders."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The month at a glance, with today highlighted."
+            "value": "The month at a glance, with the events in your Apple Calendar."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El mes de un vistazo, con el día de hoy destacado."
+            "value": "El mes de un vistazo, con los eventos de tu Calendario de Apple."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le mois en un coup d'œil, aujourd'hui mis en avant."
+            "value": "Le mois en un coup d'œil, avec les événements de ton calendrier Apple."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il mese a colpo d'occhio, con oggi in evidenza."
+            "value": "Il mese a colpo d'occhio, con gli eventi del tuo Calendario Apple."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今月をひと目で。今日がハイライトされます。"
+            "value": "1か月をひと目で。Appleカレンダーの予定も表示します。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O mês num relance, com o dia de hoje em destaque."
+            "value": "O mês num relance, com os eventos do seu Calendário da Apple."
           }
         }
       }
@@ -165018,49 +165065,49 @@
         }
       }
     },
-    "Les sept jours de la semaine, aujourd'hui en avant, avec ta progression.": {
+    "Les sept jours de la semaine, ta progression et tes prochains événements.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die sieben Tage der Woche, heute im Vordergrund, mit deinem Fortschritt."
+            "value": "Die sieben Tage der Woche, dein Fortschritt und deine nächsten Termine."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All seven days of the week, today up front, with your progress."
+            "value": "The seven days of the week, your progress and your next events."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los siete días de la semana, con hoy al frente y tu progreso."
+            "value": "Los siete días de la semana, tu progreso y tus próximos eventos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les sept jours de la semaine, aujourd'hui en avant, avec ta progression."
+            "value": "Les sept jours de la semaine, ta progression et tes prochains événements."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I sette giorni della settimana, con oggi in primo piano e i tuoi progressi."
+            "value": "I sette giorni della settimana, i tuoi progressi e i tuoi prossimi eventi."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1週間の7日間。今日を強調し、進み具合も表示します。"
+            "value": "1週間の7日間、進み具合、次の予定を表示します。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os sete dias da semana, com hoje em destaque e o seu progresso."
+            "value": "Os sete dias da semana, seu progresso e seus próximos eventos."
           }
         }
       }
@@ -270909,49 +270956,49 @@
         }
       }
     },
-    "Ta journée, et toute ta semaine en grand : cours, travail, rendez-vous.": {
+    "Ta journée, et toute ta semaine en grand : cours, travail et calendrier Apple.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Tag und in groß deine ganze Woche: Kurse, Arbeit, Termine."
+            "value": "Dein Tag und in Groß deine ganze Woche: Kurse, Arbeit und Apple Kalender."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your day, and your whole week in large: classes, work, appointments."
+            "value": "Your day, and your whole week in large: classes, work and Apple Calendar."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu día, y toda tu semana en grande: clases, trabajo, citas."
+            "value": "Tu día, y toda tu semana en grande: clases, trabajo y Calendario de Apple."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta journée, et toute ta semaine en grand : cours, travail, rendez-vous."
+            "value": "Ta journée, et toute ta semaine en grand : cours, travail et calendrier Apple."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua giornata, e in grande tutta la settimana: lezioni, lavoro, appuntamenti."
+            "value": "La tua giornata e, in grande, tutta la settimana: lezioni, lavoro e Calendario Apple."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今日の予定と、大サイズでは1週間全体：授業、仕事、約束。"
+            "value": "今日の予定と、大サイズでは1週間全体を表示：授業、仕事、Appleカレンダー。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seu dia, e em tamanho grande toda a sua semana: aulas, trabalho, compromissos."
+            "value": "Seu dia e, no tamanho grande, sua semana inteira: aulas, trabalho e Calendário da Apple."
           }
         }
       }

@@ -75,7 +75,7 @@ enum MiniAppSummary {
             let open = model.content.tasks.filter { !$0.isDone && ($0.isDue(on: now) || $0.isOverdue(at: now)) }.count
             if open > 0 { return tr("\(Fmt.plural(open, tr("tâche"), tr("tâches"))) aujourd'hui") }
             if let next = StudentMath.occurrences(model.student, on: now).first(where: { $0.end > now }) {
-                return "\(model.student.title(of: next.slot)) à \(Fmt.time(next.start, uses24Hour: true))"
+                return "\(model.student.title(of: next.slot)) à \(Fmt.clock(next.start))"
             }
             return nil
         case .studies:

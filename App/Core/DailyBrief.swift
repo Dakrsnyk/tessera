@@ -504,7 +504,7 @@ enum DailyBrief {
         let horizon = today.addingTimeInterval(7 * 86_400)
         func when(_ date: Date, allDay: Bool = false) -> String {
             let days = DateMath.daysBetween(today, date)
-            let time = allDay ? tr("Journée") : Fmt.time(date, uses24Hour: true)
+            let time = allDay ? tr("Journée") : Fmt.clock(date)
             switch days {
             case ...0: return time
             case 1: return tr("Demain \(time)")
@@ -539,7 +539,7 @@ enum DailyBrief {
         let todayStart = DateMath.startOfDay(now)
         func when(_ date: Date, withTime: Bool) -> String {
             let days = calendar.dateComponents([.day], from: todayStart, to: DateMath.startOfDay(date)).day ?? 0
-            let time = withTime ? " \(Fmt.time(date, uses24Hour: true))" : ""
+            let time = withTime ? " \(Fmt.clock(date))" : ""
             switch days {
             case ..<0: return tr("En retard")
             case 0: return tr("Aujourd'hui\(time)")

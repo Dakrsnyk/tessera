@@ -442,7 +442,9 @@ extension AppModel {
     /// Whether a widget can show the person's own data: every item it needs is given (for a
     /// dashboard, one is enough). A widget that needs nothing always shows its own content.
     func hasOwnData(for design: WidgetDesign) -> Bool {
-        let items = design.dataItems
+        // « Horaire » shows the Apple calendar once it is linked: no example then, even without a course.
+        let showsCalendar = CalendarService.hasAccess && design.partDesigns.allSatisfy { ![.nextClass, .studentDashboard].contains($0.kind) }
+        let items = design.dataItems.filter { $0 != .timetable || !showsCalendar }
         guard !items.isEmpty else { return true }
         // Daily logs (meals, expenses…) don't hold a widget back once its settings are given:
         // « 2 500 kcal restantes » with nothing eaten yet is the person's own data.

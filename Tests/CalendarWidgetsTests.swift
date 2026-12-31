@@ -1,0 +1,187 @@
+import XCTest
+import SwiftUI
+import WidgetKit
+@testable import Ardane
+
+/// Les événements du calendrier Apple dans « Calendrier », « Ma semaine » et « Horaire », et les heures en 12 h (PDG, 2026-12-31).
+@MainActor
+final class CalendarWidgetsTests: XCTestCase {
+    /// Septembre 2026 : le 14 est un lundi, le 16 un mercredi.
+    private func at(_ day: Int, _ hour: Int = 0, _ minute: Int = 0) -> Date {
+        DateMath.calendar.date(from: DateComponents(year: 2026, month: 9, day: day, hour: hour, minute: minute))!
+    }
+
+    private func event(_ title: String, _ start: Date, _ end: Date, allDay: Bool = false, hex: String = "FF6B57", place: String? = nil) -> EventSnapshot {
+        EventSnapshot(id: title, title: title, start: start, end: end, isAllDay: allDay, colorHex: hex, location: place)
+    }
+
+    private var classes: StudentState {
+        var state = StudentState()
+        let maths = Course(name: "Maths", colorHex: "3366FF"), chemistry = Course(name: "Chimie", colorHex: "2F8F7A")
+        state.courses = [maths, chemistry]
+        state.slots = [
+            ClassSlot(courseID: maths.id, weekday: 1, startMinute: 9 * 60, endMinute: 11 * 60, room: "B-12"),
+            ClassSlot(courseID: maths.id, weekday: 3, startMinute: 9 * 60, endMinute: 11 * 60, room: "B-12"),
+            ClassSlot(courseID: chemistry.id, weekday: 4, startMinute: 13 * 60, endMinute: 16 * 60, room: "C-3"),
+        ]
+        return state
+    }
+
+    private var events: [EventSnapshot] {
+        [
+            event("Maths", at(16, 9), at(16, 11), hex: "FF6B57"),
+            event("Dentiste", at(16, 14), at(16, 15), place: "Clinique du Parc\n12, rue Principale"),
+            event("Appel avec la banque", at(17, 14), at(17, 15), hex: "8C6CFF"),
+            event("Anniversaire de Léa", at(18), at(19), allDay: true, hex: "F2A33A"),
+            event("Concert", at(18, 21), at(19, 1), hex: "D6409F"),
+            event("Réunion d'équipe", at(24, 9), at(24, 10), hex: "3366FF"),
+        ]
+    }
+
+    private func payload(_ events: [EventSnapshot]?, _ state: StudentState? = nil, uses24: Bool = true) -> WidgetPayload {
+        var payload = WidgetPayload()
+        payload.domains.student = state ?? classes
+        payload.calendar = events
+        payload.settings.uses24HourClock = uses24
+        return payload
+    }
+
+    private func tile(_ kind: WidgetKind, _ family: WidgetFamily, _ payload: WidgetPayload, now: Date) -> Tile {
+        let design = WidgetDesign(kind: kind)
+        return TileFactory.make(RenderContext(design: design, style: ResolvedStyle(design: design), family: family, date: now, payload: payload, isInteractive: false))
+    }
+
+    // MARK: Horaire
+
+    func testTheDayShowsTheClassesAndTheCalendar() {
+        let shown = tile(.timetable, .systemMedium, payload(events), now: at(16, 8))
+        XCTAssertEqual(shown.rows.map(\.title), ["Maths", "Dentiste"], "Maths is in both: once")
+        XCTAssertEqual(shown.rows.last?.value, "14:00")
+        XCTAssertEqual(shown.rows.last?.detail, "Clinique du Parc", "The first line of the place only")
+        XCTAssertEqual(shown.rows.last?.colorHex, "FF6B57")
+        XCTAssertEqual(Set(shown.rows.map(\.id)).count, 2)
+        XCTAssertEqual(shown, tile(.timetable, .systemMedium, payload(events), now: at(16, 8)), "The same ids at each drawing")
+    }
+
+    func testWithoutTheCalendarNothingChanges() {
+        XCTAssertEqual(tile(.timetable, .systemMedium, payload(nil), now: at(16, 8)).rows.map(\.title), ["Maths"])
+        let own = classes
+        XCTAssertEqual(payload(nil, own).schedule(at: at(16)), own)
+        XCTAssertEqual(tile(.timetable, .systemMedium, payload(nil, StudentState()), now: at(16)).empty?.message, StudentTiles.hint)
+        let free = tile(.timetable, .systemMedium, payload([], StudentState()), now: at(16))
+        XCTAssertNotEqual(free.empty?.message, StudentTiles.hint, "Linked: no course to add")
+    }
+
+    func testTheCalendarAloneFillsTheSchedule() {
+        let day = tile(.timetable, .systemMedium, payload(events, StudentState()), now: at(18, 8))
+        XCTAssertEqual(day.rows.map(\.title), ["Anniversaire de Léa", "Concert"])
+        let lock = tile(.timetable, .accessoryRectangular, payload(events, StudentState()), now: at(16, 14, 30))
+        XCTAssertTrue(lock.value.contains("Dentiste"))
+        XCTAssertEqual(lock.caption, "14:00 – 15:00")
+    }
+
+    func testTheWeekPlacesTheEvents() throws {
+        let shown = tile(.timetable, .systemLarge, payload(events), now: at(16, 8))
+        guard case let .schedule(blocks, _, _, first, last) = shown.visual else { return XCTFail("The large widget shows the week") }
+        XCTAssertEqual(first, 9 * 60)
+        XCTAssertEqual(last, 24 * 60)
+        let birthday = try XCTUnwrap(blocks.first { $0.title == "Anniversaire de Léa" })
+        XCTAssertTrue(birthday.isWholeDay)
+        XCTAssertEqual(blocks.filter { $0.title == "Concert" }.map(\.day), [4], "Its end after midnight doesn't open the grid at 0:00")
+        // Thursday: the call falls during the class, side by side.
+        let thursday = blocks.filter { $0.day == 3 }
+        XCTAssertEqual(thursday.map(\.lanes), [2, 2])
+        XCTAssertEqual(Set(thursday.map(\.lane)), [0, 1])
+        XCTAssertEqual(blocks.filter { $0.day == 0 }.map(\.lanes), [1])
+        XCTAssertFalse(blocks.contains { $0.title == "Réunion d'équipe" }, "Next week")
+    }
+
+    func testThreePlacesAtMostSideBySide() {
+        func block(_ start: Double, _ end: Double) -> ScheduleBlock { ScheduleBlock(day: 0, start: start, end: end, colorHex: "3366FF", title: "") }
+        let four = ScheduleBlock.placed([block(0, 0.5), block(0.1, 0.5), block(0.2, 0.5), block(0.3, 0.5), block(0.5, 0.6)])
+        XCTAssertEqual(four.map(\.lanes), [3, 3, 3, 3, 1])
+        XCTAssertEqual(four.map(\.lane), [0, 1, 2, 2, 0])
+    }
+
+    // MARK: 12 h
+
+    func testTheHoursFollowTheSetting() {
+        guard case let .schedule(blocks, _, _, _, _) = tile(.timetable, .systemLarge, payload(events, uses24: false), now: at(16, 8)).visual else { return XCTFail("week") }
+        XCTAssertEqual(blocks.first { $0.title == "Chimie" }?.time, "1:00")
+        XCTAssertEqual(Fmt.hourMark(8 * 60, uses24Hour: true), "8h")
+        XCTAssertEqual([0, 8, 12, 14, 24].map { Fmt.hourMark($0 * 60, uses24Hour: false) }, ["12 AM", "8 AM", "12 PM", "2 PM", "12 AM"])
+        defer { Fmt.uses24HourClock = true }
+        XCTAssertEqual(Fmt.clock(at(16, 14, 30)), "14:30")
+        Fmt.uses24HourClock = false
+        XCTAssertEqual(Fmt.clock(at(16, 14, 30)), "2:30 PM")
+    }
+
+    // MARK: Calendrier, Ma semaine
+
+    func testTheMonthMarksTheDays() {
+        let marks = CalendarDays.marks(events, month: at(16))
+        XCTAssertEqual(marks[at(16)], ["FF6B57"], "Two events of one calendar: one dot")
+        XCTAssertEqual(marks[at(18)], ["F2A33A", "D6409F"])
+        XCTAssertEqual(marks[at(19)], ["D6409F"], "The all-day event stops at midnight, the concert goes past it")
+        XCTAssertNil(marks[at(20)])
+        let trip = event("Voyage", at(28), DateMath.calendar.date(byAdding: .day, value: 6, to: at(28))!, allDay: true)
+        XCTAssertEqual(CalendarDays.marks([trip], month: at(16)).count, 3, "28, 29 and 30: not beyond the month")
+    }
+
+    func testWhatComesNext() {
+        XCTAssertEqual(CalendarDays.next(events, at: at(16, 15)).map(\.title), ["Appel avec la banque", "Anniversaire de Léa", "Concert", "Réunion d'équipe"])
+        XCTAssertEqual(CalendarDays.when(events[1], at: at(16, 8), uses24Hour: true), "14:00")
+        XCTAssertTrue(CalendarDays.when(events[2], at: at(16, 8), uses24Hour: true).hasSuffix(" 14:00"))
+        let range = CalendarDays.range(around: at(30, 12))
+        XCTAssertLessThanOrEqual(range.start, at(1))
+        XCTAssertGreaterThan(range.end, DateMath.calendar.date(byAdding: .day, value: 8, to: at(30))!)
+    }
+
+    func testMyWeekShowsTheNextEvents() {
+        let medium = tile(.weekView, .systemMedium, payload(events), now: at(16, 12))
+        XCTAssertEqual(medium.rows.map(\.title), ["Dentiste", "Appel avec la banque"])
+        XCTAssertEqual(medium.weekMarks.map { $0 != nil }, [false, false, true, true, true, true, false])
+        XCTAssertTrue(tile(.weekView, .systemSmall, payload(events), now: at(16, 12)).detail?.hasPrefix("Dentiste") == true)
+        XCTAssertTrue(tile(.weekView, .systemMedium, payload(nil), now: at(16, 12)).rows.isEmpty)
+    }
+
+    // MARK: Images « calendrier-… » dans report/tests/
+
+    func testCaptures() throws {
+        let ids = [nil, "nat-ocean", "prime-carte-noire", "jeu-hud", "brut-jaune", "luxe-guilloche"]
+        let sizes: [(WidgetFamily, CGSize)] = [(.systemSmall, CGSize(width: 155, height: 155)), (.systemMedium, CGSize(width: 329, height: 155)),
+                                               (.systemLarge, CGSize(width: 329, height: 345))]
+        for kind in [WidgetKind.calendar, .weekView, .timetable] {
+            for (family, size) in sizes where WidgetDesign(kind: kind).families.contains(family) {
+                var pictures: [UIImage] = []
+                for id in ids {
+                    var design = WidgetDesign(kind: kind)
+                    if let id { design = try XCTUnwrap(StyleCatalog.look(id), id).applied(to: design) }
+                    // Le dernier style en 12 h.
+                    let data = payload(events, uses24: id != ids.last)
+                    let widget = WidgetCanvas(design: design, family: family, date: at(16, 8), payload: data, isPremium: true, isInteractive: false)
+                        .frame(width: size.width, height: size.height).clipped()
+                    let renderer = ImageRenderer(content: widget)
+                    renderer.scale = 2
+                    pictures.append(try XCTUnwrap(renderer.uiImage))
+                }
+                let sheet = VStack(spacing: 8) {
+                    ForEach(0..<2, id: \.self) { line in
+                        HStack(spacing: 8) {
+                            ForEach(0..<3, id: \.self) { column in
+                                Image(uiImage: pictures[line * 3 + column]).resizable().frame(width: size.width, height: size.height)
+                            }
+                        }
+                    }
+                }
+                .padding(8).background(Color.gray)
+                let renderer = ImageRenderer(content: sheet)
+                renderer.scale = 1.5
+                let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+                attachment.name = "calendrier-\(kind.rawValue)-\(family)"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+        }
+    }
+}

@@ -206,7 +206,16 @@ struct KindOptionsSection: View {
                 }
                 .font(.subheadline)
             }
-        case .calendar, .yearDots:
+        case .calendar, .weekView:
+            EditorSection(title: tr("Calendrier")) {
+                CalendarAccessRow(isWholeMonth: true)
+            }
+        case .timetable:
+            EditorSection(title: tr("Calendrier")) {
+                CalendarAccessRow(isWholeMonth: true)
+            }
+            SpaceOptionsSection(design: $design)
+        case .yearDots:
             EmptyView()
         default:
             SpaceOptionsSection(design: $design)
@@ -237,6 +246,8 @@ struct KindOptionsSection: View {
 
 /// Explains and requests calendar access for the "À venir" widget.
 struct CalendarAccessRow: View {
+    /// The calendar widgets show more than the 48 hours of « À venir ».
+    var isWholeMonth = false
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @State private var isRequesting = false
@@ -253,7 +264,8 @@ struct CalendarAccessRow: View {
     @ViewBuilder
     private var content: some View {
         if CalendarService.hasAccess {
-            Label(tr("Accès autorisé. Tes 48 prochaines heures s'affichent dans le widget."), systemImage: "checkmark.circle.fill")
+            Label(isWholeMonth ? tr("Accès autorisé. Les événements de ton calendrier Apple s'affichent dans le widget.")
+                  : tr("Accès autorisé. Tes 48 prochaines heures s'affichent dans le widget."), systemImage: "checkmark.circle.fill")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         } else if CalendarService.accessDenied {
@@ -331,7 +343,7 @@ struct CityPickerView: View {
                     }
                     Spacer()
                     if let zone = TimeZone(identifier: city.id) {
-                        Text(Fmt.time(Date(), uses24Hour: true, timeZone: zone))
+                        Text(Fmt.clock(Date(), timeZone: zone))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }

@@ -2124,7 +2124,7 @@ struct TileVisualView: View {
         case let .segments(segments):
             SegmentsChart(segments: segments, showsLegend: !namedByRows, style: s, inline: compact, legendLimit: legendLimit, namesLargest: legendLines != nil)
         case let .week(days):
-            WeekStrip(days: days, showsLabels: !compact, style: s)
+            WeekStrip(days: days, marks: tile.weekMarks, showsLabels: !compact, style: s)
         case let .month(days, offset, marked, today):
             MonthDots(days: days, offset: offset, marked: marked, today: today, style: s)
         case let .grid(names, rows, colors):
@@ -2132,7 +2132,8 @@ struct TileVisualView: View {
             HabitGrid(names: names, rows: rows, colors: colors, style: s,
                       maxRows: context.isLarge ? 6 : (context.isMedium ? 3 + (s.rowDelta > 0 ? 1 : s.rowDelta) : 3))
         case let .schedule(blocks, today, dates, first, last):
-            ScheduleWeek(blocks: blocks, today: today, dates: dates, firstMinute: first, lastMinute: last, style: s)
+            ScheduleWeek(blocks: blocks, today: today, dates: dates, firstMinute: first, lastMinute: last,
+                         uses24Hour: context.settings.uses24HourClock, style: s)
         case let .symbol(name):
             Image(systemName: s.symbol(name))
                 .resizable()
@@ -2439,6 +2440,8 @@ struct SegmentsChart: View {
 
 struct WeekStrip: View {
     let days: [Bool?]
+    /// A dot in this color on the days with something in the Apple calendar (« Ma semaine »).
+    var marks: [String?] = []
     let showsLabels: Bool
     let style: ResolvedStyle
 
@@ -2459,6 +2462,14 @@ struct WeekStrip: View {
                         }
                     }
                     .aspectRatio(1, contentMode: .fit)
+                    .overlay(alignment: .topTrailing) {
+                        if let hex = marks[safe: pair.offset] ?? nil {
+                            Circle()
+                                .fill(style.isAccented ? style.primary : Color(hex: hex))
+                                .overlay { Circle().strokeBorder(.white.opacity(0.8), lineWidth: 0.75) }
+                                .frame(width: 7, height: 7)
+                        }
+                    }
                     if showsLabels, pair.offset < symbols.count {
                         Text(symbols[pair.offset])
                             .font(style.text(9, .medium))
@@ -2531,6 +2542,7 @@ struct ScheduleWeek: View {
     var dates: [Int] = []
     var firstMinute = 8 * 60
     var lastMinute = 18 * 60
+    var uses24Hour = true
     let style: ResolvedStyle
 
     private let gutter: CGFloat = 20
@@ -2540,6 +2552,7 @@ struct ScheduleWeek: View {
         let span = max(60, lastMinute - firstMinute)
         let step = span > 8 * 60 ? 120 : 60
         let hours = Array(stride(from: firstMinute, through: lastMinute, by: step))
+        let whole = blocks.filter(\.isWholeDay)
         VStack(spacing: 4) {
             HStack(spacing: 3) {
                 Color.clear.frame(width: gutter, height: 1)
@@ -2558,9 +2571,19 @@ struct ScheduleWeek: View {
                     .frame(maxWidth: .infinity)
                 }
             }
+            if !whole.isEmpty {
+                HStack(spacing: 3) {
+                    Color.clear.frame(width: gutter, height: 1)
+                    ForEach(0..<7, id: \.self) { day in
+                        wholeDay(whole.filter { $0.day == day })
+                    }
+                }
+            }
             GeometryReader { proxy in
                 let height = proxy.size.height
                 let width = max(0, proxy.size.width - gutter - 3)
+                // Six gaps of 3 points between the seven days.
+                let dayWidth = max(0, (width - 18) / 7)
                 ZStack(alignment: .topLeading) {
                     ForEach(hours, id: \.self) { minute in
                         let y = CGFloat(minute - firstMinute) / CGFloat(span) * height
@@ -2568,16 +2591,17 @@ struct ScheduleWeek: View {
                             .fill(style.track)
                             .frame(width: width, height: 0.6)
                             .offset(x: gutter + 3, y: y)
-                        Text("\(minute / 60)h")
+                        Text(Fmt.hourMark(minute, uses24Hour: uses24Hour))
                             .font(style.text(7, .medium))
                             .foregroundStyle(style.secondary)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                             .frame(width: gutter, alignment: .leading)
                             .offset(y: min(max(0, y - 5), max(0, height - 10)))
                     }
                     HStack(alignment: .top, spacing: 3) {
                         ForEach(0..<7, id: \.self) { day in
-                            column(day, height: height, span: span)
+                            column(day, width: dayWidth, height: height)
                         }
                     }
                     .frame(width: width, height: height)
@@ -2587,18 +2611,40 @@ struct ScheduleWeek: View {
         }
     }
 
-    private func column(_ day: Int, height: CGFloat, span: Int) -> some View {
+    /// The events of the whole day, in one line: the first one's name (« +1 » when there are others).
+    @ViewBuilder private func wholeDay(_ events: [ScheduleBlock]) -> some View {
+        if let first = events.first {
+            Text(events.count > 1 ? "+\(events.count - 1) \(first.title)" : first.title)
+                .font(.system(size: 7, weight: .bold))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .padding(.horizontal, 2)
+                .frame(maxWidth: .infinity, minHeight: 11, maxHeight: 11, alignment: .leading)
+                .background {
+                    RoundedRectangle(cornerRadius: style.blockRadius(3), style: .continuous)
+                        .textBackdrop(Color(hex: first.colorHex), isAccented: style.isAccented)
+                }
+                .accessibilityLabel(Text(events.map(Self.spoken).joined(separator: ", ")))
+        } else {
+            Color.clear.frame(maxWidth: .infinity, minHeight: 11, maxHeight: 11)
+        }
+    }
+
+    private func column(_ day: Int, width: CGFloat, height: CGFloat) -> some View {
         ZStack(alignment: .top) {
             RoundedRectangle(cornerRadius: style.radius(4), style: .continuous)
                 .fill(style.track.opacity(day == today ? 0.9 : 0.3))
-            ForEach(Array(blocks.filter { $0.day == day }.enumerated()), id: \.offset) { item in
+            ForEach(Array(blocks.filter { $0.day == day && !$0.isWholeDay }.enumerated()), id: \.offset) { item in
                 let block = item.element
                 let blockHeight = max(4, (block.end - block.start) * height)
                 let lines = Self.lines(height: blockHeight, hasRoom: block.room != nil)
+                // Side by side when several share the same hours; alone, the whole column.
+                let share: CGFloat = width / CGFloat(max(1, block.lanes))
+                let shift: CGFloat = (CGFloat(block.lane) - CGFloat(block.lanes - 1) / 2) * share
                 // Without colors, a block in its color would be a solid white shape hiding its white text.
                 RoundedRectangle(cornerRadius: style.blockRadius(3), style: .continuous)
                     .textBackdrop(Color(hex: block.colorHex), isAccented: style.isAccented)
-                    .frame(height: blockHeight)
+                    .frame(width: block.lanes > 1 ? max(4, share - 1) : nil, height: blockHeight)
                     .overlay(alignment: .topLeading) {
                         if lines.title > 0 {
                             VStack(alignment: .leading, spacing: 0) {
@@ -2624,7 +2670,7 @@ struct ScheduleWeek: View {
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(Self.spoken(block)))
-                    .offset(y: block.start * height)
+                    .offset(x: block.lanes > 1 ? shift : 0, y: block.start * height)
             }
         }
         .frame(maxWidth: .infinity)

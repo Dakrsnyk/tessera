@@ -171,7 +171,7 @@ struct TravelAppView: View {
                             if let editor = TravelHybrid.sheet(for: item, in: state) { sheet = editor }
                         } label: {
                             MiniRow(symbol: item.symbol, colorHex: itemHex(item.kind), title: item.title, detail: item.detail,
-                                    value: Fmt.time(item.date, uses24Hour: true), showsChevron: false)
+                                    value: Fmt.clock(item.date), showsChevron: false)
                         }
                         .buttonStyle(.pressable)
                     }
@@ -397,7 +397,7 @@ struct TripHero: View {
         if !ongoing { parts.append(Travel.dates(trip)) }
         if let perDay { parts.append(perDay) }
         if TravelMath.offsetHours(trip.timeZone, at: now) != 0 {
-            parts.append("\(tr("Heure locale")) \(Fmt.time(date, uses24Hour: true, timeZone: trip.timeZone))")
+            parts.append("\(tr("Heure locale")) \(Fmt.clock(date, timeZone: trip.timeZone))")
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }

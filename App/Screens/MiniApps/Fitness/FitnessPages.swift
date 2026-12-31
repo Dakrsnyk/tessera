@@ -232,7 +232,7 @@ struct FitnessSessionDetailPage: View {
                                         .foregroundStyle(Color.primary)
                                         .monospacedDigit()
                                     Spacer()
-                                    Text(Fmt.time(set.date, uses24Hour: true)).font(.caption).foregroundStyle(Color.secondary)
+                                    Text(Fmt.clock(set.date)).font(.caption).foregroundStyle(Color.secondary)
                                 }
                             }
                         }

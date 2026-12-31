@@ -164,7 +164,7 @@ struct TaskRow: View {
     private var detail: String? {
         var parts: [String] = []
         if let due = task.due {
-            parts.append(DateMath.isSameDay(due, Date()) ? (task.hasTime ? tr("Aujourd'hui \(Fmt.time(due, uses24Hour: true))") : tr("Aujourd'hui")) : Fmt.shortDay(due))
+            parts.append(DateMath.isSameDay(due, Date()) ? (task.hasTime ? tr("Aujourd'hui \(Fmt.clock(due))") : tr("Aujourd'hui")) : Fmt.shortDay(due))
         }
         if task.repeats != .never { parts.append(task.repeats.title.lowercased()) }
         if task.priority != .none { parts.append(tr("priorité \(task.priority.title.lowercased())")) }

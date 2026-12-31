@@ -31,7 +31,7 @@ struct DomainData: Hashable {
 }
 
 enum DataNeed: Hashable {
-    case content, crypto, events
+    case content, crypto, events, calendar
     case nutrition, fitness, budget, business, portfolio, quotes, global, companies
     case student, travel, fx, car, productivity, life, insights
 }
@@ -39,7 +39,9 @@ enum DataNeed: Hashable {
 enum DataNeeds {
     static func needs(for kind: WidgetKind) -> Set<DataNeed> {
         switch kind {
-        case .clock, .calendar, .worldClock, .progress, .countdown, .yearDots, .note, .weekView, .moonPhase, .photos, .quote:
+        case .calendar, .weekView:
+            return [.calendar]
+        case .clock, .worldClock, .progress, .countdown, .yearDots, .note, .moonPhase, .photos, .quote:
             return []
         case .ageProgress, .birthday, .holiday:
             return [.life]
@@ -69,8 +71,10 @@ enum DataNeeds {
             return [.business]
         case .companySnapshot, .companyRevenue, .companyStock, .companyCompare:
             return [.companies]
-        case .nextClass, .nextExam, .assignments, .gradeAverage, .semesterProgress, .flashcard, .studyHours, .timetable:
+        case .nextClass, .nextExam, .assignments, .gradeAverage, .semesterProgress, .flashcard, .studyHours:
             return [.student]
+        case .timetable:
+            return [.student, .calendar]
         case .tripCountdown, .flight, .hotel, .localTime, .tripProgress, .nextActivity:
             return [.travel]
         case .currency:

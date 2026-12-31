@@ -7,6 +7,8 @@ enum SampleData {
         let needs = DataNeeds.needs(for: kind)
         payload.domains = domains(now: now, ongoingTrip: ongoingTripKinds.contains(kind))
         if needs.contains(.events) { payload.events = events(now: now) }
+        // « Horaire » has its example classes: the events of a calendar only for the two calendar widgets.
+        if needs.contains(.calendar), kind != .timetable { payload.calendar = calendar(now: now) }
         if needs.contains(.content) { payload.content = content(now: now) }
     }
 
@@ -25,6 +27,24 @@ enum SampleData {
             EventSnapshot(id: "2", title: tr("Dentiste"), start: now.addingTimeInterval(4 * 3_600), end: now.addingTimeInterval(5 * 3_600), isAllDay: false, colorHex: "FF6B57"),
             EventSnapshot(id: "3", title: tr("Souper avec Léa"), start: now.addingTimeInterval(8 * 3_600), end: now.addingTimeInterval(10 * 3_600), isAllDay: false, colorHex: "2F8F7A"),
         ])
+    }
+
+    /// A month with a few things in it, the next one always ahead.
+    static func calendar(now: Date) -> [EventSnapshot] {
+        func event(_ id: String, _ title: String, _ start: Date, hours: Double, _ hex: String) -> EventSnapshot {
+            EventSnapshot(id: id, title: title, start: start, end: start.addingTimeInterval(hours * 3_600), isAllDay: false, colorHex: hex)
+        }
+        let team = tr("Réunion d'équipe"), dentist = tr("Dentiste"), dinner = tr("Souper avec Léa")
+        return [
+            event("1", team, day(-13, 9, from: now), hours: 1, "3366FF"),
+            event("2", dinner, day(-9, 19, from: now), hours: 2, "2F8F7A"),
+            event("3", team, day(-6, 9, from: now), hours: 1, "3366FF"),
+            event("4", dentist, day(1, 10, 30, from: now), hours: 1, "FF6B57"),
+            event("5", dinner, day(2, 19, from: now), hours: 2, "2F8F7A"),
+            event("6", team, day(4, 9, from: now), hours: 1, "3366FF"),
+            event("7", dinner, day(4, 19, from: now), hours: 2, "2F8F7A"),
+            event("8", team, day(11, 9, from: now), hours: 1, "3366FF"),
+        ]
     }
 
     static func content(now: Date) -> ContentState {

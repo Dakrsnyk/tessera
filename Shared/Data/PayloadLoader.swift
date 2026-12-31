@@ -6,6 +6,8 @@ struct WidgetPayload: Hashable {
     var content = ContentState()
     var crypto: CryptoResult = .unavailable(nil)
     var events: EventsResult = .ready([])
+    /// The Apple calendar for the calendar widgets (`CalendarDays`): nil while it isn't linked.
+    var calendar: [EventSnapshot]?
     var domains = DomainData()
 }
 
@@ -27,6 +29,9 @@ enum PayloadLoader {
         }
         if needs.contains(.events) {
             payload.events = CalendarService.upcoming(from: now)
+        }
+        if needs.contains(.calendar) {
+            payload.calendar = CalendarService.days(around: now)
         }
         let companies = parts.first { DataNeeds.needs(for: $0.kind).contains(.companies) } ?? design
         await loadDomains(for: companies, needs: needs, into: &payload, allowNetwork: allowNetwork, now: now)
@@ -76,6 +81,7 @@ enum SamplePayload {
         for part in design.partDesigns.dropFirst() {
             let other = make(for: part.kind, coinID: part.options.coinID, now: now)
             if case let .ready(events) = other.events, !events.isEmpty { payload.events = other.events }
+            if payload.calendar == nil { payload.calendar = other.calendar }
             if case .ready = other.crypto { payload.crypto = other.crypto }
             if !hasDomains, !ownSamples.contains(part.kind) {
                 payload.domains = other.domains

@@ -84,6 +84,8 @@ struct MonthGridView: View {
     let style: ResolvedStyle
     var fontSize: CGFloat = 11
     var rowSpacing: CGFloat = 3
+    /// The colors of the events of each day (`CalendarDays.marks`), as dots under its number.
+    var marks: [Date: [String]] = [:]
 
     var body: some View {
         let cells = DateMath.monthGrid(for: date)
@@ -119,6 +121,18 @@ struct MonthGridView: View {
                 .background {
                     if isToday { Circle().textBackdrop(style.accent, isAccented: style.isAccented, isProminent: true) }
                 }
+                .overlay(alignment: .bottom) {
+                    if let colors = marks[DateMath.startOfDay(day)] {
+                        HStack(spacing: 1.5) {
+                            ForEach(Array(colors.enumerated()), id: \.offset) { item in
+                                Circle()
+                                    .fill(isToday ? style.onAccent : (style.isAccented ? style.primary : Color(hex: item.element)))
+                                    .frame(width: fontSize * 0.27, height: fontSize * 0.27)
+                            }
+                        }
+                        .padding(.bottom, isToday ? 1.5 : 0)
+                    }
+                }
         } else {
             Text(" ")
                 .font(style.text(fontSize))
@@ -130,9 +144,29 @@ struct MonthGridView: View {
 struct CalendarWidgetView: View {
     let context: RenderContext
 
+    /// One event to come: its color, its name, when.
+    private func eventRow(_ event: EventSnapshot) -> some View {
+        let s = context.style
+        return HStack(spacing: 7) {
+            Circle().fill(s.isAccented ? s.primary : Color(hex: event.colorHex)).frame(width: 6, height: 6)
+            Text(event.title)
+                .font(s.text(13, .medium))
+                .foregroundStyle(s.primary)
+                .lineLimit(1)
+            Spacer(minLength: 6)
+            Text(CalendarDays.when(event, at: context.date, uses24Hour: context.settings.uses24HourClock))
+                .font(s.text(12))
+                .foregroundStyle(s.secondary)
+                .lineLimit(1)
+                .layoutPriority(1)
+        }
+    }
+
     var body: some View {
         let s = context.style
         let date = context.date
+        let events = context.payload.calendar ?? []
+        let marks = CalendarDays.marks(events, month: date)
         switch context.family {
         case .systemMedium:
             HStack(spacing: 14) {
@@ -154,10 +188,13 @@ struct CalendarWidgetView: View {
                     }
                 }
                 .frame(width: 104, alignment: .leading)
-                MonthGridView(date: date, style: s, fontSize: 10.5, rowSpacing: 1)
+                MonthGridView(date: date, style: s, fontSize: 10.5, rowSpacing: 1, marks: marks)
             }
         case .systemLarge, .systemExtraLarge:
-            VStack(alignment: .leading, spacing: 12) {
+            // With events to come, the month tightens and they are listed under it (four, three in a month of six weeks).
+            let weeks = DateMath.monthGrid(for: date).count / 7
+            let coming = Array(CalendarDays.next(events, at: date).prefix(weeks > 5 ? 3 : 4))
+            VStack(alignment: .leading, spacing: coming.isEmpty ? 12 : 8) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(Fmt.month(date))
                         .font(s.text(26, s.titleWeight))
@@ -167,9 +204,13 @@ struct CalendarWidgetView: View {
                         .foregroundStyle(s.secondary)
                     Spacer()
                 }
-                MonthGridView(date: date, style: s, fontSize: 15, rowSpacing: 7)
+                MonthGridView(date: date, style: s, fontSize: coming.isEmpty ? 15 : 13, rowSpacing: coming.isEmpty ? 7 : 2, marks: marks)
                 Spacer(minLength: 0)
-                if s.showsDetails {
+                if !coming.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(Array(coming.enumerated()), id: \.offset) { eventRow($0.element) }
+                    }
+                } else if s.showsDetails {
                     let day = DateMath.dayOfYear(date)
                     let total = DateMath.daysInYear(of: date)
                     HStack {
@@ -186,7 +227,7 @@ struct CalendarWidgetView: View {
                 if s.showsTitle {
                     WLabel(text: Fmt.month(date), style: s, color: s.accent)
                 }
-                MonthGridView(date: date, style: s, fontSize: 9.5, rowSpacing: 0)
+                MonthGridView(date: date, style: s, fontSize: 9.5, rowSpacing: 0, marks: marks)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }

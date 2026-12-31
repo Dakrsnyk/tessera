@@ -63,6 +63,13 @@ enum CalendarService {
             }
     }
 
+    /// The events the calendar widgets show (see `CalendarDays`), or nil while the calendar isn't linked.
+    static func days(around now: Date = Date()) -> [EventSnapshot]? {
+        guard hasAccess else { return nil }
+        let range = CalendarDays.range(around: now)
+        return Array(events(from: range.start, to: range.end).prefix(500))
+    }
+
     static func upcoming(from now: Date = Date(), hours: Int = 48, limit: Int = 8) -> EventsResult {
         guard hasAccess else { return .needsAccess }
         let store = EKEventStore()

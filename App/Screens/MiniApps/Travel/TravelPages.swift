@@ -69,7 +69,7 @@ struct TravelProgramPage: View {
                     if index > 0 { MiniDivider() }
                     Button { edit(item, state: state) } label: {
                         MiniRow(symbol: item.symbol, colorHex: hex(item.kind), title: item.title, detail: item.detail,
-                                value: Fmt.time(item.date, uses24Hour: true), showsChevron: false)
+                                value: Fmt.clock(item.date), showsChevron: false)
                     }
                     .buttonStyle(.pressable)
                 }

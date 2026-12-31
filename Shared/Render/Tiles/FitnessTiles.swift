@@ -11,8 +11,9 @@ enum FitnessTiles {
         switch context.design.kind {
         case .todaysWorkout: return todaysWorkout(state, now: now, system: system)
         // The session beside the set where there is room for it: two lines in the medium size, all of it in the large.
-        case .nextSet: return nextSet(state, now: now, system: system, sessionRows: context.isLarge ? 8 : (context.isMedium ? 2 : 0))
-        case .restTimer: return restTimer(state, now: now, system: system)
+        case .nextSet: return nextSet(state, now: now, system: system, sessionRows: context.isLarge ? 8 : (context.isMedium ? 2 : 0),
+                                      uses24Hour: context.settings.uses24HourClock)
+        case .restTimer: return restTimer(state, now: now, system: system, uses24Hour: context.settings.uses24HourClock)
         case .weeklyVolume: return weeklyVolume(state, now: now, system: system)
         case .personalRecords: return records(state, system: system, large: context.isLarge)
         case .trainingStreak: return streak(state, now: now, knowsGoal: domains.knows(.weeklyWorkouts))
@@ -112,7 +113,7 @@ enum FitnessTiles {
 
     /// `sessionRows`: how many exercises of the session are listed beside the set (0: none, the small size and the
     /// Lock Screen), from the one in progress.
-    static func nextSet(_ state: FitnessState, now: Date, system: UnitSystem = .metric, sessionRows limit: Int = 0) -> Tile {
+    static func nextSet(_ state: FitnessState, now: Date, system: UnitSystem = .metric, sessionRows limit: Int = 0, uses24Hour: Bool = true) -> Tile {
         let active = state.active.flatMap { $0.isFinished || $0.isIdle(at: now) ? nil : $0 }
         guard let exercise = active?.currentExercise ?? state.routine(for: now)?.exercises.first else {
             return .empty(tr("Prochaine série"), symbol: "arrow.forward.circle.fill", message: hint)
@@ -124,7 +125,7 @@ enum FitnessTiles {
         if let rest = active?.restEndsAt, rest > now {
             let start = active?.sets.last?.date ?? now
             tile.visual = .timer(min(start, now), rest)
-            tile.detail = tr("Repos jusqu'à \(Fmt.time(rest, uses24Hour: true))")
+            tile.detail = tr("Repos jusqu'à \(Fmt.time(rest, uses24Hour: uses24Hour))")
         } else if active == nil {
             tile.detail = tr("Touche pour démarrer « \(state.routine(for: now)?.name ?? tr("ta séance")) »")
         }
@@ -141,7 +142,7 @@ enum FitnessTiles {
         return tile
     }
 
-    static func restTimer(_ state: FitnessState, now: Date, system: UnitSystem = .metric) -> Tile {
+    static func restTimer(_ state: FitnessState, now: Date, system: UnitSystem = .metric, uses24Hour: Bool = true) -> Tile {
         let active = state.active.flatMap { $0.isFinished || $0.isIdle(at: now) ? nil : $0 }
         var tile = Tile(title: tr("Repos", context: "timer"), symbol: "timer")
         if let active, let rest = active.restEndsAt, rest > now {
@@ -159,7 +160,7 @@ enum FitnessTiles {
             ]
             // Third: dropped where only two buttons fit, « Fait » stays.
             if let back = backButton(state, now: now) { tile.buttons.append(back) }
-            tile.inline = tr("Repos jusqu'à \(Fmt.time(rest, uses24Hour: true))")
+            tile.inline = tr("Repos jusqu'à \(Fmt.time(rest, uses24Hour: uses24Hour))")
         } else {
             tile.value = tr("Prêt")
             if let exercise = active?.currentExercise ?? state.routine(for: now)?.exercises.first {

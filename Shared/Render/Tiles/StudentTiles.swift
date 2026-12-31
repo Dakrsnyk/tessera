@@ -13,7 +13,7 @@ enum StudentTiles {
         case .semesterProgress: return semester(state, now: context.date, large: context.isLarge)
         case .flashcard: return flashcard(state, now: context.date)
         case .studyHours: return studyHours(state, now: context.date, large: context.isLarge)
-        case .timetable: return timetable(state, context: context)
+        case .timetable: return timetable(context.payload.schedule(at: context.date), context: context)
         default: return TileFactory.placeholder(context.design.kind)
         }
     }
@@ -26,16 +26,28 @@ enum StudentTiles {
         let first = (entries.map(\.slot.startMinute).min() ?? 8 * 60) / 60 * 60
         let last = max(first + 60, ((entries.map(\.slot.endMinute).max() ?? 18 * 60) + 59) / 60 * 60)
         let span = Double(last - first)
-        var tile = Tile(title: tr("Horaire de la semaine"), symbol: "calendar.day.timeline.left")
-        tile.value = Fmt.number(entries.count)
-        tile.unit = entries.count > 1 ? tr("éléments") : tr("élément")
-        func hour(_ minutes: Int) -> String { String(format: "%d:%02d", minutes / 60, minutes % 60) }
         let week = DateMath.week(containing: now)
+        // The events of the whole day (Apple calendar): a band under the dates.
+        let calendar = context.payload.calendar ?? []
+        let whole = week.enumerated().flatMap { pair -> [ScheduleBlock] in
+            CalendarDays.wholeDay(calendar, on: pair.element).map { event in
+                ScheduleBlock(day: pair.offset, start: 0, end: 0, colorHex: event.colorHex, title: event.title, time: tr("Journée"), isWholeDay: true)
+            }
+        }
+        let count = entries.count + Set(whole.map { "\($0.title)|\($0.colorHex)" }).count
+        var tile = Tile(title: tr("Horaire de la semaine"), symbol: "calendar.day.timeline.left")
+        tile.value = Fmt.number(count)
+        tile.unit = count > 1 ? tr("éléments") : tr("élément")
+        let uses24 = context.settings.uses24HourClock
+        func hour(_ minutes: Int) -> String {
+            let hours = uses24 ? minutes / 60 : (minutes / 60 + 11) % 12 + 1
+            return String(format: "%d:%02d", hours, minutes % 60)
+        }
         // The week's dates (the hours are down the side of the grid).
         if let monday = week.first, let sunday = week.last {
             tile.caption = "\(Fmt.shortDay(monday)) – \(Fmt.shortDay(sunday))"
         }
-        tile.visual = .schedule(entries.map { entry in
+        let timed = entries.map { entry in
             ScheduleBlock(day: FitnessMath.isoWeekday(entry.start) - 1,
                           start: Double(entry.slot.startMinute - first) / span,
                           end: Double(entry.slot.endMinute - first) / span,
@@ -43,7 +55,8 @@ enum StudentTiles {
                           title: state.title(of: entry.slot),
                           time: hour(entry.slot.startMinute),
                           room: entry.slot.room.trimmed.nonEmpty)
-        }, today: FitnessMath.isoWeekday(now) - 1,
+        }
+        tile.visual = .schedule(ScheduleBlock.placed(whole + timed), today: FitnessMath.isoWeekday(now) - 1,
            dates: week.map { DateMath.calendar.component(.day, from: $0) }, firstMinute: first, lastMinute: last)
         tile.inline = tr("Horaire de la semaine")
         return tile
@@ -234,6 +247,13 @@ enum StudentTiles {
         let title = tr("Horaire \(glance.dayName)")
         let symbol = "list.bullet.rectangle.portrait"
         guard let event = glance.event else {
+            if let whole = CalendarDays.wholeDay(context.payload.calendar ?? [], on: context.date).first {
+                var tile = Tile(title: title, symbol: symbol)
+                tile.value = whole.title
+                tile.caption = tr("Toute la journée")
+                tile.inline = whole.title
+                return tile
+            }
             return .empty(title, symbol: symbol, message: glance.phase == .finished ? tr("Terminé pour aujourd'hui") : tr("Rien de prévu aujourd'hui"))
         }
         let name = state.title(of: event.slot)
@@ -254,24 +274,41 @@ enum StudentTiles {
 
     static func timetable(_ state: StudentState, context: RenderContext) -> Tile {
         if context.family.isAccessory { return lockGlance(state, context: context) }
-        if context.family == .systemLarge, !state.slots.isEmpty { return weekSchedule(state, context: context) }
         let now = context.date
+        let calendar = context.payload.calendar ?? []
+        func wholeDay(_ day: Date) -> [EventSnapshot] { CalendarDays.wholeDay(calendar, on: day) }
+        if context.family == .systemLarge, !state.slots.isEmpty || DateMath.week(containing: now).contains(where: { !wholeDay($0).isEmpty }) {
+            return weekSchedule(state, context: context)
+        }
         var day = now
         var classes = StudentMath.occurrences(state, on: now)
-        if classes.allSatisfy({ $0.end < now }) {
+        if classes.allSatisfy({ $0.end < now }), !classes.isEmpty || wholeDay(now).isEmpty {
             for offset in 1..<8 {
                 guard let next = DateMath.calendar.date(byAdding: .day, value: offset, to: now) else { continue }
                 let found = StudentMath.occurrences(state, on: next)
-                if !found.isEmpty { classes = found; day = next; break }
+                if !found.isEmpty || !wholeDay(next).isEmpty { classes = found; day = next; break }
             }
         }
-        guard !classes.isEmpty else { return .empty(tr("Horaire"), symbol: "list.bullet.rectangle.portrait", message: hint) }
+        let whole = wholeDay(day)
+        guard !classes.isEmpty || !whole.isEmpty else {
+            // With the calendar linked there is nothing left to fill in: the days ahead are free.
+            let message = context.payload.calendar == nil ? hint : tr("Rien de prévu cette semaine.")
+            return .empty(tr("Horaire"), symbol: "list.bullet.rectangle.portrait", message: message)
+        }
         let isToday = DateMath.isSameDay(day, now)
         var tile = Tile(title: isToday ? tr("Horaire du jour") : tr("Horaire · \(Fmt.weekday(day))"), symbol: "list.bullet.rectangle.portrait")
-        tile.value = Fmt.number(classes.count)
-        tile.unit = classes.count > 1 ? tr("éléments") : tr("élément")
-        tile.caption = "\(TF.time(classes[0].start, context)) – \(TF.time(classes[classes.count - 1].end, context))"
-        tile.rows = classes.map { item in
+        let count = classes.count + whole.count
+        tile.value = Fmt.number(count)
+        tile.unit = count > 1 ? tr("éléments") : tr("élément")
+        if let first = classes.first, let last = classes.map(\.end).max() {
+            tile.caption = "\(TF.time(first.start, context)) – \(TF.time(last, context))"
+        } else {
+            tile.caption = tr("Toute la journée")
+        }
+        let wholeRows = whole.enumerated().map { pair in
+            TileRow(id: "day\(pair.offset)", title: pair.element.title, value: tr("Journée"), colorHex: pair.element.colorHex)
+        }
+        tile.rows = wholeRows + classes.map { item in
             TileRow(
                 id: item.slot.id.uuidString,
                 title: state.title(of: item.slot),

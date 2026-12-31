@@ -37,6 +37,8 @@ final class AppModel {
     // Live data used by previews, refreshed on demand.
     private(set) var crypto: [String: CryptoResult] = [:]
     private(set) var events: EventsResult = .needsAccess
+    /// The Apple calendar for the calendar widgets (nil while it isn't linked).
+    private(set) var calendarDays: [EventSnapshot]?
     private(set) var prices = PriceBook()
     private(set) var quotes: [CoinQuote] = []
     private(set) var global: MarketGlobal?
@@ -87,7 +89,8 @@ final class AppModel {
         settings = store.settings
         premium = store.premium
         AppStyle.current = AppStyle.style(settings.appStyle, isPremium: isPremium)
-        events = CalendarService.upcoming(hours: 7 * 24, limit: 12)
+        Fmt.uses24HourClock = settings.uses24HourClock
+        refreshEvents()
         nutrition = store.state(NutritionState.self)
         fitness = store.state(FitnessState.self)
         budget = store.state(BudgetState.self)
@@ -530,6 +533,7 @@ final class AppModel {
         // Nothing changed: nothing is written and the widgets aren't reloaded.
         guard settings != before else { return }
         store.settings = settings
+        Fmt.uses24HourClock = settings.uses24HourClock
         // Before any view reads the new settings, so rebuilt screens draw with the new style.
         AppStyle.current = AppStyle.style(settings.appStyle, isPremium: isPremium)
         if before.cryptoCurrency != settings.cryptoCurrency {
@@ -566,9 +570,23 @@ final class AppModel {
         scheduleWidgetReload()
     }
 
-    /// The calendar's events of the coming week (Mon Quotidien's Planning, the « À venir » widget).
+    /// The calendar's events of the coming week (Mon Quotidien's Planning, the « À venir » widget), and those of the
+    /// calendar widgets: when they changed since the last opening, the widgets are drawn again at once.
     func refreshEvents() {
         events = CalendarService.upcoming(hours: 7 * 24, limit: 12)
+        calendarDays = CalendarService.days()
+        let key = "tessera.calendar.signature"
+        let signature = calendarDays.map { days -> String in
+            var hash: UInt64 = 5_381
+            for event in days {
+                let text = "\(event.title)|\(event.start.timeIntervalSince1970)|\(event.end.timeIntervalSince1970)|\(event.colorHex)|\(event.location ?? "")"
+                for byte in text.utf8 { hash = hash &* 33 &+ UInt64(byte) }
+            }
+            return String(hash)
+        } ?? ""
+        guard signature != UserDefaults.standard.string(forKey: key) ?? "" else { return }
+        UserDefaults.standard.set(signature, forKey: key)
+        scheduleWidgetReload()
     }
 
     /// Data for a preview inside the app: the user's real content and the latest fetched data.
@@ -597,6 +615,7 @@ final class AppModel {
             payload.crypto = crypto[design.options.coinID] ?? CryptoService.cached(design.options.coinID, currency: settings.cryptoCurrency).map { CryptoResult.ready($0) } ?? .unavailable(nil)
         }
         payload.events = events
+        payload.calendar = calendarDays
         var data = domains
         if design.kind == .marketOverview {
             data.quotes = ["bitcoin", "ethereum", "solana"].compactMap { id in MarketService.cache.quotes[id] }
@@ -616,7 +635,7 @@ final class AppModel {
         }
         let needs = DataNeeds.needs(for: design.kind)
         if needs.contains(.crypto) { await refreshCrypto(design.options.coinID) }
-        if needs.contains(.events) { refreshEvents() }
+        if needs.contains(.events) || needs.contains(.calendar) { refreshEvents() }
         if needs.contains(.portfolio) || needs.contains(.quotes) || needs.contains(.global) { await refreshMarkets() }
         if needs.contains(.companies) {
             for ref in CompanyTargets.refs(for: design, following: following) {

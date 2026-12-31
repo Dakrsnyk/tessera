@@ -57,6 +57,22 @@ enum Fmt {
         return formatter.string(from: date)
     }
 
+    /// « Heure sur 24 h » of the app's settings, for its own screens (`clock`). The widgets read it in their payload.
+    static var uses24HourClock = true
+
+    /// A time in a screen of the app, as chosen in the settings: « 14:30 » or « 2:30 PM ».
+    static func clock(_ date: Date, timeZone: TimeZone = Fmt.timeZone) -> String {
+        let text = time(date, uses24Hour: uses24HourClock, timeZone: timeZone)
+        return uses24HourClock ? text : "\(text) \(meridiem(date, timeZone: timeZone))"
+    }
+
+    /// An hour down the side of a schedule: « 14h » or « 2 PM ».
+    static func hourMark(_ minute: Int, uses24Hour: Bool) -> String {
+        let hour = minute / 60
+        guard !uses24Hour else { return "\(hour)h" }
+        return "\((hour + 11) % 12 + 1) \(hour % 24 < 12 ? "AM" : "PM")"
+    }
+
     static func meridiem(_ date: Date, timeZone: TimeZone = Fmt.timeZone) -> String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US")

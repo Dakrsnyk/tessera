@@ -210,6 +210,8 @@ struct PlanningAppView: View {
 
     private func requestCalendar() async {
         _ = await CalendarService.requestAccess()
+        // The calendar widgets follow at once.
+        model.refreshEvents()
     }
 
     /// The calendar events of what the calendar shows (the month around the day, or the whole year).

@@ -218,8 +218,10 @@ struct TimetableGrid: View {
             HStack(alignment: .top, spacing: 4) {
                 ZStack(alignment: .topLeading) {
                     ForEach(Array(stride(from: first, through: last, by: 60)), id: \.self) { minute in
-                        Text("\(minute / 60)h")
+                        Text(Fmt.hourMark(minute, uses24Hour: Fmt.uses24HourClock))
                             .font(.system(size: 9, weight: .medium))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                             .foregroundStyle(.tertiary)
                             .offset(y: CGFloat(minute - first) * perMinute - 5)
                     }
@@ -499,7 +501,7 @@ struct StudiesCoursePage: View {
                         .background(style.cristal.category(hex).opacity(0.13), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(exam.title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                        Text(tr("\(Fmt.shortDay(exam.date)) à \(Fmt.time(exam.date, uses24Hour: true))") + (exam.room.isEmpty ? "" : " · \(exam.room)"))
+                        Text(tr("\(Fmt.shortDay(exam.date)) à \(Fmt.clock(exam.date))") + (exam.room.isEmpty ? "" : " · \(exam.room)"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)

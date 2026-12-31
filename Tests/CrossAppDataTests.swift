@@ -150,6 +150,7 @@ final class CrossAppDataTests: XCTestCase {
     // MARK: 7. The reset keeps the preferences
 
     func testResetKeepsTheCurrencyAndTheClockLikeTheUnit() {
+        defer { Fmt.uses24HourClock = true }
         let model = AppModel(store: temporaryStore())
         model.updateSettings {
             $0.currencyCode = "EUR"

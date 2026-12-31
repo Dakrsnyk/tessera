@@ -114,7 +114,7 @@ struct WeekTimetable: View {
             HStack(alignment: .top, spacing: spacing) {
                 ZStack(alignment: .topTrailing) {
                     ForEach(Array(stride(from: first, through: last, by: compact ? 120 : 60)), id: \.self) { minute in
-                        Text("\(minute / 60)")
+                        Text(Fmt.uses24HourClock ? "\(minute / 60)" : "\((minute / 60 + 11) % 12 + 1)")
                             .font(.system(size: compact ? 8 : 10, weight: .medium))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
@@ -379,7 +379,7 @@ struct WeekTimetable: View {
                     .minimumScaleFactor(0.8)
             }
             if time, let start = item.start {
-                Text(Fmt.time(start, uses24Hour: true))
+                Text(Fmt.time(start, uses24Hour: Fmt.uses24HourClock))
                     .font(.system(size: 8, weight: .medium))
                     .monospacedDigit()
                     .opacity(0.85)

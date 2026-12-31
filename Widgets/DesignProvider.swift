@@ -132,11 +132,26 @@ enum TimelinePlanner {
             return Plan(dates: [now, old], policy: .after(now.addingTimeInterval(LivePrices.reloadInterval)))
         case .tasks, .habits:
             return Plan(dates: [now, midnight], policy: .after(midnight.addingTimeInterval(60)))
-        case .calendar, .countdown, .yearDots, .note:
+        case .calendar:
+            return calendarPlan(payload: payload, now: now, midnight: midnight)
+        case .countdown, .yearDots, .note:
             return Plan(dates: [now, midnight], policy: .after(midnight.addingTimeInterval(60)))
         default:
             return planMiniApp(design: design, payload: payload, now: now, midnight: midnight)
         }
+    }
+
+    /// With the Apple calendar linked, it is read again every two hours: an event added there appears without opening Ardane.
+    private static func calendarReload(_ payload: WidgetPayload, now: Date, midnight: Date) -> Date {
+        let night = midnight.addingTimeInterval(60)
+        return payload.calendar == nil ? night : min(night, now.addingTimeInterval(2 * 60 * 60))
+    }
+
+    /// « Calendrier » and « Ma semaine »: a frame when an event of today ends (it leaves the list), and at midnight.
+    private static func calendarPlan(payload: WidgetPayload, now: Date, midnight: Date) -> Plan {
+        let ends = (payload.calendar ?? []).map(\.end).filter { $0 > now && $0 < midnight }
+        let dates = [now] + Array(Set(ends)).sorted().prefix(12) + [midnight]
+        return Plan(dates: dates, policy: .after(calendarReload(payload, now: now, midnight: midnight)))
     }
 
     /// Mini-app widgets: redraw at the moments their content changes, and at least every half hour.
@@ -159,8 +174,10 @@ enum TimelinePlanner {
         case .timetable:
             // One frame at each start and end of an event (and at midnight), as the day's answer changes then.
             // iOS may run a frame a little late: the system doesn't promise the exact second.
-            let dates = Array(ScheduleGlance.transitions(payload.domains.student, from: now).prefix(48))
-            return Plan(dates: dates, policy: .after(midnight.addingTimeInterval(60)))
+            let dates = Array(ScheduleGlance.transitions(payload.schedule(at: now), from: now).prefix(48))
+            return Plan(dates: dates, policy: .after(calendarReload(payload, now: now, midnight: midnight)))
+        case .weekView:
+            return calendarPlan(payload: payload, now: now, midnight: midnight)
         case .deadline, .nextClass, .studentDashboard, .flight, .nextActivity, .now, .myDay, .morning:
             return Plan(dates: every(15, count: 4), policy: .after(now.addingTimeInterval(60 * 60)))
         case .portfolio, .investments, .allocation, .topMover, .watchlist, .marketOverview, .companyStock:
@@ -170,7 +187,7 @@ enum TimelinePlanner {
             return Plan(dates: [now], policy: .after(now.addingTimeInterval(3 * 3600)))
         case .currency:
             return Plan(dates: [now], policy: .after(now.addingTimeInterval(FXService.refreshInterval)))
-        case .ageProgress, .birthday, .weekView, .holiday, .moonPhase, .semesterProgress, .tripCountdown, .tripProgress, .carDeadlines:
+        case .ageProgress, .birthday, .holiday, .moonPhase, .semesterProgress, .tripCountdown, .tripProgress, .carDeadlines:
             return Plan(dates: [now, midnight], policy: .after(midnight.addingTimeInterval(60)))
         default:
             // Always a frame at midnight (2026-11-16 audit): the figures of « today » (calories, spending) start again

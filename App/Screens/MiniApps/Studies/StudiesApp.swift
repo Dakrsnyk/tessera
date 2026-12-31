@@ -191,7 +191,7 @@ struct StudiesAppView: View {
     /// The hero: the countdown of the next exam (the same « J-4 » as the card of Mon quotidien), then what it is.
     private func examHero(_ exam: Exam, state: StudentState, now: Date) -> some View {
         let course = state.course(exam.courseID)
-        var parts = [exam.title, tr("\(Fmt.shortDay(exam.date)) à \(Fmt.time(exam.date, uses24Hour: true))")]
+        var parts = [exam.title, tr("\(Fmt.shortDay(exam.date)) à \(Fmt.clock(exam.date))")]
         if let course { parts.append(course.name) }
         if !exam.room.isEmpty { parts.append(exam.room) }
         if let course {
@@ -350,7 +350,7 @@ struct StudiesAppView: View {
         for offset in 0..<8 {
             guard let day = DateMath.calendar.date(byAdding: .day, value: offset, to: now) else { continue }
             let found = StudentMath.occurrences(state, on: day).first { $0.slot.courseID == course.id && $0.end > now && $0.end > $0.start }
-            if let found { return "\(TF.relativeDay(found.start, from: now).capitalizedFirst) · \(Fmt.time(found.start, uses24Hour: true))" }
+            if let found { return "\(TF.relativeDay(found.start, from: now).capitalizedFirst) · \(Fmt.clock(found.start))" }
         }
         return nil
     }
@@ -452,11 +452,11 @@ struct NextClassCard: View {
     private func detail(_ next: StudentMath.ClassOccurrence) -> String {
         var parts: [String] = []
         if next.start <= now {
-            parts.append(tr("jusqu'à \(Fmt.time(next.end, uses24Hour: true))"))
+            parts.append(tr("jusqu'à \(Fmt.clock(next.end))"))
         } else if DateMath.isSameDay(next.start, now) {
-            parts.append("\(Fmt.time(next.start, uses24Hour: true))–\(Fmt.time(next.end, uses24Hour: true))")
+            parts.append("\(Fmt.clock(next.start))–\(Fmt.clock(next.end))")
         } else {
-            parts.append("\(TF.relativeDay(next.start, from: now).capitalizedFirst) à \(Fmt.time(next.start, uses24Hour: true))")
+            parts.append("\(TF.relativeDay(next.start, from: now).capitalizedFirst) à \(Fmt.clock(next.start))")
         }
         if !next.slot.room.isEmpty { parts.append(tr("salle \(next.slot.room)")) }
         if let teacher = state.course(next.slot.courseID)?.teacher, !teacher.isEmpty { parts.append(teacher) }
@@ -511,7 +511,7 @@ struct AssignmentRow: View {
         let hour = calendar.component(.hour, from: assignment.due)
         let minute = calendar.component(.minute, from: assignment.due)
         if hour == 23 && minute == 59 { return day }
-        return "\(day) à \(Fmt.time(assignment.due, uses24Hour: true))"
+        return "\(day) à \(Fmt.clock(assignment.due))"
     }
 }
 
@@ -551,7 +551,7 @@ struct ExamRow: View {
     }
 
     private func detail(course: Course?) -> String {
-        var parts = [tr("\(Fmt.shortDay(exam.date)) à \(Fmt.time(exam.date, uses24Hour: true))")]
+        var parts = [tr("\(Fmt.shortDay(exam.date)) à \(Fmt.clock(exam.date))")]
         if let course { parts.append(course.name) }
         if !exam.room.isEmpty { parts.append(exam.room) }
         if let course, exam.date > now {

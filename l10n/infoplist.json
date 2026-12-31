@@ -1,12 +1,12 @@
 {
  "NSCalendarsFullAccessUsageDescription": {
-  "fr": "Ardane affiche tes prochains rendez-vous dans le widget À venir et dans Planning. Rien ne quitte ton iPhone.",
-  "en": "Ardane shows your upcoming events in the Up Next widget and in Planning. Nothing leaves your iPhone.",
-  "es": "Ardane muestra tus próximas citas en el widget Próximo y en Planificación. Nada sale de tu iPhone.",
-  "de": "Ardane zeigt deine nächsten Termine im Widget „Als Nächstes“ und in der Planung. Nichts verlässt dein iPhone.",
-  "it": "Ardane mostra i tuoi prossimi appuntamenti nel widget In arrivo e in Pianificazione. Nulla lascia il tuo iPhone.",
-  "pt-BR": "O Ardane mostra seus próximos compromissos no widget A seguir e no Planejamento. Nada sai do seu iPhone.",
-  "ja": "Ardaneは「次の予定」ウィジェットと「プランニング」に今後の予定を表示します。データがiPhoneの外に出ることはありません。"
+  "fr": "Ardane affiche les événements de ton calendrier dans tes widgets et dans Planning. Rien ne quitte ton iPhone.",
+  "en": "Ardane shows the events in your calendar in your widgets and in Planning. Nothing leaves your iPhone.",
+  "es": "Ardane muestra los eventos de tu calendario en tus widgets y en Planificación. Nada sale de tu iPhone.",
+  "de": "Ardane zeigt die Termine deines Kalenders in deinen Widgets und in der Planung. Nichts verlässt dein iPhone.",
+  "it": "Ardane mostra gli eventi del tuo calendario nei tuoi widget e in Pianificazione. Nulla lascia il tuo iPhone.",
+  "ja": "Ardaneはカレンダーの予定をウィジェットと「プランニング」に表示します。データがiPhoneの外に出ることはありません。",
+  "pt-BR": "O Ardane mostra os eventos do seu calendário nos seus widgets e no Planejamento. Nada sai do seu iPhone."
  },
  "NSCameraUsageDescription": {
   "fr": "La caméra sert uniquement à scanner le code-barres d'un aliment, à photographier ton plat ou à scanner ton horaire. L'analyse se fait sur ton iPhone : aucune photo n'est enregistrée ni envoyée.",

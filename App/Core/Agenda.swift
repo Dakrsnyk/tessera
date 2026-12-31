@@ -30,7 +30,7 @@ struct AgendaItem: Identifiable, Hashable {
     /// "14:00" or "Journée".
     var timeText: String {
         guard let start else { return tr("Journée") }
-        return Fmt.time(start, uses24Hour: true)
+        return Fmt.clock(start)
     }
 }
 
