@@ -89,7 +89,8 @@ struct TileView: View {
             let drawable = (hasVisual && !isBarOnly) || !tile.rows.isEmpty
             return drawable && !(!context.isLarge && hasButtons) ? .graph : .vertical
         case .list: return tile.rows.isEmpty ? .vertical : .list
-        case .split: return context.isSmall || (tile.rows.isEmpty && !hasVisual) ? .vertical : .split
+        // The seven days of a week in half the width: dates on two lines, names of one letter (2026-12-31).
+        case .split: return context.isSmall || tile.visual.isSchedule || (tile.rows.isEmpty && !hasVisual) ? .vertical : .split
         case .data: return stats.count < 2 || tile.timer != nil || (context.isSmall && hasButtons) ? .vertical : .data
         case .cards: return !hasValue || tile.timer != nil || (!context.isLarge && hasButtons) ? .vertical : .cards
         case .centered, .minimal:

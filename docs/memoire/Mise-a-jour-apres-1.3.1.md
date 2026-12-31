@@ -1,6 +1,6 @@
 # Prochaine mise à jour, après la 1.3.1
 
-Version 1.4.0. Codé le 2026-12-31, tests en cours (commits c704def3 à 46f33e90), pas encore sur TestFlight. Méthode : noter, puis coder à son « go », puis TestFlight, puis Apple à son accord.
+Version 1.4.0. Codé le 2026-12-31. Tests complets du run 912 (commit 44e028e1) : 0 échec. Captures regardées ; un défaut corrigé ensuite (Horaire en grand dans les styles à deux colonnes : la grille prend toute la largeur), encore à revoir en capture. Envoi TestFlight lancé le 2026-12-31. Méthode : noter, puis coder à son « go », puis TestFlight, puis Apple à son accord.
 
 ## 1. Emploi du temps : heures au format choisi (2026-12-31)
 - Accord du PDG le 2026-12-31 : « mets ça dans la prochaine correction à faire ».
