@@ -6,6 +6,11 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
+## 2026-12-31 : version 1.4.0 (build 914 sur TestFlight, à tester par le PDG)
+- Quatre demandes : heures 12 h / 24 h partout, événements du calendrier Apple dans Calendrier, Ma semaine et Horaire, bibliothèque d'exercices à choisir sans Premium, cartes sur la page Habitudes. Détail : [[Mise-a-jour-apres-1.3.1]].
+- Tests complets du run 912 : 1 944 réussis, 0 échec. Horaire en grand : jamais Deux colonnes, Minimal ni Focus (grille en demi-largeur illisible), test ajouté, contrôle au run 916.
+- Reste : retour du PDG, puis Apple à son accord (Nouveautés et description à valider avant).
+
 ## 2026-12-30 : toutes les informations restent dans chaque style (version 1.3.1, build 904, en attente de vérification chez Apple)
 - Demande du PDG (captures : « Séance du jour » sans ses exercices en Océan et Carte Noire, « Calories » sans ses repas, « Full b… » coupé), pour tous les types de widgets et les 3 tailles.
 - `TileView` : `keepsEverything` compare chaque mise en page à ce que le widget montre par lui-même (`ownLines`, légende, détail, graphique, boutons, note) ; sinon la version complète (`completeMedium`, `verticalStack`). Tailles calculées d'après la police et les marges du style (`FaceSize`, `room`), jamais mesurées par SwiftUI.
