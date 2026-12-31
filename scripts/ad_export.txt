@@ -4475,3 +4475,20 @@ widget pa-bud-data kind=budgetLeft family=medium scale=6 look=prime-carte-noire 
 widget pa-bud-graph kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=graph
 widget pa-bud-vertical kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=vertical
 only pa-bud-split pa-bud-split-d pa-bud-split-c pa-bud-list pa-bud-progress pa-bud-data pa-bud-graph pa-bud-vertical
+# « Don’t open that folder. » (31 déc. 2026) : budget, série et calories en noir, liseré de la couleur du fond d’écran ; la carte de calories avec son vrai bouton Scan
+widget df-bud-s kind=budgetLeft family=small scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget df-bud-s-or kind=budgetLeft family=small scale=8 theme=dark accent=FFA366 border=glow:FF7A2E:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget df-str-s kind=habitStreak family=small scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget df-str-s-or kind=habitStreak family=small scale=8 theme=dark accent=FFA366 border=glow:FF7A2E:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget df-hab-s kind=habits family=small scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget df-hab-s-list kind=habits family=small scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 scheme=dark date=2026-12-21 clock=12 layout=list
+widget df-cal-m kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack
+widget df-cal-m-split kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=split
+widget df-cal-m-split-or kind=caloriesLeft family=medium scale=8 theme=dark accent=FFA366 border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=split
+widget df-cal-m-list kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=list
+widget df-cal-m-progress kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=progress
+widget df-cal-m-data kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=data
+widget df-cal-m-graph kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=graph
+widget df-cal-m-split-d kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=split density=dense
+widget df-cal-m-cards kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=cards
+only df-bud-s df-bud-s-or df-str-s df-str-s-or df-hab-s df-hab-s-list df-cal-m df-cal-m-split df-cal-m-split-or df-cal-m-list df-cal-m-progress df-cal-m-data df-cal-m-graph df-cal-m-split-d df-cal-m-cards
