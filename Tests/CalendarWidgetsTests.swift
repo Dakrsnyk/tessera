@@ -151,7 +151,7 @@ final class CalendarWidgetsTests: XCTestCase {
         XCTAssertEqual(medium.detail, "Dentiste · 14:00")
         XCTAssertTrue(medium.rows.isEmpty, "Lines would hide the seven days")
         XCTAssertEqual(medium.weekMarks.map { $0 != nil }, [false, false, true, true, true, true, false])
-        XCTAssertTrue(tile(.weekView, .systemSmall, payload(events), now: at(16, 12)).caption?.hasSuffix("Dentiste · 14:00") == true)
+        XCTAssertTrue(tile(.weekView, .systemSmall, payload(events), now: at(16, 12)).caption?.hasSuffix("14:00 · Dentiste") == true)
         XCTAssertTrue(tile(.weekView, .systemMedium, payload(nil), now: at(16, 12)).detail == nil)
     }
 

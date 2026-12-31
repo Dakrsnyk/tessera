@@ -167,12 +167,13 @@ enum TimeTiles {
             let next = CalendarDays.next(events, at: now, before: limit)
             let uses24 = context.settings.uses24HourClock
             if let first = next.first {
-                let text = "\(first.title) · \(CalendarDays.when(first, at: now, uses24Hour: uses24))"
+                let when = CalendarDays.when(first, at: now, uses24Hour: uses24)
                 if context.isMedium {
-                    tile.detail = text
+                    tile.detail = "\(first.title) · \(when)"
                 } else {
-                    // The small widget has no place for a third text: the date, then the event.
-                    tile.caption = "\(Fmt.format(now, template: "dMMMM"))\n\(text)"
+                    // The small widget has no place for a third text: the date, then the event,
+                    // its time first: a long name is cut, never the time.
+                    tile.caption = "\(Fmt.format(now, template: "dMMMM"))\n\(when) · \(first.title)"
                 }
             }
         }

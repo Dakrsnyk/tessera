@@ -697,7 +697,8 @@ struct TileView: View {
         TileProbe.note(.chart)
         return TileVisualView(visual: tile.visual, context: context, compact: compact, ringHex: tile.ringHex,
                               // A large widget's lines name the parts whatever the chart: its legend covered them.
-                              namedByRows: namedByRows || (context.isLarge && isSegments && !tile.rows.isEmpty), legendLines: legendLines)
+                              namedByRows: namedByRows || (context.isLarge && isSegments && !tile.rows.isEmpty), legendLines: legendLines,
+                              weekMarks: tile.weekMarks)
             .frame(idealHeight: TileProbe.chartHeight)
             .privacySensitive(tile.isSensitive)
             .styleDepth(s)
@@ -2036,6 +2037,8 @@ struct TileVisualView: View {
     var namedByRows = false
     /// The names there is room for, set by the widget: the largest parts then, never « 70 %, en crypto » without « Crypto ».
     var legendLines: Int? = nil
+    /// The dots of the seven days (`Tile.weekMarks`).
+    var weekMarks: [String?] = []
 
     private var s: ResolvedStyle { context.style }
     private var thickness: CGFloat { CGFloat(s.options.chartThickness) }
@@ -2124,7 +2127,7 @@ struct TileVisualView: View {
         case let .segments(segments):
             SegmentsChart(segments: segments, showsLegend: !namedByRows, style: s, inline: compact, legendLimit: legendLimit, namesLargest: legendLines != nil)
         case let .week(days):
-            WeekStrip(days: days, marks: tile.weekMarks, showsLabels: !compact, style: s)
+            WeekStrip(days: days, marks: weekMarks, showsLabels: !compact, style: s)
         case let .month(days, offset, marked, today):
             MonthDots(days: days, offset: offset, marked: marked, today: today, style: s)
         case let .grid(names, rows, colors):
