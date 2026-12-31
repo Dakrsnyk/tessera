@@ -94,7 +94,7 @@ struct TileView: View {
         case .data: return stats.count < 2 || tile.timer != nil || (context.isSmall && hasButtons) ? .vertical : .data
         case .cards: return !hasValue || tile.timer != nil || (!context.isLarge && hasButtons) ? .vertical : .cards
         case .centered, .minimal:
-            guard hasValue, context.isLarge || !hasButtons else { return .vertical }
+            guard hasValue, !tile.visual.isSchedule, context.isLarge || !hasButtons else { return .vertical }
             // The button of the title line (« Commencer ») has no place under a centered figure.
             return tile.headerButton == nil ? layout : .minimal
         case .horizontal: return context.isSmall && hasButtons ? .vertical : .horizontal

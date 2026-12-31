@@ -155,6 +155,21 @@ final class CalendarWidgetsTests: XCTestCase {
         XCTAssertTrue(tile(.weekView, .systemMedium, payload(nil), now: at(16, 12)).detail == nil)
     }
 
+    /// Deux colonnes, Minimal et Focus ne laissaient que la moitié de la largeur aux sept jours : l'Horaire en grand prend la verticale.
+    func testTheWeekGridKeepsTheWholeWidthInTwoColumns() throws {
+        func picture(_ layout: LayoutKind) throws -> Data {
+            var design = WidgetDesign(kind: .timetable, format: .large)
+            design.style.layout = layout
+            let widget = WidgetCanvas(design: design, family: .systemLarge, date: at(16, 8), payload: payload(events), isPremium: true, isInteractive: false)
+                .frame(width: 329, height: 345)
+            return try XCTUnwrap(ImageRenderer(content: widget).uiImage?.pngData())
+        }
+        let whole = try picture(.vertical)
+        for layout in [LayoutKind.split, .minimal, .centered] {
+            XCTAssertEqual(try picture(layout), whole, layout.rawValue)
+        }
+    }
+
     // MARK: Images « calendrier-… » dans report/tests/
 
     /// Six semaines (août 2026) et le plus petit iPhone : le mois et la liste doivent tenir.
