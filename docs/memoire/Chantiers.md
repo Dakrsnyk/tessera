@@ -6,7 +6,7 @@ tags: [ardane, memoire]
 
 Retour : [[Memoire]] · Décisions : [[Decisions]]
 
-## 2026-12-30 : toutes les informations restent dans chaque style (version 1.3.1 en préparation)
+## 2026-12-30 : toutes les informations restent dans chaque style (version 1.3.1, build 904, en attente de vérification chez Apple)
 - Demande du PDG (captures : « Séance du jour » sans ses exercices en Océan et Carte Noire, « Calories » sans ses repas, « Full b… » coupé), pour tous les types de widgets et les 3 tailles.
 - `TileView` : `keepsEverything` compare chaque mise en page à ce que le widget montre par lui-même (`ownLines`, légende, détail, graphique, boutons, note) ; sinon la version complète (`completeMedium`, `verticalStack`). Tailles calculées d'après la police et les marges du style (`FaceSize`, `room`), jamais mesurées par SwiftUI.
 - Étiquette « Exemple » sortie du widget dans le Studio, les packs et les espaces.
@@ -14,7 +14,7 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 - Envoyée sur TestFlight le 2026-12-30 (run 52888164350, version normale). Tests : 1 929 réussis en complet (run 52854115135), puis Studio et styles relus (run 52871978966) ; aucune information perdue.
 - Limite connue : en petit, quelques textes très longs finissent encore par « … » (légende de Marché crypto, « Assurance, prêt, stationnement »).
 - 2026-12-31 : défaut du build 899 corrigé (petit widget : un nom long poussait le titre hors du widget dans 4 styles) ; build 903 sur TestFlight (run 52909997811). Tests du même code d'app : 1 881 réussis, 0 échec (run 52902692147).
-- Accord d'envoi à Apple donné par le PDG le 2026-12-31 (« Oui, envoie ») ; envoi lancé le même jour, avec une nouvelle construction du même code.
+- Accord d'envoi à Apple donné par le PDG le 2026-12-31 (« Oui, envoie ») ; build 904 (même code d'app que le 903) envoyé le même jour à 4 h 13, état « En attente de vérification » (run 52934018287). Sortie automatique dès qu'Apple accepte.
 
 ## 2026-12-29 : version 1.3.0 en vente (build 880, visible sur l'App Store le 2026-12-30)
 - « Go » du PDG le 2026-12-29 sur la liste de `docs/design/2026-12-29-mise-a-jour-1.3/README.md`. Accord d'envoi du PDG le 29 déc. ; 1926 tests réussis ; sortie automatique dès qu'Apple accepte. Ensuite : prévenir la session Marketing (description de la pub violette, fond « Night and storm 19 »).
