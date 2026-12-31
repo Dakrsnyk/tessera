@@ -4465,4 +4465,13 @@ widget pa-class-v-x kind=nextClass family=small scale=6 look=prime-carte-noire s
 widget pa-class-v-m kind=nextClass family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 time=09:41 hide=rows|visual layout=minimal
 widget pa-gym-v kind=habitStreak family=small scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 streak=Gym:1 layout=auto
 widget pa-budget-v kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-11-20 layout=minimal hide=rows|visual|detail
-only pa-class-v pa-class-v-x pa-class-v-m pa-gym-v pa-budget-v
+# Budget du mois rempli des deux côtés (31 déc. 2026, demande du PDG) : la même capture dans d’autres dispositions
+widget pa-bud-split kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=split
+widget pa-bud-split-d kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=split density=dense
+widget pa-bud-split-c kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=split density=compact
+widget pa-bud-list kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=list
+widget pa-bud-progress kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=progress
+widget pa-bud-data kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=data
+widget pa-bud-graph kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=graph
+widget pa-bud-vertical kind=budgetLeft family=medium scale=6 look=prime-carte-noire scheme=dark clock=12 date=2026-12-21 layout=vertical
+only pa-bud-split pa-bud-split-d pa-bud-split-c pa-bud-list pa-bud-progress pa-bud-data pa-bud-graph pa-bud-vertical
