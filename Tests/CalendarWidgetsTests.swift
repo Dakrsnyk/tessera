@@ -155,6 +155,37 @@ final class CalendarWidgetsTests: XCTestCase {
         XCTAssertTrue(tile(.weekView, .systemMedium, payload(nil), now: at(16, 12)).detail == nil)
     }
 
+    /// Un événement d'une heure écrit toujours son nom, même dans une journée longue, sans couvrir son voisin (PDG, 2026-12-31).
+    func testAShortEventAlwaysHasRoomForItsName() {
+        func block(_ start: Double, _ end: Double) -> ScheduleBlock {
+            ScheduleBlock(day: 0, start: start / 24, end: end / 24, colorHex: "3366FF", title: "")
+        }
+        // 24 heures sur 200 points : 8,3 points par heure.
+        let named = ScheduleWeek.namedHeight
+        let alone = ScheduleWeek.places([block(8, 9)], height: 200)[0]
+        XCTAssertEqual(alone.height, named, accuracy: 0.01)
+        XCTAssertEqual(alone.y, 200 / 3, accuracy: 0.01, "It starts at its hour")
+        let last = ScheduleWeek.places([block(23, 24)], height: 200)[0]
+        XCTAssertEqual(last.y + last.height, 200, accuracy: 0.01, "Never under the grid")
+        XCTAssertEqual(last.height, named, accuracy: 0.01)
+        let day = ScheduleWeek.places([block(7, 8), block(9, 10), block(10, 11), block(11, 13), block(13, 13.5)], height: 200)
+        for (first, second) in zip(day, day.dropFirst()) {
+            XCTAssertLessThanOrEqual(first.y + first.height, second.y + 0.01, "Never over the next one")
+        }
+        for place in day { XCTAssertGreaterThanOrEqual(place.height, named - 0.01, "Each one writes its name, even one after the other") }
+        XCTAssertEqual(day[3].y + day[3].height, 200 * 13 / 24, accuracy: 0.01, "The long one gives its room and still ends at its hour")
+        // Côte à côte : chacun garde son heure.
+        let pair = ScheduleWeek.places(ScheduleBlock.placed([block(9, 10), block(9.5, 10.5)]), height: 200)
+        XCTAssertEqual(pair[0].y, 75, accuracy: 0.01)
+        XCTAssertEqual(pair[1].y, 200 * 9.5 / 24, accuracy: 0.01)
+        // Une journée trop pleine pour tous les noms garde ses heures exactes, dans la grille.
+        let full = ScheduleWeek.places((0..<24).map { block(Double($0), Double($0) + 1) }, height: 200)
+        XCTAssertEqual(full[12].y, 100, accuracy: 0.01)
+        XCTAssertLessThanOrEqual(full[23].y + full[23].height, 200.01)
+        XCTAssertEqual(ScheduleWeek.places([block(9, 12)], height: 200)[0].height, 25, accuracy: 0.01, "A long event keeps its size")
+        XCTAssertEqual(ScheduleWeek.lines(height: named, hasRoom: false).title, 1)
+    }
+
     /// Deux colonnes, Minimal et Focus ne laissaient que la moitié de la largeur aux sept jours : l'Horaire en grand prend la verticale.
     func testTheWeekGridKeepsTheWholeWidthInTwoColumns() throws {
         func picture(_ layout: LayoutKind) throws -> Data {
@@ -165,7 +196,7 @@ final class CalendarWidgetsTests: XCTestCase {
             return try XCTUnwrap(ImageRenderer(content: widget).uiImage?.pngData())
         }
         let whole = try picture(.vertical)
-        for layout in [LayoutKind.split, .minimal, .centered] {
+        for layout in LayoutKind.allCases {
             XCTAssertEqual(try picture(layout), whole, layout.rawValue)
         }
     }

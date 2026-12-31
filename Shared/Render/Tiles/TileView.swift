@@ -39,9 +39,33 @@ struct TileView: View {
     var body: some View {
         if let empty = tile.empty {
             WidgetMessage(symbol: empty.symbol, title: empty.title, message: context.isSmall ? nil : empty.message, style: s)
+        } else if fillsHeight, context.isLarge, tile.rows.isEmpty, tile.buttons.isEmpty {
+            AnyView(scheduleLayout)
         } else {
             layoutView
         }
+    }
+
+    /// The week's schedule, in every style: what the person reads is the grid, so the figure and the dates of the week
+    /// share one short line under the title and the days take all the rest (PDG, 2026-12-31).
+    private var scheduleLayout: some View {
+        // The style's own size for its figures, never above 22 points.
+        let size: CGFloat = min(18, 22 / max(0.1, CGFloat(s.options.valueScale)))
+        return VStack(alignment: s.horizontalAlignment, spacing: 5 * min(1, sp)) {
+            headerBlock
+            if hasValue || tile.caption != nil {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    if hasValue { valueText(size) }
+                    captionText(lines: 1, smallest: 0.6)
+                }
+            }
+            detailText
+            visual(compact: false)
+                .chartHeight(120, fills: true)
+                .frame(maxWidth: .infinity)
+            if showsFootnote { footnoteText }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: s.alignment == .center ? .top : .topLeading)
     }
 
     private var layoutView: AnyView {
@@ -2635,12 +2659,14 @@ struct ScheduleWeek: View {
     }
 
     private func column(_ day: Int, width: CGFloat, height: CGFloat) -> some View {
-        ZStack(alignment: .top) {
+        let shown = blocks.filter { $0.day == day && !$0.isWholeDay }
+        let places = Self.places(shown, height: height)
+        return ZStack(alignment: .top) {
             RoundedRectangle(cornerRadius: style.radius(4), style: .continuous)
                 .fill(style.track.opacity(day == today ? 0.9 : 0.3))
-            ForEach(Array(blocks.filter { $0.day == day && !$0.isWholeDay }.enumerated()), id: \.offset) { item in
+            ForEach(Array(shown.enumerated()), id: \.offset) { item in
                 let block = item.element
-                let blockHeight = max(4, (block.end - block.start) * height)
+                let blockHeight = places[item.offset].height
                 let lines = Self.lines(height: blockHeight, hasRoom: block.room != nil)
                 // Side by side when several share the same hours; alone, the whole column.
                 let share: CGFloat = width / CGFloat(max(1, block.lanes))
@@ -2669,23 +2695,58 @@ struct ScheduleWeek: View {
                             }
                             .foregroundStyle(.white)
                             .minimumScaleFactor(0.7)
-                            .padding(2)
+                            .padding(.horizontal, 2)
+                            .padding(.vertical, blockHeight < 14 ? 1 : 2)
                         }
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(Self.spoken(block)))
-                    .offset(x: block.lanes > 1 ? shift : 0, y: block.start * height)
+                    .offset(x: block.lanes > 1 ? shift : 0, y: places[item.offset].y)
             }
         }
         .frame(maxWidth: .infinity)
         .frame(height: height, alignment: .top)
     }
 
+    /// The height under which a block can't write its name.
+    static let namedHeight: CGFloat = 11
+
+    /// Where each block of a day is drawn. An event too short for its name (an hour of a long day, half an hour) takes
+    /// `namedHeight`: events that follow each other give way by a few points, down first, then up from the bottom of the
+    /// grid; none covers another. A day too full for every name keeps the exact hours.
+    static func places(_ blocks: [ScheduleBlock], height: CGFloat) -> [(y: CGFloat, height: CGFloat)] {
+        var tops = blocks.map { CGFloat($0.start) * height }
+        var bottoms = blocks.map { CGFloat($0.end) * height }
+        let order = blocks.indices.sorted { (blocks[$0].start, $0) < (blocks[$1].start, $1) }
+        /// `first` ends before `second` starts, in the same part of the column (not side by side).
+        func precedes(_ first: Int, _ second: Int) -> Bool {
+            let a = blocks[first], b = blocks[second]
+            return a.start < b.start && a.end <= b.start + 0.0001 && (a.lanes != b.lanes || a.lane == b.lane)
+        }
+        for index in order {
+            let above = order.filter { precedes($0, index) }.map { bottoms[$0] }.max() ?? 0
+            tops[index] = max(tops[index], above)
+            bottoms[index] = max(bottoms[index], tops[index] + namedHeight)
+        }
+        for index in order.reversed() {
+            let below = order.filter { precedes(index, $0) }.map { tops[$0] }.min() ?? height
+            bottoms[index] = min(bottoms[index], below)
+            tops[index] = min(tops[index], bottoms[index] - namedHeight)
+        }
+        guard tops.allSatisfy({ $0 >= -0.01 }) else {
+            return blocks.map { block in
+                let own = max(4, CGFloat(block.end - block.start) * height)
+                return (max(0, min(CGFloat(block.start) * height, height - own)), own)
+            }
+        }
+        return blocks.indices.map { (tops[$0], bottoms[$0] - tops[$0]) }
+    }
+
     /// What a block writes, by its height in points (lines of 8 points for the name, 7 under it,
-    /// padding included): its name from 14 (on two lines from 34, from 38 with its room), its room
+    /// padding included): its name from 10.5 (on two lines from 34, from 38 with its room), its room
     /// under the name from 24, its start time from 24 (from 30 under its room). Too short, it says nothing.
     static func lines(height: CGFloat, hasRoom: Bool) -> (title: Int, room: Bool, time: Bool) {
-        guard height > 14 else { return (0, false, false) }
+        guard height >= 10.5 else { return (0, false, false) }
         guard hasRoom, height > 24 else { return (height > 34 ? 2 : 1, false, height > 24) }
         return (height > 38 ? 2 : 1, true, height > 30)
     }

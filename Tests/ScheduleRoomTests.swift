@@ -90,6 +90,7 @@ final class ScheduleRoomTests: XCTestCase {
         let tiny = ScheduleWeek.lines(height: 10, hasRoom: true)
         XCTAssertEqual(tiny.title, 0)
         XCTAssertFalse(tiny.room)
+        XCTAssertEqual(ScheduleWeek.lines(height: ScheduleWeek.namedHeight, hasRoom: true).title, 1, "The smallest block that writes its name")
         let short = ScheduleWeek.lines(height: 20, hasRoom: true)
         XCTAssertEqual(short.title, 1)
         XCTAssertFalse(short.room, "No room for it: hidden rather than over the block's edge")
