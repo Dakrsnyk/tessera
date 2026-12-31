@@ -211,3 +211,4 @@ Erreurs déjà rencontrées, pour ne pas les refaire. Retour : [[Memoire]]
 - 2026-12-30 : un envoi du groupe « ci » qui ne compile pas fait échouer aussi l'export de Marketing posé dessus ; `ci_run.sh` relance tout seul un run : l'arrêter avant de laisser la place.
 - 2026-12-30 : les données d'exemple dépendent de l'heure (« Prochaine activité » : « Tram 28 » le jour, « Château Saint-Georges » le soir) : un test de mise en page peut changer de résultat selon l'heure du run.
 - 2026-12-30 : une ligne de plus dans la scène du Studio pousse les réglages : « Calculer mes besoins » passait sous « Enregistrer ».
+- 2026-12-31 : relever la limite d'un test de hauteur a caché un vrai défaut (titre de « Prochaine activité » poussé hors du widget, build 899) : regarder les planches `infos-serres-pires` avant tout envoi, même quand tout est vert.
