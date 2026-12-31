@@ -168,9 +168,12 @@ struct ExerciseLibraryPage: View {
                     Button(tr("Tous")) { filters.type = nil }
                     ForEach(ExerciseType.allCases) { item in Button(item.title) { filters.type = item } }
                 }
-                filterMenu(title: filters.difficulty?.title ?? tr("Niveau"), isActive: filters.difficulty != nil) {
-                    Button(tr("Tous")) { filters.difficulty = nil }
-                    ForEach(Difficulty.allCases) { item in Button(item.title) { filters.difficulty = item } }
+                // The level of an exercise is Premium, like the rest of its sheet.
+                if model.isPremium {
+                    filterMenu(title: filters.difficulty?.title ?? tr("Niveau"), isActive: filters.difficulty != nil) {
+                        Button(tr("Tous")) { filters.difficulty = nil }
+                        ForEach(Difficulty.allCases) { item in Button(item.title) { filters.difficulty = item } }
+                    }
                 }
                 if !filters.isEmpty {
                     Button {
@@ -714,12 +717,9 @@ struct ExerciseGate: View {
             ExerciseDetailView(exercise: exercise, inSheet: inSheet)
         } else {
             MiniAppScroll {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(exercise.name).font(.title2.weight(.bold))
-                        PremiumBadge()
-                    }
-                    Text(exercise.summary).font(.subheadline).foregroundStyle(.secondary)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(exercise.name).font(.title2.weight(.bold))
+                    PremiumBadge()
                 }
                 PremiumLockCard(symbol: "books.vertical.fill", title: tr("Cet exercice est dans Premium"),
                                 message: tr("Sa démonstration, sa technique, ses alternatives et tes performances, comme pour les \(ExerciseLibrary.all.count) exercices de la bibliothèque. Tes séries restent enregistrées : tout s'affiche dès que tu passes à Premium."),

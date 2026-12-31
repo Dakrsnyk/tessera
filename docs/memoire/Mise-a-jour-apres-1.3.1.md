@@ -1,6 +1,6 @@
 # Prochaine mise à jour, après la 1.3.1
 
-Demandes du PDG notées ici, rien n'est codé. Méthode : noter, puis coder à son « go », puis TestFlight, puis Apple à son accord.
+Version 1.4.0. Codé le 2026-12-31, tests en cours (commits c704def3 à 46f33e90), pas encore sur TestFlight. Méthode : noter, puis coder à son « go », puis TestFlight, puis Apple à son accord.
 
 ## 1. Emploi du temps : heures au format choisi (2026-12-31)
 - Accord du PDG le 2026-12-31 : « mets ça dans la prochaine correction à faire ».
@@ -15,3 +15,13 @@ Demandes du PDG notées ici, rien n'est codé. Méthode : noter, puis coder à s
 - Pas le cas : « Calendrier » (`.calendar`, mois seul), « Ma semaine » (`.weekView`) et « Horaire » (`.timetable`, seulement ce qui est saisi dans Ardane). « Prochain cours » (`.nextClass`) ne lit aussi que les données d'Ardane.
 - Proposition, à valider par le PDG : Calendrier = un point de la couleur du calendrier sous les jours occupés, et les prochains événements en grand ; Ma semaine = un repère sur les jours occupés ; Horaire = les événements Apple avec les cours, dans la journée et dans la grille.
 - À prévoir : demander l'accès au calendrier à la création de ces widgets (`CalendarAccessRow`), sans bloquer si la personne refuse ; `DomainData.needs` ; lecture du mois entier (aujourd'hui 48 h dans l'extension) ; mise à jour du widget quand un événement change ; tous les styles gardent ces informations (`StylesKeepEverythingTests`) ; texte d'autorisation du projet, qui ne cite que « À venir » et Planning ; pas de doublon si un cours existe aussi dans le calendrier Apple.
+
+Fait pour 1 et 2 : `Shared/Data/CalendarDays.swift` (événements fondus dans l'emploi du temps, points, prochains événements), `Fmt.clock` / `Fmt.hourMark` et `Fmt.uses24HourClock` pour toutes les heures de l'app. « Prochain cours » garde les seules données d'Ardane.
+
+## 3. Bibliothèque d'exercices ouverte sans Premium (2026-12-31)
+- Demande du PDG : « rendre disponible la bibliothèque d'exercices au non premium, mais seulement l'accès au nom et au petit visuel ».
+- Fait : parcourir, chercher, filtrer et choisir pour une séance (programme, séance en cours, page Exercices) est gratuit ; la ligne ne montre que le nom et le petit visuel. Muscles, niveau, fiche et performances restent Premium (`canOpenExercise`).
+
+## 4. Page Habitudes (2026-12-31)
+- Demande du PDG : à la place de « À faire », les habitudes dans le style de « Gérer mes habitudes ».
+- Fait : une seule liste « Mes habitudes » avec `HabitRow` (coche, série, régularité, carrés des semaines), dans l'ordre choisi ; les groupes « À faire » et « Faites » sont retirés. Toucher le nom ouvre le détail ; modifier, supprimer et ranger restent dans « Gérer mes habitudes ».

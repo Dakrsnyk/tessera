@@ -222,7 +222,7 @@ final class MiniAppUITests: XCTestCase {
         saveButton.tap()
         XCTAssertTrue(saveButton.waitForNonExistence(timeout: 8))
         app.buttons.matching(identifier: "exercise-info").firstMatch.tap()
-        sleep(3)
+        XCTAssertTrue(app.descendants(matching: .any)["paywall-context"].waitForExistence(timeout: 8), "Le badge doit ouvrir la page Premium")
         XCTAssertFalse(app.otherElements["exercise-demo"].exists, "La fiche doit rester Premium")
         snapshot("fitness-free-sheet")
         XCTAssertEqual(app.state, .runningForeground)
@@ -243,6 +243,7 @@ final class MiniAppUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
         XCTAssertTrue(search.waitForNonExistence(timeout: 8), "Choisir un exercice ferme la bibliothèque")
+        XCTAssertTrue(element(containing: "ip thrust").waitForExistence(timeout: 5), "L'exercice choisi doit être dans la séance")
         snapshot("fitness-free-session")
         XCTAssertEqual(app.state, .runningForeground)
     }
@@ -280,7 +281,16 @@ final class MiniAppUITests: XCTestCase {
         let before = check.label
         check.tap()
         XCTAssertNotEqual(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Valider ' OR label BEGINSWITH 'Marquer '")).firstMatch.label, before, "La coche doit changer")
+        // Another day, then the detail of the first habit and back.
+        app.buttons["Jour précédent"].firstMatch.tap()
+        XCTAssertTrue(check.waitForExistence(timeout: 5))
+        let name = app.buttons.matching(NSPredicate(format: "label CONTAINS 'érie' AND NOT label BEGINSWITH 'Valider '")).firstMatch
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        XCTAssertTrue(app.buttons["habit-edit"].waitForExistence(timeout: 8), "Le nom doit ouvrir le détail")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         let manage = app.buttons["habits-manage"]
+        XCTAssertTrue(app.navigationBars["Habitudes"].waitForExistence(timeout: 8))
         for _ in 0..<8 where !manage.isHittable { app.swipeUp() }
         manage.tap()
         XCTAssertTrue(app.navigationBars["Mes habitudes"].waitForExistence(timeout: 8), "Gérer mes habitudes absent")

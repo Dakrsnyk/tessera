@@ -618,8 +618,7 @@ struct FitnessSessionPage: View {
                     model.update(\.fitness) { state in
                         state.startSession(Routine(name: tr("Séance libre"), exercises: []), at: Date())
                     }
-                    // From the library with Premium, else written by the person.
-                    if model.isPremium { picking = true } else { writing = true }
+                    picking = true
                 } label: {
                     MiniRow(symbol: "sparkles", colorHex: accentHex, title: tr("Séance libre"), detail: tr("Ajoute les exercices au fur et à mesure"))
                 }

@@ -70,7 +70,7 @@ Tableau relevé dans le code le 2026-11-16 (commit `84590b6`), chiffres comptés
 | Nutrition : scanner | codes-barres et recherche d'aliments sans limite ; 10 analyses de plat en photo au total | analyses de plat sans limite |
 | Nutrition : historique détaillé | | 7 jours, 30 jours ou période au choix : moyennes, tendances, macros, poids |
 | Fitness : séances | séances, tes propres exercices, séries notées | pareil |
-| Fitness : bibliothèque d'exercices | | 163 exercices : démonstration, technique, alternatives, tes performances |
+| Fitness : bibliothèque d'exercices | Tous les exercices à choisir (nom et petit visuel) | La fiche de chaque exercice : démonstration, technique, alternatives, tes performances |
 | Fitness : progression | | volume semaine par semaine, évolution des charges, records |
 | Planning : tâches, cours, événements | à la main | à la main, ou import de l'horaire depuis une photo ou un PDF |
 | Planning : habitudes | 3 (depuis le 2026-11-16 ; qui en avait plus les garde, seul l'ajout est bloqué) | sans limite |
