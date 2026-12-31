@@ -326,6 +326,12 @@ struct TileView: View {
         return min(CGFloat(most), lines) * scaled * face.line
     }
 
+    /// Whether a value made of words takes two lines at most at this size, none of its words cut.
+    private func wordsHoldTwoLines(_ size: CGFloat, width: CGFloat) -> Bool {
+        let line: CGFloat = size * CGFloat(s.options.valueScale) * 0.72 * face.line
+        return figureHeight(size, width: width) <= line * 2.1
+    }
+
     /// The height of the figure at this size in this width, word by word when it is made of words. Infinite when a word
     /// is wider than its column (« Full b… », 2026-12-30).
     private func figureHeight(_ size: CGFloat, width: CGFloat) -> CGFloat {
@@ -463,7 +469,7 @@ struct TileView: View {
         return content
     }
 
-    private func valueText(_ size: CGFloat, showsUnit: Bool = true) -> some View {
+    private func valueText(_ size: CGFloat, showsUnit: Bool = true, wordLines: Int = 3) -> some View {
         TileProbe.note(.value)
         return Group {
             if let timer = tile.timer {
@@ -481,7 +487,7 @@ struct TileView: View {
                     Text(tile.value)
                         .font(s.number(isWords ? size * 0.72 : size))
                         .foregroundStyle(valueColor)
-                        .lineLimit(isWords ? 3 : 1)
+                        .lineLimit(isWords ? wordLines : 1)
                         .minimumScaleFactor(isWords ? 0.7 : 0.45)
                     if showsUnit, let unit = tile.unit {
                         Text(unit)
@@ -1074,10 +1080,17 @@ struct TileView: View {
             + chartHeight + buttonsCost + gap * 6
         let shownRows: [TileRow] = tile.rows.isEmpty || (context.isSmall && !tile.buttons.isEmpty) ? []
             : kept((context.isLarge ? (hasVisual ? 5 : 8) : 4) + s.rowDelta, compact: !context.isLarge, used: used)
+        let isNameAboveLines: Bool = context.isSmall && valueIsWords && tile.timer == nil && !shownRows.isEmpty
+        let holdsTwoLines: Bool = isNameAboveLines && wordsHoldTwoLines(size * 0.7, width: width)
         return VStack(alignment: s.horizontalAlignment, spacing: gap) {
             headerBlock
-            // Words take the lines they need, the smaller texts give way (« Château Saint-Geo… »).
-            if hasValue { valueText(size).fixedSize(horizontal: false, vertical: context.isSmall && valueIsWords && tile.timer == nil).layoutPriority(1) }
+            // A name above lines keeps its two lines, a little smaller, and the smaller texts give way (« Château Saint-Geo… »).
+            // Never three: they pushed the title out of the widget (2026-12-30).
+            if hasValue {
+                valueText(size, wordLines: holdsTwoLines ? 2 : 3)
+                    .fixedSize(horizontal: false, vertical: holdsTwoLines)
+                    .layoutPriority(1)
+            }
             captionText(lines: captionLines, smallest: context.isSmall ? 0.6 : 0.7)
             if !context.isSmall { detailText }
             if showsChart {
