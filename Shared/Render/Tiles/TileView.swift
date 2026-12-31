@@ -1076,7 +1076,8 @@ struct TileView: View {
             : kept((context.isLarge ? (hasVisual ? 5 : 8) : 4) + s.rowDelta, compact: !context.isLarge, used: used)
         return VStack(alignment: s.horizontalAlignment, spacing: gap) {
             headerBlock
-            if hasValue { valueText(size).layoutPriority(1) }
+            // Words take the lines they need, the smaller texts give way (« Château Saint-Geo… »).
+            if hasValue { valueText(size).fixedSize(horizontal: false, vertical: context.isSmall && valueIsWords && tile.timer == nil).layoutPriority(1) }
             captionText(lines: captionLines, smallest: context.isSmall ? 0.6 : 0.7)
             if !context.isSmall { detailText }
             if showsChart {
