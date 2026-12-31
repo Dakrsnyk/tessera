@@ -104,7 +104,7 @@ enum HabitsHybrid {
 }
 
 /// The Habits mini-app page, direction « Hybride »: the day selector and the figure « 3/5 » on the band, the habits
-/// still to do and the ones done (a round to check, a touch on the name opens its detail), the week (Premium), then
+/// as in « Gérer mes habitudes » (a round to check, a touch on the name opens its detail), the week (Premium), then
 /// the doors to « Bilan », « Mes habitudes » and « Mes paramètres », and the action « Ajouter une habitude ».
 /// Reached from Mon quotidien and from Planning (`MiniAppPage.planningHabits`).
 struct HabitsApp: View {
@@ -136,8 +136,7 @@ struct HabitsApp: View {
             if habits.isEmpty {
                 firstOpening
             } else {
-                if !groups.todo.isEmpty { group(title: tr("À faire"), habits: groups.todo) }
-                if !groups.done.isEmpty { group(title: tr("Faites"), habits: groups.done) }
+                list(habits)
                 weekCard(habits)
                 doors(habits)
                 if !model.isPremium {
@@ -177,18 +176,21 @@ struct HabitsApp: View {
         .accessibilityIdentifier("habits-hero")
     }
 
-    // MARK: The groups
+    // MARK: The habits
 
-    private func group(title: String, habits: [Habit]) -> some View {
+    /// Every habit of the day in the person's order, drawn like in « Gérer mes habitudes » (PDG, 2026-12-31): its check,
+    /// its streak, its regularity and the squares of its last weeks. Its name opens its detail.
+    private func list(_ habits: [Habit]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            MiniSectionTitle(title: title, detail: "\(habits.count)")
+            MiniSectionTitle(title: tr("Mes habitudes"), detail: "\(habits.count)")
             MiniRowsCard {
                 ForEach(Array(habits.enumerated()), id: \.element.id) { index, habit in
                     if index > 0 { MiniDivider() }
-                    HabitCheckRow(habit: habit, day: day) {
+                    HabitRow(habit: habit, day: day, opensDetail: true) {
                         Haptics.tap()
                         model.updateContent { $0.toggleHabit(habit.id, on: day) }
                     }
+                    .padding(.vertical, 6)
                     .tourAnchor(MiniAppTourContent.habitsID, 1, enabled: index == 0)
                 }
             }
@@ -310,71 +312,6 @@ private struct MiniAppSettingsDoor: View {
             }
             .buttonStyle(.pressable)
             .accessibilityIdentifier("habits-settings")
-        }
-    }
-}
-
-/// One habit of the page: its round to check (44 points), then its name, streak and regularity; a touch on the
-/// name opens the detail of the habit.
-private struct HabitCheckRow: View {
-    let habit: Habit
-    let day: Date
-    let onToggle: () -> Void
-    @Environment(\.appStyle) private var style
-
-    var body: some View {
-        let color = style.cristal.category(habit.colorHex)
-        let done = habit.isDone(on: day)
-        let streak = habit.streak()
-        let rate = HabitHeatmap.rate(of: habit)
-        HStack(spacing: 2) {
-            Button(action: onToggle) {
-                ZStack {
-                    Circle().fill(done ? style.cristal.strong(habit.colorHex) : color.opacity(0.14))
-                    Circle().strokeBorder(color.opacity(done ? 0 : 0.7), lineWidth: 1.5)
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 13, weight: .heavy))
-                        .foregroundStyle(done ? style.onAccent : color.opacity(0.5))
-                }
-                .frame(width: 30, height: 30)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.pressable)
-            .accessibilityLabel(Text(done ? tr("Marquer \(habit.name) comme non fait") : tr("Valider \(habit.name)")))
-
-            NavigationLink { HabitDetailView(habitID: habit.id) } label: {
-                HStack(spacing: 8) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
-                            Image(systemName: habit.symbol)
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(color)
-                                .accessibilityHidden(true)
-                            Text(habit.name)
-                                .foregroundStyle(.primary)
-                                .lineLimit(1)
-                        }
-                        Text(streak > 0 ? tr("Série de \(Fmt.plural(streak, tr("jour"), tr("jours")))") : tr("Pas encore de série"))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 8)
-                    if let rate {
-                        Text(Fmt.percent(rate))
-                            .font(.subheadline.weight(.semibold))
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
-                            .accessibilityLabel(Text("\(tr("Régularité")) : \(Fmt.percent(rate))"))
-                    }
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(.tertiary)
-                }
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.pressable)
         }
     }
 }

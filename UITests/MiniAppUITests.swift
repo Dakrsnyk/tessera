@@ -206,6 +206,47 @@ final class MiniAppUITests: XCTestCase {
         XCTAssertEqual(app.state, .runningForeground)
     }
 
+    /// Without Premium (PDG, 2026-12-31): the library shows the exercises and puts one in a session; its sheet is Premium.
+    func testAFreeUserPicksFromTheLibraryWithoutItsSheets() {
+        launch(["-screenshotScreen", "app-fitness-library", "-screenshotFree", "1"])
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 12), "Bibliothèque absente")
+        search.tap()
+        search.typeText("développé couché")
+        XCTAssertTrue(element(containing: "Développé couché (barre)").waitForExistence(timeout: 5), "Le nom de l'exercice doit rester visible")
+        sleep(1)
+        snapshot("fitness-free-library")
+        app.buttons.matching(identifier: "exercise-row").firstMatch.tap()
+        XCTAssertTrue(saveButton.waitForExistence(timeout: 8), "L'exercice doit pouvoir s'ajouter à une séance sans Premium")
+        snapshot("fitness-free-add")
+        saveButton.tap()
+        XCTAssertTrue(saveButton.waitForNonExistence(timeout: 8))
+        app.buttons.matching(identifier: "exercise-info").firstMatch.tap()
+        sleep(3)
+        XCTAssertFalse(app.otherElements["exercise-demo"].exists, "La fiche doit rester Premium")
+        snapshot("fitness-free-sheet")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
+    /// Without Premium, a session is built from the library itself.
+    func testAFreeUserBuildsASessionFromTheLibrary() {
+        launch(["-screenshotScreen", "app-fitness-session", "-screenshotFree", "1"])
+        let library = app.buttons["session-library"]
+        XCTAssertTrue(app.buttons["session-set-done"].waitForExistence(timeout: 12), "Séance en cours absente")
+        for _ in 0..<6 where !library.isHittable { app.swipeUp() }
+        library.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 8), "La bibliothèque doit s'ouvrir sans Premium")
+        search.tap()
+        search.typeText("hip thrust")
+        let row = app.buttons.matching(identifier: "exercise-row").firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        XCTAssertTrue(search.waitForNonExistence(timeout: 8), "Choisir un exercice ferme la bibliothèque")
+        snapshot("fitness-free-session")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
     func testASessionKeepsItsPlaceWhenTheSheetOpens() {
         launch(["-screenshotScreen", "app-fitness-session"])
         let done = app.buttons["session-set-done"]
@@ -224,6 +265,26 @@ final class MiniAppUITests: XCTestCase {
             closeSheet()
             XCTAssertTrue(done.waitForExistence(timeout: 5), "Retour à la séance, au même endroit")
         }
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
+    // MARK: Habits
+
+    /// The habits are on the page as in « Gérer mes habitudes » (PDG, 2026-12-31): checked there, the name opens the detail.
+    func testTheHabitsPageShowsTheCardsOfManage() {
+        launch(["-screenshotScreen", "app-planning-habits"])
+        let check = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Valider ' OR label BEGINSWITH 'Marquer '")).firstMatch
+        XCTAssertTrue(check.waitForExistence(timeout: 12), "Habitudes absentes de la page")
+        XCTAssertTrue(element(containing: "Mes habitudes").exists)
+        snapshot("habits-page")
+        let before = check.label
+        check.tap()
+        XCTAssertNotEqual(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Valider ' OR label BEGINSWITH 'Marquer '")).firstMatch.label, before, "La coche doit changer")
+        let manage = app.buttons["habits-manage"]
+        for _ in 0..<8 where !manage.isHittable { app.swipeUp() }
+        manage.tap()
+        XCTAssertTrue(app.navigationBars["Mes habitudes"].waitForExistence(timeout: 8), "Gérer mes habitudes absent")
+        snapshot("habits-manage")
         XCTAssertEqual(app.state, .runningForeground)
     }
 

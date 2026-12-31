@@ -861,8 +861,8 @@ final class AppModel {
 // MARK: - Premium access
 
 extension AppModel {
-    /// Whether a library exercise opens, with its sheet and the person's data on it: Premium only. Its sets
-    /// stay recorded and the sessions that hold it keep working without Premium.
+    /// Whether the sheet of a library exercise opens, with the person's data on it: Premium only. Its name and small
+    /// figure show to everyone, who can put it in a session.
     func canOpenExercise(_ id: String) -> Bool {
         ExerciseLibrary.isOpen(id, isPremium: isPremium)
     }

@@ -81,12 +81,13 @@ struct HabitsView: View {
 
 /// A habit as a card: a header band (the check of the day shown, its icon and name, its streak, its regularity
 /// over 30 days) over the grid of its last weeks, a square per day, full in its color when done.
-/// Shared by the Habits list and the Planning's Habits page.
+/// Shared by « Gérer mes habitudes » (its name edits it) and the Habits page (its name opens its detail).
 struct HabitRow: View {
     let habit: Habit
     var day = Date()
+    var opensDetail = false
     let onToggle: () -> Void
-    let onEdit: () -> Void
+    var onEdit: () -> Void = {}
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.appStyle) private var style
 
@@ -113,31 +114,12 @@ struct HabitRow: View {
                 .buttonStyle(.pressable)
                 .accessibilityLabel(Text(done ? tr("Marquer \(habit.name) comme non fait") : tr("Valider \(habit.name)")))
 
-                Button(action: onEdit) {
-                    HStack(spacing: 8) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 6) {
-                                Image(systemName: habit.symbol)
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(color)
-                                    .accessibilityHidden(true)
-                                Text(habit.name).foregroundStyle(.primary)
-                            }
-                            Text(streak > 0 ? tr("Série de \(Fmt.plural(streak, tr("jour"), tr("jours")))") : tr("Pas encore de série"))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 8)
-                        if let rate {
-                            Text(Fmt.percent(rate))
-                                .font(.subheadline.weight(.semibold))
-                                .monospacedDigit()
-                                .foregroundStyle(.secondary)
-                                .accessibilityLabel(Text("\(tr("Régularité")) : \(Fmt.percent(rate))"))
-                        }
+                Group {
+                    if opensDetail {
+                        NavigationLink { HabitDetailView(habitID: habit.id) } label: { title(color: color, streak: streak, rate: rate) }
+                    } else {
+                        Button(action: onEdit) { title(color: color, streak: streak, rate: rate) }
                     }
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.pressable)
             }
@@ -148,6 +130,33 @@ struct HabitRow: View {
             HabitHeatmapGrid(columns: weeks, doneColor: color, emptyColor: color.opacity(0.16))
         }
         .padding(.vertical, 4)
+    }
+
+    private func title(color: Color, streak: Int, rate: Double?) -> some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Image(systemName: habit.symbol)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(color)
+                        .accessibilityHidden(true)
+                    Text(habit.name).foregroundStyle(.primary)
+                }
+                Text(streak > 0 ? tr("Série de \(Fmt.plural(streak, tr("jour"), tr("jours")))") : tr("Pas encore de série"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            if let rate {
+                Text(Fmt.percent(rate))
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(Text("\(tr("Régularité")) : \(Fmt.percent(rate))"))
+            }
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
     }
 }
 

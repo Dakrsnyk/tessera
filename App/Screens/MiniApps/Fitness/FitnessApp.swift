@@ -505,8 +505,8 @@ struct FitnessAppView: View {
     private func shortcuts(state: FitnessState) -> some View {
         HStack(alignment: .top, spacing: 4) {
             shortcut(symbol: "dumbbell.fill", title: tr("Programme"), value: HomeRoute.page(.fitnessProgram), identifier: "fitness-program")
-            // Open to everyone (« Mes exercices » is free); every exercise in it is Premium.
-            shortcut(symbol: "list.bullet", title: tr("Exercices"), value: HomeRoute.page(.fitnessLibrary), identifier: "fitness-library", premium: true)
+            // Open to everyone: only the sheet of an exercise is Premium.
+            shortcut(symbol: "list.bullet", title: tr("Exercices"), value: HomeRoute.page(.fitnessLibrary), identifier: "fitness-library")
             shortcut(symbol: "clock.arrow.circlepath", title: tr("Historique"), value: HomeRoute.page(.fitnessHistory), identifier: "fitness-history")
             shortcut(symbol: "chart.bar.fill", title: tr("Progression"), value: HomeRoute.page(.fitnessProgress), identifier: "fitness-progress", premium: true)
         }

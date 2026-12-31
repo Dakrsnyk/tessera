@@ -118,8 +118,8 @@ struct FitnessSpaceSections: View {
     }
 }
 
-/// A session of the program: its name and days, then the two ways to add an exercise (from the library,
-/// Premium; written by the person, free), then its exercises with their sets, reps, load and rest.
+/// A session of the program: its name and days, then the two ways to add an exercise (from the
+/// library; written by the person), then its exercises with their sets, reps, load and rest.
 struct RoutineEditor: View {
     @Environment(AppModel.self) private var model
     @State var routine: Routine
@@ -172,15 +172,9 @@ struct RoutineEditor: View {
             // Right under the name and the days, to be seen from the start.
             Section {
                 Button {
-                    if model.isPremium { picking = true } else { paywall = .exerciseLibrary }
+                    picking = true
                 } label: {
-                    HStack {
-                        Label(tr("Choisir dans la bibliothèque"), systemImage: "books.vertical")
-                        if !model.isPremium {
-                            Spacer()
-                            PremiumBadge()
-                        }
-                    }
+                    Label(tr("Choisir dans la bibliothèque"), systemImage: "books.vertical")
                 }
                 .accessibilityIdentifier("routine-library")
                 .tourAnchor(.fitness, 1)

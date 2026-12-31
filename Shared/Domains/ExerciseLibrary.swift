@@ -590,9 +590,9 @@ enum ExerciseLibrary {
         return known + ExerciseCatalog.exercises
     }()
 
-    /// Every exercise of the library is Premium, with the person's data on it: its sheet (demonstration,
-    /// technique, alternatives), its history, the evolution of its loads and its records. Without Premium,
-    /// sessions keep working with the exercises they hold and the ones the person writes; nothing done is
+    /// The sheet of every exercise of the library is Premium, with the person's data on it: demonstration,
+    /// technique, alternatives, its history, the evolution of its loads and its records. Without Premium,
+    /// its name and small figure show in the library and it can be put in a session (PDG, 2026-12-31); nothing done is
     /// ever deleted, and everything shows again with Premium.
     static func isOpen(_ id: String, isPremium: Bool) -> Bool {
         isPremium && info(id) != nil

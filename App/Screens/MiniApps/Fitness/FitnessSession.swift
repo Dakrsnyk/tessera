@@ -111,11 +111,6 @@ struct FitnessSessionPage: View {
         }
     }
 
-    /// The library: picking from it is Premium.
-    private func openLibrary() {
-        if model.isPremium { picking = true } else { paywall = .exerciseLibrary }
-    }
-
     /// The ⓘ of a library exercise: its sheet with Premium, else the small Premium badge and the paywall.
     @ViewBuilder
     private func infoLabel(_ exercise: ExerciseInfo, font: Font) -> some View {
@@ -288,12 +283,9 @@ struct FitnessSessionPage: View {
                     }
                 }
                 Button {
-                    openLibrary()
+                    picking = true
                 } label: {
-                    HStack(spacing: 8) {
-                        Label(tr("Choisir dans la bibliothèque"), systemImage: "books.vertical").font(.subheadline.weight(.semibold))
-                        if !model.isPremium { PremiumBadge() }
-                    }
+                    Label(tr("Choisir dans la bibliothèque"), systemImage: "books.vertical").font(.subheadline.weight(.semibold))
                 }
                 .accessibilityIdentifier("session-library")
                 Button {

@@ -16,8 +16,8 @@ extension EnvironmentValues {
 
 /// The exercise library: search as you type (names, other names, muscles, equipment), filters,
 /// favorites, frequent exercises, and « Mes exercices ». Picking mode adds to a session and also
-/// offers the recent exercises. Every exercise is Premium: without it, the list shows what the library
-/// holds and a touch opens the paywall; « Mes exercices » stays free.
+/// offers the recent exercises. Without Premium (PDG, 2026-12-31) every exercise shows its name and its small
+/// figure and can be put in a session; what the library says about it (its sheet, its muscles, its level) is Premium.
 struct ExerciseLibraryPage: View {
     var onPick: ((ExerciseInfo) -> Void)?
     @Environment(AppModel.self) private var model
@@ -25,6 +25,8 @@ struct ExerciseLibraryPage: View {
     @State private var filters = ExerciseLibrary.Filters()
     @State private var info: ExerciseInfo?
     @State private var creating = false
+    /// Without Premium, an exercise touched in the library goes straight to a session: its page is Premium.
+    @State private var adding: ExerciseInfo?
     @State private var paywall: PaywallContext?
     @Environment(\.appStyle) private var style
     private var palette: CristalPalette { CristalPalette.of(style.id) }
@@ -64,12 +66,12 @@ struct ExerciseLibraryPage: View {
                                 .background(Color.premiumFill, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {
-                                    Text(tr("Toute la bibliothèque d'exercices"))
+                                    Text(tr("La fiche de chaque exercice"))
                                         .font(.subheadline.weight(.semibold))
                                         .foregroundStyle(Color.primary)
                                     PremiumBadge(compact: true)
                                 }
-                                Text(tr("Démonstrations, techniques, alternatives et tes performances sur chaque exercice. Tes propres exercices restent gratuits."))
+                                Text(tr("Technique, démonstration, alternatives et tes performances. Choisir un exercice reste gratuit."))
                                     .font(.caption)
                                     .foregroundStyle(Color.secondary)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -145,6 +147,7 @@ struct ExerciseLibraryPage: View {
         .sheet(isPresented: $creating) {
             CustomExerciseEditor()
         }
+        .sheet(item: $adding) { AddToRoutineSheet(exercise: $0) }
         .sheet(item: $paywall) { PaywallView(context: $0) }
     }
 
@@ -218,24 +221,18 @@ struct ExerciseLibraryPage: View {
         let isOpen = model.canOpenExercise(exercise.id)
         return HStack(spacing: 10) {
             Group {
-                if !isOpen {
-                    // Shown, to see what the library holds; opened with Premium.
-                    Button {
-                        paywall = .exerciseLibrary
-                    } label: {
-                        HStack {
-                            ExerciseRowLabel(exercise: exercise)
-                                .opacity(0.6)
-                            PremiumBadge(compact: true)
-                        }
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel(Text(tr("\(exercise.name), Premium")))
-                } else if let onPick {
+                if let onPick {
                     Button {
                         onPick(exercise)
                     } label: {
-                        ExerciseRowLabel(exercise: exercise)
+                        ExerciseRowLabel(exercise: exercise, showsDetails: isOpen)
+                    }
+                    .buttonStyle(.borderless)
+                } else if !isOpen {
+                    Button {
+                        adding = exercise
+                    } label: {
+                        ExerciseRowLabel(exercise: exercise, showsDetails: false)
                     }
                     .buttonStyle(.borderless)
                 } else {
@@ -248,12 +245,16 @@ struct ExerciseLibraryPage: View {
             Button {
                 if isOpen { info = exercise } else { paywall = .exerciseLibrary }
             } label: {
-                Image(systemName: "info.circle")
-                    .font(.title3)
-                    .foregroundStyle(palette.fitnessText)
+                if isOpen {
+                    Image(systemName: "info.circle")
+                        .font(.title3)
+                        .foregroundStyle(palette.fitnessText)
+                } else {
+                    PremiumBadge(compact: true)
+                }
             }
             .buttonStyle(.borderless)
-            .accessibilityLabel(Text(tr("Fiche de \(exercise.name)")))
+            .accessibilityLabel(Text(isOpen ? tr("Fiche de \(exercise.name)") : tr("\(exercise.name), Premium")))
             .accessibilityIdentifier("exercise-info")
         }
         .swipeActions {
@@ -268,13 +269,15 @@ struct ExerciseLibraryPage: View {
 }
 
 /// An exercise of the library in the style of the « Progression » pages (CEO, 2026-11-23): its demonstration small and
-/// looping, its name, its muscles and equipment, its level.
+/// looping, its name, its muscles and equipment, its level. Without Premium, the first two only.
 struct ExerciseRowLabel: View {
     let exercise: ExerciseInfo
+    var showsDetails = true
 
     var body: some View {
         DemoRow(demoID: exercise.id, symbol: exercise.equipment.first?.symbol ?? "figure.strengthtraining.traditional",
-                title: exercise.name, detail: exercise.summary, value: exercise.difficulty.title, showsChevron: false)
+                title: exercise.name, detail: showsDetails ? exercise.summary : nil,
+                value: showsDetails ? exercise.difficulty.title : nil, showsChevron: false)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

@@ -165,7 +165,7 @@ struct PaywallView: View {
             (.packs, "bag.fill", tr("Tous les packs"), tr("Packs thématiques, collections Halloween et Noël, Étudiant, Sportif, Voyageur…")),
             (.styles, "paintpalette", tr("\(StyleCatalog.premiumCount) styles en plus"), tr("Les \(AppStyleID.allCases.count - 1) autres couleurs de l'app, Espace, Mars, Océan, Aurore, Élégant, Synthwave…")),
             (.history, "chart.bar.xaxis", tr("Statistiques détaillées"), tr("Historique et tendances de tes repas, progression de tes charges, évolution de tes finances et de ton entreprise, régularité de tes habitudes")),
-            (.exercises, "books.vertical.fill", tr("Toute la bibliothèque d'exercices"), tr("\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives")),
+            (.exercises, "books.vertical.fill", tr("La fiche de chaque exercice"), tr("\(ExerciseLibrary.all.count) exercices avec démonstration, technique et alternatives")),
             (.photo, "photo", tr("Fonds photo, couleurs libres"), tr("Et les polices Serif et Mono")),
         ]
     }

@@ -249,7 +249,7 @@ final class OctoberRequestsTests: XCTestCase {
 
     // MARK: Exercise library
 
-    func testEveryLibraryExerciseIsPremiumWithItsData() {
+    func testEverySheetOfTheLibraryIsPremium() {
         XCTAssertFalse(ExerciseLibrary.all.contains { ExerciseLibrary.isOpen($0.id, isPremium: false) }, "Even the essentials are Premium")
         XCTAssertFalse(ExerciseLibrary.isOpen("bench-press", isPremium: false))
         XCTAssertTrue(ExerciseLibrary.all.allSatisfy { ExerciseLibrary.isOpen($0.id, isPremium: true) }, "With Premium, the whole library opens")

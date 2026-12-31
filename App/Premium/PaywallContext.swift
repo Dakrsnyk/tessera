@@ -80,12 +80,12 @@ extension PaywallContext {
         )
     }
 
-    /// The exercise library of Fitness: every exercise, its sheet and the person's data on it.
+    /// The sheet of an exercise of the library, with the person's data on it (choosing it is free).
     static var exerciseLibrary: PaywallContext {
         PaywallContext(
             symbol: "books.vertical.fill",
-            title: tr("Toute la bibliothèque d'exercices"),
-            detail: tr("\(ExerciseLibrary.all.count) exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Tes séances et tes propres exercices restent gratuits."),
+            title: tr("La fiche de chaque exercice"),
+            detail: tr("\(ExerciseLibrary.all.count) exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Les choisir pour tes séances reste gratuit."),
             perk: .exercises
         )
     }

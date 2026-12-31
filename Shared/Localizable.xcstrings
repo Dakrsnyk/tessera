@@ -4278,49 +4278,49 @@
         }
       }
     },
-    "%@ exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Tes séances et tes propres exercices restent gratuits.": {
+    "%@ exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Les choisir pour tes séances reste gratuit.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Übungen mit Demo, Technik, Alternativen und deiner Leistung bei jeder einzelnen. Deine Trainings und eigenen Übungen bleiben kostenlos."
+            "value": "%@ Übungen mit Vorführung, Technik, Alternativen und deinen Leistungen. Sie für deine Trainings auszuwählen bleibt kostenlos."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ exercises with their demo, technique, alternatives and your performance on each one. Your workouts and your own exercises stay free."
+            "value": "%@ exercises with their demonstration, technique, alternatives and your performance on each one. Choosing them for your workouts stays free."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ejercicios con su demostración, su técnica, sus alternativas y tu rendimiento en cada uno. Tus entrenamientos y tus propios ejercicios siguen siendo gratis."
+            "value": "%@ ejercicios con su demostración, su técnica, sus alternativas y tu rendimiento en cada uno. Elegirlos para tus sesiones sigue siendo gratis."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Tes séances et tes propres exercices restent gratuits."
+            "value": "%@ exercices avec leur démonstration, leur technique, leurs alternatives et tes performances sur chacun. Les choisir pour tes séances reste gratuit."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ esercizi con dimostrazione, tecnica, alternative e le tue prestazioni su ciascuno. I tuoi allenamenti e i tuoi esercizi restano gratuiti."
+            "value": "%@ esercizi con dimostrazione, tecnica, alternative e le tue prestazioni su ciascuno. Sceglierli per i tuoi allenamenti resta gratis."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@種類のエクササイズに、デモ・フォーム・代替種目と、種目ごとの自分の成績がつきます。ワークアウトと自分で作った種目は引き続き無料です。"
+            "value": "%@種目のデモ、テクニック、代替種目、あなたの記録。ワークアウトに追加するのは無料のままです。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ exercícios com demonstração, técnica, alternativas e seu desempenho em cada um. Seus treinos e seus próprios exercícios continuam grátis."
+            "value": "%@ exercícios com demonstração, técnica, alternativas e seu desempenho em cada um. Escolhê-los para seus treinos continua grátis."
           }
         }
       }
@@ -107913,53 +107913,6 @@
         }
       }
     },
-    "Démonstrations, techniques, alternatives et tes performances sur chaque exercice. Tes propres exercices restent gratuits.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demos, Technik, Alternativen und deine Leistung bei jeder Übung. Deine eigenen Übungen bleiben kostenlos."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demos, technique, alternatives and your performance on every exercise. Your own exercises stay free."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demostraciones, técnicas, alternativas y tu rendimiento en cada ejercicio. Tus propios ejercicios siguen siendo gratis."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Démonstrations, techniques, alternatives et tes performances sur chaque exercice. Tes propres exercices restent gratuits."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dimostrazioni, tecnica, alternative e le tue prestazioni su ogni esercizio. I tuoi esercizi restano gratuiti."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "各種目のデモ、フォーム、代替種目、自分の成績。自分で作った種目は引き続き無料です。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demonstrações, técnicas, alternativas e seu desempenho em cada exercício. Seus próprios exercícios continuam grátis."
-          }
-        }
-      }
-    },
     "Départ": {
       "extractionState": "manual",
       "localizations": {
@@ -120787,53 +120740,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feito · %@"
-          }
-        }
-      }
-    },
-    "Faites": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erledigt"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hechos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faites"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fatte"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完了"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feitos"
           }
         }
       }
@@ -152653,6 +152559,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "O layout previsto para este widget."
+          }
+        }
+      }
+    },
+    "La fiche de chaque exercice": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Übung im Detail"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every exercise explained"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ficha de cada ejercicio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fiche de chaque exercice"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La scheda di ogni esercizio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのエクササイズの詳細"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ficha de cada exercício"
           }
         }
       }
@@ -273823,6 +273776,53 @@
         }
       }
     },
+    "Technique, démonstration, alternatives et tes performances. Choisir un exercice reste gratuit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technik, Vorführung, Alternativen und deine Leistungen. Eine Übung auszuwählen bleibt kostenlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technique, demonstration, alternatives and your performance. Choosing an exercise stays free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Técnica, demostración, alternativas y tu rendimiento. Elegir un ejercicio sigue siendo gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technique, démonstration, alternatives et tes performances. Choisir un exercice reste gratuit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecnica, dimostrazione, alternative e le tue prestazioni. Scegliere un esercizio resta gratis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テクニック、デモ、代替種目、あなたの記録。エクササイズを選ぶのは無料のままです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Técnica, demonstração, alternativas e seu desempenho. Escolher um exercício continua grátis."
+          }
+        }
+      }
+    },
     "Tempo (ex. 3-1-1-0)": {
       "extractionState": "manual",
       "localizations": {
@@ -289893,53 +289893,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toda a amplitude confortável."
-          }
-        }
-      }
-    },
-    "Toute la bibliothèque d'exercices": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die ganze Übungsbibliothek"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The full exercise library"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toda la biblioteca de ejercicios"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toute la bibliothèque d'exercices"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutta la libreria di esercizi"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "種目ライブラリのすべて"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toda a biblioteca de exercícios"
           }
         }
       }
