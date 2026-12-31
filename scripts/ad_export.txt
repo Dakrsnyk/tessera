@@ -4434,4 +4434,18 @@ widget rz-train-lave-s kind=trainingStreak family=small scale=6 look=nat-lave da
 widget rz-budget-velours-s kind=budgetLeft family=small scale=6 look=riche-velours date=2026-11-19 time=09:41 clock=12 units=imperial
 widget rz-exam-obsi-s kind=nextExam family=small scale=6 look=prime-obsidienne date=2026-11-19 time=09:41 clock=12 units=imperial
 widget rz-exam-soleil-s kind=nextExam family=small scale=6 look=luxe-soleil date=2026-11-19 time=09:41 clock=12 units=imperial
-only rz-cal-soleil-s rz-cal-soleil-m rz-cal-cerises-s rz-macros-brume-s rz-spend-synth-m rz-tasks-chrome-m rz-focus-cerises-s rz-streak-obsi-s rz-train-lave-s rz-budget-velours-s rz-exam-obsi-s rz-exam-soleil-s
+# « Let me roast your Home Screen. » version 2, suite : petit widget Calories aux chiffres du film (1,015 restantes) dans ses présentations, minuteur en marche
+widget ry-cal-soleil-auto kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=auto date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-soleil-progress kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=progress date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-soleil-graph kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=graph date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-soleil-centered kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=centered date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-soleil-minimal kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=minimal date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-soleil-data kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=data date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-soleil-vertical kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=vertical date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-soleil-cards kind=caloriesLeft family=small scale=6 look=luxe-soleil layout=cards date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-guilloche-progress kind=caloriesLeft family=small scale=6 look=riche-velours layout=progress date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-guilloche-centered kind=caloriesLeft family=small scale=6 look=riche-velours layout=centered date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-cal-guilloche-graph kind=caloriesLeft family=small scale=6 look=riche-velours layout=graph date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=banana:120 foodmeal=snack
+widget ry-focus-cerises kind=focus family=small scale=6 look=cerises date=2026-11-19 clock=12
+widget ry-focus-cerises-c kind=focus family=small scale=6 look=cerises layout=centered date=2026-11-19 clock=12
+only ry-cal-soleil-auto ry-cal-soleil-progress ry-cal-soleil-graph ry-cal-soleil-centered ry-cal-soleil-minimal ry-cal-soleil-data ry-cal-soleil-vertical ry-cal-soleil-cards ry-cal-guilloche-progress ry-cal-guilloche-centered ry-cal-guilloche-graph ry-focus-cerises ry-focus-cerises-c
