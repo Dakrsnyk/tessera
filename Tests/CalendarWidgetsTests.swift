@@ -224,6 +224,42 @@ final class CalendarWidgetsTests: XCTestCase {
         }
     }
 
+    /// La semaine du PDG (8 h à 21 h, un événement d'une heure, des demi-heures à la suite) sur le plus petit iPhone,
+    /// dans les styles au plus grand chiffre.
+    func testCapturesShortEvents() throws {
+        let short = [
+            event("Test 3", at(15, 13, 30), at(15, 17, 30)), event("Test", at(17, 19, 30), at(17, 21)), event("Test 2", at(18, 8, 30), at(18, 9, 30)),
+            event("Appel", at(16, 10), at(16, 10, 30)), event("Réunion", at(16, 10, 30), at(16, 11), hex: "3366FF"), event("Déjeuner", at(16, 11), at(16, 12), hex: "2F8F7A"),
+            event("Nouvel An", at(17), at(18), allDay: true), event("Fête", at(17), at(18), allDay: true),
+        ]
+        let large = StyleCatalog.all.sorted { $0.style.valueScale > $1.style.valueScale }.prefix(3).map(\.id)
+        let size = CGSize(width: 321, height: 332)
+        let pictures = try ([nil, "prime-carte-noire", "luxe-guilloche"] + large).map { (id: String?) -> UIImage in
+            var design = WidgetDesign(kind: .timetable, format: .large)
+            if let id { design = try XCTUnwrap(StyleCatalog.look(id), id).applied(to: design) }
+            let renderer = ImageRenderer(content: WidgetCanvas(design: design, family: .systemLarge, date: at(16, 8), payload: payload(short, StudentState()), isPremium: true, isInteractive: false)
+                .frame(width: size.width, height: size.height).background(DesignBackground(design: design)).clipped())
+            renderer.scale = 2
+            return try XCTUnwrap(renderer.uiImage)
+        }
+        let sheet = VStack(spacing: 8) {
+            ForEach(0..<2, id: \.self) { line in
+                HStack(spacing: 8) {
+                    ForEach(0..<3, id: \.self) { column in
+                        Image(uiImage: pictures[line * 3 + column]).resizable().frame(width: size.width, height: size.height)
+                    }
+                }
+            }
+        }
+        .padding(8).background(Color.gray)
+        let renderer = ImageRenderer(content: sheet)
+        renderer.scale = 1.5
+        let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+        attachment.name = "calendrier-heure-courte"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     func testCaptures() throws {
         let ids = [nil, "nat-ocean", "prime-carte-noire", "jeu-hud", "brut-jaune", "luxe-guilloche"]
         let sizes: [(WidgetFamily, CGSize)] = [(.systemSmall, CGSize(width: 155, height: 155)), (.systemMedium, CGSize(width: 329, height: 155)),
