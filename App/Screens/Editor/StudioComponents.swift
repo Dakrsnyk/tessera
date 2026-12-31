@@ -459,7 +459,7 @@ struct StudioStage<Footer: View>: View {
         .clipShape(RoundedRectangle(cornerRadius: palette.radius, style: .continuous))
         .overlay(alignment: .topLeading) {
             // A small widget leaves the corner free: the badge takes no height from the settings below.
-            if isExample && family == .systemSmall { ExampleBadge().padding(10).allowsHitTesting(false) }
+            if isExample && family == .systemSmall && !isCompact { ExampleBadge().padding(10).allowsHitTesting(false) }
         }
         .onChange(of: design.kind) { _, _ in
             if !design.families.contains(family) { family = design.families.first ?? .systemSmall }

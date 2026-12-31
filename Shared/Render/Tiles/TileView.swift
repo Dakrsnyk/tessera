@@ -1778,7 +1778,7 @@ struct TileRowsView: View {
                 } else if row.colorHex != nil {
                     Circle().fill(color).frame(width: 7, height: 7)
                 }
-                RowSplit(gap: 6) {
+                RowSplit(gap: 6, sharesWidth: compact || rows.count > 3 || Self.isShortWord(row.title)) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(row.title)
                             .font(s.text(compact ? 12 : 13, row.isHighlighted ? .semibold : .regular))
@@ -2917,6 +2917,8 @@ struct TimerRing: View {
 /// name a single letter (« D… 4 × 10 · 35 kg »).
 struct RowSplit: Layout {
     var gap: CGFloat = 6
+    /// Both get smaller together; not where the name has a second line and the height for it.
+    var sharesWidth = true
 
     private func finite(_ value: CGFloat) -> CGFloat { value.isFinite ? value : 0 }
 
@@ -2929,7 +2931,8 @@ struct RowSplit: Layout {
         if title + value <= room { return (room - value, value) }
         // Nearly fitting: both a little smaller (the texts go down to 0.7), rather than a name cut (« BTC +2,4… »).
         let ratio = room / (title + value)
-        if ratio >= 0.74 { return (title * ratio, value * ratio) }
+        // A short name stays whole: only the amount gives way.
+        if sharesWidth, ratio >= 0.74, title > room * 0.5 { return (title * ratio, value * ratio) }
         let valueWidth = min(value, max(room - min(title, room * 0.5), room * 0.3))
         return (room - valueWidth, valueWidth)
     }

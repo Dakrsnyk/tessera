@@ -100,7 +100,7 @@ final class StylesKeepEverythingTests: XCTestCase {
         }
         XCTAssertTrue(missing.isEmpty, "\(missing.count) informations perdues, dont \(missing.prefix(8))")
         // Hauteur demandée sans rien réduire : les textes peuvent encore rapetisser (jusqu'à 0,7). Au-delà, ça déborde.
-        let cut = sorted.filter { $0.over > 60 }.map { "\($0.kind.rawValue) · \($0.look.id) +\(Int($0.over))" }
+        let cut = sorted.filter { $0.over > (family == .systemLarge ? 45 : 55) }.map { "\($0.kind.rawValue) · \($0.look.id) +\(Int($0.over))" }
         XCTAssertTrue(cut.isEmpty, "\(cut.count) widgets bien plus hauts que leur place, dont \(cut.prefix(8))")
     }
 
