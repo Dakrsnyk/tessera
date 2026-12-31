@@ -4421,4 +4421,17 @@ widget rw-personalRecords-m kind=personalRecords family=medium scale=6 look=prim
 widget rw-nextClass-m kind=nextClass family=medium scale=6 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 units=imperial
 widget rw-habits-l kind=habits family=large scale=6 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 units=imperial
 widget rw-calendar-l kind=calendar family=large scale=6 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 units=imperial
-only rw-wo-s-1 rw-wo-s-2 rw-wo-s-3 rw-wo-s rw-wo-s-list rw-wo-s-progress rw-wo-s-minimal rw-wo-s-data rw-wo-s-graph rw-live-0 rw-live-1 rw-clock-s rw-calendar-s rw-tasks-s rw-budgetLeft-s rw-savingsGoal-s rw-quickExpense-s rw-investments-s rw-revenueGoal-s rw-nextClass-s rw-semesterProgress-s rw-counter-s rw-trainingStreak-s rw-weekView-s rw-progress-s rw-caloriesLeft-s rw-upNext-s rw-studyHours-s rw-workoutMonth-s rw-spendingByCategory-s rw-weeklyVolume-s rw-tasks-m rw-calendar-m rw-savingsGoal-m rw-budgetLeft-m rw-weekView-m rw-upNext-m rw-investments-m rw-revenueTrend-m rw-nutritionWeek-m rw-moneyFlow-m rw-weeklyVolume-m rw-personalRecords-m rw-nextClass-m rw-habits-l rw-calendar-l
+# « Let me roast your Home Screen. » version 2 (31 déc. 2026) : « and much more », autres styles, même date que le film, calories après l'avocat scanné
+widget rz-cal-soleil-s kind=caloriesLeft family=small scale=6 look=luxe-soleil date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=avocado:100 foodmeal=snack
+widget rz-cal-soleil-m kind=caloriesLeft family=medium scale=5 look=luxe-soleil date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=avocado:100 foodmeal=snack
+widget rz-cal-cerises-s kind=caloriesLeft family=small scale=6 look=cerises date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=avocado:100 foodmeal=snack
+widget rz-macros-brume-s kind=macros family=small scale=6 look=aura-brume date=2026-11-19 time=09:41 clock=12 units=imperial favorites=banana|latte|almonds food=avocado:100 foodmeal=snack
+widget rz-spend-synth-m kind=spendingByCategory family=medium scale=5 theme=synthwave scheme=dark date=2026-11-19 time=09:41 clock=12 units=imperial
+widget rz-tasks-chrome-m kind=tasks family=medium scale=5 look=cyber-chrome-noir date=2026-11-19 time=09:41 clock=12 units=imperial
+widget rz-focus-cerises-s kind=focus family=small scale=6 look=cerises date=2026-11-19 time=09:41 clock=12 units=imperial
+widget rz-streak-obsi-s kind=habitStreak family=small scale=6 look=prime-obsidienne date=2026-11-19 time=09:41 clock=12 units=imperial
+widget rz-train-lave-s kind=trainingStreak family=small scale=6 look=nat-lave date=2026-11-19 time=09:41 clock=12 units=imperial
+widget rz-budget-velours-s kind=budgetLeft family=small scale=6 look=riche-velours date=2026-11-19 time=09:41 clock=12 units=imperial
+widget rz-exam-obsi-s kind=nextExam family=small scale=6 look=prime-obsidienne date=2026-11-19 time=09:41 clock=12 units=imperial
+widget rz-exam-soleil-s kind=nextExam family=small scale=6 look=luxe-soleil date=2026-11-19 time=09:41 clock=12 units=imperial
+only rz-cal-soleil-s rz-cal-soleil-m rz-cal-cerises-s rz-macros-brume-s rz-spend-synth-m rz-tasks-chrome-m rz-focus-cerises-s rz-streak-obsi-s rz-train-lave-s rz-budget-velours-s rz-exam-obsi-s rz-exam-soleil-s
