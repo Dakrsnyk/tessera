@@ -4365,4 +4365,12 @@ widget wfr-save-s kind=savingsGoal family=small scale=8 look=riche-boudoir date=
 widget wfr-wo-m kind=todaysWorkout family=medium scale=8 look=riche-boudoir date=2026-12-30 time=9:41 clock=12 units=imperial fitness=upper workout=Bench%20press:4:8:135|Rows:3:10:95|Shoulder%20press:3:12:40|Curls:3:12:25
 widget wfr-hab-m kind=habits family=medium scale=8 look=riche-boudoir date=2026-12-30 time=9:41 clock=12 units=imperial habitnames=Meditate|Workout|Reading
 home wfr-home setup=satin date=2026-12-30 time=9:41
-only wf-cal-l wf-wo-l wf-wo-list-l wf-wo-cards-l wf-hab-l wf-up-l wfr-cal-l wf-cal-m wf-wo-m wf-wo-list-m wf-wo-cards-m wf-hab-m wf-up-m wfr-cal-m wf-streak-s wfr-streak-s wf-vac-s wfr-vac-s wf-save-s wfr-save-s wfr-wo-m wfr-hab-m wfr-home
+# « Let me roast your Home Screen. » (31 déc. 2026) : compte à rebours du voyage, un jour par capture, et calories après un avocat scanné
+widget rv-vac-s-0 kind=countdown family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-02-06 time=09:41 clock=12
+widget rv-vac-s-1 kind=countdown family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-02-07 time=09:41 clock=12
+widget rv-vac-s-2 kind=countdown family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-02-08 time=09:41 clock=12
+widget rv-vac-s-3 kind=countdown family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-02-09 time=09:41 clock=12
+widget rv-vac-s-4 kind=countdown family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-02-10 time=09:41 clock=12
+widget rv-vac-s-5 kind=countdown family=small scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-02-11 time=09:41 clock=12
+widget rv-cal-m-1 kind=caloriesLeft family=medium scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack
+only rv-vac-s-0 rv-vac-s-1 rv-vac-s-2 rv-vac-s-3 rv-vac-s-4 rv-vac-s-5 rv-cal-m-1
