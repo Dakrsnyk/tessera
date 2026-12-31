@@ -50,11 +50,13 @@ enum CalendarDays {
         return events.filter { $0.end > now && $0.start < (limit ?? .distantFuture) }.sorted { key($0) < key($1) }
     }
 
-    /// « 14:00 » today, « jeu. 14:00 » another day, « Aujourd'hui » or « jeu. » for a whole day.
+    /// « 14:00 » today, « jeu. 14:00 » this week, « 24 sept. 14:00 » later; « Aujourd'hui » or « jeu. » for a whole day;
+    /// « En cours » for an event started before today.
     static func when(_ event: EventSnapshot, at now: Date, uses24Hour: Bool) -> String {
         let isToday = event.start < DateMath.nextMidnight(after: now)
-        let day = Fmt.format(event.start, template: "EEE")
+        let day = Fmt.format(event.start, template: DateMath.daysBetween(now, event.start) < 7 ? "EEE" : "dMMM")
         if event.fillsDays { return isToday ? tr("Aujourd'hui") : day }
+        if event.start < DateMath.startOfDay(now) { return tr("En cours") }
         let time = Fmt.time(event.start, uses24Hour: uses24Hour)
         return isToday ? time : "\(day) \(time)"
     }
@@ -65,8 +67,9 @@ enum CalendarDays {
     }
 
     /// The schedule of Ardane completed with the timed events of the Apple calendar, from this week to a week
-    /// ahead. An event already entered in Ardane (same name, same start) is not doubled.
-    static func merged(_ state: StudentState, _ events: [EventSnapshot], at now: Date) -> StudentState {
+    /// ahead. An event already entered in Ardane (same name, same start) is not doubled. `withNights`: the end of an
+    /// evening, after midnight (until 6:00); left out of the week's grid, which would open at 0:00 for it.
+    static func merged(_ state: StudentState, _ events: [EventSnapshot], at now: Date, withNights: Bool = true) -> StudentState {
         let today = DateMath.startOfDay(now)
         let first = DateMath.week(containing: now).first ?? today
         let days = (0..<16).compactMap { DateMath.calendar.date(byAdding: .day, value: $0, to: first) }
@@ -79,8 +82,7 @@ enum CalendarDays {
             for event in found {
                 let from = event.start < day ? 0 : DateMath.minuteOfDay(event.start)
                 let to = event.end >= midnight ? 24 * 60 : DateMath.minuteOfDay(event.end)
-                // The end of an evening (until 6:00) stays on its first day: a grid from midnight would crush the week.
-                if event.start < day, to <= 6 * 60 { continue }
+                if !withNights, event.start < day, to <= 6 * 60 { continue }
                 if own.contains(where: { $0.0 == from && $0.1 == folded(event.title) }) { continue }
                 var slot = ClassSlot(courseID: nil, weekday: FitnessMath.isoWeekday(day), startMinute: from, endMinute: max(from, to),
                                      room: place(event.location), kind: .appointment, title: event.title, date: day)
@@ -110,8 +112,8 @@ enum CalendarDays {
 
 extension WidgetPayload {
     /// What « Horaire » shows: the entries of Ardane, and the events of the Apple calendar once it is linked.
-    func schedule(at date: Date) -> StudentState {
+    func schedule(at date: Date, withNights: Bool = true) -> StudentState {
         guard let calendar, !calendar.isEmpty else { return domains.student }
-        return CalendarDays.merged(domains.student, calendar, at: date)
+        return CalendarDays.merged(domains.student, calendar, at: date, withNights: withNights)
     }
 }

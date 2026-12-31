@@ -67,7 +67,11 @@ enum CalendarService {
     static func days(around now: Date = Date()) -> [EventSnapshot]? {
         guard hasAccess else { return nil }
         let range = CalendarDays.range(around: now)
-        return Array(events(from: range.start, to: range.end).prefix(500))
+        let all = events(from: range.start, to: range.end)
+        guard all.count > 500 else { return all }
+        // A very full calendar: what is still to come first, then the past days (their dots only).
+        let today = DateMath.startOfDay(now)
+        return Array((all.filter { $0.end > today } + all.filter { $0.end <= today }).prefix(500))
     }
 
     static func upcoming(from now: Date = Date(), hours: Int = 48, limit: Int = 8) -> EventsResult {

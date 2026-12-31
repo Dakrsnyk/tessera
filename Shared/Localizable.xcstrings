@@ -165065,37 +165065,37 @@
         }
       }
     },
-    "Les sept jours de la semaine, ta progression et tes prochains événements.": {
+    "Les sept jours de la semaine, ta progression et ton prochain événement.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die sieben Tage der Woche, dein Fortschritt und deine nächsten Termine."
+            "value": "Die sieben Tage der Woche, dein Fortschritt und dein nächster Termin."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The seven days of the week, your progress and your next events."
+            "value": "The seven days of the week, your progress and your next event."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los siete días de la semana, tu progreso y tus próximos eventos."
+            "value": "Los siete días de la semana, tu progreso y tu próximo evento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les sept jours de la semaine, ta progression et tes prochains événements."
+            "value": "Les sept jours de la semaine, ta progression et ton prochain événement."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I sette giorni della settimana, i tuoi progressi e i tuoi prossimi eventi."
+            "value": "I sette giorni della settimana, i tuoi progressi e il tuo prossimo evento."
           }
         },
         "ja": {
@@ -165107,7 +165107,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os sete dias da semana, seu progresso e seus próximos eventos."
+            "value": "Os sete dias da semana, seu progresso e seu próximo evento."
           }
         }
       }

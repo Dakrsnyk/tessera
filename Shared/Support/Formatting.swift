@@ -66,6 +66,13 @@ enum Fmt {
         return uses24HourClock ? text : "\(text) \(meridiem(date, timeZone: timeZone))"
     }
 
+    /// The same for an entry of the schedule (minutes after midnight): « 9:00 » or « 9:00 AM ».
+    static func clock(minute: Int) -> String {
+        let hour = minute / 60, rest = minute % 60
+        guard !uses24HourClock else { return String(format: "%d:%02d", hour, rest) }
+        return String(format: "%d:%02d", (hour + 11) % 12 + 1, rest) + (hour % 24 < 12 ? " AM" : " PM")
+    }
+
     /// An hour down the side of a schedule: « 14h » or « 2 PM ».
     static func hourMark(_ minute: Int, uses24Hour: Bool) -> String {
         let hour = minute / 60

@@ -15,7 +15,7 @@ final class CalendarWidgetsTests: XCTestCase {
         EventSnapshot(id: title, title: title, start: start, end: end, isAllDay: allDay, colorHex: hex, location: place)
     }
 
-    private var classes: StudentState {
+    private let classes: StudentState = {
         var state = StudentState()
         let maths = Course(name: "Maths", colorHex: "3366FF"), chemistry = Course(name: "Chimie", colorHex: "2F8F7A")
         state.courses = [maths, chemistry]
@@ -25,7 +25,7 @@ final class CalendarWidgetsTests: XCTestCase {
             ClassSlot(courseID: chemistry.id, weekday: 4, startMinute: 13 * 60, endMinute: 16 * 60, room: "C-3"),
         ]
         return state
-    }
+    }()
 
     private var events: [EventSnapshot] {
         [
@@ -94,6 +94,12 @@ final class CalendarWidgetsTests: XCTestCase {
         XCTAssertEqual(Set(thursday.map(\.lane)), [0, 1])
         XCTAssertEqual(blocks.filter { $0.day == 0 }.map(\.lanes), [1])
         XCTAssertFalse(blocks.contains { $0.title == "Réunion d'équipe" }, "Next week")
+        // Only something next week: that day, not an empty grid.
+        let later = tile(.timetable, .systemLarge, payload([events[5]], StudentState()), now: at(17, 12))
+        XCTAssertEqual(later.rows.map(\.title), ["Réunion d'équipe"])
+        // Half past midnight: the concert is still on.
+        let night = tile(.timetable, .accessoryRectangular, payload(events), now: at(19, 0, 30))
+        XCTAssertTrue(night.value.contains("Concert"))
     }
 
     func testThreePlacesAtMostSideBySide() {
@@ -114,6 +120,7 @@ final class CalendarWidgetsTests: XCTestCase {
         XCTAssertEqual(Fmt.clock(at(16, 14, 30)), "14:30")
         Fmt.uses24HourClock = false
         XCTAssertEqual(Fmt.clock(at(16, 14, 30)), "2:30 PM")
+        XCTAssertEqual([0, 9 * 60, 13 * 60 + 5].map { Fmt.clock(minute: $0) }, ["12:00 AM", "9:00 AM", "1:05 PM"])
     }
 
     // MARK: Calendrier, Ma semaine
@@ -132,6 +139,8 @@ final class CalendarWidgetsTests: XCTestCase {
         XCTAssertEqual(CalendarDays.next(events, at: at(16, 15)).map(\.title), ["Appel avec la banque", "Anniversaire de Léa", "Concert", "Réunion d'équipe"])
         XCTAssertEqual(CalendarDays.when(events[1], at: at(16, 8), uses24Hour: true), "14:00")
         XCTAssertTrue(CalendarDays.when(events[2], at: at(16, 8), uses24Hour: true).hasSuffix(" 14:00"))
+        XCTAssertFalse(CalendarDays.when(events[5], at: at(16, 8), uses24Hour: true).hasPrefix("jeu"), "More than a week ahead: its date")
+        XCTAssertEqual(CalendarDays.when(events[4], at: at(19, 0, 30), uses24Hour: true), tr("En cours"))
         let range = CalendarDays.range(around: at(30, 12))
         XCTAssertLessThanOrEqual(range.start, at(1))
         XCTAssertGreaterThan(range.end, DateMath.calendar.date(byAdding: .day, value: 8, to: at(30))!)
@@ -139,13 +148,35 @@ final class CalendarWidgetsTests: XCTestCase {
 
     func testMyWeekShowsTheNextEvents() {
         let medium = tile(.weekView, .systemMedium, payload(events), now: at(16, 12))
-        XCTAssertEqual(medium.rows.map(\.title), ["Dentiste", "Appel avec la banque"])
+        XCTAssertEqual(medium.detail, "Dentiste · 14:00")
+        XCTAssertTrue(medium.rows.isEmpty, "Lines would hide the seven days")
         XCTAssertEqual(medium.weekMarks.map { $0 != nil }, [false, false, true, true, true, true, false])
-        XCTAssertTrue(tile(.weekView, .systemSmall, payload(events), now: at(16, 12)).detail?.hasPrefix("Dentiste") == true)
-        XCTAssertTrue(tile(.weekView, .systemMedium, payload(nil), now: at(16, 12)).rows.isEmpty)
+        XCTAssertTrue(tile(.weekView, .systemSmall, payload(events), now: at(16, 12)).caption?.hasSuffix("Dentiste · 14:00") == true)
+        XCTAssertTrue(tile(.weekView, .systemMedium, payload(nil), now: at(16, 12)).detail == nil)
     }
 
     // MARK: Images « calendrier-… » dans report/tests/
+
+    /// Six semaines (août 2026) et le plus petit iPhone : le mois et la liste doivent tenir.
+    func testCapturesTheTightestMonth() throws {
+        let now = DateMath.calendar.date(from: DateComponents(year: 2026, month: 8, day: 26, hour: 8))!
+        let coming = (0..<5).map { index in
+            event("Un rendez-vous au nom plutôt long numéro \(index)", now.addingTimeInterval(Double(index) * 86_400 + 3_600), now.addingTimeInterval(Double(index) * 86_400 + 7_200))
+        }
+        for id in ["nat-ocean", "prime-carte-noire", "luxe-guilloche"] {
+            let design = try XCTUnwrap(StyleCatalog.look(id), id).applied(to: WidgetDesign(kind: .calendar))
+            for (family, size) in [(WidgetFamily.systemLarge, CGSize(width: 321, height: 332)), (.systemSmall, CGSize(width: 148, height: 148))] {
+                let widget = WidgetCanvas(design: design, family: family, date: now, payload: payload(coming), isPremium: true, isInteractive: false)
+                    .frame(width: size.width, height: size.height).clipped()
+                let renderer = ImageRenderer(content: widget)
+                renderer.scale = 2
+                let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+                attachment.name = "calendrier-serre-\(id)-\(family)"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+        }
+    }
 
     func testCaptures() throws {
         let ids = [nil, "nat-ocean", "prime-carte-noire", "jeu-hud", "brut-jaune", "luxe-guilloche"]

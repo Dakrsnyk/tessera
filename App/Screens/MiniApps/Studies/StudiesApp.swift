@@ -42,7 +42,7 @@ enum Studies {
     static let weekdayNames = [tr("Lundi"), tr("Mardi"), tr("Mercredi"), tr("Jeudi"), tr("Vendredi"), tr("Samedi"), tr("Dimanche")]
 
     static func minuteText(_ minutes: Int) -> String {
-        String(format: "%d:%02d", minutes / 60, minutes % 60)
+        Fmt.clock(minute: minutes)
     }
 
     static func countdown(_ date: Date, from now: Date) -> String {

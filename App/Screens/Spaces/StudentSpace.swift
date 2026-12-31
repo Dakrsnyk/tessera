@@ -163,7 +163,7 @@ struct StudentSpaceSections: View {
     }
 
     private func minuteText(_ minutes: Int) -> String {
-        String(format: "%d:%02d", minutes / 60, minutes % 60)
+        Fmt.clock(minute: minutes)
     }
 }
 

@@ -5067,7 +5067,7 @@
  "Aucun jour férié trouvé.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/TimeTiles.swift:186: return .empty(tr(\"Jour férié\"), symbol: \"sun.max\", message: tr(\"Aucun jour férié trouvé.\"))"
+   "Shared/Render/Tiles/TimeTiles.swift:188: return .empty(tr(\"Jour férié\"), symbol: \"sun.max\", message: tr(\"Aucun jour férié trouvé.\"))"
   ]
  },
  "Aucun montant": {
@@ -15077,9 +15077,9 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Studies/StudiesApp.swift:425: Label(isNow ? tr(\"En cours\") : tr(\"Prochain cours\"), systemImage: isNow ? \"dot.radiowaves.left.and.right\" : \"clock\")",
+   "Shared/Data/CalendarDays.swift:59: if event.start < DateMath.startOfDay(now) { return tr(\"En cours\") }",
    "Shared/Render/Kinds/ProductivityWidgets.swift:329: WLabel(text: event.isOngoing(at: context.date) ? tr(\"En cours\") : dayLabel(event.start), style: s, color: s.accent)",
-   "Shared/Render/Kinds/ProductivityWidgets.swift:386: Text(tr(\"En cours\"))",
-   "Shared/Render/Tiles/DashboardTiles.swift:307: tile.value = next.start <= now ? tr(\"En cours\") : TF.time(next.start, context)"
+   "Shared/Render/Kinds/ProductivityWidgets.swift:386: Text(tr(\"En cours\"))"
   ]
  },
  "En cours : %@": {
@@ -18653,13 +18653,13 @@
  "Horaire du jour": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/StudentTiles.swift:299: var tile = Tile(title: isToday ? tr(\"Horaire du jour\") : tr(\"Horaire · \\(Fmt.weekday(day))\"), symbol: \"list.bullet.rectangle.portrait\")"
+   "Shared/Render/Tiles/StudentTiles.swift:302: var tile = Tile(title: isToday ? tr(\"Horaire du jour\") : tr(\"Horaire · \\(Fmt.weekday(day))\"), symbol: \"list.bullet.rectangle.portrait\")"
   ]
  },
  "Horaire · %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/StudentTiles.swift:299: var tile = Tile(title: isToday ? tr(\"Horaire du jour\") : tr(\"Horaire · \\(Fmt.weekday(day))\"), symbol: \"list.bullet.rectangle.portrait\")"
+   "Shared/Render/Tiles/StudentTiles.swift:302: var tile = Tile(title: isToday ? tr(\"Horaire du jour\") : tr(\"Horaire · \\(Fmt.weekday(day))\"), symbol: \"list.bullet.rectangle.portrait\")"
   ]
  },
  "Horaire, tâches, habitudes": {
@@ -19698,7 +19698,7 @@
  "Jour férié": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/TimeTiles.swift:186: return .empty(tr(\"Jour férié\"), symbol: \"sun.max\", message: tr(\"Aucun jour férié trouvé.\"))"
+   "Shared/Render/Tiles/TimeTiles.swift:188: return .empty(tr(\"Jour férié\"), symbol: \"sun.max\", message: tr(\"Aucun jour férié trouvé.\"))"
   ]
  },
  "Jour par jour": {
@@ -22096,10 +22096,10 @@
    "Shared/Model/KindCatalog.swift:223: KindInfo(kind: .companyRevenue, title: tr(\"Revenus trimestriels\"), summary: tr(\"Les revenus trimestriels d'une société, en barres.\"), category: .markets, symbol: \"chart.bar.fill\", isPremium: true, fam"
   ]
  },
- "Les sept jours de la semaine, ta progression et tes prochains événements.": {
+ "Les sept jours de la semaine, ta progression et ton prochain événement.": {
   "placeholders": 0,
   "uses": [
-   "Shared/Model/KindCatalog.swift:126: KindInfo(kind: .weekView, title: tr(\"Ma semaine\"), summary: tr(\"Les sept jours de la semaine, ta progression et tes prochains événements.\"), category: .time, symbol: \"calendar.day.timeline.left\", isPr"
+   "Shared/Model/KindCatalog.swift:126: KindInfo(kind: .weekView, title: tr(\"Ma semaine\"), summary: tr(\"Les sept jours de la semaine, ta progression et ton prochain événement.\"), category: .time, symbol: \"calendar.day.timeline.left\", isPrem"
   ]
  },
  "Les sociétés cotées que tu suis.": {
@@ -22645,7 +22645,7 @@
    "App/Screens/Spaces/TravelCarLifeSpaces.swift:598: Section(tr(\"Lune\")) {",
    "Shared/Model/StyleLibraryData.swift:221: list.append(StyleLook(id: \"aura-lune\", name: tr(\"Lune\"), summary: tr(\"Nuit bleue, halo d'argent, interlettrage large\"), family: \"aura\", themeID: .dark, accentHex: \"C8D6FF\", background: .gradient, font",
    "Shared/Model/Templates.swift:127: WidgetTemplate(id: \"moon-futuristic\", name: tr(\"Lune\"), kind: .moonPhase, themeID: .futuristic, accentHex: \"3366FF\"),",
-   "Shared/Render/Tiles/TimeTiles.swift:206: var tile = Tile(title: tr(\"Lune\"), symbol: MoonPhase.symbol(at: now))"
+   "Shared/Render/Tiles/TimeTiles.swift:208: var tile = Tile(title: tr(\"Lune\"), symbol: MoonPhase.symbol(at: now))"
   ]
  },
  "Lune et habitudes sur des courbes de niveau.": {
@@ -22853,7 +22853,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:55: Text(tr(\"Ma semaine\"))",
-   "Shared/Model/KindCatalog.swift:126: KindInfo(kind: .weekView, title: tr(\"Ma semaine\"), summary: tr(\"Les sept jours de la semaine, ta progression et tes prochains événements.\"), category: .time, symbol: \"calendar.day.timeline.left\", isPr"
+   "Shared/Model/KindCatalog.swift:126: KindInfo(kind: .weekView, title: tr(\"Ma semaine\"), summary: tr(\"Les sept jours de la semaine, ta progression et ton prochain événement.\"), category: .time, symbol: \"calendar.day.timeline.left\", isPrem"
   ]
  },
  "Ma session": {
@@ -25998,7 +25998,7 @@
   "placeholders": 0,
   "uses": [
    "Shared/Domains/Life.swift:223: [tr(\"Nouvelle lune\"), tr(\"Premier croissant\"), tr(\"Premier quartier\"), tr(\"Lune gibbeuse croissante\"),",
-   "Shared/Render/Tiles/TimeTiles.swift:214: TileRow(id: \"new\", title: tr(\"Nouvelle lune\"), value: Fmt.shortDay(new), symbol: \"moonphase.new.moon\"),"
+   "Shared/Render/Tiles/TimeTiles.swift:216: TileRow(id: \"new\", title: tr(\"Nouvelle lune\"), value: Fmt.shortDay(new), symbol: \"moonphase.new.moon\"),"
   ]
  },
  "Nouvelle note": {
@@ -28676,13 +28676,13 @@
   "uses": [
    "App/Screens/Spaces/TravelCarLifeSpaces.swift:600: ValueRow(title: tr(\"Pleine lune\"), value: Fmt.shortDay(MoonPhase.next(0.5, after: now)), symbol: \"moonphase.full.moon\")",
    "Shared/Domains/Life.swift:224: tr(\"Pleine lune\"), tr(\"Lune gibbeuse décroissante\"), tr(\"Dernier quartier\"), tr(\"Dernier croissant\")][index(phase(at: date))]",
-   "Shared/Render/Tiles/TimeTiles.swift:213: TileRow(id: \"full\", title: tr(\"Pleine lune\"), value: Fmt.shortDay(full), symbol: \"moonphase.full.moon\"),"
+   "Shared/Render/Tiles/TimeTiles.swift:215: TileRow(id: \"full\", title: tr(\"Pleine lune\"), value: Fmt.shortDay(full), symbol: \"moonphase.full.moon\"),"
   ]
  },
  "Pleine lune %@": {
   "placeholders": 1,
   "uses": [
-   "Shared/Render/Tiles/TimeTiles.swift:210: tile.detail = tr(\"Pleine lune \\(TF.relativeDay(full, from: now))\")"
+   "Shared/Render/Tiles/TimeTiles.swift:212: tile.detail = tr(\"Pleine lune \\(TF.relativeDay(full, from: now))\")"
   ]
  },
  "Pleines": {
@@ -30146,7 +30146,7 @@
  "Prochain férié": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/TimeTiles.swift:189: var tile = Tile(title: tr(\"Prochain férié\"), symbol: \"sun.max\")"
+   "Shared/Render/Tiles/TimeTiles.swift:191: var tile = Tile(title: tr(\"Prochain férié\"), symbol: \"sun.max\")"
   ]
  },
  "Prochain jour férié": {
@@ -32706,7 +32706,7 @@
    "App/Screens/Home/DailySection.swift:982: .accessibilityValue(Text(isEmpty ? tr(\"Rien de prévu cette semaine.\") : \"\"))",
    "App/Screens/Home/DailySection.swift:993: .accessibilityValue(Text(isEmpty ? tr(\"Rien de prévu cette semaine.\") : \"\"))",
    "App/Screens/Home/DailySection.swift:1052: Text(tr(\"Rien de prévu cette semaine.\"))",
-   "Shared/Render/Tiles/StudentTiles.swift:295: let message = context.payload.calendar == nil ? hint : tr(\"Rien de prévu cette semaine.\")"
+   "Shared/Render/Tiles/StudentTiles.swift:298: let message = context.payload.calendar == nil ? hint : tr(\"Rien de prévu cette semaine.\")"
   ]
  },
  "Rien de prévu tôt demain": {
@@ -33901,7 +33901,7 @@
   "placeholders": 0,
   "uses": [
    "Shared/Data/CalendarService.swift:56: title: event.title?.trimmed.nonEmpty ?? tr(\"Sans titre\"),",
-   "Shared/Data/CalendarService.swift:88: title: event.title?.trimmed.nonEmpty ?? tr(\"Sans titre\"),"
+   "Shared/Data/CalendarService.swift:92: title: event.title?.trimmed.nonEmpty ?? tr(\"Sans titre\"),"
   ]
  },
  "Santé": {
@@ -34265,7 +34265,7 @@
  "Semaine %@ · %@": {
   "placeholders": 2,
   "uses": [
-   "Shared/Render/Tiles/TimeTiles.swift:179: tile.inline = tr(\"Semaine \\(week) · \\(Fmt.percent(progress))\")"
+   "Shared/Render/Tiles/TimeTiles.swift:181: tile.inline = tr(\"Semaine \\(week) · \\(Fmt.percent(progress))\")"
   ]
  },
  "Semaine %@ · mois %@": {
@@ -38963,7 +38963,7 @@
    "Shared/Render/AccessoryViews.swift:161: Text(event.isAllDay ? tr(\"Toute la journée\") : Fmt.time(event.start, uses24Hour: context.settings.uses24HourClock))",
    "Shared/Render/Kinds/ProductivityWidgets.swift:312: if event.isAllDay { return tr(\"Toute la journée\") }",
    "Shared/Render/Tiles/StudentTiles.swift:253: tile.caption = tr(\"Toute la journée\")",
-   "Shared/Render/Tiles/StudentTiles.swift:306: tile.caption = tr(\"Toute la journée\")"
+   "Shared/Render/Tiles/StudentTiles.swift:309: tile.caption = tr(\"Toute la journée\")"
   ]
  },
  "Toute la période est surlignée en bleu. Touche un autre jour pour recommencer.": {
@@ -45487,7 +45487,7 @@
  "éclairée": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/TimeTiles.swift:208: tile.unit = tr(\"éclairée\")"
+   "Shared/Render/Tiles/TimeTiles.swift:210: tile.unit = tr(\"éclairée\")"
   ]
  },
  "écran": {

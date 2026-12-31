@@ -191,9 +191,9 @@ struct CalendarWidgetView: View {
                 MonthGridView(date: date, style: s, fontSize: 10.5, rowSpacing: 1, marks: marks)
             }
         case .systemLarge, .systemExtraLarge:
-            // With events to come, the month tightens and they are listed under it (four, three in a month of six weeks).
+            // With events to come, the month tightens and they are listed under it (four, two in a month of six weeks).
             let weeks = DateMath.monthGrid(for: date).count / 7
-            let coming = Array(CalendarDays.next(events, at: date).prefix(weeks > 5 ? 3 : 4))
+            let coming = Array(CalendarDays.next(events, at: date).prefix(weeks > 5 ? 2 : 4))
             VStack(alignment: .leading, spacing: coming.isEmpty ? 12 : 8) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(Fmt.month(date))

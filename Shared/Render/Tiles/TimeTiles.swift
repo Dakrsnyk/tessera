@@ -158,20 +158,22 @@ enum TimeTiles {
         tile.value = Fmt.weekday(now)
         tile.caption = tr("\(Fmt.format(now, template: "dMMMM")) · \(Fmt.percent(progress)) de la semaine")
         tile.visual = .week((0..<7).map { index -> Bool? in index <= todayIndex ? true : nil })
-        // The Apple calendar, once linked: a dot on the days with something, and what comes in the next seven days.
+        // The Apple calendar, once linked: a dot on the days with something, and the next event of the seven days to come.
+        // A text and not lines: in the medium size, lines would take the place of the seven days.
         if let events = context.payload.calendar, !events.isEmpty {
             let days = DateMath.week(containing: now)
             tile.weekMarks = days.map { day in events.first { $0.touches(day) }?.colorHex }
             let limit = DateMath.calendar.date(byAdding: .day, value: 7, to: DateMath.startOfDay(now))
             let next = CalendarDays.next(events, at: now, before: limit)
             let uses24 = context.settings.uses24HourClock
-            if context.isMedium {
-                tile.rows = next.prefix(2).enumerated().map { pair in
-                    TileRow(id: "event\(pair.offset)", title: pair.element.title,
-                            value: CalendarDays.when(pair.element, at: now, uses24Hour: uses24), colorHex: pair.element.colorHex)
+            if let first = next.first {
+                let text = "\(first.title) · \(CalendarDays.when(first, at: now, uses24Hour: uses24))"
+                if context.isMedium {
+                    tile.detail = text
+                } else {
+                    // The small widget has no place for a third text: the date, then the event.
+                    tile.caption = "\(Fmt.format(now, template: "dMMMM"))\n\(text)"
                 }
-            } else if let first = next.first {
-                tile.detail = "\(first.title) · \(CalendarDays.when(first, at: now, uses24Hour: uses24))"
             }
         }
         tile.gauge = progress

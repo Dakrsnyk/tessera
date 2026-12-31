@@ -277,8 +277,11 @@ enum StudentTiles {
         let now = context.date
         let calendar = context.payload.calendar ?? []
         func wholeDay(_ day: Date) -> [EventSnapshot] { CalendarDays.wholeDay(calendar, on: day) }
-        if context.family == .systemLarge, !state.slots.isEmpty || DateMath.week(containing: now).contains(where: { !wholeDay($0).isEmpty }) {
-            return weekSchedule(state, context: context)
+        if context.family == .systemLarge {
+            // With the Apple calendar, a week with nothing in it gives way to the next day that has something.
+            let grid = calendar.isEmpty ? state : context.payload.schedule(at: now, withNights: false)
+            let isFilled = DateMath.week(containing: now).contains { !StudentMath.occurrences(grid, on: $0).isEmpty || !wholeDay($0).isEmpty }
+            if isFilled || (calendar.isEmpty && !state.slots.isEmpty) { return weekSchedule(grid, context: context) }
         }
         var day = now
         var classes = StudentMath.occurrences(state, on: now)
@@ -308,7 +311,7 @@ enum StudentTiles {
         let wholeRows = whole.enumerated().map { pair in
             TileRow(id: "day\(pair.offset)", title: pair.element.title, value: tr("Journée"), colorHex: pair.element.colorHex)
         }
-        tile.rows = wholeRows + classes.map { item in
+        let timedRows: [TileRow] = classes.map { item in
             TileRow(
                 id: item.slot.id.uuidString,
                 title: state.title(of: item.slot),
@@ -319,6 +322,8 @@ enum StudentTiles {
                 isHighlighted: isToday && item.start <= now && item.end > now
             )
         }
+        // One event of the whole day first; several birthdays never push the classes out of a small widget.
+        tile.rows = Array(wholeRows.prefix(1)) + timedRows + Array(wholeRows.dropFirst())
         tile.compactRows = true
         return tile
     }
