@@ -13,7 +13,8 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 - Test `Tests/StylesKeepEverythingTests.swift` : tous les widgets × 3 tailles × les 10 mises en page ; planches « infos-… » dans le rapport CI.
 - Envoyée sur TestFlight le 2026-12-30 (run 52888164350, version normale). Tests : 1 929 réussis en complet (run 52854115135), puis Studio et styles relus (run 52871978966) ; aucune information perdue.
 - Limite connue : en petit, quelques textes très longs finissent encore par « … » (légende de Marché crypto, « Assurance, prêt, stationnement »).
-- Reste : essai du PDG. Envoi à Apple seulement à l'accord du PDG.
+- 2026-12-31 : défaut du build 899 corrigé (petit widget : un nom long poussait le titre hors du widget dans 4 styles) ; build 903 sur TestFlight (run 52909997811). Tests du même code d'app : 1 881 réussis, 0 échec (run 52902692147).
+- Accord d'envoi à Apple donné par le PDG le 2026-12-31 (« Oui, envoie ») ; envoi lancé le même jour, avec une nouvelle construction du même code.
 
 ## 2026-12-29 : version 1.3.0 en vente (build 880, visible sur l'App Store le 2026-12-30)
 - « Go » du PDG le 2026-12-29 sur la liste de `docs/design/2026-12-29-mise-a-jour-1.3/README.md`. Accord d'envoi du PDG le 29 déc. ; 1926 tests réussis ; sortie automatique dès qu'Apple accepte. Ensuite : prévenir la session Marketing (description de la pub violette, fond « Night and storm 19 »).

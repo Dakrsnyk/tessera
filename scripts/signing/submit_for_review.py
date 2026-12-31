@@ -21,6 +21,7 @@ import urllib.parse
 
 from check_internal_build import call, token
 
+# To rewrite for each version; this text was approved by the PDG on 2026-12-31.
 WHATS_NEW = {
     "fr": "Nouveautés de la 1.3.1 :\n"
           "• Change de style sans rien perdre : toutes les informations de ton widget restent affichées.\n"
