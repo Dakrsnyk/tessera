@@ -11,7 +11,9 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 - `TileView` : `keepsEverything` compare chaque mise en page à ce que le widget montre par lui-même (`ownLines`, légende, détail, graphique, boutons, note) ; sinon la version complète (`completeMedium`, `verticalStack`). Tailles calculées d'après la police et les marges du style (`FaceSize`, `room`), jamais mesurées par SwiftUI.
 - Étiquette « Exemple » sortie du widget dans le Studio, les packs et les espaces.
 - Test `Tests/StylesKeepEverythingTests.swift` : tous les widgets × 3 tailles × les 10 mises en page ; planches « infos-… » dans le rapport CI.
-- Reste : tests sans échec, planches relues, TestFlight. Envoi à Apple seulement à l'accord du PDG.
+- Envoyée sur TestFlight le 2026-12-30 (run 52888164350, version normale). Tests : 1 929 réussis en complet (run 52854115135), puis Studio et styles relus (run 52871978966) ; aucune information perdue.
+- Limite connue : en petit, quelques textes très longs finissent encore par « … » (légende de Marché crypto, « Assurance, prêt, stationnement »).
+- Reste : essai du PDG. Envoi à Apple seulement à l'accord du PDG.
 
 ## 2026-12-29 : version 1.3.0 en vente (build 880, visible sur l'App Store le 2026-12-30)
 - « Go » du PDG le 2026-12-29 sur la liste de `docs/design/2026-12-29-mise-a-jour-1.3/README.md`. Accord d'envoi du PDG le 29 déc. ; 1926 tests réussis ; sortie automatique dès qu'Apple accepte. Ensuite : prévenir la session Marketing (description de la pub violette, fond « Night and storm 19 »).
