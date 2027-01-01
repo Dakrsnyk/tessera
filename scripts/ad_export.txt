@@ -4562,3 +4562,20 @@ widget t3b-z6-cartes kind=worldClock family=medium scale=6 theme=dark accent=7CF
 widget t3b-z6-centre kind=worldClock family=medium scale=6 theme=dark accent=7CFF6B border=glow:3DFF5A:1:0.9 scheme=dark date=2027-01-21 time=14:41 clock=12 layout=centered
 widget t3b-z4-court kind=focus family=small scale=6 theme=minimal accent=C9A227 mode=tinted tint=FF8FB8 focus=running render=snapshot scheme=dark date=2027-01-21 time=09:41 clock=12
 only t3b-p-dep-1 t3b-p-dep-2 t3b-p-bud-1 t3b-p-hab-1 t3b-p-hab-2 t3b-p-str-1 t3b-z4-pret t3b-z4-cours t3b-z4-neon t3b-z6-neon t3b-z6-cartes t3b-z6-centre t3b-z4-court
+# 2027-01-01, pub « Your iPhone is missing three things. » : derniers widgets de « and much more » (violet, argent, doré)
+widget t3c-z3-horloge kind=clock family=medium scale=6 look=prime-obsidienne scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z3-macros kind=macros family=medium scale=6 look=prime-obsidienne scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z3-vol kind=flight family=medium scale=6 look=prime-obsidienne scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z3-points kind=yearDots family=medium scale=6 look=prime-obsidienne scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z3-volume kind=weeklyVolume family=medium scale=6 look=prime-obsidienne units=imperial scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z3-macros-neon kind=macros family=medium scale=6 theme=synthwave recolor=9A6BFF scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z3-horloge-neon kind=clock family=medium scale=6 theme=synthwave recolor=9A6BFF scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z2-horloge kind=clock family=small scale=6 look=aura-brume scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z2-horloge-argent kind=clock family=small scale=6 look=prime-argent scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z2-progres kind=progress family=small scale=6 look=aura-brume scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z2-macros-argent kind=macros family=small scale=6 look=prime-argent scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z2-anniv kind=countdown family=small scale=6 look=aura-brume template=countdown-birthday scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z2-compteur kind=counter family=small scale=6 look=prime-argent scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z4-or kind=focus family=small scale=6 theme=synthwave recolor=E8B93A focus=running render=snapshot scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3c-z4-or-pret kind=focus family=small scale=6 theme=synthwave recolor=E8B93A focus=ready render=snapshot scheme=dark date=2027-01-21 time=09:41 clock=12
+only t3c-z3-horloge t3c-z3-macros t3c-z3-vol t3c-z3-points t3c-z3-volume t3c-z3-macros-neon t3c-z3-horloge-neon t3c-z2-horloge t3c-z2-horloge-argent t3c-z2-progres t3c-z2-macros-argent t3c-z2-anniv t3c-z2-compteur t3c-z4-or t3c-z4-or-pret
