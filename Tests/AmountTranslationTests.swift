@@ -23,4 +23,11 @@ final class AmountTranslationTests: XCTestCase {
             XCTAssertEqual(try text("sur %@ [period]", language), value, language)
         }
     }
+
+    /// The context is only a key: the person never reads it, and the value stays in the text.
+    func testTheContextIsNeverShown() {
+        let shown = tr("sur \("3 mois complets")", context: "period")
+        XCTAssertFalse(shown.contains("["), shown)
+        XCTAssertTrue(shown.contains("3 mois complets"), shown)
+    }
 }
