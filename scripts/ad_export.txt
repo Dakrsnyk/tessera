@@ -4546,3 +4546,19 @@ widget t3-v2-str kind=habitStreak family=small scale=8 theme=dark accent=FF6FB0 
 widget t3-v-dep kind=spendingByCategory family=medium scale=8 theme=synthwave scheme=dark date=2027-01-21 time=09:41 clock=12
 widget t3-z6-am kind=worldClock family=medium scale=6 theme=dark accent=7CFF6B border=glow:3DFF5A:1:0.9 scheme=dark date=2027-01-21 time=09:41 clock=12
 only t3-v-bud t3-v-str t3-v-cal-auto t3-v-cal-list t3-v-cal-split t3-v-cal-cards t3-v-cal-data t3-p-bud t3-p-hab t3-p-sav t3-p-dep-auto t3-p-dep-graph t3-p-dep-split t3-p-dep-cards t3-p-dep-neon t3-g-cal t3-g-str t3-g-sav t3-g-dep t3-g-mois t3-r-cd-24 t3-r-cd-23 t3-r-cd-22 t3-r-hab t3-z1 t3-z2 t3-z3 t3-z4 t3-z5 t3-z6 t3-z6-neon t3-v-cal-fav t3-v2-cal t3-v3-cal t3-v2-bud t3-v2-str t3-v-dep t3-z6-am
+
+# « Your iPhone is missing three things. », complément (1er janv. 2027) : dépenses en vraies barres, style néon repeint en orange ; focus prêt ; horloges du monde en vert
+widget t3b-p-dep-1 kind=spendingByCategory family=medium scale=8 theme=synthwave recolor=FF8A4A scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3b-p-dep-2 kind=spendingByCategory family=medium scale=8 theme=synthwave recolor=FF7A2E scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3b-p-bud-1 kind=budgetLeft family=small scale=8 theme=synthwave recolor=FF8A4A scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3b-p-hab-1 kind=habits family=small scale=8 theme=synthwave recolor=FF8A4A scheme=dark date=2027-01-21 time=09:41 clock=12 layout=list
+widget t3b-p-hab-2 kind=habits family=small scale=8 theme=synthwave recolor=FF8A4A scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3b-p-str-1 kind=habitStreak family=small scale=8 theme=synthwave recolor=FF8A4A scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3b-z4-pret kind=focus family=small scale=6 theme=minimal accent=C9A227 mode=tinted tint=FF8FB8 focus=ready render=snapshot scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3b-z4-cours kind=nextClass family=small scale=6 theme=minimal accent=C9A227 mode=tinted tint=FF8FB8 scheme=dark date=2027-01-21 time=09:41 clock=12
+widget t3b-z4-neon kind=focus family=small scale=6 theme=synthwave recolor=FF6FB0 scheme=dark date=2027-01-21 time=09:41 clock=12 focus=ready render=snapshot
+widget t3b-z6-neon kind=worldClock family=medium scale=6 theme=synthwave recolor=3DFF5A scheme=dark date=2027-01-21 time=14:41 clock=12
+widget t3b-z6-cartes kind=worldClock family=medium scale=6 theme=dark accent=7CFF6B border=glow:3DFF5A:1:0.9 scheme=dark date=2027-01-21 time=14:41 clock=12 layout=cards
+widget t3b-z6-centre kind=worldClock family=medium scale=6 theme=dark accent=7CFF6B border=glow:3DFF5A:1:0.9 scheme=dark date=2027-01-21 time=14:41 clock=12 layout=centered
+widget t3b-z4-court kind=focus family=small scale=6 theme=minimal accent=C9A227 mode=tinted tint=FF8FB8 focus=running render=snapshot scheme=dark date=2027-01-21 time=09:41 clock=12
+only t3b-p-dep-1 t3b-p-dep-2 t3b-p-bud-1 t3b-p-hab-1 t3b-p-hab-2 t3b-p-str-1 t3b-z4-pret t3b-z4-cours t3b-z4-neon t3b-z6-neon t3b-z6-cartes t3b-z6-centre t3b-z4-court
