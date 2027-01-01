@@ -21,7 +21,7 @@ import urllib.parse
 
 from check_internal_build import call, token
 
-# To rewrite for each version; this 1.4.0 text was approved by the PDG on 2027-01-01.
+# To rewrite for each version; this 1.4.0 text was approved by the PDG on 2027-01-01. To rewrite before sending 1.4.1.
 WHATS_NEW = {
     "fr": "Nouveautés de la 1.4.0 :\n"
           "• Les événements de ton calendrier Apple apparaissent dans les widgets Calendrier, Ma semaine et Horaire.\n"

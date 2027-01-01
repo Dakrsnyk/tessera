@@ -963,7 +963,7 @@
  "%@ reps": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:570: Text(last.sets.map { $0.weight > 0 ? tr(\"\\(Units.loadText(kilograms: $0.weight, in: model.settings.unitSystem)) × \\($0.reps)\") : tr(\"\\($0.reps) reps\") }.joined(separator: \" · \"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:573: Text(last.sets.map { $0.weight > 0 ? tr(\"\\(Units.loadText(kilograms: $0.weight, in: model.settings.unitSystem)) × \\($0.reps)\") : tr(\"\\($0.reps) reps\") }.joined(separator: \" · \"))",
    "App/Screens/MiniApps/Fitness/FitnessProgressCategories.swift:169: return tr(\"\\(reps) reps\")",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:557: Text(set.cardio?.summary(in: model.settings.unitSystem) ?? (set.weight > 0 ? \"\\(Units.loadNumber(kilograms: set.weight, in: model.settings.unitSystem)) × \\(set.reps)\" : tr(\"\\(set.reps) reps\")))"
   ]
@@ -1349,8 +1349,8 @@
  "%@ × %@": {
   "placeholders": 2,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:570: Text(last.sets.map { $0.weight > 0 ? tr(\"\\(Units.loadText(kilograms: $0.weight, in: model.settings.unitSystem)) × \\($0.reps)\") : tr(\"\\($0.reps) reps\") }.joined(separator: \" · \"))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:576: MiniStat(title: tr(\"Record\"), value: Units.loadNumber(kilograms: best.weight, in: model.settings.unitSystem), unit: tr(\"\\(model.settings.unitSystem.weightUnit) × \\(best.reps)\"), detail: tr(\"1RM ≈ \\(Un",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:573: Text(last.sets.map { $0.weight > 0 ? tr(\"\\(Units.loadText(kilograms: $0.weight, in: model.settings.unitSystem)) × \\($0.reps)\") : tr(\"\\($0.reps) reps\") }.joined(separator: \" · \"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:579: MiniStat(title: tr(\"Record\"), value: Units.loadNumber(kilograms: best.weight, in: model.settings.unitSystem), unit: tr(\"\\(model.settings.unitSystem.weightUnit) × \\(best.reps)\"), detail: tr(\"1RM ≈ \\(Un",
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:231: Text(set.cardio?.summary(in: model.settings.unitSystem) ?? (set.weight > 0 ? tr(\"\\(Units.loadText(kilograms: set.weight, in: model.settings.unitSystem)) × \\(set.reps)\") : tr(\"\\(set.reps) répétitions\")",
    "Shared/Live/WorkoutLiveActivity.swift:57: ? tr(\"\\(exercise.reps) × \\(Units.loadText(kilograms: exercise.weight, in: unitSystem))\")"
   ]
@@ -1358,7 +1358,7 @@
  "%@ × %@ kg": {
   "placeholders": 2,
   "uses": [
-   "App/Core/AdExport.swift:806: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
+   "App/Core/AdExport.swift:813: load: job.string(\"load\") ?? tr(\"\\(8) × \\(60) kg\"),",
    "App/Core/MarketingShots.swift:138: load: tr(\"\\(8) × \\(60) kg\"),"
   ]
  },
@@ -1469,7 +1469,7 @@
  "%@, Premium": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:257: .accessibilityLabel(Text(isOpen ? tr(\"Fiche de \\(exercise.name)\") : tr(\"\\(exercise.name), Premium\")))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:260: .accessibilityLabel(Text(isOpen ? tr(\"Fiche de \\(exercise.name)\") : tr(\"\\(exercise.name), Premium\")))",
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:256: .accessibilityLabel(Text(isOpen ? tr(\"Fiche de \\(name)\") : tr(\"\\(name), Premium\")))"
   ]
  },
@@ -2052,7 +2052,7 @@
  "1RM ≈ %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:576: MiniStat(title: tr(\"Record\"), value: Units.loadNumber(kilograms: best.weight, in: model.settings.unitSystem), unit: tr(\"\\(model.settings.unitSystem.weightUnit) × \\(best.reps)\"), detail: tr(\"1RM ≈ \\(Un",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:579: MiniStat(title: tr(\"Record\"), value: Units.loadNumber(kilograms: best.weight, in: model.settings.unitSystem), unit: tr(\"\\(model.settings.unitSystem.weightUnit) × \\(best.reps)\"), detail: tr(\"1RM ≈ \\(Un",
    "Shared/Render/Tiles/FitnessTiles.swift:206: TileRow(id: record.exercise, title: record.exercise, value: tr(\"\\(Units.loadText(kilograms: record.weight, in: system, digits: 0)) × \\(record.reps)\"), detail: tr(\"1RM ≈ \\(Units.loadText(kilograms: rec"
   ]
  },
@@ -2704,7 +2704,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Business/BusinessApp.swift:305: LineMark(x: .value(\"Jour\", point.index), y: .value(\"Actuel\", point.current ?? 0), series: .value(\"Série\", tr(\"Actuel\")))",
-   "Shared/Render/Tiles/TileView.swift:2234: ComparisonChart(current: value, reference: 1, currentLabel: tr(\"Actuel\"), referenceLabel: tr(\"Objectif\"), style: s, asPercent: true)"
+   "Shared/Render/Tiles/TileView.swift:2259: ComparisonChart(current: value, reference: 1, currentLabel: tr(\"Actuel\"), referenceLabel: tr(\"Objectif\"), style: s, asPercent: true)"
   ]
  },
  "Adaptateur de prise": {
@@ -2925,7 +2925,7 @@
  "Ajoute les exercices au fur et à mesure": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:624: MiniRow(symbol: \"sparkles\", colorHex: accentHex, title: tr(\"Séance libre\"), detail: tr(\"Ajoute les exercices au fur et à mesure\"))"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:623: MiniRow(symbol: \"sparkles\", colorHex: accentHex, title: tr(\"Séance libre\"), detail: tr(\"Ajoute les exercices au fur et à mesure\"))"
   ]
  },
  "Ajoute les incontournables (passeport, chargeur, assurance…) sans doublon ; retire ceux qui ne te servent pas en glissant.": {
@@ -3200,7 +3200,7 @@
   "uses": [
    "App/Screens/Explore/HomeSetupViews.swift:561: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/Explore/HomeSetupViews.swift:754: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:485: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:488: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/MyWidgets/MyWidgetsView.swift:307: .accessibilityLabel(Text(design.isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))"
   ]
  },
@@ -3311,7 +3311,7 @@
   "uses": [
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:141: .navigationTitle(onPick == nil ? tr(\"Exercices\") : tr(\"Ajouter un exercice\"))",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:294: Label(tr(\"Ajouter un exercice\"), systemImage: \"plus.circle.fill\").font(.subheadline.weight(.semibold))",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:652: SheetForm(title: tr(\"Ajouter un exercice\"), canSave: !name.trimmed.isEmpty, onSave: save) {",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:651: SheetForm(title: tr(\"Ajouter un exercice\"), canSave: !name.trimmed.isEmpty, onSave: save) {",
    "App/Screens/Spaces/FitnessSpace.swift:184: Label(tr(\"Ajouter un exercice\"), systemImage: \"plus\")"
   ]
  },
@@ -3466,7 +3466,7 @@
  "Ajouter à ma séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:465: MiniActionButton(title: activeSession == nil ? tr(\"Ajouter à une séance\") : tr(\"Ajouter à ma séance\"), symbol: \"plus\", colorHex: accentHex) {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:468: MiniActionButton(title: activeSession == nil ? tr(\"Ajouter à une séance\") : tr(\"Ajouter à ma séance\"), symbol: \"plus\", colorHex: accentHex) {"
   ]
  },
  "Ajouter à mon horaire": {
@@ -3484,13 +3484,13 @@
  "Ajouter à une séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:465: MiniActionButton(title: activeSession == nil ? tr(\"Ajouter à une séance\") : tr(\"Ajouter à ma séance\"), symbol: \"plus\", colorHex: accentHex) {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:468: MiniActionButton(title: activeSession == nil ? tr(\"Ajouter à une séance\") : tr(\"Ajouter à ma séance\"), symbol: \"plus\", colorHex: accentHex) {"
   ]
  },
  "Ajouté à « %@ »": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:450: Label(tr(\"Ajouté à « \\(session.routineName) »\"), systemImage: \"checkmark.circle.fill\")"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:453: Label(tr(\"Ajouté à « \\(session.routineName) »\"), systemImage: \"checkmark.circle.fill\")"
   ]
  },
  "Ajuste la pente et la vitesse selon la séance.": {
@@ -3735,7 +3735,7 @@
   "placeholders": 1,
   "uses": [
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:468: Text(tr(\"Allure : \\(pace)\"))",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:859: Text(tr(\"Allure : \\(pace)\")).foregroundStyle(.secondary)"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:858: Text(tr(\"Allure : \\(pace)\")).foregroundStyle(.secondary)"
   ]
  },
  "Almanach": {
@@ -3747,7 +3747,7 @@
  "Alternatives": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:404: MiniSectionTitle(title: tr(\"Alternatives\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:407: MiniSectionTitle(title: tr(\"Alternatives\"))"
   ]
  },
  "Alterne au rythme de la respiration.": {
@@ -5459,7 +5459,7 @@
  "Aussi": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:365: muscleLine(tr(\"Aussi\"), exercise.secondary, strong: false)"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:368: muscleLine(tr(\"Aussi\"), exercise.secondary, strong: false)"
   ]
  },
  "Aussi bas que tu peux contrôler la descente.": {
@@ -6106,7 +6106,7 @@
  "Bas du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:1126: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
+   "App/Core/AdExport.swift:1133: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "Shared/Data/SampleData.swift:164: let lower = Routine(name: tr(\"Bas du corps\"), exercises: ["
   ]
  },
@@ -8124,7 +8124,7 @@
  "Calories : %@ kcal": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:857: Stepper(tr(\"Calories : \\(entry.calories) kcal\"), value: $entry.calories, in: 0...5000, step: 10)"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:856: Stepper(tr(\"Calories : \\(entry.calories) kcal\"), value: $entry.calories, in: 0...5000, step: 10)"
   ]
  },
  "Calories : formule de Mifflin-St Jeor (âge, taille, poids, genre) × ton niveau d'activité, ajustée selon ton objectif (−15 % pour perdre, +10 % pour prendre du muscle).": {
@@ -8431,8 +8431,8 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Fitness/FitnessProgressCategories.swift:21: case .cardio: tr(\"Cardio\")",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:695: Text(tr(\"Cardio\")).tag(true)",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:701: Section(tr(\"Cardio\")) {",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:694: Text(tr(\"Cardio\")).tag(true)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:700: Section(tr(\"Cardio\")) {",
    "App/Screens/Spaces/FitnessSpace.swift:236: Text(tr(\"Cardio\")).tag(true)"
   ]
  },
@@ -9349,16 +9349,16 @@
  "Charge": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:641: NumberRow(title: tr(\"Charge\"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:644: NumberRow(title: tr(\"Charge\"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:202: adjuster(title: tr(\"Charge\"), value: weight > 0 ? Units.loadText(kilograms: weight, in: model.settings.unitSystem) : tr(\"Corps\")) {",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:708: NumberRow(title: tr(\"Charge\"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:766: NumberRow(title: tr(\"Charge\"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:707: NumberRow(title: tr(\"Charge\"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:765: NumberRow(title: tr(\"Charge\"), value: $weight.weight(in: model.settings.unitSystem), unit: model.settings.unitSystem.weightUnit)"
   ]
  },
  "Charge la plus lourde de chaque séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:598: Text(tr(\"Charge la plus lourde de chaque séance\")).font(.caption).foregroundStyle(.secondary)"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:601: Text(tr(\"Charge la plus lourde de chaque séance\")).font(.caption).foregroundStyle(.secondary)"
   ]
  },
  "Charge légère, mouvement lent.": {
@@ -10865,7 +10865,7 @@
  "Consignes générales : adapte la charge à ton niveau et arrête en cas de douleur. En cas de doute, demande à un professionnel.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:440: Text(tr(\"Consignes générales : adapte la charge à ton niveau et arrête en cas de douleur. En cas de doute, demande à un professionnel.\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:443: Text(tr(\"Consignes générales : adapte la charge à ton niveau et arrête en cas de douleur. En cas de doute, demande à un professionnel.\"))"
   ]
  },
  "Console militaire": {
@@ -12408,7 +12408,7 @@
  "Dans quelle séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:636: Text(tr(\"Dans quelle séance\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:639: Text(tr(\"Dans quelle séance\"))"
   ]
  },
  "Dans ton tableau de bord Stripe : Développeurs › Clés API › « Créer une clé restreinte ».": {
@@ -12932,7 +12932,7 @@
  "Dernier": {
   "placeholders": 0,
   "uses": [
-   "Shared/Render/Tiles/TileView.swift:2199: ComparisonChart(current: last, reference: average, currentLabel: tr(\"Dernier\"), referenceLabel: tr(\"Moyenne\"), style: s)"
+   "Shared/Render/Tiles/TileView.swift:2224: ComparisonChart(current: last, reference: average, currentLabel: tr(\"Dernier\"), referenceLabel: tr(\"Moyenne\"), style: s)"
   ]
  },
  "Dernier : %@, %@": {
@@ -13005,7 +13005,7 @@
  "Dernière séance · %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:567: Text(DateMath.isSameDay(last.date, Date()) ? tr(\"Aujourd'hui\") : tr(\"Dernière séance · \\(Fmt.shortDay(last.date))\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:570: Text(DateMath.isSameDay(last.date, Date()) ? tr(\"Aujourd'hui\") : tr(\"Dernière séance · \\(Fmt.shortDay(last.date))\"))"
   ]
  },
  "Dernière valeur : %@, %@.": {
@@ -13584,7 +13584,7 @@
   "uses": [
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:405: MiniStat(title: tr(\"Distance\"), value: today?.distance.map { TF.decimal($0 / 1_000, 1) } ?? \"—\", unit: tr(\"km\"))",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:436: adjuster(title: tr(\"Distance\"), value: CardioEntry.distanceText(km: cardio.km, in: system)) {",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:844: NumberRow(title: tr(\"Distance\"),"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:843: NumberRow(title: tr(\"Distance\"),"
   ]
  },
  "Divers": {
@@ -14007,7 +14007,7 @@
  "Durée : %@ min": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:843: Stepper(tr(\"Durée : \\(Int(safely: entry.minutes)) min\"), value: $entry.minutes, in: 0...600, step: 1)"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:842: Stepper(tr(\"Durée : \\(Int(safely: entry.minutes)) min\"), value: $entry.minutes, in: 0...600, step: 1)"
   ]
  },
  "Durée plus prudente": {
@@ -14444,7 +14444,7 @@
  "Démonstration d'un mouvement proche : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:338: Text(tr(\"Démonstration d'un mouvement proche : \\(source.name)\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:341: Text(tr(\"Démonstration d'un mouvement proche : \\(source.name)\"))"
   ]
  },
  "Démonstration indisponible": {
@@ -14782,7 +14782,7 @@
   "placeholders": 0,
   "uses": [
    "Shared/Render/Kinds/DataWidgets.swift:226: WLabel(text: mode == .net ? tr(\"Chaque mois\") : tr(\"Détail\"), style: s)",
-   "Shared/Render/Tiles/TileView.swift:1389: result.append(Stat(id: \"detail\", label: tr(\"Détail\"), value: detail))"
+   "Shared/Render/Tiles/TileView.swift:1414: result.append(Stat(id: \"detail\", label: tr(\"Détail\"), value: detail))"
   ]
  },
  "Détails": {
@@ -14808,7 +14808,7 @@
  "Développé couché": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:803: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
+   "App/Core/AdExport.swift:810: exercise: job.string(\"exercise\") ?? tr(\"Développé couché\"),",
    "App/Core/MarketingShots.swift:135: exercise: tr(\"Développé couché\"),",
    "App/Screens/Spaces/LockScreenCreator.swift:121: exercise: tr(\"Développé couché\"), setNumber: 3, sets: 4, load: tr(\"8 × 60 kg\"),",
    "Shared/Data/SampleData.swift:159: ExerciseTemplate(name: tr(\"Développé couché\"), sets: 4, reps: 8, weight: 60, restSeconds: 120),"
@@ -14956,7 +14956,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Finances/FinancesPages.swift:162: .accessibilityLabel(Text(tr(\"Effacer\")))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:179: Label(tr(\"Effacer\"), systemImage: \"xmark\")"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:182: Label(tr(\"Effacer\"), systemImage: \"xmark\")"
   ]
  },
  "Effacer les tâches terminées": {
@@ -15731,7 +15731,7 @@
  "Exercice": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:654: TextField(tr(\"Exercice\"), text: $name)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:653: TextField(tr(\"Exercice\"), text: $name)",
    "App/Screens/Spaces/FitnessSpace.swift:193: TextField(tr(\"Exercice\"), text: $exercise.name)"
   ]
  },
@@ -16007,7 +16007,7 @@
  "Exécution": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:373: infoCard(title: tr(\"Exécution\"), symbol: \"list.number\") {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:376: infoCard(title: tr(\"Exécution\"), symbol: \"list.number\") {"
   ]
  },
  "Face au mur, avance le genou vers le mur sans décoller le talon.": {
@@ -16245,7 +16245,7 @@
  "Favori": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:264: Label(isFavorite ? tr(\"Retirer\") : tr(\"Favori\"), systemImage: isFavorite ? \"star.slash\" : \"star\")",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:267: Label(isFavorite ? tr(\"Retirer\") : tr(\"Favori\"), systemImage: isFavorite ? \"star.slash\" : \"star\")",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:76: Label(tr(\"Favori\"), systemImage: \"star\")",
    "App/Screens/MiniApps/Photos/PhotosHybrid.swift:84: Label(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Favori\"), systemImage: isFavorite ? \"heart.slash\" : \"heart\")",
    "App/Screens/MyWidgets/MyWidgetsView.swift:303: CarouselAction(title: tr(\"Favori\"), symbol: design.isFavorite ? \"heart.fill\" : \"heart\", identifier: \"carousel-favorite\") {"
@@ -16446,7 +16446,7 @@
  "Fiche de %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:257: .accessibilityLabel(Text(isOpen ? tr(\"Fiche de \\(exercise.name)\") : tr(\"\\(exercise.name), Premium\")))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:260: .accessibilityLabel(Text(isOpen ? tr(\"Fiche de \\(exercise.name)\") : tr(\"\\(exercise.name), Premium\")))",
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:256: .accessibilityLabel(Text(isOpen ? tr(\"Fiche de \\(name)\") : tr(\"\\(name), Premium\")))",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:547: .accessibilityLabel(Text(tr(\"Fiche de \\(item.name)\")))"
   ]
@@ -17094,14 +17094,14 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Content/MoneyView.swift:135: Picker(tr(\"Fréquence\"), selection: $item.period) {",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:579: MiniStat(title: tr(\"Fréquence\"), value: \"\\(recent)\", unit: \"×\", detail: tr(\"en 30 jours\"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:582: MiniStat(title: tr(\"Fréquence\"), value: \"\\(recent)\", unit: \"×\", detail: tr(\"en 30 jours\"))",
    "App/Screens/Spaces/BudgetSpace.swift:322: Picker(tr(\"Fréquence\"), selection: $bill.period) {"
   ]
  },
  "Full body": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:1126: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
+   "App/Core/AdExport.swift:1133: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "Shared/Data/SampleData.swift:169: let full = Routine(name: tr(\"Full body\"), exercises: [",
    "Shared/Domains/ExerciseLibrary.swift:51: case .fullBody: tr(\"Full body\")"
   ]
@@ -18358,8 +18358,8 @@
  "Haut du corps": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:793: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
-   "App/Core/AdExport.swift:1126: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
+   "App/Core/AdExport.swift:800: let attributes = WorkoutActivityAttributes(routineName: job.string(\"routine\") ?? tr(\"Haut du corps\"))",
+   "App/Core/AdExport.swift:1133: private static let names = [\"upper\": tr(\"Haut du corps\"), \"lower\": tr(\"Bas du corps\"), \"full\": tr(\"Full body\")]",
    "App/Core/MarketingShots.swift:133: WorkoutActivityAttributes(routineName: tr(\"Haut du corps\")),",
    "App/Screens/Spaces/LockScreenCreator.swift:119: let attributes = WorkoutActivityAttributes(routineName: tr(\"Haut du corps\"))"
   ]
@@ -19151,7 +19151,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:445: adjuster(title: tr(\"Inclinaison\"), value: \"\\(CardioEntry.num(cardio.incline)) %\") {",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:849: NumberRow(title: tr(\"Inclinaison\"), value: $entry.incline, unit: \"%\")"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:848: NumberRow(title: tr(\"Inclinaison\"), value: $entry.incline, unit: \"%\")"
   ]
  },
  "Inclure ce cours": {
@@ -20380,7 +20380,7 @@
  "L'évolution de tes charges sur cet exercice est dans Premium.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:582: Label(tr(\"L'évolution de tes charges sur cet exercice est dans Premium.\"), systemImage: \"lock.fill\")"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:585: Label(tr(\"L'évolution de tes charges sur cet exercice est dans Premium.\"), systemImage: \"lock.fill\")"
   ]
  },
  "L/100 km": {
@@ -22387,7 +22387,7 @@
  "Liquidités": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:1169: Holding(id: id(\"05\"), kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_250, costBasis: 1_250),",
+   "App/Core/AdExport.swift:1176: Holding(id: id(\"05\"), kind: .cash, name: tr(\"Liquidités\"), symbol: \"CAD\", quantity: 1_250, costBasis: 1_250),",
    "App/Screens/Spaces/HoldingEditor.swift:433: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }",
    "App/Screens/Spaces/HoldingEditor.swift:434: } else if old == .cash && holding.name == tr(\"Liquidités\") {",
    "App/Screens/Spaces/HoldingEditor.swift:684: if holding.name.trimmed.isEmpty { holding.name = tr(\"Liquidités\") }"
@@ -23679,7 +23679,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:108: Text(tr(\"Mes exercices\"))",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:676: Section(tr(\"Mes exercices\")) {"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:675: Section(tr(\"Mes exercices\")) {"
   ]
  },
  "Mes habitudes": {
@@ -23775,7 +23775,7 @@
  "Mes performances": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:564: MiniSectionTitle(title: tr(\"Mes performances\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:567: MiniSectionTitle(title: tr(\"Mes performances\"))"
   ]
  },
  "Mes photos": {
@@ -24786,7 +24786,7 @@
  "Moyenne par mois": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\"))"
+   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\", context: \"period\"))"
   ]
  },
  "Moyenne sur 7 jours": {
@@ -24865,19 +24865,19 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:159: filterMenu(title: filters.group?.title ?? tr(\"Muscle\"), isActive: filters.group != nil) {",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:683: Picker(tr(\"Muscle\"), selection: $muscle) {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:686: Picker(tr(\"Muscle\"), selection: $muscle) {"
   ]
  },
  "Muscles principaux": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:345: Text(tr(\"Muscles principaux\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:348: Text(tr(\"Muscles principaux\"))"
   ]
  },
  "Musculation": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:694: Text(tr(\"Musculation\")).tag(false)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:693: Text(tr(\"Musculation\")).tag(false)",
    "App/Screens/Spaces/FitnessSpace.swift:235: Text(tr(\"Musculation\")).tag(false)",
    "Shared/Domains/ExerciseLibrary.swift:115: case .strength: tr(\"Musculation\")"
   ]
@@ -25005,9 +25005,9 @@
  "Mêmes muscles": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:416: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:423: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:429: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:419: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:426: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:432: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))"
   ]
  },
  "NVIDIA Corp": {
@@ -25109,14 +25109,14 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Home/MyInfoSection.swift:40: add(\"level\", \"chart.bar.fill\", tr(\"Niveau\"), profile.fitnessLevel?.title)",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:171: filterMenu(title: filters.difficulty?.title ?? tr(\"Niveau\"), isActive: filters.difficulty != nil) {",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:173: filterMenu(title: filters.difficulty?.title ?? tr(\"Niveau\"), isActive: filters.difficulty != nil) {",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:459: adjuster(title: tr(\"Niveau\"), value: \"\\(cardio.level)\") {"
   ]
  },
  "Niveau : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:855: Stepper(tr(\"Niveau : \\(entry.level)\"), value: $entry.level, in: 0...50)"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:854: Stepper(tr(\"Niveau : \\(entry.level)\"), value: $entry.level, in: 0...50)"
   ]
  },
  "Niveau de neige": {
@@ -25443,7 +25443,7 @@
  "Nom de la nouvelle séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:632: TextField(tr(\"Nom de la nouvelle séance\"), text: $newName)"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:635: TextField(tr(\"Nom de la nouvelle séance\"), text: $newName)"
   ]
  },
  "Nom de la voiture": {
@@ -25726,8 +25726,8 @@
  "Notes [text]": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:646: TextField(tr(\"Notes\", context: \"text\"), text: $notes, axis: .vertical)",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:692: TextField(tr(\"Notes\", context: \"text\"), text: $notes, axis: .vertical)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:649: TextField(tr(\"Notes\", context: \"text\"), text: $notes, axis: .vertical)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:695: TextField(tr(\"Notes\", context: \"text\"), text: $notes, axis: .vertical)",
    "App/Screens/MiniApps/Planning/PlanningApp.swift:411: Section(tr(\"Notes\", context: \"text\")) {",
    "App/Screens/MiniApps/Planning/PlanningApp.swift:412: TextField(tr(\"Notes\", context: \"text\"), text: $task.notes, axis: .vertical)"
   ]
@@ -25908,7 +25908,7 @@
  "Nouvel exercice": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:680: SheetForm(title: tr(\"Nouvel exercice\"), canSave: !name.trimmed.isEmpty, onSave: save) {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:683: SheetForm(title: tr(\"Nouvel exercice\"), canSave: !name.trimmed.isEmpty, onSave: save) {"
   ]
  },
  "Nouvel hébergement": {
@@ -26014,7 +26014,7 @@
  "Nouvelle séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:629: Text(tr(\"Nouvelle séance\")).tag(UUID?.none)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:632: Text(tr(\"Nouvelle séance\")).tag(UUID?.none)",
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:83: Label(tr(\"Nouvelle séance\"), systemImage: \"plus.circle.fill\")",
    "App/Screens/Spaces/FitnessSpace.swift:76: Label(tr(\"Nouvelle séance\"), systemImage: \"plus\")",
    "App/Screens/Spaces/FitnessSpace.swift:164: SheetForm(title: routine.name.isEmpty ? tr(\"Nouvelle séance\") : routine.name, canSave: !routine.name.trimmed.isEmpty, onSave: save) {"
@@ -29051,7 +29051,7 @@
  "Points importants": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:391: infoCard(title: tr(\"Points importants\"), symbol: \"checkmark.circle\") {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:394: infoCard(title: tr(\"Points importants\"), symbol: \"checkmark.circle\") {"
   ]
  },
  "Poire": {
@@ -29328,7 +29328,7 @@
  "Position de départ": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:369: infoCard(title: tr(\"Position de départ\"), symbol: \"figure.stand\") {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:372: infoCard(title: tr(\"Position de départ\"), symbol: \"figure.stand\") {"
   ]
  },
  "Position fixe.": {
@@ -29967,7 +29967,7 @@
  "Principalement": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:363: muscleLine(tr(\"Principalement\"), exercise.primary, strong: true)"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:366: muscleLine(tr(\"Principalement\"), exercise.primary, strong: true)"
   ]
  },
  "Priorité": {
@@ -31233,14 +31233,14 @@
  "Reconnu : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:658: Label(tr(\"Reconnu : \\(known.name)\"), systemImage: \"checkmark.seal\")",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:657: Label(tr(\"Reconnu : \\(known.name)\"), systemImage: \"checkmark.seal\")",
    "App/Screens/Spaces/FitnessSpace.swift:213: Label(tr(\"Reconnu : \\(known.name)\"), systemImage: \"checkmark.seal\")"
   ]
  },
  "Record": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:576: MiniStat(title: tr(\"Record\"), value: Units.loadNumber(kilograms: best.weight, in: model.settings.unitSystem), unit: tr(\"\\(model.settings.unitSystem.weightUnit) × \\(best.reps)\"), detail: tr(\"1RM ≈ \\(Un"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:579: MiniStat(title: tr(\"Record\"), value: Units.loadNumber(kilograms: best.weight, in: model.settings.unitSystem), unit: tr(\"\\(model.settings.unitSystem.weightUnit) × \\(best.reps)\"), detail: tr(\"1RM ≈ \\(Un"
   ]
  },
  "Record : %@": {
@@ -31792,8 +31792,8 @@
  "Repos : %@ s": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:642: Stepper(tr(\"Repos : \\(rest) s\"), value: $rest, in: 15...600, step: 15)",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:709: Stepper(tr(\"Repos : \\(rest) s\"), value: $rest, in: 15...600, step: 15)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:645: Stepper(tr(\"Repos : \\(rest) s\"), value: $rest, in: 15...600, step: 15)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:708: Stepper(tr(\"Repos : \\(rest) s\"), value: $rest, in: 15...600, step: 15)",
    "App/Screens/Spaces/FitnessSpace.swift:246: Stepper(tr(\"Repos : \\(exercise.restSeconds) s\"), value: $exercise.restSeconds, in: 15...600, step: 15)"
   ]
  },
@@ -32144,7 +32144,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/Editor/StudioParts.swift:428: Label(tr(\"Retirer\"), systemImage: \"xmark\")",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:264: Label(isFavorite ? tr(\"Retirer\") : tr(\"Favori\"), systemImage: isFavorite ? \"star.slash\" : \"star\")",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:267: Label(isFavorite ? tr(\"Retirer\") : tr(\"Favori\"), systemImage: isFavorite ? \"star.slash\" : \"star\")",
    "App/Screens/MiniApps/Nutrition/NutritionPages.swift:1004: Button(tr(\"Retirer\")) {",
    "App/Screens/MiniApps/Photos/PhotoQuotesApp.swift:465: Label(tr(\"Retirer\"), systemImage: \"minus.circle\")"
   ]
@@ -32186,7 +32186,7 @@
   "uses": [
    "App/Screens/Explore/HomeSetupViews.swift:561: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/Explore/HomeSetupViews.swift:754: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:485: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:488: .accessibilityLabel(Text(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Ajouter aux favoris\")))",
    "App/Screens/MiniApps/Photos/PhotosHybrid.swift:84: Label(isFavorite ? tr(\"Retirer des favoris\") : tr(\"Favori\"), systemImage: isFavorite ? \"heart.slash\" : \"heart\")"
   ]
  },
@@ -33403,9 +33403,9 @@
  "Répétitions : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:640: Stepper(tr(\"Répétitions : \\(reps)\"), value: $reps, in: 1...100)",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:707: Stepper(tr(\"Répétitions : \\(reps)\"), value: $reps, in: 1...100)",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:765: Stepper(tr(\"Répétitions : \\(reps)\"), value: $reps, in: 1...100)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:643: Stepper(tr(\"Répétitions : \\(reps)\"), value: $reps, in: 1...100)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:706: Stepper(tr(\"Répétitions : \\(reps)\"), value: $reps, in: 1...100)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:764: Stepper(tr(\"Répétitions : \\(reps)\"), value: $reps, in: 1...100)",
    "App/Screens/Spaces/FitnessSpace.swift:243: Stepper(tr(\"Répétitions : \\(exercise.reps)\"), value: $exercise.reps, in: 1...50)"
   ]
  },
@@ -35587,7 +35587,7 @@
  "Supprimer cette série": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:778: Label(tr(\"Supprimer cette série\"), systemImage: \"trash\")"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:777: Label(tr(\"Supprimer cette série\"), systemImage: \"trash\")"
   ]
  },
  "Supprimer cette échéance ?": {
@@ -36003,7 +36003,7 @@
   "uses": [
    "App/Screens/Home/DailySection.swift:434: DailyPager(id: \"workout\", titles: [tr(\"Séance\"), tr(\"Semaine\")]) { page in",
    "App/Screens/Home/DailySection.swift:918: case .inProgress, .planned: tr(\"Séance\")",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:627: Picker(tr(\"Séance\"), selection: $routineID) {",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:630: Picker(tr(\"Séance\"), selection: $routineID) {",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:646: Label(tr(\"Séance\"), systemImage: \"arrow.right\")"
   ]
  },
@@ -36071,7 +36071,7 @@
   "uses": [
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:88: Label(tr(\"Séance libre\"), systemImage: \"sparkles\")",
    "App/Screens/MiniApps/Fitness/FitnessSession.swift:619: state.startSession(Routine(name: tr(\"Séance libre\"), exercises: []), at: Date())",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:624: MiniRow(symbol: \"sparkles\", colorHex: accentHex, title: tr(\"Séance libre\"), detail: tr(\"Ajoute les exercices au fur et à mesure\"))"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:623: MiniRow(symbol: \"sparkles\", colorHex: accentHex, title: tr(\"Séance libre\"), detail: tr(\"Ajoute les exercices au fur et à mesure\"))"
   ]
  },
  "Séance prévue": {
@@ -36320,15 +36320,15 @@
  "Séries": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:638: Section(tr(\"Séries\")) {",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:705: Section(tr(\"Séries\")) {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:641: Section(tr(\"Séries\")) {",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:704: Section(tr(\"Séries\")) {"
   ]
  },
  "Séries : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:639: Stepper(tr(\"Séries : \\(sets)\"), value: $sets, in: 1...12)",
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:706: Stepper(tr(\"Séries : \\(sets)\"), value: $sets, in: 1...12)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:642: Stepper(tr(\"Séries : \\(sets)\"), value: $sets, in: 1...12)",
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:705: Stepper(tr(\"Séries : \\(sets)\"), value: $sets, in: 1...12)",
    "App/Screens/Spaces/FitnessSpace.swift:242: Stepper(tr(\"Séries : \\(exercise.sets)\"), value: $exercise.sets, in: 1...12)"
   ]
  },
@@ -36831,14 +36831,14 @@
  "Tempo (ex. 3-1-1-0)": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:645: TextField(tr(\"Tempo (ex. 3-1-1-0)\"), text: $tempo)",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:648: TextField(tr(\"Tempo (ex. 3-1-1-0)\"), text: $tempo)",
    "App/Screens/Spaces/FitnessSpace.swift:247: TextField(tr(\"Tempo (ex. 3-1-1-0)\"), text: $exercise.tempo)"
   ]
  },
  "Tempo : secondes en descente, pause, montée, pause.": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:648: Text(tr(\"Tempo : secondes en descente, pause, montée, pause.\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:651: Text(tr(\"Tempo : secondes en descente, pause, montée, pause.\"))"
   ]
  },
  "Temps": {
@@ -40226,9 +40226,9 @@
  "Variante": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:416: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:423: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:429: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:419: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:426: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:432: title: other.name, detail: other.pattern == exercise.pattern ? tr(\"Variante\") : tr(\"Mêmes muscles\"))"
   ]
  },
  "Variation du mois": {
@@ -41096,7 +41096,7 @@
  "Voir la séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:456: Button(tr(\"Voir la séance\")) { router.homePath.append(.page(.fitnessSession)) }"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:459: Button(tr(\"Voir la séance\")) { router.homePath.append(.page(.fitnessSession)) }"
   ]
  },
  "Voir le détail": {
@@ -41180,7 +41180,7 @@
  "Volume": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:578: MiniStat(title: tr(\"Volume\"), value: Units.loadNumber(kilograms: last.volume, in: model.settings.unitSystem, digits: 0), unit: model.settings.unitSystem.weightUnit, detail: tr(\"dernière séance\"))",
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:581: MiniStat(title: tr(\"Volume\"), value: Units.loadNumber(kilograms: last.volume, in: model.settings.unitSystem, digits: 0), unit: model.settings.unitSystem.weightUnit, detail: tr(\"dernière séance\"))",
    "App/Screens/MiniApps/Fitness/FitnessApp.swift:432: MiniStat(title: tr(\"Volume\"), value: Units.loadNumber(kilograms: FitnessMath.weeklyVolume(state, weekOf: first).reduce(0, +), in: model.settings.unitSystem, digits: 0), unit: model.settings.unitSystem",
    "App/Screens/MiniApps/Fitness/FitnessPages.swift:221: ValueRow(title: tr(\"Volume\"), value: Units.loadText(kilograms: session.volume, in: model.settings.unitSystem, digits: 0))",
    "App/Screens/Spaces/FitnessSpace.swift:87: ValueRow(title: tr(\"Volume\"), value: Units.loadText(kilograms: FitnessMath.weeklyVolume(state, weekOf: now).reduce(0, +), in: model.settings.unitSystem, digits: 0), symbol: \"scalemass\")"
@@ -42092,7 +42092,7 @@
  "dernière séance": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:578: MiniStat(title: tr(\"Volume\"), value: Units.loadNumber(kilograms: last.volume, in: model.settings.unitSystem, digits: 0), unit: model.settings.unitSystem.weightUnit, detail: tr(\"dernière séance\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:581: MiniStat(title: tr(\"Volume\"), value: Units.loadNumber(kilograms: last.volume, in: model.settings.unitSystem, digits: 0), unit: model.settings.unitSystem.weightUnit, detail: tr(\"dernière séance\"))"
   ]
  },
  "des habitudes tenues en %@": {
@@ -42228,7 +42228,7 @@
  "en 30 jours": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:579: MiniStat(title: tr(\"Fréquence\"), value: \"\\(recent)\", unit: \"×\", detail: tr(\"en 30 jours\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:582: MiniStat(title: tr(\"Fréquence\"), value: \"\\(recent)\", unit: \"×\", detail: tr(\"en 30 jours\"))"
   ]
  },
  "en retard de %@ j": {
@@ -42932,13 +42932,13 @@
  "mois complet": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\"))"
+   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\", context: \"period\"))"
   ]
  },
  "mois complets": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\"))"
+   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\", context: \"period\"))"
   ]
  },
  "mois précédent": {
@@ -43626,7 +43626,7 @@
  "secondaires": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:348: Text(tr(\"secondaires\"))"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:351: Text(tr(\"secondaires\"))"
   ]
  },
  "seg:%@": {
@@ -43741,10 +43741,16 @@
  "sur %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\"))",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:222: MiniStat(title: tr(\"Étude\"), value: Fmt.minutes(studied), detail: tr(\"sur \\(Fmt.hours(state.weeklyStudyGoalHours))\"),",
    "App/Screens/MiniApps/Travel/TravelHybrid.swift:187: detail: overrun.map { tr(\"dépassé de \\(TF.money($0, currency))\") } ?? ((trip.budget ?? 0) > 0 ? tr(\"sur \\(TF.money(trip.budget ?? 0, currency))\") : nil),",
-   "Shared/Render/Tiles/MoneyTiles.swift:91: detail: limit > 0 ? tr(\"sur \\(TF.money(limit, currency))\") : nil,"
+   "Shared/Render/Tiles/MoneyTiles.swift:91: detail: limit > 0 ? tr(\"sur \\(TF.money(limit, currency))\") : nil,",
+   "Shared/Render/Tiles/NutritionTiles.swift:137: tile.caption = known.kcal ? tr(\"sur \\(TF.int(state.goals.kcal))\") : tr(\"aujourd'hui\")"
+  ]
+ },
+ "sur %@ [period]": {
+  "placeholders": 1,
+  "uses": [
+   "App/Screens/MiniApps/Finances/FinancesPages.swift:1135: MiniSectionTitle(title: tr(\"Moyenne par mois\"), detail: tr(\"sur \\(Fmt.plural(past.count, tr(\"mois complet\"), tr(\"mois complets\")))\", context: \"period\"))"
   ]
  },
  "sur %@ cette semaine": {
@@ -44600,7 +44606,7 @@
  "À éviter": {
   "placeholders": 0,
   "uses": [
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:395: infoCard(title: tr(\"À éviter\"), symbol: \"exclamationmark.triangle\") {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:398: infoCard(title: tr(\"À éviter\"), symbol: \"exclamationmark.triangle\") {"
   ]
  },
  "Âge": {
@@ -45146,7 +45152,7 @@
   "placeholders": 0,
   "uses": [
    "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:163: filterMenu(title: filters.equipment?.title ?? tr(\"Équipement\"), isActive: filters.equipment != nil) {",
-   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:686: Picker(tr(\"Équipement\"), selection: $equipment) {"
+   "App/Screens/MiniApps/Fitness/ExerciseLibraryViews.swift:689: Picker(tr(\"Équipement\"), selection: $equipment) {"
   ]
  },
  "Étages": {
@@ -45159,7 +45165,7 @@
  "Étages : %@": {
   "placeholders": 1,
   "uses": [
-   "App/Screens/MiniApps/Fitness/FitnessSession.swift:852: Stepper(tr(\"Étages : \\(entry.floors)\"), value: $entry.floors, in: 0...1000)"
+   "App/Screens/MiniApps/Fitness/FitnessSession.swift:851: Stepper(tr(\"Étages : \\(entry.floors)\"), value: $entry.floors, in: 0...1000)"
   ]
  },
  "Étain": {
@@ -45290,7 +45296,7 @@
  "Étude": {
   "placeholders": 0,
   "uses": [
-   "App/Core/AdExport.swift:843: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
+   "App/Core/AdExport.swift:850: courseName: job.string(\"course\") ?? tr(\"Étude\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:222: MiniStat(title: tr(\"Étude\"), value: Fmt.minutes(studied), detail: tr(\"sur \\(Fmt.hours(state.weeklyStudyGoalHours))\"),",
    "App/Screens/MiniApps/Studies/StudiesApp.swift:578: Label(state.course(state.timerCourseID)?.name ?? tr(\"Étude\"), systemImage: \"timer\")",
    "App/Screens/MiniApps/Studies/StudiesDeadlines.swift:295: Text(state.course(session.courseID)?.name ?? tr(\"Étude\"))"
