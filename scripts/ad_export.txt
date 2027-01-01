@@ -4492,3 +4492,16 @@ widget df-cal-m-graph kind=caloriesLeft family=medium scale=8 theme=dark accent=
 widget df-cal-m-split-d kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=split density=dense
 widget df-cal-m-cards kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:FF7A2E:1:0.9 chart=FFA366 scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=cards
 only df-bud-s df-bud-s-or df-str-s df-str-s-or df-hab-s df-hab-s-list df-cal-m df-cal-m-split df-cal-m-split-or df-cal-m-list df-cal-m-progress df-cal-m-data df-cal-m-graph df-cal-m-split-d df-cal-m-cards
+# « You lie to your phone. » (31 déc. 2026) : budget et série « Read every night » en noir, liseré argent, et le choix du grand widget du milieu
+widget ml-bud-s kind=budgetLeft family=small scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget ml-bud-s-1 kind=budgetLeft family=small scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-21 clock=12 spent=1
+widget ml-bud-s-2 kind=budgetLeft family=small scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-21 clock=12 spent=2
+widget ml-read-s kind=habitStreak family=small scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-27 clock=12 streak=Read%20every%20night:12
+widget ml-read-s-c kind=habitStreak family=small scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-27 clock=12 streak=Read:12
+widget ml-mid-hab kind=habits family=medium scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-27 clock=12 habitnames=Workout|Meditate|Journal habitcolors=F4F6FF|BFC8E0|8E9AB8
+widget ml-mid-work kind=todaysWorkout family=medium scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget ml-mid-cal kind=caloriesLeft family=medium scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 chart=E4EAFF scheme=dark date=2026-11-19 time=09:41 clock=12 favorites=banana|latte|almonds food=avocado:100 foodmeal=snack layout=split
+widget ml-mid-week kind=weekView family=medium scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-11-20 time=09:41 clock=12
+widget ml-mid-save kind=savingsGoal family=medium scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-12-21 clock=12
+widget ml-mid-sem kind=semesterProgress family=medium scale=8 theme=dark accent=FFFFFF border=glow:E4EAFF:1:0.9 scheme=dark date=2026-11-20 clock=12
+only ml-bud-s ml-bud-s-1 ml-bud-s-2 ml-read-s ml-read-s-c ml-mid-hab ml-mid-work ml-mid-cal ml-mid-week ml-mid-save ml-mid-sem
