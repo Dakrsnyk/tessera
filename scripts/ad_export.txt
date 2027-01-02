@@ -4579,3 +4579,6 @@ widget t3c-z2-compteur kind=counter family=small scale=6 look=prime-argent schem
 widget t3c-z4-or kind=focus family=small scale=6 theme=synthwave recolor=E8B93A focus=running render=snapshot scheme=dark date=2027-01-21 time=09:41 clock=12
 widget t3c-z4-or-pret kind=focus family=small scale=6 theme=synthwave recolor=E8B93A focus=ready render=snapshot scheme=dark date=2027-01-21 time=09:41 clock=12
 only t3c-z3-horloge t3c-z3-macros t3c-z3-vol t3c-z3-points t3c-z3-volume t3c-z3-macros-neon t3c-z3-horloge-neon t3c-z2-horloge t3c-z2-horloge-argent t3c-z2-progres t3c-z2-macros-argent t3c-z2-anniv t3c-z2-compteur t3c-z4-or t3c-z4-or-pret
+# visage de créateur : emploi du temps de l'accueil violet à la date affichée par l'iPhone (samedi 2 janvier 2027)
+widget vc-semaine-l kind=timetable family=large scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-01-02 time=09:41 clock=12 courses=755399|A17EC2|352547|543A6E
+only vc-semaine-l
