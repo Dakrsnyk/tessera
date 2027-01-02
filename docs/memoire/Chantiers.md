@@ -8,12 +8,12 @@ Retour : [[Memoire]] · Décisions : [[Decisions]]
 
 ## 2027-01-01 : version 1.4.1 (build 926 sur TestFlight, à essayer par le PDG)
 - « sur 500 $ » s'affichait « over $500 » en anglais : montant (`sur %@`) et période (`context: "period"`) ont chacun leur traduction. Run 928 : 1 898 réussis, 0 échec.
-- Reste : sortie de la 1.4.0, puis Nouveautés de la 1.4.1 à réécrire (`submit_for_review.py`) et à faire valider avant tout envoi à Apple.
+- Décision du PDG (2027-01-02) : ne pas envoyer la 1.4.1 seule à Apple, attendre ses autres changements et tout envoyer ensemble. Nouveautés à réécrire alors (`submit_for_review.py`) et à faire valider avant l'envoi.
 
-## 2026-12-31 : version 1.4.0 (build 923, envoyée à Apple le 2027-01-01 à 8 h 32, en attente de vérification, sortie automatique ; même code que le build 918 validé par le PDG)
+## 2026-12-31 : version 1.4.0 (build 923, en vente depuis le 2027-01-01 à 21 h 47 ; même code que le build 918 validé par le PDG)
 - Quatre demandes : heures 12 h / 24 h partout, événements du calendrier Apple dans Calendrier, Ma semaine et Horaire, bibliothèque d'exercices à choisir sans Premium, cartes sur la page Habitudes. Détail : [[Mise-a-jour-apres-1.3.1]].
 - Tests complets du run 912 : 1 944 réussis, 0 échec. Horaire en grand : jamais Deux colonnes, Minimal ni Focus (grille en demi-largeur illisible), test ajouté ; run 916 : 1 893 réussis, 0 échec, capture regardée, grille en pleine largeur dans les six styles. Build 918 : Horaire en grand avec sa propre mise en page dans tous les styles (`scheduleLayout`, en-tête sur une ligne), un événement court a toujours 11 points pour son nom (`ScheduleWeek.places`) ; run 920 : 1 895 réussis, 0 échec, capture `calendrier-heure-courte` regardée.
-- Reste : vérification d'Apple.
+- Terminé.
 
 ## 2026-12-30 : toutes les informations restent dans chaque style (version 1.3.1, build 904, en vente depuis le 2026-12-31 à 18 h 01)
 - Demande du PDG (captures : « Séance du jour » sans ses exercices en Océan et Carte Noire, « Calories » sans ses repas, « Full b… » coupé), pour tous les types de widgets et les 3 tailles.
