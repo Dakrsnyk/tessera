@@ -1,0 +1,828 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Ardane.xcodeproj -scheme Ardane -configuration Debug -destination id=F852F897-E237-4900-A00E-504F5C61EED1 -derivedDataPath build/sim -testLanguage fr -testRegion CA "-only-testing:ArdaneUITests/PromoVideoUITests/testVideoPlanning" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    ONLY_ACTIVE_ARCH = YES
+
+2027-01-02 19:41:37.411849+0000 ArdaneUITests-Runner[90172:222631] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 19:41:45.655.
+Test Suite 'ArdaneUITests.xctest' started at 2027-01-02 19:41:45.656.
+Test Suite 'PromoVideoUITests' started at 2027-01-02 19:41:45.656.
+Test Case '-[ArdaneUITests.PromoVideoUITests testVideoPlanning]' started.
+    t =     0.01s Start Test at 2027-01-02 19:41:45.671
+    t =     0.13s Set Up
+objc[90172]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.379imd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x104ab8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.379imd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x104a4c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+SCENE 1798918920.81 control built:
+60919 main=true
+62103 main=true
+62294 main=true
+63101 main=true
+63654 main=true
+64371 main=true
+64781 main=true
+65279 main=true
+66218 main=true
+67032 main=true
+67507 main=true
+67605 main=true
+75306 main=true
+75338 main=true
+75709 main=true
+75768 main=true
+75796 main=true
+75876 main=true
+75918 main=true
+75944 main=true
+76227 main=true
+76317 main=true
+76418 main=true
+76833 main=true
+76847 main=true
+77226 main=true
+77328 main=true
+77346 main=true
+77724 main=true
+77780 main=true
+77793 main=true
+78099 main=true
+78150 main=true
+78181 main=true
+78834 main=true
+78904 main=true
+78911 main=true
+79108 main=true
+79128 main=true
+79327 main=true
+79368 main=true
+79388 main=true
+79718 main=true
+79808 main=true
+79885 main=true
+80292 main=true
+80320 main=true
+80367 main=true
+80712 main=true
+80812 main=true
+81396 main=true
+81472 main=true
+81488 main=true
+81500 main=true
+81700 main=true
+81790 main=true
+81846 main=true
+82336 main=true
+82392 main=true
+82428 main=true
+82460 main=true
+87032 main=true
+
+SCENE 1798918920.82 crash reports: 27
+SCENE 1798918920.82 REPORT ArdaneWidgets-2027-01-02-192648.000.ips
+{"app_name":"ArdaneWidgets","timestamp":"2027-01-02 19:26:48.00 +0000","app_version":"1.4.1","slice_uuid":"3a2690f2-9c07-3fa8-a567-ebbc4e126983","build_version":"1","platform":7,"bundleID":"com.dakrsnyk.ardane.widgets","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 27.0.1 (26A434)","roots_installed":0,"name":"ArdaneWidgets","incident_id":"D60256E0-8354-498B-98CE-07FF7DED1564"}
+{
+  "uptime" : 2200,
+  "procRole" : "unknown",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "VirtualMac2,1",
+  "coalitionID" : 1052,
+  "osVersion" : {
+    "train" : "macOS 27.0.1",
+    "build" : "26A434",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2027-01-02 19:26:40.5183 +0000",
+  "codeSigningMonitor" : 0,
+  "incident" : "D60256E0-8354-498B-98CE-07FF7DED1564",
+  "pid" : 67507,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2027-01-02 19:26:34.9474 +0000",
+  "procStartAbsTime" : 54149518020,
+  "procExitAbsTime" : 54280096872,
+  "procName" : "ArdaneWidgets",
+  "procPath" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/25E5CD4E-A42D-437B-8696-2F96491D7EBE\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.4.1","CFBundleVersion":"1","CFBundleIdentifier":"com.dakrsnyk.ardane.widgets"},
+  "parentProc" : "launchd_sim",
+  "parentPid" : 1896,
+  "coalitionName" : "com.apple.CoreSimulator.SimDevice.F852F897-E237-4900-A00E-504F5C61EED1",
+  "crashReporterKey" : "D541D59D-94C5-164F-3678-B19A603B432D",
+  "developerMode" : 1,
+  "responsiblePid" : 1898,
+  "responsibleProc" : "SimulatorTrampoline",
+  "codeSigningID" : "ArdaneWidgets",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"IAAg1IEF+LfpAwC54gMDquMDBKrkAwWq5QMGquYDB6rnAwiquwIAlA==","atPC":"IAAg1P8TALmIEoBS6AcA+UgAgFLoAwA5ABYA8ACQI5EDFgDwY0AwkQ=="},
+  "bootSessionUUID" : "32B4AE00-2B4F-4537-93D0-98A1A5DADDF7",
+  "sip" : "disabled",
+  "exception" : {"codes":"0x0000000000000001, 0x00000001c1694914","rawCodes":[1,7539869972],"type":"EXC_BREAKPOINT","signal":"SIGTRAP"},
+  "termination" : {"flags":0,"code":5,"namespace":"SIGNAL","indicator":"Trace\/BPT trap: 5","byProc":"exc handler","byPid":67507},
+  "os_fault" : {"process":"ArdaneWidgets"},
+  "ktriageinfo" : "VM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\n",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":4},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":163575,"threadState":{"x":[{"value":4341829704},{"value":8589934595},{"value":4333962240},{"value":0},{"value":0},{"value":19},{"value":32},{"value":65534},{"value":18446744065119617024},{"value":844424930131968},{"value":985166752449536},{"value":536872958},{"value":8029714100587089696},{"value":4324624968},{"value":4324622336},{"value":17592186044416},{"value":8589934595},{"value":3},{"value":0},{"value":4343940416},{"value":6170969768},{"value":4342531248},{"value":6170969872},{"value":4342892768},{"value":4343251168},{"value":0},{"value":7538942820,"symbolLocation":0,"symbol":"swift::metadataimpl::ValueWitnesses<swift::metadataimpl::SwiftRetainableBox>::destroy(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*)"},{"value":0},{"value":9363923432,"symbolLocation":24,"symbol":"taskHeapMetadata"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7539869972},"cpsr":{"value":1610616832},"fp":{"value":6170969712},"sp":{"value":6170969680},"esr":{"value":4060086273,"description":"(Breakpoint) brk 1"},"pc":{"value":7539869972,"matchesCrashFrame":1},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":1054996,"symbol":"_assertionFailure(_:_:file:line:flags:)","symbolLocation":208,"imageIndex":6},{"imageOffset":1436592,"imageIndex":7},{"imageOffset":1546064,"imageIndex":7},{"imageOffset":7071608,"sourceLine":118,"sourceFile":"ScanFoodWidgets.swift","symbol":"closure #1 in ScanFoodControl.body.getter","imageIndex":0,"symbolLocation":164},{"imageOffset":1417680,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":85285,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":651849,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":45289,"symbol":"completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)","symbolLocation":1,"imageIndex":8}]},{"id":163622,"frames":[],"threadState":{"x":[{"value":6171537408},{"value":5123},{"value":6171000832},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6171537408},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4324317812},"far":{"value":0}}},{"id":163623,"frames":[],"threadState":{"x":[{"value":6172110848},{"value":6147},{"value":6171574272},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6172110848},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4324317812},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4295901184,
+    "CFBundleShortVersionString" : "1.4.1",
+    "CFBundleIdentifier" : "com.dakrsnyk.ardane.widgets",
+    "size" : 8568832,
+    "uuid" : "3a2690f2-9c07-3fa8-a567-ebbc4e126983",
+    "path" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/25E5CD4E-A42D-437B-8696-2F96491D7EBE\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+    "name" : "ArdaneWidgets",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4322770944,
+    "size" : 376832,
+    "uuid" : "d753cba8-f4ed-3813-b91c-c6f04918fcf4",
+    "path" : "\/Volumes\/VOLUME\/*\/dyld_sim",
+    "name" : "dyld_sim"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4321034240,
+    "size" : 49152,
+    "uuid" : "284a4cd2-a934-3ba7-9277-47f5ef53d245",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4320329728,
+    "size" : 262144,
+    "uuid" : "b07862d0-c2de-3aed-898c-88190e38064e",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4324311040,
+    "size" : 65536,
+    "uuid" : "08833bec-e49c-31b7-85fd-6ef2bac2b425",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4321280000,
+    "size" : 786432,
+    "uuid" : "d341ddcb-7969-3a9c-8e03-0cf4751398a9",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538814976,
+    "size" : 4964529,
+    "uuid" : "bdbe9ca8-79e7-31d0-a51a-108717ec6254",
+    "path" : "\/Volumes\/VOLUME\/*\/libswiftCore.dylib",
+    "name" : "libswiftCore.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7692201984,
+    "size" : 2183396,
+    "uuid" : "95c1352a-f238-311a-b77d-3bda6ab4a51a",
+    "path" : "\/Volumes\/VOLUME\/*\/WidgetKit.framework\/WidgetKit",
+    "name" : "WidgetKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538384896,
+    "size" : 427944,
+    "uuid" : "1a3980b7-77ce-3860-bf8f-39180b98d1bf",
+    "path" : "\/Volumes\/VOLUME\/*\/libswift_Concurrency.dylib",
+    "name" : "libswift_Concurrency.dylib"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 7516192768,
+  "size" : 3890626560,
+  "uuid" : "c54ad6fa-9ff2-3edb-9c8a-53a82682d342"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.7G resident=0K(0%) swapped_out_or_unallocated=1.7G(100%)\nWritable regions: Total=32.5M written=1478K(4%) resident=1478K(4%) swapped_out=0K(0%) unallocated=31.1M(96%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nAttributeGraph Data               1024K        1 \nDispatch Continuations            3072K        1 \nDyld Private Memory               53.5G       10 \nGuard                            385.0G        1 \nMalloc                            17.2M        9 \nMalloc Guard Page                 4032K        4 \nOS Alloc Once                       32K        1 \nStack                             9264K        3 \nStack Guard                       56.0M        3 \n__AUTH_CONST                        32K        1 \n__DATA                            35.2M      564 \n__DATA_CONST                      83.8M      570 \n__DATA_DIRTY                       139K       14 \n__FONT_DATA                        2352        1 \n__LINKEDIT                         1.0G        7 \n__LLVM_COV                         352K        1 \n__TEXT                           738.1M      596 \n__TPRO_CONST                       184K        5 \nmapped file                       43.3M        3 \npage table in kernel              1478K        1 \nshared memory                       16K        1 \n===========                     =======  ======= \nTOTAL                            440.5G     1798 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "9cef165dbd8674af604d544a4cdd983732f077d3",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 2105344,
+  "voucherInfos" : [{"originatorName":"SpringBoard","proximateName":"chronod","thread_id":163575}],
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "645197bf528fbf3c3af54105",
+      "factorPackIds" : [
+        "663e65b4a1526e1ca0e288a1"
+      ],
+      "deploymentId" : 240000002
+    },
+    {
+      "rolloutId" : "682ef9612c2ae30e2f38d3a4",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000006
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
+
+SCENE 1798918920.83 END REPORT
+SCENE 1798918920.83 REPORT ArdaneWidgets-2027-01-02-192648.ips
+{"app_name":"ArdaneWidgets","timestamp":"2027-01-02 19:26:48.00 +0000","app_version":"1.4.1","slice_uuid":"3a2690f2-9c07-3fa8-a567-ebbc4e126983","build_version":"1","platform":7,"bundleID":"com.dakrsnyk.ardane.widgets","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 27.0.1 (26A434)","roots_installed":0,"name":"ArdaneWidgets","incident_id":"6FE85FF8-B1B0-45F7-AA28-8CFD6443037D"}
+{
+  "uptime" : 2200,
+  "procRole" : "unknown",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "VirtualMac2,1",
+  "coalitionID" : 1052,
+  "osVersion" : {
+    "train" : "macOS 27.0.1",
+    "build" : "26A434",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2027-01-02 19:26:43.7315 +0000",
+  "codeSigningMonitor" : 0,
+  "incident" : "6FE85FF8-B1B0-45F7-AA28-8CFD6443037D",
+  "pid" : 67605,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2027-01-02 19:26:40.4070 +0000",
+  "procStartAbsTime" : 54280547279,
+  "procExitAbsTime" : 54354331949,
+  "procName" : "ArdaneWidgets",
+  "procPath" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/25E5CD4E-A42D-437B-8696-2F96491D7EBE\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.4.1","CFBundleVersion":"1","CFBundleIdentifier":"com.dakrsnyk.ardane.widgets"},
+  "parentProc" : "launchd_sim",
+  "parentPid" : 1896,
+  "coalitionName" : "com.apple.CoreSimulator.SimDevice.F852F897-E237-4900-A00E-504F5C61EED1",
+  "crashReporterKey" : "D541D59D-94C5-164F-3678-B19A603B432D",
+  "developerMode" : 1,
+  "responsiblePid" : 1898,
+  "responsibleProc" : "SimulatorTrampoline",
+  "codeSigningID" : "ArdaneWidgets",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"IAAg1IEF+LfpAwC54gMDquMDBKrkAwWq5QMGquYDB6rnAwiquwIAlA==","atPC":"IAAg1P8TALmIEoBS6AcA+UgAgFLoAwA5ABYA8ACQI5EDFgDwY0AwkQ=="},
+  "bootSessionUUID" : "32B4AE00-2B4F-4537-93D0-98A1A5DADDF7",
+  "sip" : "disabled",
+  "exception" : {"codes":"0x0000000000000001, 0x00000001c1694914","rawCodes":[1,7539869972],"type":"EXC_BREAKPOINT","signal":"SIGTRAP"},
+  "termination" : {"flags":0,"code":5,"namespace":"SIGNAL","indicator":"Trace\/BPT trap: 5","byProc":"exc handler","byPid":67605},
+  "os_fault" : {"process":"ArdaneWidgets"},
+  "ktriageinfo" : "VM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\n",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":4},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":163690,"threadState":{"x":[{"value":4383772584},{"value":8589934595},{"value":4375643136},{"value":0},{"value":0},{"value":19},{"value":32},{"value":65534},{"value":18446744065119617024},{"value":844424930131968},{"value":985166794130432},{"value":536872958},{"value":8029714100587089696},{"value":4367567432},{"value":4367564800},{"value":17592186044416},{"value":8589934595},{"value":3},{"value":0},{"value":4385883456},{"value":6128944808},{"value":4384474288},{"value":6128944912},{"value":4384835808},{"value":4385194776},{"value":0},{"value":7538942820,"symbolLocation":0,"symbol":"swift::metadataimpl::ValueWitnesses<swift::metadataimpl::SwiftRetainableBox>::destroy(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*)"},{"value":0},{"value":9363923432,"symbolLocation":24,"symbol":"taskHeapMetadata"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7539869972},"cpsr":{"value":1610616832},"fp":{"value":6128944752},"sp":{"value":6128944720},"esr":{"value":4060086273,"description":"(Breakpoint) brk 1"},"pc":{"value":7539869972,"matchesCrashFrame":1},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":1054996,"symbol":"_assertionFailure(_:_:file:line:flags:)","symbolLocation":208,"imageIndex":6},{"imageOffset":1436592,"imageIndex":7},{"imageOffset":1546064,"imageIndex":7},{"imageOffset":7071608,"sourceLine":118,"sourceFile":"ScanFoodWidgets.swift","symbol":"closure #1 in ScanFoodControl.body.getter","imageIndex":0,"symbolLocation":164},{"imageOffset":1417680,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":85285,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":651849,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":45289,"symbol":"completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)","symbolLocation":1,"imageIndex":8}]},{"id":163841,"frames":[],"threadState":{"x":[{"value":6129512448},{"value":4355},{"value":6128975872},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6129512448},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4366195316},"far":{"value":0}}},{"id":163842,"frames":[],"threadState":{"x":[{"value":6130085888},{"value":5379},{"value":6129549312},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6130085888},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4366195316},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4337926144,
+    "CFBundleShortVersionString" : "1.4.1",
+    "CFBundleIdentifier" : "com.dakrsnyk.ardane.widgets",
+    "size" : 8568832,
+    "uuid" : "3a2690f2-9c07-3fa8-a567-ebbc4e126983",
+    "path" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/25E5CD4E-A42D-437B-8696-2F96491D7EBE\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+    "name" : "ArdaneWidgets",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4363042816,
+    "size" : 376832,
+    "uuid" : "d753cba8-f4ed-3813-b91c-c6f04918fcf4",
+    "path" : "\/Volumes\/VOLUME\/*\/dyld_sim",
+    "name" : "dyld_sim"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4362354688,
+    "size" : 49152,
+    "uuid" : "284a4cd2-a934-3ba7-9277-47f5ef53d245",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4362534912,
+    "size" : 262144,
+    "uuid" : "b07862d0-c2de-3aed-898c-88190e38064e",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4366188544,
+    "size" : 65536,
+    "uuid" : "08833bec-e49c-31b7-85fd-6ef2bac2b425",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4364697600,
+    "size" : 786432,
+    "uuid" : "d341ddcb-7969-3a9c-8e03-0cf4751398a9",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538814976,
+    "size" : 4964529,
+    "uuid" : "bdbe9ca8-79e7-31d0-a51a-108717ec6254",
+    "path" : "\/Volumes\/VOLUME\/*\/libswiftCore.dylib",
+    "name" : "libswiftCore.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7692201984,
+    "size" : 2183396,
+    "uuid" : "95c1352a-f238-311a-b77d-3bda6ab4a51a",
+    "path" : "\/Volumes\/VOLUME\/*\/WidgetKit.framework\/WidgetKit",
+    "name" : "WidgetKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538384896,
+    "size" : 427944,
+    "uuid" : "1a3980b7-77ce-3860-bf8f-39180b98d1bf",
+    "path" : "\/Volumes\/VOLUME\/*\/libswift_Concurrency.dylib",
+    "name" : "libswift_Concurrency.dylib"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 7516192768,
+  "size" : 3890626560,
+  "uuid" : "c54ad6fa-9ff2-3edb-9c8a-53a82682d342"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.7G resident=0K(0%) swapped_out_or_unallocated=1.7G(100%)\nWritable regions: Total=32.5M written=1494K(4%) resident=1494K(4%) swapped_out=0K(0%) unallocated=31.1M(96%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nAttributeGraph Data               1024K        1 \nDispatch Continuations            3072K        1 \nDyld Private Memory               53.5G       10 \nGuard                            385.0G        1 \nMalloc                            17.2M        9 \nMalloc Guard Page                 3840K        4 \nOS Alloc Once                       32K        1 \nStack                             9264K        3 \nStack Guard                       56.0M        3 \n__AUTH_CONST                        32K        1 \n__DATA                            35.2M      564 \n__DATA_CONST                      83.8M      570 \n__DATA_DIRTY                       139K       14 \n__FONT_DATA                        2352        1 \n__LINKEDIT                         1.0G        7 \n__LLVM_COV                         352K        1 \n__TEXT                           738.1M      596 \n__TPRO_CONST                       184K        5 \nmapped file                       43.3M        3 \npage table in kernel              1494K        1 \nshared memory                       16K        1 \n===========                     =======  ======= \nTOTAL                            440.5G     1798 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "9cef165dbd8674af604d544a4cdd983732f077d3",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 2105344,
+  "voucherInfos" : [{"originatorName":"SpringBoard","proximateName":"chronod","thread_id":163690}],
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "645197bf528fbf3c3af54105",
+      "factorPackIds" : [
+        "663e65b4a1526e1ca0e288a1"
+      ],
+      "deploymentId" : 240000002
+    },
+    {
+      "rolloutId" : "682ef9612c2ae30e2f38d3a4",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000006
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
+
+SCENE 1798918920.84 END REPORT
+SCENE 1798918920.84 REPORT ArdaneWidgets-2027-01-02-193320.000.ips
+{"app_name":"ArdaneWidgets","timestamp":"2027-01-02 19:33:20.00 +0000","app_version":"1.4.1","slice_uuid":"3a2690f2-9c07-3fa8-a567-ebbc4e126983","build_version":"1","platform":7,"bundleID":"com.dakrsnyk.ardane.widgets","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 27.0.1 (26A434)","roots_installed":0,"name":"ArdaneWidgets","incident_id":"FC0B64AF-0A22-4443-8B80-62C4017B7E4D"}
+{
+  "uptime" : 2600,
+  "procRole" : "unknown",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "VirtualMac2,1",
+  "coalitionID" : 1052,
+  "osVersion" : {
+    "train" : "macOS 27.0.1",
+    "build" : "26A434",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2027-01-02 19:33:19.7021 +0000",
+  "codeSigningMonitor" : 0,
+  "incident" : "FC0B64AF-0A22-4443-8B80-62C4017B7E4D",
+  "pid" : 75338,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2027-01-02 19:33:14.4536 +0000",
+  "procStartAbsTime" : 63737665456,
+  "procExitAbsTime" : 63805056062,
+  "procName" : "ArdaneWidgets",
+  "procPath" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/16464E6E-A79C-4336-A954-8991B37A5FF2\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.4.1","CFBundleVersion":"1","CFBundleIdentifier":"com.dakrsnyk.ardane.widgets"},
+  "parentProc" : "launchd_sim",
+  "parentPid" : 1896,
+  "coalitionName" : "com.apple.CoreSimulator.SimDevice.F852F897-E237-4900-A00E-504F5C61EED1",
+  "crashReporterKey" : "D541D59D-94C5-164F-3678-B19A603B432D",
+  "developerMode" : 1,
+  "responsiblePid" : 1898,
+  "responsibleProc" : "SimulatorTrampoline",
+  "codeSigningID" : "ArdaneWidgets",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"IAAg1IEF+LfpAwC54gMDquMDBKrkAwWq5QMGquYDB6rnAwiquwIAlA==","atPC":"IAAg1P8TALmIEoBS6AcA+UgAgFLoAwA5ABYA8ACQI5EDFgDwY0AwkQ=="},
+  "bootSessionUUID" : "32B4AE00-2B4F-4537-93D0-98A1A5DADDF7",
+  "sip" : "disabled",
+  "exception" : {"codes":"0x0000000000000001, 0x00000001c1694914","rawCodes":[1,7539869972],"type":"EXC_BREAKPOINT","signal":"SIGTRAP"},
+  "termination" : {"flags":0,"code":5,"namespace":"SIGNAL","indicator":"Trace\/BPT trap: 5","byProc":"exc handler","byPid":75338},
+  "os_fault" : {"process":"ArdaneWidgets"},
+  "ktriageinfo" : "VM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\n",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":9},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":185401,"threadState":{"x":[{"value":4346024008},{"value":8589934595},{"value":4339483648},{"value":0},{"value":0},{"value":19},{"value":32},{"value":65534},{"value":18446744065119617024},{"value":562949953421312},{"value":703691781260288},{"value":536872958},{"value":8029714100587089696},{"value":4331309640},{"value":4331307008},{"value":17592186044416},{"value":8589934595},{"value":3},{"value":0},{"value":4348134720},{"value":6164547240},{"value":4346741616},{"value":6164547344},{"value":4347103456},{"value":4347462424},{"value":0},{"value":7538942820,"symbolLocation":0,"symbol":"swift::metadataimpl::ValueWitnesses<swift::metadataimpl::SwiftRetainableBox>::destroy(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*)"},{"value":0},{"value":9363923432,"symbolLocation":24,"symbol":"taskHeapMetadata"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7539869972},"cpsr":{"value":1610616832},"fp":{"value":6164547184},"sp":{"value":6164547152},"esr":{"value":4060086273,"description":"(Breakpoint) brk 1"},"pc":{"value":7539869972,"matchesCrashFrame":1},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":1054996,"symbol":"_assertionFailure(_:_:file:line:flags:)","symbolLocation":208,"imageIndex":6},{"imageOffset":1436592,"imageIndex":7},{"imageOffset":1546064,"imageIndex":7},{"imageOffset":7071608,"sourceLine":118,"sourceFile":"ScanFoodWidgets.swift","symbol":"closure #1 in ScanFoodControl.body.getter","imageIndex":0,"symbolLocation":164},{"imageOffset":1417680,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":85285,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":651849,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":45289,"symbol":"completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)","symbolLocation":1,"imageIndex":8}]},{"id":185519,"frames":[],"threadState":{"x":[{"value":6165114880},{"value":6147},{"value":6164578304},{"value":0},{"value":409603},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6165114880},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4328282740},"far":{"value":0}}},{"id":185520,"frames":[],"threadState":{"x":[{"value":6165688320},{"value":5635},{"value":6165151744},{"value":0},{"value":409603},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6165688320},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4328282740},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4302323712,
+    "CFBundleShortVersionString" : "1.4.1",
+    "CFBundleIdentifier" : "com.dakrsnyk.ardane.widgets",
+    "size" : 8568832,
+    "uuid" : "3a2690f2-9c07-3fa8-a567-ebbc4e126983",
+    "path" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/16464E6E-A79C-4336-A954-8991B37A5FF2\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+    "name" : "ArdaneWidgets",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4327440384,
+    "size" : 376832,
+    "uuid" : "d753cba8-f4ed-3813-b91c-c6f04918fcf4",
+    "path" : "\/Volumes\/VOLUME\/*\/dyld_sim",
+    "name" : "dyld_sim"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4326752256,
+    "size" : 49152,
+    "uuid" : "284a4cd2-a934-3ba7-9277-47f5ef53d245",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4326932480,
+    "size" : 262144,
+    "uuid" : "b07862d0-c2de-3aed-898c-88190e38064e",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4328275968,
+    "size" : 65536,
+    "uuid" : "08833bec-e49c-31b7-85fd-6ef2bac2b425",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4328685568,
+    "size" : 786432,
+    "uuid" : "d341ddcb-7969-3a9c-8e03-0cf4751398a9",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538814976,
+    "size" : 4964529,
+    "uuid" : "bdbe9ca8-79e7-31d0-a51a-108717ec6254",
+    "path" : "\/Volumes\/VOLUME\/*\/libswiftCore.dylib",
+    "name" : "libswiftCore.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7692201984,
+    "size" : 2183396,
+    "uuid" : "95c1352a-f238-311a-b77d-3bda6ab4a51a",
+    "path" : "\/Volumes\/VOLUME\/*\/WidgetKit.framework\/WidgetKit",
+    "name" : "WidgetKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538384896,
+    "size" : 427944,
+    "uuid" : "1a3980b7-77ce-3860-bf8f-39180b98d1bf",
+    "path" : "\/Volumes\/VOLUME\/*\/libswift_Concurrency.dylib",
+    "name" : "libswift_Concurrency.dylib"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 7516192768,
+  "size" : 3890626560,
+  "uuid" : "c54ad6fa-9ff2-3edb-9c8a-53a82682d342"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.7G resident=0K(0%) swapped_out_or_unallocated=1.7G(100%)\nWritable regions: Total=32.5M written=1494K(4%) resident=1494K(4%) swapped_out=0K(0%) unallocated=31.1M(96%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nAttributeGraph Data               1024K        1 \nDispatch Continuations            3072K        1 \nDyld Private Memory               53.5G       10 \nGuard                            385.0G        1 \nMalloc                            17.2M        9 \nMalloc Guard Page                 3584K        4 \nOS Alloc Once                       32K        1 \nStack                             9264K        3 \nStack Guard                       56.0M        3 \n__AUTH_CONST                        32K        1 \n__DATA                            35.2M      564 \n__DATA_CONST                      83.8M      570 \n__DATA_DIRTY                       139K       14 \n__FONT_DATA                        2352        1 \n__LINKEDIT                         1.0G        7 \n__LLVM_COV                         352K        1 \n__TEXT                           738.1M      596 \n__TPRO_CONST                       184K        5 \nmapped file                       43.4M        3 \npage table in kernel              1494K        1 \nshared memory                       16K        1 \n===========                     =======  ======= \nTOTAL                            440.5G     1798 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "9cef165dbd8674af604d544a4cdd983732f077d3",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 2105344,
+  "voucherInfos" : [{"originatorName":"SpringBoard","proximateName":"chronod","thread_id":185401}],
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "645197bf528fbf3c3af54105",
+      "factorPackIds" : [
+        "663e65b4a1526e1ca0e288a1"
+      ],
+      "deploymentId" : 240000002
+    },
+    {
+      "rolloutId" : "682ef9612c2ae30e2f38d3a4",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000006
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
+
+SCENE 1798918920.84 END REPORT
+SCENE 1798918920.84 REPORT ArdaneWidgets-2027-01-02-193320.ips
+{"app_name":"ArdaneWidgets","timestamp":"2027-01-02 19:33:20.00 +0000","app_version":"1.4.1","slice_uuid":"3a2690f2-9c07-3fa8-a567-ebbc4e126983","build_version":"1","platform":7,"bundleID":"com.dakrsnyk.ardane.widgets","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 27.0.1 (26A434)","roots_installed":0,"name":"ArdaneWidgets","incident_id":"E0491A63-0464-49CE-ACA2-0B656F55C60E"}
+{
+  "uptime" : 2600,
+  "procRole" : "unknown",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "VirtualMac2,1",
+  "coalitionID" : 1052,
+  "osVersion" : {
+    "train" : "macOS 27.0.1",
+    "build" : "26A434",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2027-01-02 19:33:15.0035 +0000",
+  "codeSigningMonitor" : 0,
+  "incident" : "E0491A63-0464-49CE-ACA2-0B656F55C60E",
+  "pid" : 75306,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2027-01-02 19:33:10.1561 +0000",
+  "procStartAbsTime" : 63634526160,
+  "procExitAbsTime" : 63736730915,
+  "procName" : "ArdaneWidgets",
+  "procPath" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/16464E6E-A79C-4336-A954-8991B37A5FF2\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.4.1","CFBundleVersion":"1","CFBundleIdentifier":"com.dakrsnyk.ardane.widgets"},
+  "parentProc" : "launchd_sim",
+  "parentPid" : 1896,
+  "coalitionName" : "com.apple.CoreSimulator.SimDevice.F852F897-E237-4900-A00E-504F5C61EED1",
+  "crashReporterKey" : "D541D59D-94C5-164F-3678-B19A603B432D",
+  "developerMode" : 1,
+  "responsiblePid" : 1898,
+  "responsibleProc" : "SimulatorTrampoline",
+  "codeSigningID" : "ArdaneWidgets",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"IAAg1IEF+LfpAwC54gMDquMDBKrkAwWq5QMGquYDB6rnAwiquwIAlA==","atPC":"IAAg1P8TALmIEoBS6AcA+UgAgFLoAwA5ABYA8ACQI5EDFgDwY0AwkQ=="},
+  "bootSessionUUID" : "32B4AE00-2B4F-4537-93D0-98A1A5DADDF7",
+  "sip" : "disabled",
+  "exception" : {"codes":"0x0000000000000001, 0x00000001c1694914","rawCodes":[1,7539869972],"type":"EXC_BREAKPOINT","signal":"SIGTRAP"},
+  "termination" : {"flags":0,"code":5,"namespace":"SIGNAL","indicator":"Trace\/BPT trap: 5","byProc":"exc handler","byPid":75306},
+  "os_fault" : {"process":"ArdaneWidgets"},
+  "ktriageinfo" : "VM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\n",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":9},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":185288,"threadState":{"x":[{"value":4350218312},{"value":8589934595},{"value":4344349696},{"value":0},{"value":0},{"value":19},{"value":32},{"value":65534},{"value":18446744065119617024},{"value":1125899906842624},{"value":1266641739547648},{"value":536872958},{"value":8029714100587089696},{"value":4337699400},{"value":4337696768},{"value":17592186044416},{"value":8589934595},{"value":3},{"value":0},{"value":4352328896},{"value":6159926952},{"value":4350935920},{"value":6159927056},{"value":4351297760},{"value":4351656728},{"value":0},{"value":7538942820,"symbolLocation":0,"symbol":"swift::metadataimpl::ValueWitnesses<swift::metadataimpl::SwiftRetainableBox>::destroy(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*)"},{"value":0},{"value":9363923432,"symbolLocation":24,"symbol":"taskHeapMetadata"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7539869972},"cpsr":{"value":1610616832},"fp":{"value":6159926896},"sp":{"value":6159926864},"esr":{"value":4060086273,"description":"(Breakpoint) brk 1"},"pc":{"value":7539869972,"matchesCrashFrame":1},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":1054996,"symbol":"_assertionFailure(_:_:file:line:flags:)","symbolLocation":208,"imageIndex":6},{"imageOffset":1436592,"imageIndex":7},{"imageOffset":1546064,"imageIndex":7},{"imageOffset":7071608,"sourceLine":118,"sourceFile":"ScanFoodWidgets.swift","symbol":"closure #1 in ScanFoodControl.body.getter","imageIndex":0,"symbolLocation":164},{"imageOffset":1417680,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":85285,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":651849,"imageIndex":7},{"imageOffset":130741,"imageIndex":7},{"imageOffset":45289,"symbol":"completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)","symbolLocation":1,"imageIndex":8}]},{"id":185367,"frames":[],"threadState":{"x":[{"value":6160494592},{"value":4867},{"value":6159958016},{"value":0},{"value":409603},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6160494592},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4333607540},"far":{"value":0}}},{"id":185368,"frames":[],"threadState":{"x":[{"value":6161068032},{"value":3331},{"value":6160531456},{"value":0},{"value":409603},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6161068032},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":4333607540},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4306944000,
+    "CFBundleShortVersionString" : "1.4.1",
+    "CFBundleIdentifier" : "com.dakrsnyk.ardane.widgets",
+    "size" : 8568832,
+    "uuid" : "3a2690f2-9c07-3fa8-a567-ebbc4e126983",
+    "path" : "\/Users\/USER\/Library\/Developer\/CoreSimulator\/Devices\/F852F897-E237-4900-A00E-504F5C61EED1\/data\/Containers\/Bundle\/Application\/16464E6E-A79C-4336-A954-8991B37A5FF2\/Ardane.app\/PlugIns\/ArdaneWidgets.appex\/ArdaneWidgets",
+    "name" : "ArdaneWidgets",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4332060672,
+    "size" : 376832,
+    "uuid" : "d753cba8-f4ed-3813-b91c-c6f04918fcf4",
+    "path" : "\/Volumes\/VOLUME\/*\/dyld_sim",
+    "name" : "dyld_sim"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4331372544,
+    "size" : 49152,
+    "uuid" : "284a4cd2-a934-3ba7-9277-47f5ef53d245",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4331552768,
+    "size" : 262144,
+    "uuid" : "b07862d0-c2de-3aed-898c-88190e38064e",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4333600768,
+    "size" : 65536,
+    "uuid" : "08833bec-e49c-31b7-85fd-6ef2bac2b425",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4333993984,
+    "size" : 786432,
+    "uuid" : "d341ddcb-7969-3a9c-8e03-0cf4751398a9",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538814976,
+    "size" : 4964529,
+    "uuid" : "bdbe9ca8-79e7-31d0-a51a-108717ec6254",
+    "path" : "\/Volumes\/VOLUME\/*\/libswiftCore.dylib",
+    "name" : "libswiftCore.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7692201984,
+    "size" : 2183396,
+    "uuid" : "95c1352a-f238-311a-b77d-3bda6ab4a51a",
+    "path" : "\/Volumes\/VOLUME\/*\/WidgetKit.framework\/WidgetKit",
+    "name" : "WidgetKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 7538384896,
+    "size" : 427944,
+    "uuid" : "1a3980b7-77ce-3860-bf8f-39180b98d1bf",
+    "path" : "\/Volumes\/VOLUME\/*\/libswift_Concurrency.dylib",
+    "name" : "libswift_Concurrency.dylib"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 7516192768,
+  "size" : 3890626560,
+  "uuid" : "c54ad6fa-9ff2-3edb-9c8a-53a82682d342"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.7G resident=0K(0%) swapped_out_or_unallocated=1.7G(100%)\nWritable regions: Total=32.5M written=1494K(4%) resident=1494K(4%) swapped_out=0K(0%) unallocated=31.1M(96%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nAttributeGraph Data               1024K        1 \nDispatch Continuations            3072K        1 \nDyld Private Memory               53.5G       10 \nGuard                            385.0G        1 \nMalloc                            17.2M        9 \nMalloc Guard Page                 3536K        4 \nOS Alloc Once                       32K        1 \nStack                             9264K        3 \nStack Guard                       56.0M        3 \n__AUTH_CONST                        32K        1 \n__DATA                            35.2M      564 \n__DATA_CONST                      83.8M      570 \n__DATA_DIRTY                       139K       14 \n__FONT_DATA                        2352        1 \n__LINKEDIT                         1.0G        7 \n__LLVM_COV                         352K        1 \n__TEXT                           738.1M      596 \n__TPRO_CONST                       184K        5 \nmapped file                       43.4M        3 \npage table in kernel              1494K        1 \nshared memory                       16K        1 \n===========                     =======  ======= \nTOTAL                            440.5G     1798 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "9cef165dbd8674af604d544a4cdd983732f077d3",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 2105344,
+  "voucherInfos" : [{"originatorName":"SpringBoard","proximateName":"chronod","thread_id":185288}],
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "645197bf528fbf3c3af54105",
+      "factorPackIds" : [
+        "663e65b4a1526e1ca0e288a1"
+      ],
+      "deploymentId" : 240000002
+    },
+    {
+      "rolloutId" : "682ef9612c2ae30e2f38d3a4",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000006
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
+
+SCENE 1798918920.84 END REPORT
+    t =    15.19s Tear Down
+Test Case '-[ArdaneUITests.PromoVideoUITests testVideoPlanning]' passed (16.312 seconds).
+Test Suite 'PromoVideoUITests' passed at 2027-01-02 19:42:01.983.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.312 (16.327) seconds
+Test Suite 'ArdaneUITests.xctest' passed at 2027-01-02 19:42:01.989.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.312 (16.333) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 19:42:01.989.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.312 (16.335) seconds
+2027-01-02 19:42:02.685 xcodebuild[89563:221052] [MT] IDETestOperationsObserverDebug: 32.674 elapsed -- Testing started completed.
+2027-01-02 19:42:02.685 xcodebuild[89563:221052] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 19:42:02.685 xcodebuild[89563:221052] [MT] IDETestOperationsObserverDebug: 32.674 sec, +32.674 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/tessera/tessera/build/sim/Logs/Test/Test-Ardane-2027.01.02_19-41-29-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

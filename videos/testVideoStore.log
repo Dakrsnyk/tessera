@@ -1,0 +1,810 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Ardane.xcodeproj -scheme Ardane -configuration Debug -destination id=F852F897-E237-4900-A00E-504F5C61EED1 -derivedDataPath build/sim -testLanguage fr -testRegion CA "-only-testing:ArdaneUITests/PromoVideoUITests/testVideoStore" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    ONLY_ACTIVE_ARCH = YES
+
+2027-01-02 19:21:18.905406+0000 ArdaneUITests-Runner[59792:143431] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 19:21:32.726.
+Test Suite 'ArdaneUITests.xctest' started at 2027-01-02 19:21:32.729.
+Test Suite 'PromoVideoUITests' started at 2027-01-02 19:21:32.729.
+Test Case '-[ArdaneUITests.PromoVideoUITests testVideoStore]' started.
+    t =     0.01s Start Test at 2027-01-02 19:21:32.739
+objc[59792]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.379imd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x102f28310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.379imd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102f5c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.19s Set Up
+    t =     1.33s Open com.dakrsnyk.ardane
+    t =     1.33s     Launch com.dakrsnyk.ardane
+2027-01-02 19:21:37.715 xcodebuild[58259:139233] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2027-01-02 19:21:37.715 xcodebuild[58259:139233] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    32.31s         Setting up automation session
+    t =    40.34s         Wait for com.dakrsnyk.ardane to idle
+    t =    54.00s Pressing Home button
+    t =    55.66s Pressing Home button
+    t =    57.43s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    57.43s     Wait for com.apple.springboard to idle
+    t =    58.01s     Find the Application 'com.apple.springboard'
+    t =    58.33s     Check for interrupting elements affecting " " Application
+    t =    58.46s     Synthesize event
+    t =    58.47s         Find the Application 'com.apple.springboard'
+    t =    58.64s         Find the Application 'com.apple.springboard'
+    t =    58.72s         Find the Application 'com.apple.springboard'
+    t =    58.92s         Find the Application 'com.apple.springboard'
+    t =    59.06s         Find the Application 'com.apple.springboard'
+    t =    60.57s     Wait for com.apple.springboard to idle
+    t =    62.69s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =    62.69s     Wait for com.apple.springboard to idle
+    t =    62.70s     Find the Application 'com.apple.springboard'
+    t =    62.75s     Check for interrupting elements affecting " " Application
+    t =    62.81s     Synthesize event
+    t =    62.82s         Find the Application 'com.apple.springboard'
+    t =    62.84s         Find the Application 'com.apple.springboard'
+    t =    62.88s         Find the Application 'com.apple.springboard'
+    t =    64.87s     Wait for com.apple.springboard to idle
+    t =    64.87s Waiting 4.0s for Button (First Match) to exist
+    t =    65.91s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    65.91s         Checking existence of `Button (First Match)`
+    t =    66.00s Tap Button (First Match)
+    t =    66.00s     Wait for com.apple.springboard to idle
+    t =    66.00s     Find the Button (First Match)
+    t =    66.07s     Check for interrupting elements affecting "Add a Control" Button
+    t =    66.10s     Synthesize event
+    t =    67.06s     Wait for com.apple.springboard to idle
+    t =    67.63s Waiting 4.0s for SearchField (First Match) to exist
+    t =    68.64s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    68.65s         Checking existence of `SearchField (First Match)`
+    t =    68.77s Tap SearchField (First Match)
+    t =    68.77s     Wait for com.apple.springboard to idle
+    t =    68.79s     Find the SearchField (First Match)
+    t =    68.86s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =    69.16s     Synthesize event
+    t =    73.19s     Wait for com.apple.springboard to idle
+    t =    73.57s Type 'Ardane' into "Search Controls" SearchField
+    t =    73.57s     Wait for com.apple.springboard to idle
+    t =    73.58s     Find the "Search Controls" SearchField
+    t =    74.01s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =    74.19s     Synthesize event
+    t =    74.82s     Wait for com.apple.springboard to idle
+    t =    74.84s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =    75.92s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =    75.92s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917770.00 round 1: stopped 1, shown true
+    t =    77.27s Pressing Home button
+    t =    78.77s Pressing Home button
+    t =    80.28s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    80.28s     Wait for com.apple.springboard to idle
+    t =    80.29s     Find the Application 'com.apple.springboard'
+    t =    80.38s     Check for interrupting elements affecting " " Application
+    t =    80.54s     Synthesize event
+    t =    80.55s         Find the Application 'com.apple.springboard'
+    t =    80.60s         Find the Application 'com.apple.springboard'
+    t =    80.78s         Find the Application 'com.apple.springboard'
+    t =    80.81s         Find the Application 'com.apple.springboard'
+    t =    80.84s         Find the Application 'com.apple.springboard'
+    t =    82.29s     Wait for com.apple.springboard to idle
+    t =    83.31s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =    83.31s     Wait for com.apple.springboard to idle
+    t =    83.32s     Find the Application 'com.apple.springboard'
+    t =    83.36s     Check for interrupting elements affecting " " Application
+    t =    83.40s     Synthesize event
+    t =    83.41s         Find the Application 'com.apple.springboard'
+    t =    83.45s         Find the Application 'com.apple.springboard'
+    t =    83.48s         Find the Application 'com.apple.springboard'
+    t =    85.64s     Wait for com.apple.springboard to idle
+    t =    86.08s Waiting 4.0s for Button (First Match) to exist
+    t =    87.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    87.11s         Checking existence of `Button (First Match)`
+    t =    87.27s         Capturing element debug description
+    t =    88.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    88.16s         Checking existence of `Button (First Match)`
+    t =    88.24s         Capturing element debug description
+    t =    89.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    89.11s         Checking existence of `Button (First Match)`
+    t =    89.32s         Capturing element debug description
+    t =    90.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    90.11s         Checking existence of `Button (First Match)`
+    t =    90.22s         Capturing element debug description
+    t =    90.22s     Checking existence of `Button (First Match)`
+    t =    90.28s Collecting debug information to assist test failure triage
+    t =    90.29s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917783.18 round 2: MISSING Add a Control
+    t =    90.45s Pressing Home button
+    t =    91.94s Pressing Home button
+    t =    93.47s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    93.47s     Wait for com.apple.springboard to idle
+    t =    93.48s     Find the Application 'com.apple.springboard'
+    t =    93.52s     Check for interrupting elements affecting " " Application
+    t =    93.59s     Synthesize event
+    t =    93.60s         Find the Application 'com.apple.springboard'
+    t =    93.66s         Find the Application 'com.apple.springboard'
+    t =    93.72s         Find the Application 'com.apple.springboard'
+    t =    93.76s         Find the Application 'com.apple.springboard'
+    t =    93.80s         Find the Application 'com.apple.springboard'
+    t =    95.23s     Wait for com.apple.springboard to idle
+    t =    97.37s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =    97.38s     Wait for com.apple.springboard to idle
+    t =    97.38s     Find the Application 'com.apple.springboard'
+    t =    97.42s     Check for interrupting elements affecting " " Application
+    t =    97.47s     Synthesize event
+    t =    97.48s         Find the Application 'com.apple.springboard'
+    t =    97.53s         Find the Application 'com.apple.springboard'
+    t =    97.59s         Find the Application 'com.apple.springboard'
+    t =    99.50s     Wait for com.apple.springboard to idle
+    t =    99.52s Waiting 4.0s for Button (First Match) to exist
+    t =   100.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   100.56s         Checking existence of `Button (First Match)`
+    t =   100.62s Tap Button (First Match)
+    t =   100.62s     Wait for com.apple.springboard to idle
+    t =   100.63s     Find the Button (First Match)
+    t =   100.69s     Check for interrupting elements affecting "Add a Control" Button
+    t =   100.73s     Synthesize event
+    t =   101.41s     Wait for com.apple.springboard to idle
+    t =   101.72s Waiting 4.0s for SearchField (First Match) to exist
+    t =   102.72s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   102.72s         Checking existence of `SearchField (First Match)`
+    t =   102.77s Tap SearchField (First Match)
+    t =   102.77s     Wait for com.apple.springboard to idle
+    t =   102.77s     Find the SearchField (First Match)
+    t =   102.83s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   102.90s     Synthesize event
+    t =   103.82s     Wait for com.apple.springboard to idle
+    t =   104.23s Type 'Ardane' into "Search Controls" SearchField
+    t =   104.23s     Wait for com.apple.springboard to idle
+    t =   104.24s     Find the "Search Controls" SearchField
+    t =   104.43s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   104.54s     Synthesize event
+    t =   105.06s     Wait for com.apple.springboard to idle
+    t =   105.11s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   106.16s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   106.16s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917799.97 round 3: stopped 1, shown true
+    t =   107.24s Pressing Home button
+    t =   108.73s Pressing Home button
+    t =   110.22s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   110.22s     Wait for com.apple.springboard to idle
+    t =   110.29s     Find the Application 'com.apple.springboard'
+    t =   110.32s     Check for interrupting elements affecting " " Application
+    t =   110.36s     Synthesize event
+    t =   110.37s         Find the Application 'com.apple.springboard'
+    t =   110.40s         Find the Application 'com.apple.springboard'
+    t =   110.42s         Find the Application 'com.apple.springboard'
+    t =   110.44s         Find the Application 'com.apple.springboard'
+    t =   110.51s         Find the Application 'com.apple.springboard'
+    t =   111.97s     Wait for com.apple.springboard to idle
+    t =   112.99s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   112.99s     Wait for com.apple.springboard to idle
+    t =   112.99s     Find the Application 'com.apple.springboard'
+    t =   113.02s     Check for interrupting elements affecting " " Application
+    t =   113.06s     Synthesize event
+    t =   113.07s         Find the Application 'com.apple.springboard'
+    t =   113.09s         Find the Application 'com.apple.springboard'
+    t =   113.13s         Find the Application 'com.apple.springboard'
+    t =   115.09s     Wait for com.apple.springboard to idle
+    t =   115.49s Waiting 4.0s for Button (First Match) to exist
+    t =   116.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   116.56s         Checking existence of `Button (First Match)`
+    t =   116.65s         Capturing element debug description
+    t =   117.49s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   117.49s         Checking existence of `Button (First Match)`
+    t =   117.66s         Capturing element debug description
+    t =   118.49s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   118.49s         Checking existence of `Button (First Match)`
+    t =   118.57s         Capturing element debug description
+    t =   119.49s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   119.49s         Checking existence of `Button (First Match)`
+    t =   119.56s         Capturing element debug description
+    t =   119.56s     Checking existence of `Button (First Match)`
+    t =   119.62s Collecting debug information to assist test failure triage
+    t =   119.62s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917812.42 round 4: MISSING Add a Control
+    t =   119.69s Pressing Home button
+    t =   121.17s Pressing Home button
+    t =   122.65s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   122.66s     Wait for com.apple.springboard to idle
+    t =   122.68s     Find the Application 'com.apple.springboard'
+    t =   122.73s     Check for interrupting elements affecting " " Application
+    t =   122.77s     Synthesize event
+    t =   122.78s         Find the Application 'com.apple.springboard'
+    t =   122.80s         Find the Application 'com.apple.springboard'
+    t =   122.84s         Find the Application 'com.apple.springboard'
+    t =   122.87s         Find the Application 'com.apple.springboard'
+    t =   122.92s         Find the Application 'com.apple.springboard'
+    t =   124.36s     Wait for com.apple.springboard to idle
+    t =   126.50s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   126.50s     Wait for com.apple.springboard to idle
+    t =   126.50s     Find the Application 'com.apple.springboard'
+    t =   126.55s     Check for interrupting elements affecting " " Application
+    t =   126.59s     Synthesize event
+    t =   126.60s         Find the Application 'com.apple.springboard'
+    t =   126.63s         Find the Application 'com.apple.springboard'
+    t =   126.68s         Find the Application 'com.apple.springboard'
+    t =   128.56s     Wait for com.apple.springboard to idle
+    t =   128.56s Waiting 4.0s for Button (First Match) to exist
+    t =   129.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   129.62s         Checking existence of `Button (First Match)`
+    t =   129.66s Tap Button (First Match)
+    t =   129.66s     Wait for com.apple.springboard to idle
+    t =   129.67s     Find the Button (First Match)
+    t =   129.72s     Check for interrupting elements affecting "Add a Control" Button
+    t =   129.74s     Synthesize event
+    t =   130.15s     Wait for com.apple.springboard to idle
+    t =   130.60s Waiting 4.0s for SearchField (First Match) to exist
+    t =   131.62s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   131.62s         Checking existence of `SearchField (First Match)`
+    t =   131.72s Tap SearchField (First Match)
+    t =   131.72s     Wait for com.apple.springboard to idle
+    t =   131.73s     Find the SearchField (First Match)
+    t =   131.84s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   131.92s     Synthesize event
+    t =   132.65s     Wait for com.apple.springboard to idle
+    t =   133.05s Type 'Ardane' into "Search Controls" SearchField
+    t =   133.05s     Wait for com.apple.springboard to idle
+    t =   133.05s     Find the "Search Controls" SearchField
+    t =   133.24s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   133.32s     Synthesize event
+    t =   133.74s     Wait for com.apple.springboard to idle
+    t =   133.75s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   134.76s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   134.76s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917828.59 round 5: stopped 1, shown true
+    t =   135.86s Pressing Home button
+    t =   137.33s Pressing Home button
+    t =   138.82s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   138.82s     Wait for com.apple.springboard to idle
+    t =   138.84s     Find the Application 'com.apple.springboard'
+    t =   138.87s     Check for interrupting elements affecting " " Application
+    t =   138.90s     Synthesize event
+    t =   138.91s         Find the Application 'com.apple.springboard'
+    t =   138.93s         Find the Application 'com.apple.springboard'
+    t =   138.96s         Find the Application 'com.apple.springboard'
+    t =   138.97s         Find the Application 'com.apple.springboard'
+    t =   139.01s         Find the Application 'com.apple.springboard'
+    t =   140.44s     Wait for com.apple.springboard to idle
+    t =   141.45s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   141.45s     Wait for com.apple.springboard to idle
+    t =   141.46s     Find the Application 'com.apple.springboard'
+    t =   141.48s     Check for interrupting elements affecting " " Application
+    t =   141.52s     Synthesize event
+    t =   141.53s         Find the Application 'com.apple.springboard'
+    t =   141.56s         Find the Application 'com.apple.springboard'
+    t =   141.60s         Find the Application 'com.apple.springboard'
+    t =   143.60s     Wait for com.apple.springboard to idle
+    t =   144.02s Waiting 4.0s for Button (First Match) to exist
+    t =   145.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   145.02s         Checking existence of `Button (First Match)`
+    t =   145.11s         Capturing element debug description
+    t =   146.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   146.02s         Checking existence of `Button (First Match)`
+    t =   146.11s         Capturing element debug description
+    t =   147.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   147.02s         Checking existence of `Button (First Match)`
+    t =   147.10s         Capturing element debug description
+    t =   148.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   148.02s         Checking existence of `Button (First Match)`
+    t =   148.09s         Capturing element debug description
+    t =   148.09s     Checking existence of `Button (First Match)`
+    t =   148.17s Collecting debug information to assist test failure triage
+    t =   148.17s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917840.99 round 6: MISSING Add a Control
+    t =   148.26s Pressing Home button
+    t =   149.75s Pressing Home button
+    t =   151.25s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   151.25s     Wait for com.apple.springboard to idle
+    t =   151.26s     Find the Application 'com.apple.springboard'
+    t =   151.29s     Check for interrupting elements affecting " " Application
+    t =   151.33s     Synthesize event
+    t =   151.34s         Find the Application 'com.apple.springboard'
+    t =   151.37s         Find the Application 'com.apple.springboard'
+    t =   151.42s         Find the Application 'com.apple.springboard'
+    t =   151.45s         Find the Application 'com.apple.springboard'
+    t =   151.48s         Find the Application 'com.apple.springboard'
+    t =   152.90s     Wait for com.apple.springboard to idle
+    t =   155.03s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   155.03s     Wait for com.apple.springboard to idle
+    t =   155.04s     Find the Application 'com.apple.springboard'
+    t =   155.07s     Check for interrupting elements affecting " " Application
+    t =   155.12s     Synthesize event
+    t =   155.13s         Find the Application 'com.apple.springboard'
+    t =   155.16s         Find the Application 'com.apple.springboard'
+    t =   155.20s         Find the Application 'com.apple.springboard'
+    t =   157.08s     Wait for com.apple.springboard to idle
+    t =   157.09s Waiting 4.0s for Button (First Match) to exist
+    t =   158.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   158.09s         Checking existence of `Button (First Match)`
+    t =   158.13s Tap Button (First Match)
+    t =   158.13s     Wait for com.apple.springboard to idle
+    t =   158.13s     Find the Button (First Match)
+    t =   158.19s     Check for interrupting elements affecting "Add a Control" Button
+    t =   158.22s     Synthesize event
+    t =   158.62s     Wait for com.apple.springboard to idle
+    t =   159.12s Waiting 4.0s for SearchField (First Match) to exist
+    t =   160.16s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   160.16s         Checking existence of `SearchField (First Match)`
+    t =   160.22s Tap SearchField (First Match)
+    t =   160.22s     Wait for com.apple.springboard to idle
+    t =   160.22s     Find the SearchField (First Match)
+    t =   160.27s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   160.36s     Synthesize event
+    t =   161.13s     Wait for com.apple.springboard to idle
+    t =   161.46s Type 'Ardane' into "Search Controls" SearchField
+    t =   161.46s     Wait for com.apple.springboard to idle
+    t =   161.47s     Find the "Search Controls" SearchField
+    t =   161.65s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   161.73s     Synthesize event
+    t =   162.06s     Wait for com.apple.springboard to idle
+    t =   162.06s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   163.09s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   163.09s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917856.91 round 7: stopped 1, shown true
+    t =   164.19s Pressing Home button
+    t =   165.68s Pressing Home button
+    t =   167.17s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   167.17s     Wait for com.apple.springboard to idle
+    t =   167.18s     Find the Application 'com.apple.springboard'
+    t =   167.21s     Check for interrupting elements affecting " " Application
+    t =   167.25s     Synthesize event
+    t =   167.26s         Find the Application 'com.apple.springboard'
+    t =   167.28s         Find the Application 'com.apple.springboard'
+    t =   167.31s         Find the Application 'com.apple.springboard'
+    t =   167.34s         Find the Application 'com.apple.springboard'
+    t =   167.37s         Find the Application 'com.apple.springboard'
+    t =   168.79s     Wait for com.apple.springboard to idle
+    t =   169.81s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   169.81s     Wait for com.apple.springboard to idle
+    t =   169.82s     Find the Application 'com.apple.springboard'
+    t =   169.84s     Check for interrupting elements affecting " " Application
+    t =   169.87s     Synthesize event
+    t =   169.87s         Find the Application 'com.apple.springboard'
+    t =   169.90s         Find the Application 'com.apple.springboard'
+    t =   169.93s         Find the Application 'com.apple.springboard'
+    t =   171.94s     Wait for com.apple.springboard to idle
+    t =   172.34s Waiting 4.0s for Button (First Match) to exist
+    t =   173.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   173.40s         Checking existence of `Button (First Match)`
+    t =   173.50s         Capturing element debug description
+    t =   174.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   174.44s         Checking existence of `Button (First Match)`
+    t =   174.55s         Capturing element debug description
+    t =   175.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   175.40s         Checking existence of `Button (First Match)`
+    t =   175.53s         Capturing element debug description
+    t =   176.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   176.35s         Checking existence of `Button (First Match)`
+    t =   176.47s         Capturing element debug description
+    t =   176.48s     Checking existence of `Button (First Match)`
+    t =   176.58s Collecting debug information to assist test failure triage
+    t =   176.58s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917869.41 round 8: MISSING Add a Control
+    t =   176.68s Pressing Home button
+    t =   178.17s Pressing Home button
+    t =   179.67s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   179.67s     Wait for com.apple.springboard to idle
+    t =   179.67s     Find the Application 'com.apple.springboard'
+    t =   179.71s     Check for interrupting elements affecting " " Application
+    t =   179.76s     Synthesize event
+    t =   179.76s         Find the Application 'com.apple.springboard'
+    t =   179.79s         Find the Application 'com.apple.springboard'
+    t =   179.83s         Find the Application 'com.apple.springboard'
+    t =   179.86s         Find the Application 'com.apple.springboard'
+    t =   179.89s         Find the Application 'com.apple.springboard'
+    t =   181.33s     Wait for com.apple.springboard to idle
+    t =   183.46s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   183.46s     Wait for com.apple.springboard to idle
+    t =   183.47s     Find the Application 'com.apple.springboard'
+    t =   183.50s     Check for interrupting elements affecting " " Application
+    t =   183.54s     Synthesize event
+    t =   183.55s         Find the Application 'com.apple.springboard'
+    t =   183.58s         Find the Application 'com.apple.springboard'
+    t =   183.62s         Find the Application 'com.apple.springboard'
+    t =   185.51s     Wait for com.apple.springboard to idle
+    t =   185.51s Waiting 4.0s for Button (First Match) to exist
+    t =   186.59s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   186.59s         Checking existence of `Button (First Match)`
+    t =   186.65s Tap Button (First Match)
+    t =   186.65s     Wait for com.apple.springboard to idle
+    t =   186.66s     Find the Button (First Match)
+    t =   186.70s     Check for interrupting elements affecting "Add a Control" Button
+    t =   186.73s     Synthesize event
+    t =   187.22s     Wait for com.apple.springboard to idle
+    t =   187.68s Waiting 4.0s for SearchField (First Match) to exist
+    t =   188.70s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   188.70s         Checking existence of `SearchField (First Match)`
+    t =   188.76s Tap SearchField (First Match)
+    t =   188.76s     Wait for com.apple.springboard to idle
+    t =   188.76s     Find the SearchField (First Match)
+    t =   188.83s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   188.93s     Synthesize event
+    t =   189.66s     Wait for com.apple.springboard to idle
+    t =   190.10s Type 'Ardane' into "Search Controls" SearchField
+    t =   190.10s     Wait for com.apple.springboard to idle
+    t =   190.11s     Find the "Search Controls" SearchField
+    t =   190.34s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   190.45s     Synthesize event
+    t =   190.82s     Wait for com.apple.springboard to idle
+    t =   190.90s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   191.92s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   191.92s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917885.75 round 9: stopped 1, shown true
+    t =   193.03s Pressing Home button
+    t =   194.50s Pressing Home button
+    t =   195.99s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   195.99s     Wait for com.apple.springboard to idle
+    t =   196.01s     Find the Application 'com.apple.springboard'
+    t =   196.03s     Check for interrupting elements affecting " " Application
+    t =   196.05s     Synthesize event
+    t =   196.06s         Find the Application 'com.apple.springboard'
+    t =   196.07s         Find the Application 'com.apple.springboard'
+    t =   196.09s         Find the Application 'com.apple.springboard'
+    t =   196.12s         Find the Application 'com.apple.springboard'
+    t =   196.15s         Find the Application 'com.apple.springboard'
+    t =   197.58s     Wait for com.apple.springboard to idle
+    t =   198.58s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   198.59s     Wait for com.apple.springboard to idle
+    t =   198.59s     Find the Application 'com.apple.springboard'
+    t =   198.61s     Check for interrupting elements affecting " " Application
+    t =   198.64s     Synthesize event
+    t =   198.64s         Find the Application 'com.apple.springboard'
+    t =   198.67s         Find the Application 'com.apple.springboard'
+    t =   198.70s         Find the Application 'com.apple.springboard'
+    t =   200.63s     Wait for com.apple.springboard to idle
+    t =   201.10s Waiting 4.0s for Button (First Match) to exist
+    t =   202.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   202.13s         Checking existence of `Button (First Match)`
+    t =   202.22s         Capturing element debug description
+    t =   203.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   203.16s         Checking existence of `Button (First Match)`
+    t =   203.23s         Capturing element debug description
+    t =   204.12s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   204.12s         Checking existence of `Button (First Match)`
+    t =   204.20s         Capturing element debug description
+    t =   205.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   205.11s         Checking existence of `Button (First Match)`
+    t =   205.18s         Capturing element debug description
+    t =   205.18s     Checking existence of `Button (First Match)`
+    t =   205.26s Collecting debug information to assist test failure triage
+    t =   205.26s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917898.06 round 10: MISSING Add a Control
+    t =   205.33s Pressing Home button
+    t =   206.81s Pressing Home button
+    t =   208.30s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   208.30s     Wait for com.apple.springboard to idle
+    t =   208.31s     Find the Application 'com.apple.springboard'
+    t =   208.34s     Check for interrupting elements affecting " " Application
+    t =   208.37s     Synthesize event
+    t =   208.38s         Find the Application 'com.apple.springboard'
+    t =   208.41s         Find the Application 'com.apple.springboard'
+    t =   208.44s         Find the Application 'com.apple.springboard'
+    t =   208.47s         Find the Application 'com.apple.springboard'
+    t =   208.51s         Find the Application 'com.apple.springboard'
+    t =   210.00s     Wait for com.apple.springboard to idle
+    t =   212.14s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   212.14s     Wait for com.apple.springboard to idle
+    t =   212.14s     Find the Application 'com.apple.springboard'
+    t =   212.17s     Check for interrupting elements affecting " " Application
+    t =   212.20s     Synthesize event
+    t =   212.21s         Find the Application 'com.apple.springboard'
+    t =   212.24s         Find the Application 'com.apple.springboard'
+    t =   212.28s         Find the Application 'com.apple.springboard'
+    t =   214.18s     Wait for com.apple.springboard to idle
+    t =   214.18s Waiting 4.0s for Button (First Match) to exist
+    t =   215.19s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   215.19s         Checking existence of `Button (First Match)`
+    t =   215.24s Tap Button (First Match)
+    t =   215.24s     Wait for com.apple.springboard to idle
+    t =   215.24s     Find the Button (First Match)
+    t =   215.29s     Check for interrupting elements affecting "Add a Control" Button
+    t =   215.32s     Synthesize event
+    t =   215.74s     Wait for com.apple.springboard to idle
+    t =   216.24s Waiting 4.0s for SearchField (First Match) to exist
+    t =   217.27s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   217.27s         Checking existence of `SearchField (First Match)`
+    t =   217.32s Tap SearchField (First Match)
+    t =   217.32s     Wait for com.apple.springboard to idle
+    t =   217.32s     Find the SearchField (First Match)
+    t =   217.36s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   217.43s     Synthesize event
+    t =   218.16s     Wait for com.apple.springboard to idle
+    t =   218.59s Type 'Ardane' into "Search Controls" SearchField
+    t =   218.59s     Wait for com.apple.springboard to idle
+    t =   218.62s     Find the "Search Controls" SearchField
+    t =   218.79s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   218.91s     Synthesize event
+    t =   219.36s     Wait for com.apple.springboard to idle
+    t =   219.37s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   220.39s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   220.39s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917914.25 round 11: stopped 1, shown true
+    t =   221.52s Pressing Home button
+    t =   223.02s Pressing Home button
+    t =   224.51s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   224.51s     Wait for com.apple.springboard to idle
+    t =   224.52s     Find the Application 'com.apple.springboard'
+    t =   224.54s     Check for interrupting elements affecting " " Application
+    t =   224.57s     Synthesize event
+    t =   224.57s         Find the Application 'com.apple.springboard'
+    t =   224.59s         Find the Application 'com.apple.springboard'
+    t =   224.62s         Find the Application 'com.apple.springboard'
+    t =   224.65s         Find the Application 'com.apple.springboard'
+    t =   224.67s         Find the Application 'com.apple.springboard'
+    t =   226.09s     Wait for com.apple.springboard to idle
+    t =   227.10s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   227.10s     Wait for com.apple.springboard to idle
+    t =   227.10s     Find the Application 'com.apple.springboard'
+    t =   227.14s     Check for interrupting elements affecting " " Application
+    t =   227.19s     Synthesize event
+    t =   227.19s         Find the Application 'com.apple.springboard'
+    t =   227.21s         Find the Application 'com.apple.springboard'
+    t =   227.24s         Find the Application 'com.apple.springboard'
+    t =   229.17s     Wait for com.apple.springboard to idle
+    t =   229.62s Waiting 4.0s for Button (First Match) to exist
+    t =   230.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   230.66s         Checking existence of `Button (First Match)`
+    t =   230.75s         Capturing element debug description
+    t =   231.69s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   231.69s         Checking existence of `Button (First Match)`
+    t =   231.77s         Capturing element debug description
+    t =   232.69s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   232.69s         Checking existence of `Button (First Match)`
+    t =   232.77s         Capturing element debug description
+    t =   233.63s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   233.63s         Checking existence of `Button (First Match)`
+    t =   233.70s         Capturing element debug description
+    t =   233.71s     Checking existence of `Button (First Match)`
+    t =   233.79s Collecting debug information to assist test failure triage
+    t =   233.79s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917926.62 round 12: MISSING Add a Control
+    t =   233.89s Pressing Home button
+    t =   235.39s Pressing Home button
+    t =   236.89s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   236.89s     Wait for com.apple.springboard to idle
+    t =   236.90s     Find the Application 'com.apple.springboard'
+    t =   236.96s     Check for interrupting elements affecting " " Application
+    t =   236.99s     Synthesize event
+    t =   237.00s         Find the Application 'com.apple.springboard'
+    t =   237.02s         Find the Application 'com.apple.springboard'
+    t =   237.07s         Find the Application 'com.apple.springboard'
+    t =   237.14s         Find the Application 'com.apple.springboard'
+    t =   237.19s         Find the Application 'com.apple.springboard'
+    t =   238.63s     Wait for com.apple.springboard to idle
+    t =   240.77s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   240.78s     Wait for com.apple.springboard to idle
+    t =   240.78s     Find the Application 'com.apple.springboard'
+    t =   240.83s     Check for interrupting elements affecting " " Application
+    t =   240.87s     Synthesize event
+    t =   240.88s         Find the Application 'com.apple.springboard'
+    t =   240.91s         Find the Application 'com.apple.springboard'
+    t =   240.97s         Find the Application 'com.apple.springboard'
+    t =   242.86s     Wait for com.apple.springboard to idle
+    t =   242.87s Waiting 4.0s for Button (First Match) to exist
+    t =   243.92s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   243.93s         Checking existence of `Button (First Match)`
+    t =   243.97s Tap Button (First Match)
+    t =   243.97s     Wait for com.apple.springboard to idle
+    t =   243.97s     Find the Button (First Match)
+    t =   244.04s     Check for interrupting elements affecting "Add a Control" Button
+    t =   244.09s     Synthesize event
+    t =   244.80s     Wait for com.apple.springboard to idle
+    t =   245.13s Waiting 4.0s for SearchField (First Match) to exist
+    t =   246.14s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   246.14s         Checking existence of `SearchField (First Match)`
+    t =   246.21s Tap SearchField (First Match)
+    t =   246.21s     Wait for com.apple.springboard to idle
+    t =   246.22s     Find the SearchField (First Match)
+    t =   246.29s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   246.38s     Synthesize event
+    t =   247.09s     Wait for com.apple.springboard to idle
+    t =   247.53s Type 'Ardane' into "Search Controls" SearchField
+    t =   247.53s     Wait for com.apple.springboard to idle
+    t =   247.53s     Find the "Search Controls" SearchField
+    t =   247.71s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   247.80s     Synthesize event
+    t =   248.12s     Wait for com.apple.springboard to idle
+    t =   248.17s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   249.22s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   249.23s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917943.10 round 13: stopped 1, shown true
+    t =   250.37s Pressing Home button
+    t =   251.88s Pressing Home button
+    t =   253.40s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   253.40s     Wait for com.apple.springboard to idle
+    t =   253.41s     Find the Application 'com.apple.springboard'
+    t =   253.46s     Check for interrupting elements affecting " " Application
+    t =   253.50s     Synthesize event
+    t =   253.51s         Find the Application 'com.apple.springboard'
+    t =   253.53s         Find the Application 'com.apple.springboard'
+    t =   253.56s         Find the Application 'com.apple.springboard'
+    t =   253.58s         Find the Application 'com.apple.springboard'
+    t =   253.61s         Find the Application 'com.apple.springboard'
+    t =   255.05s     Wait for com.apple.springboard to idle
+    t =   256.06s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   256.06s     Wait for com.apple.springboard to idle
+    t =   256.06s     Find the Application 'com.apple.springboard'
+    t =   256.10s     Check for interrupting elements affecting " " Application
+    t =   256.14s     Synthesize event
+    t =   256.15s         Find the Application 'com.apple.springboard'
+    t =   256.17s         Find the Application 'com.apple.springboard'
+    t =   256.20s         Find the Application 'com.apple.springboard'
+    t =   258.26s     Wait for com.apple.springboard to idle
+    t =   258.73s Waiting 4.0s for Button (First Match) to exist
+    t =   259.76s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   259.76s         Checking existence of `Button (First Match)`
+    t =   259.85s         Capturing element debug description
+    t =   260.76s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   260.76s         Checking existence of `Button (First Match)`
+    t =   260.85s         Capturing element debug description
+    t =   261.76s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   261.76s         Checking existence of `Button (First Match)`
+    t =   261.81s         Capturing element debug description
+    t =   262.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   262.74s         Checking existence of `Button (First Match)`
+    t =   262.81s         Capturing element debug description
+    t =   262.81s     Checking existence of `Button (First Match)`
+    t =   262.87s Collecting debug information to assist test failure triage
+    t =   262.87s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917955.67 round 14: MISSING Add a Control
+    t =   262.95s Pressing Home button
+    t =   264.51s Pressing Home button
+    t =   266.01s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   266.02s     Wait for com.apple.springboard to idle
+    t =   266.03s     Find the Application 'com.apple.springboard'
+    t =   266.08s     Check for interrupting elements affecting " " Application
+    t =   266.11s     Synthesize event
+    t =   266.12s         Find the Application 'com.apple.springboard'
+    t =   266.16s         Find the Application 'com.apple.springboard'
+    t =   266.20s         Find the Application 'com.apple.springboard'
+    t =   266.25s         Find the Application 'com.apple.springboard'
+    t =   266.31s         Find the Application 'com.apple.springboard'
+    t =   267.75s     Wait for com.apple.springboard to idle
+    t =   269.90s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   269.90s     Wait for com.apple.springboard to idle
+    t =   269.91s     Find the Application 'com.apple.springboard'
+    t =   269.95s     Check for interrupting elements affecting " " Application
+    t =   269.99s     Synthesize event
+    t =   269.99s         Find the Application 'com.apple.springboard'
+    t =   270.02s         Find the Application 'com.apple.springboard'
+    t =   270.05s         Find the Application 'com.apple.springboard'
+    t =   271.94s     Wait for com.apple.springboard to idle
+    t =   271.95s Waiting 4.0s for Button (First Match) to exist
+    t =   273.01s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   273.01s         Checking existence of `Button (First Match)`
+    t =   273.08s Tap Button (First Match)
+    t =   273.08s     Wait for com.apple.springboard to idle
+    t =   273.08s     Find the Button (First Match)
+    t =   273.15s     Check for interrupting elements affecting "Add a Control" Button
+    t =   273.18s     Synthesize event
+    t =   273.66s     Wait for com.apple.springboard to idle
+    t =   274.11s Waiting 4.0s for SearchField (First Match) to exist
+    t =   275.14s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   275.14s         Checking existence of `SearchField (First Match)`
+    t =   275.23s Tap SearchField (First Match)
+    t =   275.23s     Wait for com.apple.springboard to idle
+    t =   275.23s     Find the SearchField (First Match)
+    t =   275.32s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   275.38s     Synthesize event
+    t =   276.01s     Wait for com.apple.springboard to idle
+    t =   276.40s Type 'Ardane' into "Search Controls" SearchField
+    t =   276.40s     Wait for com.apple.springboard to idle
+    t =   276.41s     Find the "Search Controls" SearchField
+    t =   276.52s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   276.58s     Synthesize event
+    t =   276.94s     Wait for com.apple.springboard to idle
+    t =   276.96s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   278.00s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   278.00s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798917971.81 round 15: stopped 1, shown true
+    t =   279.09s Pressing Home button
+    t =   280.56s Pressing Home button
+    t =   282.05s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   282.05s     Wait for com.apple.springboard to idle
+    t =   282.05s     Find the Application 'com.apple.springboard'
+    t =   282.07s     Check for interrupting elements affecting " " Application
+    t =   282.10s     Synthesize event
+    t =   282.10s         Find the Application 'com.apple.springboard'
+    t =   282.12s         Find the Application 'com.apple.springboard'
+    t =   282.14s         Find the Application 'com.apple.springboard'
+    t =   282.16s         Find the Application 'com.apple.springboard'
+    t =   282.18s         Find the Application 'com.apple.springboard'
+    t =   283.59s     Wait for com.apple.springboard to idle
+    t =   284.61s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   284.61s     Wait for com.apple.springboard to idle
+    t =   284.61s     Find the Application 'com.apple.springboard'
+    t =   284.64s     Check for interrupting elements affecting " " Application
+    t =   284.67s     Synthesize event
+    t =   284.67s         Find the Application 'com.apple.springboard'
+    t =   284.70s         Find the Application 'com.apple.springboard'
+    t =   284.72s         Find the Application 'com.apple.springboard'
+    t =   286.64s     Wait for com.apple.springboard to idle
+    t =   287.06s Waiting 4.0s for Button (First Match) to exist
+    t =   288.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   288.09s         Checking existence of `Button (First Match)`
+    t =   288.19s         Capturing element debug description
+    t =   289.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   289.09s         Checking existence of `Button (First Match)`
+    t =   289.15s         Capturing element debug description
+    t =   290.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   290.09s         Checking existence of `Button (First Match)`
+    t =   290.19s         Capturing element debug description
+    t =   291.06s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   291.06s         Checking existence of `Button (First Match)`
+    t =   291.17s         Capturing element debug description
+    t =   291.17s     Checking existence of `Button (First Match)`
+    t =   291.26s Collecting debug information to assist test failure triage
+    t =   291.26s     Requesting snapshot of accessibility hierarchy for app with pid 1919
+SCENE 1798917984.05 round 16: MISSING Add a Control
+    t =   291.32s Pressing Home button
+    t =   292.82s Pressing Home button
+    t =   294.32s Press Application 'com.apple.springboard'[0.90, 0.01] for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.90, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   294.33s     Wait for com.apple.springboard to idle
+    t =   294.33s     Find the Application 'com.apple.springboard'
+    t =   294.38s     Check for interrupting elements affecting " " Application
+    t =   294.42s     Synthesize event
+    t =   294.43s         Find the Application 'com.apple.springboard'
+    t =   294.46s         Find the Application 'com.apple.springboard'
+    t =   294.50s         Find the Application 'com.apple.springboard'
+    t =   294.54s         Find the Application 'com.apple.springboard'
+    t =   294.58s         Find the Application 'com.apple.springboard'
+    t =   296.01s     Wait for com.apple.springboard to idle
+    t =   298.16s Press Application 'com.apple.springboard'[0.50, 0.90] for 1.6 seconds
+    t =   298.16s     Wait for com.apple.springboard to idle
+    t =   298.16s     Find the Application 'com.apple.springboard'
+    t =   298.21s     Check for interrupting elements affecting " " Application
+    t =   298.27s     Synthesize event
+    t =   298.28s         Find the Application 'com.apple.springboard'
+    t =   298.32s         Find the Application 'com.apple.springboard'
+    t =   298.36s         Find the Application 'com.apple.springboard'
+    t =   300.30s     Wait for com.apple.springboard to idle
+    t =   300.31s Waiting 4.0s for Button (First Match) to exist
+    t =   301.34s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   301.35s         Checking existence of `Button (First Match)`
+    t =   301.41s Tap Button (First Match)
+    t =   301.41s     Wait for com.apple.springboard to idle
+    t =   301.42s     Find the Button (First Match)
+    t =   301.47s     Check for interrupting elements affecting "Add a Control" Button
+    t =   301.52s     Synthesize event
+    t =   302.15s     Wait for com.apple.springboard to idle
+    t =   302.64s Waiting 4.0s for SearchField (First Match) to exist
+    t =   303.65s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   303.65s         Checking existence of `SearchField (First Match)`
+    t =   303.77s Tap SearchField (First Match)
+    t =   303.77s     Wait for com.apple.springboard to idle
+    t =   303.78s     Find the SearchField (First Match)
+    t =   303.98s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   304.11s     Synthesize event
+    t =   305.05s     Wait for com.apple.springboard to idle
+    t =   305.36s Type 'Ardane' into "Search Controls" SearchField
+    t =   305.37s     Wait for com.apple.springboard to idle
+    t =   305.42s     Find the "Search Controls" SearchField
+    t =   305.63s     Check for interrupting elements affecting "Search Controls" SearchField
+    t =   305.70s     Synthesize event
+    t =   306.19s     Wait for com.apple.springboard to idle
+    t =   306.20s Waiting 5.0s for "tessera.control.scan-food" Button to exist
+    t =   307.24s     Checking `Expect predicate `existsNoRetry == 1` for object "tessera.control.scan-food" Button`
+    t =   307.24s         Checking existence of `"tessera.control.scan-food" Button`
+SCENE 1798918001.10 round 17: stopped 1, shown true
+SCENE 1798918001.10 rounds 17, control shown 9
+    t =   308.37s Pressing Home button
+    t =   309.90s Pressing Home button
+    t =   311.42s Tear Down
+<unknown>:0: error: -[ArdaneUITests.PromoVideoUITests testVideoStore] : Critical process ArdaneWidgets crashed in closure #1 in ScanFoodControl.body.getter
+Test Case '-[ArdaneUITests.PromoVideoUITests testVideoStore]' failed (505.655 seconds).
+Test Suite 'PromoVideoUITests' failed at 2027-01-02 19:29:58.395.
+	 Executed 1 test, with 1 failure (0 unexpected) in 505.655 (505.666) seconds
+Test Suite 'ArdaneUITests.xctest' failed at 2027-01-02 19:29:58.398.
+	 Executed 1 test, with 1 failure (0 unexpected) in 505.655 (505.669) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 19:29:58.398.
+	 Executed 1 test, with 1 failure (0 unexpected) in 505.655 (505.673) seconds
+2027-01-02 19:31:40.883 xcodebuild[58259:139233] [MT] IDETestOperationsObserverDebug: 675.198 elapsed -- Testing started completed.
+2027-01-02 19:31:40.885 xcodebuild[58259:139233] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 19:31:40.885 xcodebuild[58259:139233] [MT] IDETestOperationsObserverDebug: 675.198 sec, +675.198 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/tessera/tessera/build/sim/Logs/Test/Test-Ardane-2027.01.02_19-20-24-+0000.xcresult
+
+Failing tests:
+	PromoVideoUITests.testVideoStore()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,235 @@
+Application, 0x103e7dfe0, pid: 92967, label: 'Ardane' <App element pid: 92967>
+  Window (Main), 0x103e9bfc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4453789008.4>
+    Other, 0x103e9a620, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4452323680.5>
+      Other, 0x103e9a740, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4452366144.7>
+        Other, 0x103ea60f0, {{-402.0, -874.0}, {1206.0, 2622.0}} <AX element pid: 92967, elementOrHash.elementID: 4450547136.570>
+        Other, 0x103e868c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4453388880.11>
+          Other, 0x103e9a860, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662565632.13>
+            Other, 0x103e9a980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4450357184.15>
+              Other, 0x103e7bac0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4450365632.17>
+                Other, 0x103e7bbe0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4450596640.20>
+                  Other, 0x103e7bd00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4450373344.24>
+                    Other, 0x103e7be20, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662687392.30>
+                      Other, 0x103e80250, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4661544720.39>
+                        Other, 0x103e80370, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662801264.48>
+                          Other, 0x103e80490, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662803600.59>
+                            Other, 0x103e805b0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662844720.84>
+                              Other, 0x103e806d0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4450868384.96>
+                                Other, 0x103e89060, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4948479648.115>
+                                  Other, 0x103e89180, {{-245.5, -205.0}, {828.6, 1282.2}} <AX element pid: 92967, elementOrHash.elementID: 4661327088.149>
+                                  ScrollView, 0x103e892a0, {{0.0, 0.0}, {402.3, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4459829248.150>
+                                    Other, 0x103e893c0, {{0.0, 0.0}, {402.3, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662789984.160>
+                                      Other, 0x103e894e0, {{0.0, 726.2}, {402.3, 147.8}} <AX element pid: 92967, elementOrHash.elementID: 4663387248.169>
+                                    Other, 0x103e89600, {{0.0, 0.0}, {402.3, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662789568.161>
+                                      Other, 0x103e89720, {{0.0, 726.2}, {402.3, 147.8}} <AX element pid: 92967, elementOrHash.elementID: 4663425488.170>
+                                        Image, 0x103e89840, {{-120.0, 731.0}, {642.3, 286.0}}, identifier: 'AdditionalDimmingOverlay' <AX element pid: 92967, elementOrHash.elementID: 4663627632.198>
+                                        Other, 0x103e89960, {{0.0, 726.2}, {402.3, 147.8}} <AX element pid: 92967, elementOrHash.elementID: 4663649616.199>
+                                          Other, 0x103e89a80, {{0.0, 726.2}, {402.3, 147.8}} <AX element pid: 92967, elementOrHash.elementID: 4663474848.235>
+                                        Other, 0x103e89ba0, {{0.0, 726.2}, {402.3, 147.8}} <AX element pid: 92967, elementOrHash.elementID: 4663619376.200>
+                                          Other, 0x103e89cc0, {{0.0, 726.2}, {402.3, 147.8}} <AX element pid: 92967, elementOrHash.elementID: 4663386016.236>
+                                          Other, 0x103e89de0, {{0.0, 726.2}, {402.3, 147.8}} <AX element pid: 92967, elementOrHash.elementID: 4663181600.237>
+                                    Other, 0x103e89f00, {{0.0, 62.0}, {402.2, 1505.3}} <AX element pid: 92967, elementOrHash.elementID: 4662788800.162>
+                                      StaticText, 0x103e8a020, {{38.0, 80.0}, {135.7, 18.0}}, identifier: 'home-date', label: 'Jeudi 31 décembre' <AX element pid: 92967, elementOrHash.elementID: 4948365152.171>
+                                      Button, 0x103e8a140, {{341.5, 71.0}, {36.0, 36.0}}, label: 'Profil et réglages' <AX element pid: 92967, elementOrHash.elementID: 4948367712.172>
+                                        StaticText, 0x103e8a260, {{341.5, 71.0}, {36.0, 36.0}}, label: 'M' <AX element pid: 92967, elementOrHash.elementID: 4948366608.201>
+                                      Other, 0x103e8a380, {{20.0, 130.0}, {362.5, 1162.3}}, identifier: 'daily-section' <AX element pid: 92967, elementOrHash.elementID: 4948453648.173>
+                                        StaticText, 0x103e8a4a0, {{20.0, 130.0}, {116.0, 14.3}}, label: 'MON QUOTIDIEN' <AX element pid: 92967, elementOrHash.elementID: 4948369440.202>
+                                        StaticText, 0x103e8a5c0, {{20.0, 146.4}, {140.0, 40.7}}, identifier: 'daily-title', label: 'Ta soirée' <AX element pid: 92967, elementOrHash.elementID: 4948369872.203>
+                                        Other, 0x103e8a6e0, {{20.2, 199.0}, {362.3, 94.3}} <AX element pid: 92967, elementOrHash.elementID: 4948378768.204>
+                                          Button, 0x103e8a800, {{20.2, 199.0}, {362.3, 94.3}}, identifier: 'daily-empty-nutrition', label: 'Nutrition, Donne ton objectif calorique ou scanne un repas : tes calories du jour apparaîtront ici., Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948376800.238>
+                                            Image, 0x103e8a920, {{45.8, 237.3}, {10.7, 17.7}}, identifier: 'fork.knife', label: 'Nourriture' <AX element pid: 92967, elementOrHash.elementID: 4948371328.295>
+                                            StaticText, 0x103e8aa40, {{80.2, 213.0}, {63.0, 18.0}}, label: 'Nutrition' <AX element pid: 92967, elementOrHash.elementID: 4948371760.296>
+                                            StaticText, 0x103e8ab60, {{80.2, 233.0}, {178.0, 46.3}}, label: 'Donne ton objectif calorique ou scanne un repas : tes calories du jour apparaîtront ici.' <AX element pid: 92967, elementOrHash.elementID: 4948372544.297>
+                                            StaticText, 0x103e8ac80, {{302.2, 237.2}, {52.3, 18.0}}, label: 'Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948373328.298>
+                                        Other, 0x103e8ada0, {{20.2, 305.3}, {362.3, 78.3}} <AX element pid: 92967, elementOrHash.elementID: 4948385920.205>
+                                          Button, 0x103e8aec0, {{20.2, 305.3}, {362.3, 78.3}}, identifier: 'daily-empty-workout', label: 'Fitness, Crée ton programme : ta séance du jour apparaîtra ici., Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948383952.239>
+                                            Image, 0x103e8afe0, {{41.2, 338.7}, {20.3, 11.7}}, identifier: 'dumbbell.fill', label: 'dumbbell.fill' <AX element pid: 92967, elementOrHash.elementID: 4948379200.299>
+                                            StaticText, 0x103e8b100, {{80.2, 319.3}, {51.7, 18.0}}, label: 'Fitness' <AX element pid: 92967, elementOrHash.elementID: 4948379632.300>
+                                            StaticText, 0x103e8b220, {{80.2, 339.3}, {163.7, 30.3}}, label: 'Crée ton programme : ta séance du jour apparaîtra ici.' <AX element pid: 92967, elementOrHash.elementID: 4948380064.301>
+                                            StaticText, 0x103e8b340, {{302.2, 335.5}, {52.3, 18.0}}, label: 'Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948380832.302>
+                                        Other, 0x103e8b460, {{20.2, 395.7}, {362.3, 425.0}}, identifier: 'daily-planning' <AX element pid: 92967, elementOrHash.elementID: 4948416608.206>
+                                          Image, 0x103e8b580, {{40.2, 417.7}, {21.0, 14.0}}, identifier: 'calendar.day.timeline.left', label: 'calendar.day.timeline.left' <AX element pid: 92967, elementOrHash.elementID: 4948386352.240>
+                                          StaticText, 0x103e8b6a0, {{72.2, 415.7}, {62.0, 18.0}}, label: 'Planning' <AX element pid: 92967, elementOrHash.elementID: 4948387024.241>
+                                          Button, 0x103e8b7c0, {{34.2, 447.7}, {334.3, 335.3}}, identifier: 'daily-planning-week', label: 'Planning', value: Rien de prévu cett... <AX element pid: 92967, elementOrHash.elementID: 4948411520.242>
+                                            StaticText, 0x103e8b8e0, {{34.2, 447.7}, {198.7, 18.0}}, label: 'Rien de prévu cette semaine.' <AX element pid: 92967, elementOrHash.elementID: 4948387456.303>
+                                            Other, 0x103e8ba00, {{34.2, 473.7}, {334.3, 279.3}}, identifier: 'week-timetable' <AX element pid: 92967, elementOrHash.elementID: 4948406784.304>
+                                              StaticText, 0x103e8bb20, {{82.2, 473.7}, {6.7, 13.3}}, label: 'L' <AX element pid: 92967, elementOrHash.elementID: 4948387888.451>
+                                              StaticText, 0x103e8bc40, {{75.2, 494.3}, {20.7, 19.3}}, label: '28' <AX element pid: 92967, elementOrHash.elementID: 4948388320.452>
+                                              StaticText, 0x103e99b90, {{124.3, 473.7}, {10.0, 13.3}}, label: 'M' <AX element pid: 92967, elementOrHash.elementID: 4948388752.453>
+                                              StaticText, 0x103e99cb0, {{119.0, 494.3}, {20.7, 19.3}}, label: '29' <AX element pid: 92967, elementOrHash.elementID: 4948389536.454>
+                                              StaticText, 0x103e99dd0, {{168.1, 473.7}, {10.0, 13.3}}, label: 'M' <AX element pid: 92967, elementOrHash.elementID: 4948390320.455>
+                                              StaticText, 0x103e99ef0, {{162.7, 494.3}, {20.7, 19.3}}, label: '30' <AX element pid: 92967, elementOrHash.elementID: 4948391104.456>
+                                              StaticText, 0x103e9a010, {{213.5, 473.7}, {6.7, 13.3}}, label: 'J' <AX element pid: 92967, elementOrHash.elementID: 4948391888.457>
+                                              StaticText, 0x103e933e0, {{206.5, 494.3}, {20.7, 19.3}}, label: '31' <AX element pid: 92967, elementOrHash.elementID: 4948392672.458>
+                                              StaticText, 0x103e93500, {{256.6, 473.7}, {8.0, 13.3}}, label: 'V' <AX element pid: 92967, elementOrHash.elementID: 4948393456.459>
+                                              StaticText, 0x103e93620, {{255.4, 494.3}, {10.3, 19.3}}, label: '1' <AX element pid: 92967, elementOrHash.elementID: 4948394240.460>
+                                              StaticText, 0x103e93740, {{300.5, 473.7}, {7.7, 13.3}}, label: 'S' <AX element pid: 92967, elementOrHash.elementID: 4948395024.461>
+                                              StaticText, 0x103e93860, {{299.2, 494.3}, {10.3, 19.3}}, label: '2' <AX element pid: 92967, elementOrHash.elementID: 4948395808.462>
+                                              StaticText, 0x103e93980, {{344.0, 473.7}, {8.3, 13.3}}, label: 'D' <AX element pid: 92967, elementOrHash.elementID: 4948396592.463>
+                                              StaticText, 0x103e93aa0, {{343.0, 494.3}, {10.3, 19.3}}, label: '3' <AX element pid: 92967, elementOrHash.elementID: 4948397376.464>
+                                              StaticText, 0x103e93bc0, {{51.5, 521.0}, {6.7, 12.0}}, label: '8' <AX element pid: 92967, elementOrHash.elementID: 4948398160.465>
+                                              StaticText, 0x103e93ce0, {{51.5, 543.0}, {6.7, 12.0}}, label: '9' <AX element pid: 92967, elementOrHash.elementID: 4948398944.466>
+                                              StaticText, 0x103e93e00, {{44.8, 565.0}, {13.3, 12.0}}, label: '10' <AX element pid: 92967, elementOrHash.elementID: 4948399728.467>
+                                              StaticText, 0x103e93f20, {{44.8, 587.0}, {13.3, 12.0}}, label: '11' <AX element pid: 92967, elementOrHash.elementID: 4948400512.468>
+                                              StaticText, 0x103e86f60, {{44.8, 609.0}, {13.3, 12.0}}, label: '12' <AX element pid: 92967, elementOrHash.elementID: 4948401296.469>
+                                              StaticText, 0x103e87080, {{44.8, 631.0}, {13.3, 12.0}}, label: '13' <AX element pid: 92967, elementOrHash.elementID: 4948402080.470>
+                                              StaticText, 0x103e871a0, {{44.8, 653.0}, {13.3, 12.0}}, label: '14' <AX element pid: 92967, elementOrHash.elementID: 4948402864.471>
+                                              StaticText, 0x103e872c0, {{44.8, 675.0}, {13.3, 12.0}}, label: '15' <AX element pid: 92967, elementOrHash.elementID: 4948403648.472>
+                                              StaticText, 0x103e873e0, {{44.8, 697.0}, {13.3, 12.0}}, label: '16' <AX element pid: 92967, elementOrHash.elementID: 4948404432.473>
+                                              StaticText, 0x103e87500, {{44.8, 719.0}, {13.3, 12.0}}, label: '17' <AX element pid: 92967, elementOrHash.elementID: 4948405216.474>
+                                              StaticText, 0x103e87620, {{44.8, 741.0}, {13.3, 12.0}}, label: '18' <AX element pid: 92967, elementOrHash.elementID: 4948406000.475>
+                                            StaticText, 0x103e945c0, {{34.2, 761.8}, {99.0, 14.3}}, label: 'Toute la semaine' <AX element pid: 92967, elementOrHash.elementID: 4948408080.305>
+                                            Image, 0x103e946e0, {{138.2, 764.0}, {6.0, 10.0}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 92967, elementOrHash.elementID: 4948409392.306>
+                                          Button, 0x103e94800, {{35.5, 791.0}, {169.3, 14.7}}, identifier: 'daily-planning-calendar', label: 'Relier le calendrier Apple' <AX element pid: 92967, elementOrHash.elementID: 4948415040.243>
+                                            Image, 0x103e96a20, {{35.5, 792.7}, {15.3, 13.0}}, identifier: 'calendar.badge.plus', label: 'Ajouter Au Calendrier' <AX element pid: 92967, elementOrHash.elementID: 4948413504.307>
+                                            StaticText, 0x103e96b40, {{35.5, 791.0}, {169.3, 14.7}}, label: 'Relier le calendrier Apple' <AX element pid: 92967, elementOrHash.elementID: 4948414608.308>
+                                        Other, 0x103e96c60, {{20.2, 832.7}, {362.3, 78.3}} <AX element pid: 92967, elementOrHash.elementID: 4948423360.207>
+                                          Button, 0x103e96d80, {{20.2, 832.7}, {362.3, 78.3}}, identifier: 'daily-empty-habits', label: 'Habitudes, Ajoute une habitude à suivre chaque jour., Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948421840.244>
+                                            Image, 0x103e96ea0, {{42.8, 864.7}, {16.7, 14.3}}, identifier: 'repeat', label: 'Récurrence 1' <AX element pid: 92967, elementOrHash.elementID: 4948417040.309>
+                                            StaticText, 0x103e96fc0, {{80.2, 846.7}, {73.7, 18.0}}, label: 'Habitudes' <AX element pid: 92967, elementOrHash.elementID: 4948417472.310>
+                                            StaticText, 0x103e970e0, {{80.2, 866.7}, {164.3, 30.3}}, label: 'Ajoute une habitude à suivre chaque jour.' <AX element pid: 92967, elementOrHash.elementID: 4948417936.311>
+                                            StaticText, 0x103e97200, {{302.2, 862.8}, {52.3, 18.0}}, label: 'Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948418368.312>
+                                        Other, 0x103e97320, {{20.2, 923.0}, {362.3, 119.0}}, identifier: 'daily-reminders' <AX element pid: 92967, elementOrHash.elementID: 4948430240.208>
+                                          Image, 0x103e97440, {{40.5, 944.3}, {17.3, 15.3}}, identifier: 'checklist', label: 'checklist' <AX element pid: 92967, elementOrHash.elementID: 4948425008.245>
+                                          StaticText, 0x103e97560, {{72.2, 943.0}, {114.7, 18.0}}, label: 'À ne pas oublier' <AX element pid: 92967, elementOrHash.elementID: 4948425680.246>
+                                          StaticText, 0x103e97680, {{34.2, 975.0}, {94.0, 18.0}}, label: 'Aucune tâche' <AX element pid: 92967, elementOrHash.elementID: 4948426112.247>
+                                          TextField, 0x103e977a0, {{34.2, 1003.0}, {267.0, 22.0}}, identifier: 'daily-quick-task-field', placeholderValue: 'Ajouter une tâche' <AX element pid: 92967, elementOrHash.elementID: 4458094592.248>
+                                          Button, 0x103e978c0, {{310.8, 1004.0}, {20.0, 20.0}}, identifier: 'daily-quick-task-add', label: 'Ajouter une tâche', Disabled <AX element pid: 92967, elementOrHash.elementID: 4948428000.249>
+                                          Button, 0x103e95690, {{336.5, 996.0}, {36.0, 36.0}}, identifier: 'daily-all-tasks', label: 'Mes tâches' <AX element pid: 92967, elementOrHash.elementID: 4948428432.250>
+                                        Other, 0x103e957b0, {{20.2, 1054.0}, {175.3, 162.3}} <AX element pid: 92967, elementOrHash.elementID: 4948438784.209>
+                                          Button, 0x103e958d0, {{20.2, 1054.0}, {175.3, 162.3}}, identifier: 'daily-empty-budget', label: 'Budget, Donne ton budget du mois pour voir ce qu'il te reste chaque jour., Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948436816.251>
+                                            Image, 0x103e959f0, {{40.5, 1076.3}, {15.3, 11.3}}, identifier: 'creditcard.fill', label: 'Carte' <AX element pid: 92967, elementOrHash.elementID: 4948431344.313>
+                                            StaticText, 0x103e95b10, {{70.2, 1073.0}, {52.0, 18.0}}, label: 'Budget' <AX element pid: 92967, elementOrHash.elementID: 4948431776.314>
+                                            StaticText, 0x103e95c30, {{34.2, 1104.0}, {142.7, 46.3}}, label: 'Donne ton budget du mois pour voir ce qu'il te reste chaque jour.' <AX element pid: 92967, elementOrHash.elementID: 4948432560.315>
+                                            StaticText, 0x103e95d50, {{81.6, 1175.3}, {52.3, 18.0}}, label: 'Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4948433344.316>
+                                        Other, 0x103e95e70, {{207.2, 1054.0}, {175.3, 162.3}} <AX element pid: 92967, elementOrHash.elementID: 4948422736.210>
+                                          Button, 0x103e95f90, {{207.2, 1054.0}, {175.3, 162.3}}, identifier: 'daily-app-business', label: 'Business, 14 431 $ ce mois, Bénéfice, 11 102 $, Commandes, 180' <AX element pid: 92967, elementOrHash.elementID: 4948450048.252>
+                                            Image, 0x103e960b0, {{227.5, 1075.7}, {17.7, 15.0}}, identifier: 'briefcase.fill', label: 'Porte-Documents' <AX element pid: 92967, elementOrHash.elementID: 4948439216.317>
+                                            StaticText, 0x103e961d0, {{259.2, 1074.0}, {64.3, 18.0}}, label: 'Business' <AX element pid: 92967, elementOrHash.elementID: 4948439888.318>
+                                            Image, 0x103e962f0, {{361.2, 1077.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 92967, elementOrHash.elementID: 4948440320.319>
+                                            StaticText, 0x103e96410, {{221.2, 1106.0}, {133.0, 20.3}}, label: '14 431 $ ce mois' <AX element pid: 92967, elementOrHash.elementID: 4948440752.320>
+                                            StaticText, 0x103e96530, {{221.2, 1136.3}, {60.0, 18.0}}, label: 'Bénéfice' <AX element pid: 92967, elementOrHash.elementID: 4948441536.321>
+                                            StaticText, 0x103e96650, {{310.7, 1136.3}, {57.7, 18.0}}, label: '11 102 $' <AX element pid: 92967, elementOrHash.elementID: 4948442320.322>
+                                            StaticText, 0x103e90bf0, {{221.2, 1159.3}, {86.3, 18.0}}, label: 'Commandes' <AX element pid: 92967, elementOrHash.elementID: 4948443104.323>
+                                            StaticText, 0x103e90d10, {{341.3, 1159.3}, {27.0, 18.0}}, label: '180' <AX element pid: 92967, elementOrHash.elementID: 4948443888.324>
+                                        Button, 0x103e90e30, {{20.2, 1228.3}, {362.3, 64.0}}, identifier: 'daily-add-category', label: 'Ajouter une catégorie' <AX element pid: 92967, elementOrHash.elementID: 4948452752.211>
+                                      Other, 0x103e90f50, {{200.8, 814.3}, {1.0, 1.0}} <AX element pid: 92967, elementOrHash.elementID: 4451020208.174>
+                                      StaticText, 0x103e91070, {{20.0, 1322.3}, {138.0, 20.3}}, label: 'Mes informations' <AX element pid: 92967, elementOrHash.elementID: 4948454768.175>
+                                      Button, 0x103e91190, {{321.5, 1324.3}, {61.0, 18.0}}, label: 'Tout voir : Mes informations' <AX element pid: 92967, elementOrHash.elementID: 4948455872.176>
+                                      Button, 0x103e912b0, {{36.2, 1370.7}, {330.3, 56.0}}, identifier: 'home-info', label: '1 sur 10 renseignées, Complète ton profil, Il manque : objectif calorique, objectifs de macros…' <AX element pid: 92967, elementOrHash.elementID: 4948461152.177>
+                                        Other, 0x103e913d0, {{36.2, 1370.7}, {56.0, 56.0}}, label: '1 sur 10 renseignées' <AX element pid: 92967, elementOrHash.elementID: 4948457408.212>
+                                          StaticText, 0x103e97f70, {{50.0, 1391.5}, {28.3, 14.3}}, label: '1/10' <AX element pid: 92967, elementOrHash.elementID: 4948456976.253>
+                                        StaticText, 0x103e98090, {{106.2, 1373.0}, {137.7, 18.0}}, label: 'Complète ton profil' <AX element pid: 92967, elementOrHash.elementID: 4948458512.213>
+                                        StaticText, 0x103e981b0, {{106.2, 1394.0}, {222.7, 30.3}}, label: 'Il manque : objectif calorique, objectifs de macros…' <AX element pid: 92967, elementOrHash.elementID: 4948458944.214>
+                                        Image, 0x103e982d0, {{359.2, 1393.3}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 92967, elementOrHash.elementID: 4948459376.215>
+                                      ScrollView, 0x103e983f0, {{36.0, 1440.7}, {330.3, 78.7}} <AX element pid: 92967, elementOrHash.elementID: 4459596288.178>
+                                        Other, 0x103e98510, {{36.0, 1440.7}, {412.0, 78.7}} <AX element pid: 92967, elementOrHash.elementID: 4662780352.216>
+                                          Button, 0x103e98630, {{40.8, 1440.7}, {66.7, 78.7}}, identifier: 'info-nutrition', label: 'Nutrition, À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948463616.254>
+                                            Image, 0x103e98750, {{68.5, 1452.3}, {11.7, 19.0}}, identifier: 'fork.knife', label: 'Nourriture' <AX element pid: 92967, elementOrHash.elementID: 4948462048.325>
+                                            StaticText, 0x103e98870, {{50.0, 1487.7}, {48.3, 13.3}}, label: 'Nutrition' <AX element pid: 92967, elementOrHash.elementID: 4948462480.326>
+                                            StaticText, 0x103e98990, {{40.8, 1506.0}, {66.7, 13.3}}, label: 'À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948463184.327>
+                                          Button, 0x103e98ab0, {{124.8, 1440.7}, {66.7, 78.7}}, identifier: 'info-fitness', label: 'Fitness, À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948466176.255>
+                                            Image, 0x103e98bd0, {{147.5, 1455.7}, {21.7, 12.3}}, identifier: 'dumbbell.fill', label: 'dumbbell.fill' <AX element pid: 92967, elementOrHash.elementID: 4948464512.328>
+                                            StaticText, 0x103e98cf0, {{138.3, 1487.7}, {39.7, 13.3}}, label: 'Fitness' <AX element pid: 92967, elementOrHash.elementID: 4948464944.329>
+                                            StaticText, 0x103e98e10, {{124.8, 1506.0}, {66.7, 13.3}}, label: 'À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948465376.330>
+                                          Button, 0x103e98f30, {{208.8, 1440.7}, {66.7, 78.7}}, identifier: 'info-budget', label: 'Budget, À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948469504.256>
+                                            Image, 0x103e99050, {{232.8, 1455.0}, {18.7, 13.7}}, identifier: 'creditcard.fill', label: 'Carte' <AX element pid: 92967, elementOrHash.elementID: 4948467072.331>
+                                            StaticText, 0x103e99170, {{222.3, 1487.7}, {39.7, 13.3}}, label: 'Budget' <AX element pid: 92967, elementOrHash.elementID: 4948467856.332>
+                                            StaticText, 0x103e99290, {{208.8, 1506.0}, {66.7, 13.3}}, label: 'À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948468720.333>
+                                          Button, 0x103e993b0, {{290.0, 1440.7}, {72.3, 78.7}}, identifier: 'info-business', label: 'Mon entreprise, À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948472832.257>
+                                            Image, 0x103e994d0, {{316.8, 1453.7}, {19.0, 16.0}}, identifier: 'briefcase.fill', label: 'Porte-Documents' <AX element pid: 92967, elementOrHash.elementID: 4948470400.334>
+                                            StaticText, 0x103e995f0, {{290.0, 1487.7}, {72.3, 13.3}}, label: 'Mon entreprise' <AX element pid: 92967, elementOrHash.elementID: 4948471184.335>
+                                            StaticText, 0x103e99710, {{292.8, 1506.0}, {66.7, 13.3}}, label: 'À compléter' <AX element pid: 92967, elementOrHash.elementID: 4948472048.336>
+                                          Button, 0x103e99830, {{378.2, 1440.7}, {64.0, 78.7}}, identifier: 'info-investing', label: 'Placements, ✓' <AX element pid: 92967, elementOrHash.elementID: 4948475728.258>
+                                            Image, 0x103ebebd0, {{402.2, 1453.7}, {16.3, 16.3}}, identifier: 'chart.pie.fill', label: 'Secteur Du Graphique' <AX element pid: 92967, elementOrHash.elementID: 4948423792.337>
+                                            StaticText, 0x103ebecf0, {{378.2, 1487.7}, {64.0, 13.3}}, label: 'Placements' <AX element pid: 92967, elementOrHash.elementID: 4948474080.338>
+                                            StaticText, 0x103ebee10, {{405.2, 1506.0}, {10.0, 13.3}}, label: '✓' <AX element pid: 92967, elementOrHash.elementID: 4948474864.339>
+                                    Other, 0x103ebef30, {{369.0, 62.0}, {30.0, 729.0}}, label: 'Barre de défilement verticale, 3 pages', value: 0 % <AX element pid: 92967, elementOrHash.elementID: 4663667920.163>
+                                      Other, 0x103ebf050, {{396.0, 58.7}, {3.0, 386.3}} <AX element pid: 92967, elementOrHash.elementID: 4663669616.179>
+                                    Other, 0x103ebf170, {{369.0, 62.0}, {30.0, 729.0}}, label: 'Barre de défilement verticale, 3 pages', value: 0 % <AX element pid: 92967, elementOrHash.elementID: 4663667920.163>
+                                      Other, 0x103ebf290, {{396.0, 58.7}, {3.0, 386.3}} <AX element pid: 92967, elementOrHash.elementID: 4663669616.179>
+                          Other, 0x103ebf3b0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662809632.60>
+                            Other, 0x103ebf4d0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4662812928.85>
+              Other, 0x103ebf5f0, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 92967, elementOrHash.elementID: 4450358144.18>
+                Other, 0x103ebf710, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4450214256.21>
+                  TabBar, 0x103ebf830, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Barre d’onglets' <AX element pid: 92967, elementOrHash.elementID: 4450362976.25>
+                    Other, 0x103e8bfd0, {{21.0, 791.0}, {360.0, 62.0}} <AX element pid: 92967, elementOrHash.elementID: 4450364800.31>
+                      Other, 0x103e8c0f0, {{21.0, 791.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4450482208.40>
+                      Other, 0x103e8c210, {{21.0, 791.0}, {360.0, 62.0}} <AX element pid: 92967, elementOrHash.elementID: 4450365216.41>
+                        Button, 0x103e8c330, {{25.0, 795.0}, {102.3, 54.0}}, identifier: 'square.grid.2x2', label: 'Accueil', Selected <AX element pid: 92967, elementOrHash.elementID: 4472059904.49>
+                          Image, 0x103e8c450, {{63.0, 802.3}, {27.0, 25.0}}, identifier: 'square.grid.2x2.fill', label: 'grille 2x2' <AX element pid: 92967, elementOrHash.elementID: 4450356672.61>
+                        Button, 0x103e8c570, {{108.2, 795.0}, {102.3, 54.0}}, identifier: 'plus.square.on.square', label: 'Créer' <AX element pid: 92967, elementOrHash.elementID: 4472118272.50>
+                          Image, 0x103e8c690, {{144.2, 800.7}, {30.3, 29.7}}, identifier: 'plus.square.fill.on.square.fill', label: 'dupliquer' <AX element pid: 92967, elementOrHash.elementID: 4450501104.62>
+                        Button, 0x103e8c7b0, {{191.4, 795.0}, {102.3, 54.0}}, identifier: 'bag', label: 'Store' <AX element pid: 92967, elementOrHash.elementID: 4472151040.51>
+                          Image, 0x103e8c8d0, {{229.4, 801.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'cabas' <AX element pid: 92967, elementOrHash.elementID: 4450534032.63>
+                        Button, 0x103e8c9f0, {{274.7, 795.0}, {102.3, 54.0}}, identifier: 'rectangle.stack', label: 'Mes widgets' <AX element pid: 92967, elementOrHash.elementID: 4472154112.52>
+                          Image, 0x103e8cb10, {{310.7, 800.0}, {30.0, 31.3}}, identifier: 'rectangle.stack.fill', label: 'Album' <AX element pid: 92967, elementOrHash.elementID: 4450562384.64>
+                      Other, 0x103e8cc30, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452386400.42>
+                        Other, 0x103e8cd50, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452389264.53>
+                          Other, 0x103e8ce70, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4450366960.65>
+                          Other, 0x103e8cf90, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452389680.66>
+                            Other, 0x103e8d0b0, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452393152.86>
+                              Other, 0x103e8d1d0, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452394080.97>
+                                Other, 0x103e8d2f0, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452385888.116>
+                              Other, 0x103e8d410, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452390144.98>
+                            Other, 0x103e8d530, {{25.0, 795.0}, {102.3, 54.0}} <AX element pid: 92967, elementOrHash.elementID: 4452392736.87>
+                Other, 0x103e8d650, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 92967, elementOrHash.elementID: 4450359072.22>
+                  Other, 0x103e8d770, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 92967, elementOrHash.elementID: 4450599760.26>
+                    Other, 0x103e8d890, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 92967, elementOrHash.elementID: 4450602656.32>
+                      Other, 0x103e8d9b0, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 92967, elementOrHash.elementID: 4450382208.43>
+                        Other, 0x103e8dad0, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 92967, elementOrHash.elementID: 4450599008.54>
+                          Other, 0x103e8dbf0, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 92967, elementOrHash.elementID: 4450606624.67>
+    Other, 0x103e8dd10, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 92967, elementOrHash.elementID: 4450827312.567>
+      Other, 0x103e8de30, {{-402.0, -874.0}, {1206.0, 2622.0}} <AX element pid: 92967, elementOrHash.elementID: 4450751760.568>
+      Other, 0x103e8df50, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4454206096.569>
+        Other, 0x103e8e070, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4453932768.571>
+          Other, 0x103e8e190, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4454247136.572>
+            Other, 0x103e8e2b0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4450552672.573>
+              Other, 0x103e8e3d0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4662504848.574>
+                Other, 0x103e8e4f0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4663465632.575>
+                  NavigationBar, 0x103e8e610, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Ajouter un widget' <AX element pid: 92967, elementOrHash.elementID: 4661594256.576>
+                    StaticText, 0x103e8e730, {{130.7, 89.7}, {140.7, 20.7}}, label: 'Ajouter un widget' <AX element pid: 92967, elementOrHash.elementID: 4661310112.579>
+                    Other, 0x103e8e850, {{290.7, 82.0}, {91.3, 36.0}}, label: 'Compris' <AX element pid: 92967, elementOrHash.elementID: 4455784960.580>
+                      Other, 0x103e8e970, {{290.7, 82.0}, {91.3, 36.0}} <AX element pid: 92967, elementOrHash.elementID: 4661650896.583>
+                        Button, 0x103df08c0, {{290.7, 82.0}, {91.3, 36.0}}, label: 'Compris' <AX element pid: 92967, elementOrHash.elementID: 4661346256.585>
+                  Other, 0x103df12c0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4450334160.577>
+                    Other, 0x103d88520, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4661964864.581>
+                      Other, 0x103d9e9c0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4661549968.584>
+                        Other, 0x103d9fe20, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4663679568.586>
+                          Other, 0x103d8bbd0, {{-245.5, -128.5}, {828.6, 1191.1}} <AX element pid: 92967, elementOrHash.elementID: 4450607680.587>
+                          ScrollView, 0x103db3360, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4471424000.588>
+                            Other, 0x103d92a30, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4450833376.589>
+                              Other, 0x103d8c2c0, {{0.0, 62.0}, {402.0, 124.8}} <AX element pid: 92967, elementOrHash.elementID: 4661315008.593>
+                            Other, 0x103d82c50, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4450855888.590>
+                            Other, 0x103da3860, {{0.0, 132.0}, {402.0, 647.7}} <AX element pid: 92967, elementOrHash.elementID: 4450855424.591>
+                              StaticText, 0x103d56a50, {{21.3, 152.0}, {188.0, 20.3}}, label: '« Calories » est prêt' <AX element pid: 92967, elementOrHash.elementID: 4663182048.594>
+                              SegmentedControl, 0x103da34f0, {{20.0, 192.3}, {362.0, 31.0}} <AX element pid: 92967, elementOrHash.elementID: 4661005248.595>
+                                Button, 0x103d6e780, {{20.0, 192.3}, {181.0, 32.0}}, label: 'Écran d'accueil', Selected <AX element pid: 92967, elementOrHash.elementID: 4454255600.603>
+                                Button, 0x103d728e0, {{201.0, 192.3}, {181.0, 32.0}}, label: 'Écran verrouillé' <AX element pid: 92967, elementOrHash.elementID: 4661327520.604>
+                              StaticText, 0x103d51a80, {{40.0, 263.3}, {297.0, 54.3}}, label: 'Étape 1, Appuie longuement sur un espace vide de l'écran d'accueil' <AX element pid: 92967, elementOrHash.elementID: 4450792832.596>
+                                Image, 0x103d8fa90, {{40.0, 270.7}, {40.0, 40.0}}, identifier: 'hand.tap', label: 'hand.tap' <AX element pid: 92967, elementOrHash.elementID: 4450280512.605>
+                                StaticText, 0x103db3a40, {{94.0, 263.3}, {43.0, 14.3}}, label: 'Étape 1' <AX element pid: 92967, elementOrHash.elementID: 4450831296.606>
+                                StaticText, 0x103d6b650, {{94.0, 279.7}, {243.0, 38.0}}, label: 'Appuie longuement sur un espace vide de l'écran d'accueil' <AX element pid: 92967, elementOrHash.elementID: 4450597936.607>
+                              StaticText, 0x103d8fe10, {{40.0, 333.7}, {292.7, 54.3}}, label: 'Étape 2, Touche « Modifier » en haut, puis « Ajouter un widget »' <AX element pid: 92967, elementOrHash.elementID: 4663400000.597>
+                                Image, 0x103f6b9b0, {{40.0, 341.0}, {40.0, 40.0}}, identifier: 'plus', label: 'Ajouter' <AX element pid: 92967, elementOrHash.elementID: 4663897648.608>
+                                StaticText, 0x103f5e3e0, {{94.0, 333.7}, {44.7, 14.3}}, label: 'Étape 2' <AX element pid: 92967, elementOrHash.elementID: 4450577456.609>
+                                StaticText, 0x103f6a940, {{94.0, 350.0}, {238.7, 38.0}}, label: 'Touche « Modifier » en haut, puis « Ajouter un widget »' <AX element pid: 92967, elementOrHash.elementID: 4450288528.610>
+                              StaticText, 0x103f6aa60, {{40.0, 404.0}, {309.3, 74.3}}, label: 'Étape 3, Cherche « Ardane », puis « Mes widgets » : chaque taille montre ton dernier widget de cette taille' <AX element pid: 92967, elementOrHash.elementID: 4450275344.598>
+                                Image, 0x103f6ab80, {{40.0, 421.3}, {40.0, 40.0}}, identifier: 'magnifyingglass', label: 'Rechercher' <AX element pid: 92967, elementOrHash.elementID: 4663804992.611>
+                                StaticText, 0x103f6aca0, {{94.0, 404.0}, {45.0, 14.3}}, label: 'Étape 3' <AX element pid: 92967, elementOrHash.elementID: 4450657648.612>
+                                StaticText, 0x103f6adc0, {{94.0, 420.3}, {255.3, 58.0}}, label: 'Cherche « Ardane », puis « Mes widgets » : chaque taille montre ton dernier widget de cette taille' <AX element pid: 92967, elementOrHash.elementID: 4451100240.613>
+                              StaticText, 0x103f6aee0, {{40.0, 494.3}, {310.7, 54.3}}, label: 'Étape 4, Ajoute-le : il garde ce widget, même quand tu en crées d'autres' <AX element pid: 92967, elementOrHash.elementID: 4450518784.599>
+                                Image, 0x103f6b000, {{40.0, 501.7}, {40.0, 40.0}}, identifier: 'pin', label: 'Repère' <AX element pid: 92967, elementOrHash.elementID: 4450523008.614>
+                                StaticText, 0x103f6b120, {{94.0, 494.3}, {45.0, 14.3}}, label: 'Étape 4' <AX element pid: 92967, elementOrHash.elementID: 4450654240.615>
+                                StaticText, 0x103f6b240, {{94.0, 510.7}, {256.7, 38.0}}, label: 'Ajoute-le : il garde ce widget, même quand tu en crées d'autres' <AX element pid: 92967, elementOrHash.elementID: 4451177488.616>
+                              StaticText, 0x103f6b360, {{40.0, 564.7}, {300.3, 74.3}}, label: 'Étape 5, Une fois ajouté, touche le widget pendant que les icônes bougent et choisis « Calories »' <AX element pid: 92967, elementOrHash.elementID: 4450613712.600>
+                                Image, 0x103f6b480, {{40.0, 582.0}, {40.0, 40.0}}, identifier: 'slider.horizontal.3', label: 'Modifier' <AX element pid: 92967, elementOrHash.elementID: 4450688128.617>
+                                StaticText, 0x103f6b5a0, {{94.0, 564.7}, {44.7, 14.3}}, label: 'Étape 5' <AX element pid: 92967, elementOrHash.elementID: 4450860624.618>
+                                StaticText, 0x103f6b6c0, {{94.0, 581.0}, {246.3, 58.0}}, label: 'Une fois ajouté, touche le widget pendant que les icônes bougent et choisis « Calories »' <AX element pid: 92967, elementOrHash.elementID: 4450608832.619>
+                              StaticText, 0x103f6b7e0, {{35.7, 694.0}, {314.3, 51.8}}, label: 'Pour changer le contenu d'un widget déjà posé : appui long sur le widget, puis « Modifier le widget ».' <AX element pid: 92967, elementOrHash.elementID: 4450684624.601>
+                            Other, 0x103f812d0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 % <AX element pid: 92967, elementOrHash.elementID: 4661637616.592>
+                              Other, 0x103f813f0, {{396.0, 195.3}, {3.0, 619.7}} <AX element pid: 92967, elementOrHash.elementID: 4660971776.602>
+                            Other, 0x103f81510, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Barre de défilement verticale, 1 page', value: 0 % <AX element pid: 92967, elementOrHash.elementID: 4661637616.592>
+                              Other, 0x103f81630, {{396.0, 195.3}, {3.0, 619.7}} <AX element pid: 92967, elementOrHash.elementID: 4660971776.602>
+                  Other, 0x103f81750, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4663779888.578>
+                    Other, 0x103f81870, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 92967, elementOrHash.elementID: 4450748080.582>

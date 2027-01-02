@@ -1,0 +1,1119 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-31 04:13:31.594 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:13:31.905 E  chronod[2172:2da0f] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000174b740; extensionIdentity: com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension; kind: BatteriesAvocadoWidget; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:14:53.753 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:14:57.029 E  chronod[2172:2ffef] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000173ec80; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemMedium; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:14:57.030 E  chronod[2172:2ffef] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001750500; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:18:51.529 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:18:51.571 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:18:51.638 E  chronod[2172:36807] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000174b740; extensionIdentity: com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension; kind: BatteriesAvocadoWidget; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:18:52.036 E  chronod[2172:2fff0] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000177bd40; extensionIdentity: com.apple.ScreenTimeWidgetApplication::com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension; kind: com.apple.ScreenTimeWidgetApplication; family: systemLarge; intentHash: 7227504733474769685; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:20:16.543 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:20:20.207 E  chronod[2172:38d7f] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000173ec80; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemMedium; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:20:20.210 E  chronod[2172:38d7f] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001750500; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:20:26.840 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:20:32.244 E  chronod[2172:38d7e] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000177a4c0; extensionIdentity: com.apple.news::com.apple.news.widget; kind: today; family: systemExtraLargePortrait; intentHash: 3270473718301326798; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:20:32.244 E  chronod[2172:38d7e] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001778440; extensionIdentity: com.apple.news::com.apple.news.widget; kind: today; family: systemSmall; intentHash: 3270473718301326798; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:21:23.447 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:21:23.688 E  chronod[2172:3aceb] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:21:26.631 E  chronod[2172:3acfa] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:21:29.940 E  chronod[2172:3acec] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:21:32.774 E  chronod[2172:3a15c] [com.apple.siri:Utility] AFIsDeviceGreymatterEligible Missing entitlements for os_eligibility lookup
+2026-12-31 04:23:06.292 E  chronod[2172:3aceb] [com.apple.chrono:relevance] ChronoServices request to invalidate relevance for com.apple.Health-NanoMenstrualCyclesWidgetExtension
+2026-12-31 04:23:08.636 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:23:08.738 E  chronod[2172:3cdfc] [com.apple.chrono:widgetPowerlog] Could not unwrap telemetryID of current activity
+2026-12-31 04:23:41.714 E  chronod[2172:3dc81] [com.apple.chrono:descriptor] Requested to add extension, but purging instead because we shouldn't cache it: <WidgetExtension - identifier: com.dakrsnyk.ardane::com.dakrsnyk.ardane.widgets, version: 1, containerVersion: 1, lastModifiedDate: 2026-12-31T04:22:52Z isInternal: false> - isInternal? false
+2026-12-31 04:23:41.717 E  chronod[2172:2598] [com.apple.BaseBoard:Common] -[_BSSqlitePreparedSimpleStatement executeWithBindings:resultRowHandler:error:]_block_invoke: received extended error 787 (constraint failed) executing statement 'REPLACE INTO ReloadState (
+    BundleID,
+    Kind,
+    DateReloadRequested
+)
+VALUES (
+    @binding1,
+    @binding2,
+    @binding3
+);'
+2026-12-31 04:23:41.720 E  chronod[2172:2598] [com.apple.chrono:reloadService] Error setting last requested reload date for key: <_ReloadStateKey: extensionBundleIdentifier=com.dakrsnyk.ardane.widgets, kind=all>: Error Domain=com.apple.baseboard.bssqlite Code=19 "constraint failed" UserInfo={NSLocalizedDescription=constraint failed, NSLocalizedFailureReason=FOREIGN KEY constraint failed}
+2026-12-31 04:23:41.724 E  chronod[2172:2598] [com.apple.BaseBoard:Common] -[_BSSqlitePreparedSimpleStatement executeWithBindings:resultRowHandler:error:]_block_invoke: received extended error 787 (constraint failed) executing statement 'REPLACE INTO ReloadState (
+    BundleID,
+    Kind,
+    DateReloadRequested
+)
+VALUES (
+    @binding1,
+    @binding2,
+    @binding3
+);'
+2026-12-31 04:23:41.726 E  chronod[2172:2598] [com.apple.chrono:reloadService] Error setting last requested reload date for key: <_ReloadStateKey: extensionBundleIdentifier=com.dakrsnyk.ardane.widgets, kind=all>: Error Domain=com.apple.baseboard.bssqlite Code=19 "constraint failed" UserInfo={NSLocalizedDescription=constraint failed, NSLocalizedFailureReason=FOREIGN KEY constraint failed}
+2026-12-31 04:23:42.349 E  chronod[2172:3db83] [com.apple.imageio:chronod] writeImageAtIndex:1094: ⭕️ ERROR: 'chronod' is trying to save an opaque image (87x87) with 'AlphaPremulLast'. This would unnecessarily increase the file size and will double (!!!) the required memory when decoding the image --> ignoring alpha.
+2026-12-31 04:23:45.470 Df ArdaneWidgets[8919:3dd97] [com.apple.extensionkit:default] Extension `/Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/Containers/Bundle/Application/5236D890-03BC-4EF9-973B-9A092D68E374/Ardane.app/PlugIns/ArdaneWidgets.appex/ArdaneWidgets` of type: `1` launched.
+2026-12-31 04:23:45.551 Df ArdaneWidgets[8919:3dd97] [com.apple.extensionkit:launch] Extension Type: 'service' : <ExtensionFoundation._EXRunningExtension: 0x600002c04100>
+2026-12-31 04:23:45.552 Df ArdaneWidgets[8919:3dd97] [com.apple.runningboard:connection] Initializing connection
+2026-12-31 04:23:45.554 Df ArdaneWidgets[8919:3dd97] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-31 04:23:45.555 Df ArdaneWidgets[8919:3ddfb] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-31 04:23:45.555 Df ArdaneWidgets[8919:3ddfb] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-31 04:23:45.555 Df ArdaneWidgets[8919:3ddfb] [com.apple.xpc:connection] [0x106504680] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-31 04:23:45.562 Df ArdaneWidgets[8919:3ddfb] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-31 04:23:45.562 Df ArdaneWidgets[8919:3ddfb] [com.apple.runningboard:connection] Identity resolved as xpcservice<com.dakrsnyk.ardane.widgets([osservice<com.apple.chronod>:2172])>{vt hash: 29079444}[uuid:266178E8-04A4-4507-BD66-3F77AE82C0F4]{definition:com.dakrsnyk.ardane.widgets[extension][client]}
+2026-12-31 04:23:45.574 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106707400] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-31 04:23:45.591 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] main [WidgetBundle]
+2026-12-31 04:23:45.600 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] extension launched
+2026-12-31 04:23:45.612 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106505230] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-31 04:23:45.618 A  ArdaneWidgets[8919:3dd97] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-31 04:23:45.618 Df ArdaneWidgets[8919:3dd97] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.com.dakrsnyk.tessera, euid = 501, uid = 501, platform = 7
+2026-12-31 04:23:45.630 E  ArdaneWidgets[8919:3dd97] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-31 04:23:45.648 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x1080056c0] activating connection: mach=true listener=false peer=false name=com.apple.pasteboard.pasted
+2026-12-31 04:23:45.648 Df ArdaneWidgets[8919:3dd97] [com.apple.Pasteboard:Pasteboard] Retrieving pasteboard named com.dakrsnyk.tessera.diagnostics, create if needed: NO
+2026-12-31 04:23:45.662 Df ArdaneWidgets[8919:3dd97] [com.apple.Pasteboard:Pasteboard] ...retrieving pasteboard named com.dakrsnyk.tessera.diagnostics completed successfully.
+2026-12-31 04:23:45.666 Df ArdaneWidgets[8919:3dd97] [com.apple.Pasteboard:Pasteboard] Retrieving pasteboard named com.dakrsnyk.tessera.diagnostics, create if needed: NO
+2026-12-31 04:23:45.668 Df ArdaneWidgets[8919:3dd97] [com.apple.Pasteboard:Pasteboard] ...retrieving pasteboard named com.dakrsnyk.tessera.diagnostics completed successfully.
+2026-12-31 04:23:45.681 A  ArdaneWidgets[8919:3dd97] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-31 04:23:45.684 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Locale token: aSHSfDpaK2Xr+O03r4oPJj3ufh0=
+2026-12-31 04:23:45.703 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] WidgetHost - Optional(WidgetKit.ResolvedWidgetBundleHost)
+2026-12-31 04:23:45.710 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106506d80] readying connection: mach=false listener=true peer=false name=com.dakrsnyk.ardane.widgets
+2026-12-31 04:23:45.716 Df ArdaneWidgets[8919:3dd97] [com.apple.BoardServices:Bootstrap] initializing domain XPCService
+2026-12-31 04:23:45.717 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106506d80] activating connection: mach=false listener=true peer=false name=com.dakrsnyk.ardane.widgets
+2026-12-31 04:23:45.717 Df ArdaneWidgets[8919:3ddfb] [com.apple.BoardServices:XPCErrors] [S:1] Alloc XPCServiceListener:8919:com.dakrsnyk.ardane.widgets:266178E8-04A4-4507-BD66-3F77AE82C0F4
+2026-12-31 04:23:45.717 Df ArdaneWidgets[8919:3ddfb] [com.apple.xpc:connection] [0x108005350] activating connection: mach=false listener=false peer=true name=com.dakrsnyk.ardane.widgets.peer[2172].0x108005350
+2026-12-31 04:23:45.719 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:23:45.731 Df ArdaneWidgets[8919:3ddfc] [com.apple.chrono:widget] =+= getAllCurrentDescriptors(completion:) - locale: en_US (fixed en_US)
+2026-12-31 04:23:45.841 Df ArdaneWidgets[8919:3dd97] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-31 04:23:47.627 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:23:47.651 E  chronod[2172:3db83] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c5bb70 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.651 E  chronod[2172:3db83] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x60000023f2a0, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectSleepPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c5bb70 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.651 E  chronod[2172:3db83] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectSleepPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c5bb70 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.658 E  chronod[2172:3db83] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c4c030 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.658 E  chronod[2172:3db83] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x60000025d0a0, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectChillPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c4c030 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.659 E  chronod[2172:3db83] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectChillPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c4c030 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.667 E  chronod[2172:3db83] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c56a60 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.667 E  chronod[2172:3db83] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x6000002313e0, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectProductivityPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c56a60 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.667 E  chronod[2172:3db83] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectProductivityPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c56a60 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.678 E  chronod[2172:3db83] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c4e0a0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.679 E  chronod[2172:3db83] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x600000244a80, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectWellbeingPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c4e0a0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:47.679 E  chronod[2172:3db83] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectWellbeingPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c4e0a0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-31 04:23:55.504 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:23:55.558 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:23:55.594 Df ArdaneWidgets[8919:3ddfb] [com.apple.xpc:connection] [0x108005350] invalidated because the client process (pid 2172) either cancelled the connection or exited
+2026-12-31 04:23:55.594 E  ArdaneWidgets[8919:3ddfb] [com.apple.BoardServices:XPCErrors] [S:1] Error received: Connection invalidated.
+2026-12-31 04:23:55.608 Df ArdaneWidgets[8919:3ddfb] [com.apple.BoardServices:XPCErrors] [S:2] Alloc XPCServiceListener:8919:com.dakrsnyk.ardane.widgets:266178E8-04A4-4507-BD66-3F77AE82C0F4
+2026-12-31 04:23:55.609 Df ArdaneWidgets[8919:3ddfb] [com.apple.xpc:connection] [0x108005350] activating connection: mach=false listener=false peer=true name=com.dakrsnyk.ardane.widgets.peer[2172].0x108005350
+2026-12-31 04:23:55.609 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:23:55.650 Df ArdaneWidgets[8919:3ddfc] [com.apple.chrono:placeholder] Batch begin (pl-252bd8) - locale: en_US (fixed en_US)
+2026-12-31 04:23:55.652 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_ovI9bJ/systemSmall----362.00w-362.00h-61.54r-Tn6sO9CitMMwhKHLblDHDpkaeW#5YIIyMlalJkwBIzU=.chrono-timeline
+2026-12-31 04:23:55.653 A  ArdaneWidgets[8919:3dd97] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-31 04:23:55.653 Df ArdaneWidgets[8919:3dd97] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.com.dakrsnyk.tessera, euid = 501, uid = 501, platform = 7
+2026-12-31 04:23:55.745 E  ArdaneWidgets[8919:3dd97] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-31 04:23:59.941 Df ArdaneWidgets[8919:3ddfb] [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.frontboard.systemappservices
+2026-12-31 04:23:59.941 Df ArdaneWidgets[8919:3ddfb] [com.apple.xpc:connection] [0x10670c630] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 04:24:00.384 Df ArdaneWidgets[8919:3dd97] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10670c770> for initial
+2026-12-31 04:24:00.385 Df ArdaneWidgets[8919:3dd97] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10670c770> for CADisplay KVO
+2026-12-31 04:24:00.394 Df ArdaneWidgets[8919:3dd97] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-31 04:24:00.394 Df ArdaneWidgets[8919:3dd97] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-31 04:24:00.459 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:00.751 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:00.776 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:01.689 Df ArdaneWidgets[8919:3ddfc] [com.apple.xpc:connection] [0x106506030] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-31 04:24:02.018 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.019 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.024 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.024 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.027 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.235 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.246 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.313 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.316 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.319 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.336 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.339 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.340 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.349 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.349 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.621 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.630 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.630 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.636 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.637 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691036
+2026-12-31 04:24:02.639 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.770 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemSmall - success.
+2026-12-31 04:24:02.771 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemLarge - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_9i48p7/systemLarge----349.67w-365.00h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:02.773 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:02.774 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.774 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691043
+2026-12-31 04:24:02.778 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.778 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.885 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.887 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691043
+2026-12-31 04:24:02.908 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.912 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.917 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691043
+2026-12-31 04:24:02.952 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.954 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:02.991 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.124 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691043
+2026-12-31 04:24:03.132 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemLarge - success.
+2026-12-31 04:24:03.133 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_XeHOrI/systemSmall----164.33w-164.33h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:03.133 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:03.134 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.135 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691043
+2026-12-31 04:24:03.138 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.138 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.250 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.253 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691043
+2026-12-31 04:24:03.269 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.274 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.275 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691043
+2026-12-31 04:24:03.288 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.306 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.357 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.358 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691043
+2026-12-31 04:24:03.496 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.498 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.498 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691043
+2026-12-31 04:24:03.505 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemSmall - success.
+2026-12-31 04:24:03.505 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemMedium - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_5gI7lX/systemMedium----349.67w-164.33h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:03.506 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:03.509 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.510 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691044
+2026-12-31 04:24:03.524 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.524 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691044
+2026-12-31 04:24:03.527 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.534 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.547 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.547 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691044
+2026-12-31 04:24:03.555 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.555 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.556 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.556 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691044
+2026-12-31 04:24:03.557 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.566 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.583 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemMedium - success.
+2026-12-31 04:24:03.583 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-252bd8) - success
+2026-12-31 04:24:03.584 Df ArdaneWidgets[8919:3dd97] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x600003d082d0; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-31 04:24:03.712 Df ArdaneWidgets[8919:3ddfc] [com.apple.chrono:placeholder] Batch begin (pl-b14793) - locale: en_US (fixed en_US)
+2026-12-31 04:24:03.721 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.fitness:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_oxNlOL/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:03.747 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:03.747 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:03.747 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691044
+2026-12-31 04:24:04.044 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.044 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691044
+2026-12-31 04:24:04.262 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.269 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.270 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691044
+2026-12-31 04:24:04.373 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.374 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691044
+2026-12-31 04:24:04.549 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.fitness:accessoryCircular - success.
+2026-12-31 04:24:04.549 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.fitness:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_1d7X8z/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:04.710 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:04.719 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.723 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691045
+2026-12-31 04:24:04.755 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:04.760 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106730f90] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:04.836 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106730f90] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:04.838 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:04.953 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.954 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691045
+2026-12-31 04:24:04.954 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:04.955 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10652a400] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:04.960 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10652a400] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:04.960 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:04.966 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.966 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691045
+2026-12-31 04:24:04.967 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:04.967 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x1065488e0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:04.972 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x1065488e0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:04.972 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:04.978 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:04.978 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691045
+2026-12-31 04:24:04.978 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:04.979 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106541d70] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:04.984 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106541d70] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:04.984 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:05.015 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.fitness:accessoryRectangular - success.
+2026-12-31 04:24:05.015 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemLarge - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_pw334S/systemLarge----349.67w-365.00h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:05.143 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:05.187 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.201 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691045
+2026-12-31 04:24:05.210 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.240 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.243 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691045
+2026-12-31 04:24:05.374 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.375 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.375 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691045
+2026-12-31 04:24:05.381 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.387 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.392 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.392 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691045
+2026-12-31 04:24:05.397 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.397 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691045
+2026-12-31 04:24:05.408 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.414 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemLarge - success.
+2026-12-31 04:24:05.414 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_4sPyPS/systemSmall----164.33w-164.33h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:05.416 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:05.417 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.417 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.422 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.430 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.430 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.435 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.440 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.441 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.441 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.443 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.452 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.457 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.457 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.463 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.463 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.469 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.478 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.478 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.483 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.484 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.484 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.489 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.603 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.651 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.698 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemSmall - success.
+2026-12-31 04:24:05.700 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemMedium - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_LQVtEQ/systemMedium----349.67w-164.33h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:05.706 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:05.709 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.713 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691046
+2026-12-31 04:24:05.720 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.846 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.846 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691046
+2026-12-31 04:24:05.877 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.877 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.878 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691046
+2026-12-31 04:24:05.886 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.897 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.903 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.903 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691046
+2026-12-31 04:24:05.908 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.909 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691046
+2026-12-31 04:24:05.915 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.921 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemMedium - success.
+2026-12-31 04:24:05.922 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_s7Zwtw/systemSmall----362.00w-362.00h-61.54r-Tn6sO9CitMMwhKHLblDHDpkaeW#5YIIyMlalJkwBIzU=.chrono-timeline
+2026-12-31 04:24:05.924 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:05.925 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.926 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.933 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.945 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.946 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.952 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.953 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.954 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.954 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.956 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.965 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.965 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.972 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.973 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:05.978 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.992 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:05.993 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:06.163 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.164 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.166 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.167 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:06.171 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.192 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.196 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.197 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:06.252 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.255 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.255 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691046
+2026-12-31 04:24:06.270 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemSmall - success.
+2026-12-31 04:24:06.270 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.car:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_P3LK3O/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:06.302 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:06.305 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.306 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691047
+2026-12-31 04:24:06.331 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.331 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691047
+2026-12-31 04:24:06.335 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.336 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.336 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691047
+2026-12-31 04:24:06.387 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.393 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.395 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691047
+2026-12-31 04:24:06.421 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.car:accessoryRectangular - success.
+2026-12-31 04:24:06.421 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-b14793) - success
+2026-12-31 04:24:06.498 Df ArdaneWidgets[8919:3e3ca] [com.apple.chrono:placeholder] Batch begin (pl-4ebce8) - locale: en_US (fixed en_US)
+2026-12-31 04:24:06.565 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.fitness:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_ZM8DXi/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:06.601 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:06.615 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.616 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691047
+2026-12-31 04:24:06.638 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.638 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691047
+2026-12-31 04:24:06.809 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.811 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.812 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691047
+2026-12-31 04:24:06.846 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.848 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.856 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798691047
+2026-12-31 04:24:06.869 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.fitness:accessoryCircular - success.
+2026-12-31 04:24:06.870 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.fitness:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_oauyQ9/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:06.870 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:06.871 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:06.871 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691047
+2026-12-31 04:24:06.875 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:06.876 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10800f130] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:06.920 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10800f130] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:06.940 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:07.113 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.120 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691047
+2026-12-31 04:24:07.123 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:07.124 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x108023620] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:07.132 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x108023620] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:07.134 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:07.371 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.372 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:07.372 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106731540] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:07.379 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x106731540] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:07.379 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:07.380 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.380 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691047
+2026-12-31 04:24:07.381 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:07.381 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10672ea10] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:07.390 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10672ea10] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:07.390 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:07.399 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.399 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798691047
+2026-12-31 04:24:07.400 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Execution] Prepared expected to String(Optional("7A969B9C-1264-42F5-892F-7C06EE124087:0:3")))
+2026-12-31 04:24:07.401 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10670ec00] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:24:07.410 Df ArdaneWidgets[8919:3dd97] [com.apple.xpc:connection] [0x10670ec00] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:24:07.410 Df ArdaneWidgets[8919:3dd97] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:24:07.423 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.fitness:accessoryRectangular - success.
+2026-12-31 04:24:07.423 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemMedium - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_8eDE3K/systemMedium----349.67w-164.33h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:07.425 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:07.425 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.426 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691048
+2026-12-31 04:24:07.427 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.432 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.435 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.435 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691048
+2026-12-31 04:24:07.438 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.439 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.439 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691048
+2026-12-31 04:24:07.442 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.443 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.450 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.450 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691048
+2026-12-31 04:24:07.454 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.455 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.455 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798691048
+2026-12-31 04:24:07.459 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemMedium - success.
+2026-12-31 04:24:07.459 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_6VxaNX/systemSmall----164.33w-164.33h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:07.460 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:07.460 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.461 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:07.495 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.502 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:07.517 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.523 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.524 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:07.538 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.549 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.669 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.670 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:07.692 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.701 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.703 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:07.728 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.756 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.773 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemSmall - success.
+2026-12-31 04:24:07.774 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemLarge - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_gCgN1p/systemLarge----349.67w-365.00h-27.94r-1VTNgEwDUstZ1uS6fX0#4whja22jdasM+9uwBap5KvY=.chrono-timeline
+2026-12-31 04:24:07.777 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:07.779 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.780 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691048
+2026-12-31 04:24:07.781 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.803 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.809 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.809 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691048
+2026-12-31 04:24:07.956 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.990 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:07.991 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691048
+2026-12-31 04:24:08.001 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.001 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.018 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.018 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691048
+2026-12-31 04:24:08.026 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.027 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.027 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798691048
+2026-12-31 04:24:08.035 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemLarge - success.
+2026-12-31 04:24:08.035 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.quick:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_b7m1d7/systemSmall----362.00w-362.00h-61.54r-Tn6sO9CitMMwhKHLblDHDpkaeW#5YIIyMlalJkwBIzU=.chrono-timeline
+2026-12-31 04:24:08.037 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.038 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.039 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.040 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.048 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.048 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.056 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.057 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.057 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.062 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.073 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.074 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.079 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.079 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.080 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.086 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.086 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.091 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.091 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.096 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.106 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.107 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798691048
+2026-12-31 04:24:08.112 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.quick:systemSmall - success.
+2026-12-31 04:24:08.112 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.lock.scan-food:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_NBKaK9/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.113 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.113 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.194 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.196 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.196 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.199 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.199 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.202 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.lock.scan-food:accessoryCircular - success.
+2026-12-31 04:24:08.202 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.lock.scan-food:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_8H92lf/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.203 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.203 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.244 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.263 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.275 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.314 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.328 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.lock.scan-food:accessoryRectangular - success.
+2026-12-31 04:24:08.329 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.upNext:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_Lk4E5W/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.342 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.344 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.345 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798691049
+2026-12-31 04:24:08.433 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.433 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798691049
+2026-12-31 04:24:08.437 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.437 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.437 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798691049
+2026-12-31 04:24:08.443 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.443 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.443 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798691049
+2026-12-31 04:24:08.447 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.upNext:accessoryRectangular - success.
+2026-12-31 04:24:08.447 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.car:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_znrlx9/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.447 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.448 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.448 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691049
+2026-12-31 04:24:08.450 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.451 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691049
+2026-12-31 04:24:08.453 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.453 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.453 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691049
+2026-12-31 04:24:08.455 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.455 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.455 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798691049
+2026-12-31 04:24:08.457 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.car:accessoryRectangular - success.
+2026-12-31 04:24:08.458 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-4ebce8) - success
+2026-12-31 04:24:08.541 Df ArdaneWidgets[8919:3e3ca] [com.apple.chrono:placeholder] Batch begin (pl-091c94) - locale: en_US (fixed en_US)
+2026-12-31 04:24:08.541 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_6P3kGa/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.549 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.550 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.550 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.579 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.580 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.585 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.586 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.587 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.592 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.593 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.594 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.599 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryRectangular - success.
+2026-12-31 04:24:08.599 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_oOsgof/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:08.599 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.600 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.600 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.627 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.627 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.630 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.630 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.634 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.634 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.652 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryInline - success.
+2026-12-31 04:24:08.652 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_BveLCj/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.661 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.663 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.663 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.684 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.684 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.688 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.689 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.690 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.694 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.695 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.701 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryCircular - success.
+2026-12-31 04:24:08.701 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-091c94) - success
+2026-12-31 04:24:08.735 Df ArdaneWidgets[8919:3e3ca] [com.apple.chrono:placeholder] Batch begin (pl-f89f06) - locale: en_US (fixed en_US)
+2026-12-31 04:24:08.735 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_ZXekzW/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.736 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.736 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.736 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.740 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.740 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.744 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.745 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.745 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.749 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.749 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.750 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691049
+2026-12-31 04:24:08.754 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryCircular - success.
+2026-12-31 04:24:08.754 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_qN24cc/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:08.754 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.755 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.755 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.757 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.757 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.759 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.759 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.759 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.761 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.762 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.762 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691049
+2026-12-31 04:24:08.764 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryInline - success.
+2026-12-31 04:24:08.764 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_2zIFgR/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.765 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.765 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.765 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.769 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.769 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.772 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.773 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.773 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.776 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.777 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.778 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691049
+2026-12-31 04:24:08.782 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryRectangular - success.
+2026-12-31 04:24:08.783 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.tasks:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_jSNctG/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.785 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.786 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.786 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691049
+2026-12-31 04:24:08.796 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.798 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691049
+2026-12-31 04:24:08.824 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.824 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691049
+2026-12-31 04:24:08.831 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.831 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691049
+2026-12-31 04:24:08.838 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.tasks:accessoryRectangular - success.
+2026-12-31 04:24:08.838 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.nutrition:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_lmjOss/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:08.864 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.865 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.865 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691049
+2026-12-31 04:24:08.892 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.892 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691049
+2026-12-31 04:24:08.904 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.912 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.913 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691049
+2026-12-31 04:24:08.926 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.937 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.938 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691049
+2026-12-31 04:24:08.949 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.nutrition:accessoryCircular - success.
+2026-12-31 04:24:08.949 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.nutrition:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_2udm5D/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:08.949 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:08.950 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.950 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691049
+2026-12-31 04:24:08.960 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.960 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691049
+2026-12-31 04:24:08.979 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.979 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.980 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691049
+2026-12-31 04:24:08.994 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.994 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:08.994 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691049
+2026-12-31 04:24:09.012 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.nutrition:accessoryInline - success.
+2026-12-31 04:24:09.012 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.nutrition:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_mIPkx3/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.013 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.014 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.015 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.035 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.035 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.046 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.054 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.054 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.065 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.072 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.073 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.083 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.nutrition:accessoryRectangular - success.
+2026-12-31 04:24:09.083 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.budget:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_JXvNvx/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:09.099 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.099 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.099 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691049
+2026-12-31 04:24:09.128 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.129 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691049
+2026-12-31 04:24:09.133 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.134 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691049
+2026-12-31 04:24:09.136 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.136 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691049
+2026-12-31 04:24:09.140 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.budget:accessoryInline - success.
+2026-12-31 04:24:09.140 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.budget:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_HbsQGS/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.147 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.148 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.149 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691049
+2026-12-31 04:24:09.166 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.166 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691049
+2026-12-31 04:24:09.176 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.178 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.178 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691049
+2026-12-31 04:24:09.184 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.186 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.186 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691049
+2026-12-31 04:24:09.196 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.budget:accessoryCircular - success.
+2026-12-31 04:24:09.196 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.budget:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_J7RKUp/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.197 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.200 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.200 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.212 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.212 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.216 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.217 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.217 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.224 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.224 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691049
+2026-12-31 04:24:09.230 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.budget:accessoryRectangular - success.
+2026-12-31 04:24:09.231 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-f89f06) - success
+2026-12-31 04:24:09.289 Df ArdaneWidgets[8919:3e3ca] [com.apple.chrono:placeholder] Batch begin (pl-811d4d) - locale: en_US (fixed en_US)
+2026-12-31 04:24:09.289 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.tasks:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_5CAubV/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.290 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.290 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.290 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691050
+2026-12-31 04:24:09.293 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.293 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691050
+2026-12-31 04:24:09.294 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.295 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.295 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691050
+2026-12-31 04:24:09.296 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.296 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798691050
+2026-12-31 04:24:09.298 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.tasks:accessoryRectangular - success.
+2026-12-31 04:24:09.298 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.nutrition:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_fzjxZB/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:09.299 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.300 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.300 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.309 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.309 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.318 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.318 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.318 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.327 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.327 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.327 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.337 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.nutrition:accessoryInline - success.
+2026-12-31 04:24:09.337 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.nutrition:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_1DrFpC/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.339 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.339 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.339 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691050
+2026-12-31 04:24:09.350 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.350 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691050
+2026-12-31 04:24:09.361 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.368 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.368 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691050
+2026-12-31 04:24:09.399 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.409 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.409 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798691050
+2026-12-31 04:24:09.428 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.nutrition:accessoryCircular - success.
+2026-12-31 04:24:09.428 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.nutrition:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_0091MC/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.428 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.429 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.429 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.447 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.447 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.464 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.472 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.472 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.484 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.493 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.493 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.504 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.nutrition:accessoryRectangular - success.
+2026-12-31 04:24:09.504 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.habitsPlus:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_impeik/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.515 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.515 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.515 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798691050
+2026-12-31 04:24:09.523 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.523 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798691050
+2026-12-31 04:24:09.526 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.528 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.528 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798691050
+2026-12-31 04:24:09.534 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.536 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.550 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798691050
+2026-12-31 04:24:09.564 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.habitsPlus:accessoryCircular - success.
+2026-12-31 04:24:09.564 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.budget:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_8G3dsA/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.565 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.565 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.566 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.574 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.575 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.582 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.582 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.587 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.587 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.596 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.budget:accessoryCircular - success.
+2026-12-31 04:24:09.596 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.budget:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_UlUKgp/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:09.597 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.597 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.599 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.606 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.607 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.610 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.610 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.610 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.615 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.619 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.620 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798691050
+2026-12-31 04:24:09.625 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.budget:accessoryInline - success.
+2026-12-31 04:24:09.625 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.budget:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_4vbKfR/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.626 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.626 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.626 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.631 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.632 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.646 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.647 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.647 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.652 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.652 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798691050
+2026-12-31 04:24:09.658 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.budget:accessoryRectangular - success.
+2026-12-31 04:24:09.658 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_RTj7p4/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:09.658 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.659 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.659 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691050
+2026-12-31 04:24:09.661 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.662 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691050
+2026-12-31 04:24:09.664 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.664 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.665 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691050
+2026-12-31 04:24:09.667 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.667 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.667 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798691050
+2026-12-31 04:24:09.670 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryInline - success.
+2026-12-31 04:24:09.670 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_lFTj09/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.671 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.671 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.671 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691050
+2026-12-31 04:24:09.679 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.679 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691050
+2026-12-31 04:24:09.684 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.685 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.685 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691050
+2026-12-31 04:24:09.688 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.689 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.689 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798691050
+2026-12-31 04:24:09.693 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryCircular - success.
+2026-12-31 04:24:09.693 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.student:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_t82JU6/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.694 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.694 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.694 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691050
+2026-12-31 04:24:09.698 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.698 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691050
+2026-12-31 04:24:09.702 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.704 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.704 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691050
+2026-12-31 04:24:09.707 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.708 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.708 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798691050
+2026-12-31 04:24:09.712 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.student:accessoryRectangular - success.
+2026-12-31 04:24:09.712 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-811d4d) - success
+2026-12-31 04:24:09.774 Df ArdaneWidgets[8919:3e3ca] [com.apple.chrono:placeholder] Batch begin (pl-6a4fb0) - locale: en_US (fixed en_US)
+2026-12-31 04:24:09.813 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.business:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_J3ki3c/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:09.828 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.829 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.830 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691050
+2026-12-31 04:24:09.844 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.844 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691050
+2026-12-31 04:24:09.847 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.847 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691050
+2026-12-31 04:24:09.849 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.849 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691050
+2026-12-31 04:24:09.859 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.business:accessoryInline - success.
+2026-12-31 04:24:09.860 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.business:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_Y6QIat/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.868 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.868 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.869 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691050
+2026-12-31 04:24:09.888 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.889 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691050
+2026-12-31 04:24:09.894 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.897 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.897 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691050
+2026-12-31 04:24:09.910 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.910 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691050
+2026-12-31 04:24:09.915 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.business:accessoryRectangular - success.
+2026-12-31 04:24:09.915 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.business:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_99lRyb/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:09.916 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:09.919 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.920 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.958 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.959 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.973 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.973 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.979 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.980 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:09.980 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691050
+2026-12-31 04:24:09.994 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.business:accessoryCircular - success.
+2026-12-31 04:24:09.994 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-6a4fb0) - success
+2026-12-31 04:24:10.071 Df ArdaneWidgets[8919:3e3ca] [com.apple.chrono:placeholder] Batch begin (pl-2b8738) - locale: en_US (fixed en_US)
+2026-12-31 04:24:10.072 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.travel:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_dvsYzB/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:10.082 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:10.083 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.083 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798691050
+2026-12-31 04:24:10.115 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.115 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798691050
+2026-12-31 04:24:10.147 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.147 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798691050
+2026-12-31 04:24:10.160 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.160 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798691050
+2026-12-31 04:24:10.175 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.travel:accessoryCircular - success.
+2026-12-31 04:24:10.176 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.travel:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_Rom521/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:10.178 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:10.183 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.186 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798691050
+2026-12-31 04:24:10.201 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.202 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798691050
+2026-12-31 04:24:10.206 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.208 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.208 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798691050
+2026-12-31 04:24:10.221 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.222 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.223 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798691050
+2026-12-31 04:24:10.238 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.travel:accessoryRectangular - success.
+2026-12-31 04:24:10.239 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.travel:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_afppuD/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:10.239 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:10.240 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.240 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798691050
+2026-12-31 04:24:10.243 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.243 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798691050
+2026-12-31 04:24:10.246 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.246 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798691050
+2026-12-31 04:24:10.249 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.250 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798691050
+2026-12-31 04:24:10.252 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.travel:accessoryInline - success.
+2026-12-31 04:24:10.252 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.business:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_tIcA2D/accessoryRectangular----162.00w-72.00h-0.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:10.253 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:10.253 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.253 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691051
+2026-12-31 04:24:10.257 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.257 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691051
+2026-12-31 04:24:10.263 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.264 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.264 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691051
+2026-12-31 04:24:10.270 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.271 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798691051
+2026-12-31 04:24:10.276 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.business:accessoryRectangular - success.
+2026-12-31 04:24:10.276 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.business:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_ebA3Aj/accessoryInline----342.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-31 04:24:10.276 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:10.277 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.277 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691051
+2026-12-31 04:24:10.279 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.279 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691051
+2026-12-31 04:24:10.281 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.281 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.282 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691051
+2026-12-31 04:24:10.289 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.289 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.290 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798691051
+2026-12-31 04:24:10.294 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.business:accessoryInline - success.
+2026-12-31 04:24:10.294 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request began for tessera.group.business:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/tmp/com.apple.chrono/NSIRD_chronod_KLxP4u/accessoryCircular----72.00w-72.00h-36.00r-tw0N5Ubrzh67JnTcbyMa8gRaBPsvEXdUc4wO04hotJo=.chrono-timeline
+2026-12-31 04:24:10.295 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-31 04:24:10.295 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.295 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691051
+2026-12-31 04:24:10.303 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.303 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691051
+2026-12-31 04:24:10.309 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.309 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691051
+2026-12-31 04:24:10.318 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.319 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-31 04:24:10.319 Df ArdaneWidgets[8919:3dd97] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798691051
+2026-12-31 04:24:10.326 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Request ended for tessera.group.business:accessoryCircular - success.
+2026-12-31 04:24:10.326 Df ArdaneWidgets[8919:3dd97] [com.apple.chrono:placeholder] Batch ended (pl-2b8738) - success
+2026-12-31 04:24:11.583 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:24:11.690 E  chronod[2172:3dc81] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000174b740; extensionIdentity: com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension; kind: BatteriesAvocadoWidget; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:25:39.681 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:25:43.920 E  chronod[2172:40de8] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000173ec80; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemMedium; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:25:43.946 E  chronod[2172:40de7] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001750500; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:26:19.991 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:26:20.288 E  chronod[2172:4198c] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:26:20.601 E  chronod[2172:413b3] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:27:17.935 E  chronod[2172:413b3] [com.apple.chrono:xpc] [ChronoServer] Unable to reload widget for extension bundle identifier [com.apple.mobiletimer.WorldClockWidget] because it is not a valid widget extension identity.
+2026-12-31 04:27:56.445 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:27:56.686 E  chronod[2172:43ff0] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:28:00.196 E  chronod[2172:43ffe] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:28:03.857 E  chronod[2172:43ff5] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:28:05.096 E  chronod[2172:436bf] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:28:05.532 E  chronod[2172:436bf] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:28:07.861 E  chronod[2172:43ffe] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001768240; extensionIdentity: com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension; kind: com.apple.CalendarWidget.CalendarUpNextWidget; family: systemSmall; intentHash: 2474718758988609311; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:29:05.765 Df ArdaneWidgets[22546:45bae] [com.apple.extensionkit:default] Extension `/Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/Containers/Bundle/Application/5236D890-03BC-4EF9-973B-9A092D68E374/Ardane.app/PlugIns/ArdaneWidgets.appex/ArdaneWidgets` of type: `1` launched.
+2026-12-31 04:29:05.953 Df ArdaneWidgets[22546:45bae] [com.apple.extensionkit:launch] Extension Type: 'service' : <ExtensionFoundation._EXRunningExtension: 0x600002c08000>
+2026-12-31 04:29:05.954 Df ArdaneWidgets[22546:45bae] [com.apple.runningboard:connection] Initializing connection
+2026-12-31 04:29:05.954 Df ArdaneWidgets[22546:45bae] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-31 04:29:05.954 Df ArdaneWidgets[22546:45bff] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-31 04:29:05.954 Df ArdaneWidgets[22546:45bff] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-31 04:29:05.954 Df ArdaneWidgets[22546:45bff] [com.apple.xpc:connection] [0x1031044d0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-31 04:29:05.956 Df ArdaneWidgets[22546:45bff] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-31 04:29:05.956 Df ArdaneWidgets[22546:45bff] [com.apple.runningboard:connection] Identity resolved as xpcservice<com.dakrsnyk.ardane.widgets([osservice<com.apple.chronod>:2172])>{vt hash: 29079444}[uuid:8AF059F3-588F-48A3-BC1E-A5F5F6D7D578]{definition:com.dakrsnyk.ardane.widgets[extension][client]}
+2026-12-31 04:29:05.960 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e07300] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-31 04:29:05.963 Df ArdaneWidgets[22546:45bae] [com.apple.chrono:widget] main [WidgetBundle]
+2026-12-31 04:29:05.964 Df ArdaneWidgets[22546:45bae] [com.dakrsnyk.tessera.widgets:timeline] extension launched
+2026-12-31 04:29:05.967 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103104b90] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-31 04:29:05.970 A  ArdaneWidgets[22546:45bae] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-31 04:29:05.970 Df ArdaneWidgets[22546:45bae] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.com.dakrsnyk.tessera, euid = 501, uid = 501, platform = 7
+2026-12-31 04:29:05.973 E  ArdaneWidgets[22546:45bae] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-31 04:29:05.980 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103104ea0] activating connection: mach=true listener=false peer=false name=com.apple.pasteboard.pasted
+2026-12-31 04:29:05.980 Df ArdaneWidgets[22546:45bae] [com.apple.Pasteboard:Pasteboard] Retrieving pasteboard named com.dakrsnyk.tessera.diagnostics, create if needed: NO
+2026-12-31 04:29:05.994 Df ArdaneWidgets[22546:45bae] [com.apple.Pasteboard:Pasteboard] ...retrieving pasteboard named com.dakrsnyk.tessera.diagnostics completed successfully.
+2026-12-31 04:29:05.999 Df ArdaneWidgets[22546:45bae] [com.apple.Pasteboard:Pasteboard] Retrieving pasteboard named com.dakrsnyk.tessera.diagnostics, create if needed: NO
+2026-12-31 04:29:06.002 Df ArdaneWidgets[22546:45bae] [com.apple.Pasteboard:Pasteboard] ...retrieving pasteboard named com.dakrsnyk.tessera.diagnostics completed successfully.
+2026-12-31 04:29:06.005 A  ArdaneWidgets[22546:45bae] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-31 04:29:06.005 Df ArdaneWidgets[22546:45bae] [com.apple.chrono:widget] Locale token: aSHSfDpaK2Xr+O03r4oPJj3ufh0=
+2026-12-31 04:29:06.018 Df ArdaneWidgets[22546:45bae] [com.apple.chrono:widget] WidgetHost - Optional(WidgetKit.ResolvedWidgetBundleHost)
+2026-12-31 04:29:06.022 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103105120] readying connection: mach=false listener=true peer=false name=com.dakrsnyk.ardane.widgets
+2026-12-31 04:29:06.028 Df ArdaneWidgets[22546:45bae] [com.apple.BoardServices:Bootstrap] initializing domain XPCService
+2026-12-31 04:29:06.030 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103105120] activating connection: mach=false listener=true peer=false name=com.dakrsnyk.ardane.widgets
+2026-12-31 04:29:06.031 Df ArdaneWidgets[22546:45c00] [com.apple.BoardServices:XPCErrors] [S:1] Alloc XPCServiceListener:22546:com.dakrsnyk.ardane.widgets:8AF059F3-588F-48A3-BC1E-A5F5F6D7D578
+2026-12-31 04:29:06.031 Df ArdaneWidgets[22546:45c00] [com.apple.xpc:connection] [0x101e097d0] activating connection: mach=false listener=false peer=true name=com.dakrsnyk.ardane.widgets.peer[2172].0x101e097d0
+2026-12-31 04:29:06.033 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:29:06.053 Df ArdaneWidgets[22546:45bff] [com.apple.chrono:activity] Batch begin (sp-dc0059) - locale: en_US (fixed en_US)
+2026-12-31 04:29:06.187 Df ArdaneWidgets[22546:45bae] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-31 04:29:06.550 A  ArdaneWidgets[22546:45bae] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-31 04:29:06.550 Df ArdaneWidgets[22546:45bae] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.com.dakrsnyk.tessera, euid = 501, uid = 501, platform = 7
+2026-12-31 04:29:06.551 E  ArdaneWidgets[22546:45bae] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-31 04:29:06.577 Df ArdaneWidgets[22546:45bff] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.frontboard.systemappservices
+2026-12-31 04:29:06.577 Df ArdaneWidgets[22546:45bff] [com.apple.xpc:connection] [0x101e0b990] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-31 04:29:06.601 Df ArdaneWidgets[22546:45bae] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10310b1a0> for initial
+2026-12-31 04:29:06.601 Df ArdaneWidgets[22546:45bae] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10310b1a0> for CADisplay KVO
+2026-12-31 04:29:06.602 Df ArdaneWidgets[22546:45bae] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-31 04:29:06.605 Df ArdaneWidgets[22546:45bae] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-31 04:29:06.627 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:06.635 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103008380] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.696 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103008380] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.698 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for UndoSetIntent
+2026-12-31 04:29:06.729 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e05850] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.737 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e05850] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.737 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for PauseRestIntent
+2026-12-31 04:29:06.756 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:06.757 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10300be60] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.762 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10300be60] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.762 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:29:06.792 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:06.792 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10300c2a0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.798 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10300c2a0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.798 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:29:06.848 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:06.848 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e11280] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.854 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e11280] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.854 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for UndoSetIntent
+2026-12-31 04:29:06.855 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310f7d0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.861 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310f7d0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.861 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for PauseRestIntent
+2026-12-31 04:29:06.861 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:06.861 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103112520] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.867 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103112520] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.868 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:29:06.868 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:06.868 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103112be0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:06.874 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103112be0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:06.874 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:29:06.961 Df ArdaneWidgets[22546:45bff] [com.apple.xpc:connection] [0x101e11ee0] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-31 04:29:08.535 Df ArdaneWidgets[22546:45bae] [com.apple.chrono:activity] Batch end (sp-dc0059) - success
+2026-12-31 04:29:08.540 Df ArdaneWidgets[22546:45bae] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x600003d50000; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-31 04:29:08.646 Df ArdaneWidgets[22546:45bff] [com.apple.chrono:activity] Batch begin (sp-334bf3) - locale: en_US (fixed en_US)
+2026-12-31 04:29:08.654 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:08.655 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.663 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.663 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for UndoSetIntent
+2026-12-31 04:29:08.685 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.695 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.695 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for PauseRestIntent
+2026-12-31 04:29:08.718 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:08.718 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e14850] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.725 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e14850] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.725 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:29:08.749 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:08.750 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.761 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.761 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:29:08.795 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:08.796 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.811 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.811 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for UndoSetIntent
+2026-12-31 04:29:08.812 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e14850] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.819 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e14850] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.819 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for PauseRestIntent
+2026-12-31 04:29:08.819 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:08.819 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.828 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10310dfd0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.829 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:29:08.829 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:29:08.829 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:08.836 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:08.836 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:29:09.600 Df ArdaneWidgets[22546:45bae] [com.apple.chrono:activity] Batch end (sp-334bf3) - success
+2026-12-31 04:29:09.622 Df ArdaneWidgets[22546:45bff] [com.apple.chrono:activity] Batch begin (sp-283fa6) - locale: en_US (fixed en_US)
+2026-12-31 04:29:09.624 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:09.631 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:09.631 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CancelWorkoutIntent
+2026-12-31 04:29:09.651 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:0")))
+2026-12-31 04:29:09.651 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:09.659 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:09.659 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:29:09.660 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:0")))
+2026-12-31 04:29:09.660 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:09.666 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:09.666 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:29:09.672 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:09.679 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:09.679 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CancelWorkoutIntent
+2026-12-31 04:29:09.680 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:0")))
+2026-12-31 04:29:09.680 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:09.685 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:09.685 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:29:09.686 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:0")))
+2026-12-31 04:29:09.686 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:29:09.697 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:29:09.697 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:29:10.052 Df ArdaneWidgets[22546:45bae] [com.apple.chrono:activity] Batch end (sp-283fa6) - success
+2026-12-31 04:29:31.798 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:29:31.978 E  chronod[2172:46509] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000174b740; extensionIdentity: com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension; kind: BatteriesAvocadoWidget; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:30:49.190 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:30:49.243 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:30:51.659 E  chronod[2172:483d6] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000177a4c0; extensionIdentity: com.apple.news::com.apple.news.widget; kind: today; family: systemExtraLargePortrait; intentHash: 3270473718301326798; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:30:51.660 E  chronod[2172:483d6] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001778440; extensionIdentity: com.apple.news::com.apple.news.widget; kind: today; family: systemSmall; intentHash: 3270473718301326798; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:30:53.244 E  chronod[2172:4650f] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000173ec80; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemMedium; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:30:53.245 E  chronod[2172:4650f] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x600001750500; extensionIdentity: com.apple.Maps::com.apple.Maps.GeneralMapsWidget; kind: com.apple.Maps; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:31:02.138 Df ArdaneWidgets[22546:45bff] [com.apple.xpc:connection] [0x101e097d0] invalidated because the client process (pid 2172) either cancelled the connection or exited
+2026-12-31 04:31:02.144 E  ArdaneWidgets[22546:45bff] [com.apple.BoardServices:XPCErrors] [S:1] Error received: Connection invalidated.
+2026-12-31 04:31:02.154 Df ArdaneWidgets[22546:48713] [com.apple.BoardServices:XPCErrors] [S:3] Alloc XPCServiceListener:22546:com.dakrsnyk.ardane.widgets:8AF059F3-588F-48A3-BC1E-A5F5F6D7D578
+2026-12-31 04:31:02.155 Df ArdaneWidgets[22546:48713] [com.apple.xpc:connection] [0x101e097d0] activating connection: mach=false listener=false peer=true name=com.dakrsnyk.ardane.widgets.peer[2172].0x101e097d0
+2026-12-31 04:31:02.157 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:31:02.162 Df ArdaneWidgets[22546:48713] [com.apple.xpc:connection] [0x101e0b990] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:31:02.169 Df ArdaneWidgets[22546:45c66] [com.apple.chrono:activity] Batch begin (sp-da3508) - locale: en_US (fixed en_US)
+2026-12-31 04:31:02.214 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:31:02.246 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e68360] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:31:02.313 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e68360] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:31:02.316 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for UndoSetIntent
+2026-12-31 04:31:02.320 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:31:02.320 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:31:02.334 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x10312a710] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:31:02.334 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:31:02.336 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:31:02.336 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e68360] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:31:02.350 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x101e68360] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:31:02.350 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:31:02.364 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:31:02.364 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:31:02.377 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x1030312f0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:31:02.377 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for UndoSetIntent
+2026-12-31 04:31:02.377 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:31:02.377 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103134430] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:31:02.383 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103134430] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:31:02.383 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for SkipSetIntent
+2026-12-31 04:31:02.384 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Execution] Prepared expected to String(Optional("2155E65C-F8CA-452B-A9BD-2581DED4C9E5:0:1")))
+2026-12-31 04:31:02.384 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103134430] activating connection: mach=true listener=false peer=false name=com.apple.linkd.autoShortcut
+2026-12-31 04:31:02.398 Df ArdaneWidgets[22546:45bae] [com.apple.xpc:connection] [0x103134430] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-31 04:31:02.398 Df ArdaneWidgets[22546:45bae] [com.apple.appintents:Metadata] Failed to fetch metadata for CompleteSetIntent
+2026-12-31 04:31:03.124 Df ArdaneWidgets[22546:45bae] [com.apple.chrono:activity] Batch end (sp-da3508) - success
+2026-12-31 04:34:51.892 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:34:51.928 E  chronod[2172:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-31 04:34:52.089 E  chronod[2172:4e311] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000174b740; extensionIdentity: com.apple.Batteries::com.apple.Batteries.BatteriesAvocadoWidgetExtension; kind: BatteriesAvocadoWidget; family: systemSmall; intentHash: 0; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:34:52.500 E  chronod[2172:4e26b] [com.apple.duetexpertd.atx:timeline] ATXInfoTimelineDonationClient: Error reloading timeline for widget <CHSWidget: 0x60000177bd40; extensionIdentity: com.apple.ScreenTimeWidgetApplication::com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension; kind: com.apple.ScreenTimeWidgetApplication; family: systemLarge; intentHash: 7227504733474769685; activityIdentifier: 0x0> - Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.proactive.infoSuggestion.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-31 04:34:54.960 E  chronod[2172:483d5] [com.apple.appintents:Connection] [com.dakrsnyk.ardane] XPC connection has been interrupted

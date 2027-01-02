@@ -1,0 +1,300 @@
+2026-12-30 15:41:25.415 E  chronod[2622:3b1c1] [com.apple.chrono:replication-verbose] Failed to request replication of icons: [com.apple.Fitness, com.apple.PassbookStub, com.apple.ScreenTimeWidgetApplication, com.apple.Batteries, com.apple.reminders, com.apple.BarcodeScanner, com.apple.TVRemoteUIService, com.apple.Health, com.apple.news, com.apple.AdaptiveMusicApp, com.apple.Bridge, com.apple.Maps, com.apple.shortcuts, com.apple.mobilecal, com.apple.Health.Sleep, com.apple.springboard, com.apple.AccessibilityUIServer, com.apple.Passbook, com.apple.mobileslideshow, com.apple.mobilesafari, com.apple.PeopleViewService] - ChronoCore.ReplicationService.ReplicationServiceError.missingLocalIcon(com.apple.Fitness)
+2026-12-30 15:41:25.752 E  chronod[2622:3b1c1] [com.apple.chrono:replication-verbose] Failed to request replication of icons: [com.apple.Batteries, com.apple.mobilesafari, com.apple.PassbookStub, com.apple.Passbook, com.apple.shortcuts, com.apple.ScreenTimeWidgetApplication, com.apple.reminders, com.apple.mobilecal, com.apple.TVRemoteUIService, com.apple.mobileslideshow, com.apple.Fitness, com.apple.news, com.apple.AccessibilityUIServer, com.apple.Bridge, com.apple.springboard, com.apple.Health.Sleep, com.apple.PeopleViewService, com.apple.Maps, com.apple.Health, com.apple.BarcodeScanner, com.apple.AdaptiveMusicApp] - ChronoCore.ReplicationService.ReplicationServiceError.missingLocalIcon(com.apple.Batteries)
+2026-12-30 15:41:27.558 Df ArdaneWidgets[6553:3d274] [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.frontboard.systemappservices
+2026-12-30 15:41:27.915 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.471 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.477 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.517 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.521 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.542 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.548 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.556 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.563 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645284
+2026-12-30 15:41:29.633 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645290
+2026-12-30 15:41:30.080 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645290
+2026-12-30 15:41:30.090 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645290
+2026-12-30 15:41:30.108 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645290
+2026-12-30 15:41:30.275 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.485 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.530 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.551 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.559 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.574 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.583 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.594 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645290
+2026-12-30 15:41:30.691 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645291
+2026-12-30 15:41:30.698 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645291
+2026-12-30 15:41:30.709 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645291
+2026-12-30 15:41:30.890 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645291
+2026-12-30 15:41:30.897 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645291
+2026-12-30 15:41:31.125 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645291
+2026-12-30 15:41:31.149 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645291
+2026-12-30 15:41:31.152 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645291
+2026-12-30 15:41:31.189 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645291
+2026-12-30 15:41:31.358 E  chronod[2622:3ca83] [com.apple.chrono:replication-verbose] Failed to request replication of icons: [com.apple.springboard, com.apple.AdaptiveMusicApp, com.apple.Maps, com.apple.PassbookStub, com.apple.Bridge, com.apple.Batteries, com.apple.mobileslideshow, com.apple.shortcuts, com.apple.BarcodeScanner, com.apple.TVRemoteUIService, com.apple.reminders, com.apple.PeopleViewService, com.apple.Fitness, com.apple.Health.Sleep, com.apple.ScreenTimeWidgetApplication, com.apple.Health, com.apple.mobilesafari, com.apple.AccessibilityUIServer, com.apple.mobilecal, com.apple.news, com.apple.Passbook] - ChronoCore.ReplicationService.ReplicationServiceError.missingLocalIcon(com.apple.springboard)
+2026-12-30 15:41:31.364 E  chronod[2622:3ca83] [com.apple.chrono:replication-verbose] Failed to request replication of icons: [com.apple.Passbook, com.apple.Health.Sleep, com.apple.BarcodeScanner, com.apple.Batteries, com.apple.Bridge, com.apple.mobilesafari, com.apple.Maps, com.apple.Fitness, com.apple.news, com.apple.AccessibilityUIServer, com.apple.ScreenTimeWidgetApplication, com.apple.PassbookStub, com.apple.PeopleViewService, com.apple.mobileslideshow, com.apple.reminders, com.apple.springboard, com.apple.Health, com.apple.TVRemoteUIService, com.apple.mobilecal, com.apple.AdaptiveMusicApp, com.apple.shortcuts] - ChronoCore.ReplicationService.ReplicationServiceError.missingLocalIcon(com.apple.Passbook)
+2026-12-30 15:41:31.388 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645291
+2026-12-30 15:41:31.513 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645292
+2026-12-30 15:41:31.620 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645292
+2026-12-30 15:41:31.690 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645292
+2026-12-30 15:41:31.765 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645292
+2026-12-30 15:41:31.773 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645292
+2026-12-30 15:41:31.944 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645292
+2026-12-30 15:41:32.027 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645292
+2026-12-30 15:41:32.138 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645292
+2026-12-30 15:41:32.155 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.216 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.222 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.235 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.240 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.258 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.363 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.391 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.394 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645292
+2026-12-30 15:41:32.419 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645293
+2026-12-30 15:41:32.917 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645293
+2026-12-30 15:41:32.921 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645293
+2026-12-30 15:41:32.982 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645293
+2026-12-30 15:41:33.141 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645293
+2026-12-30 15:41:33.336 E  chronod[2622:3d246] [com.apple.chrono:session] [news.widget-CFFA9FC91A11] Session operation: `getAllDescriptors` watchdog fired. Cancelling session.
+2026-12-30 15:41:33.406 E  chronod[2622:3d246] [com.apple.BoardServices:XPCErrors] [C:16] Error received: Connection interrupted.
+2026-12-30 15:41:33.439 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645293
+2026-12-30 15:41:33.454 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645293
+2026-12-30 15:41:33.459 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645293
+2026-12-30 15:41:33.545 E  chronod[2622:3d246] [com.apple.chrono:descriptor] [com.apple.news::com.apple.news.widget] query failed - retrying in 3 seconds (1 attempts remaining): Error Domain=CHSErrorDomain Code=1001 "Watchdog provision violated for getAllDescriptors" UserInfo={NSDebugDescription=Watchdog provision violated for getAllDescriptors}
+2026-12-30 15:41:33.924 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798645294
+2026-12-30 15:41:33.993 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798645294
+2026-12-30 15:41:34.037 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798645294
+2026-12-30 15:41:34.091 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryRectangular at 1798645294
+2026-12-30 15:41:34.137 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798645294
+2026-12-30 15:41:34.170 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798645294
+2026-12-30 15:41:34.172 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798645294
+2026-12-30 15:41:34.174 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryInline at 1798645294
+2026-12-30 15:41:34.191 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798645294
+2026-12-30 15:41:34.216 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798645294
+2026-12-30 15:41:34.252 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798645294
+2026-12-30 15:41:34.300 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tripCountdown accessoryCircular at 1798645294
+2026-12-30 15:41:34.343 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645294
+2026-12-30 15:41:34.394 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645294
+2026-12-30 15:41:34.411 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645294
+2026-12-30 15:41:34.443 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render habitStreak accessoryCircular at 1798645294
+2026-12-30 15:41:34.477 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.497 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.544 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.562 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.624 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.638 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.645 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.657 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.671 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.677 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.683 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.706 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.719 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.731 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.735 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.755 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.759 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemSmall at 1798645295
+2026-12-30 15:41:34.796 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645295
+2026-12-30 15:41:34.878 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645295
+2026-12-30 15:41:34.888 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645295
+2026-12-30 15:41:34.893 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemLarge at 1798645295
+2026-12-30 15:41:34.904 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645295
+2026-12-30 15:41:34.912 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645295
+2026-12-30 15:41:34.915 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645295
+2026-12-30 15:41:34.921 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render note systemMedium at 1798645295
+2026-12-30 15:41:34.926 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645295
+2026-12-30 15:41:34.941 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645295
+2026-12-30 15:41:34.944 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645295
+2026-12-30 15:41:34.953 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render upNext accessoryRectangular at 1798645295
+2026-12-30 15:41:35.163 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645295
+2026-12-30 15:41:35.189 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645295
+2026-12-30 15:41:35.233 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645295
+2026-12-30 15:41:35.372 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645295
+2026-12-30 15:41:35.451 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645296
+2026-12-30 15:41:35.550 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645296
+2026-12-30 15:41:35.665 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645296
+2026-12-30 15:41:35.741 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645296
+2026-12-30 15:41:35.784 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645296
+2026-12-30 15:41:35.825 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645296
+2026-12-30 15:41:35.891 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645296
+2026-12-30 15:41:35.916 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645296
+2026-12-30 15:41:35.954 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645296
+2026-12-30 15:41:35.969 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645296
+2026-12-30 15:41:35.994 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645296
+2026-12-30 15:41:36.040 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645296
+2026-12-30 15:41:36.077 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645296
+2026-12-30 15:41:36.261 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645296
+2026-12-30 15:41:36.292 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645296
+2026-12-30 15:41:36.326 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645296
+2026-12-30 15:41:36.442 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645297
+2026-12-30 15:41:36.470 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645297
+2026-12-30 15:41:36.585 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645297
+2026-12-30 15:41:36.621 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645297
+2026-12-30 15:41:36.640 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:36.668 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:36.877 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:36.884 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:36.912 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645297
+2026-12-30 15:41:36.936 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645297
+2026-12-30 15:41:36.964 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645297
+2026-12-30 15:41:36.984 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645297
+2026-12-30 15:41:37.080 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:37.128 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:37.150 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:37.174 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645297
+2026-12-30 15:41:37.191 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645297
+2026-12-30 15:41:37.208 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645297
+2026-12-30 15:41:37.235 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645297
+2026-12-30 15:41:37.248 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645297
+2026-12-30 15:41:37.260 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645297
+2026-12-30 15:41:37.274 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645297
+2026-12-30 15:41:37.287 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645297
+2026-12-30 15:41:37.318 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645297
+2026-12-30 15:41:37.352 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645297
+2026-12-30 15:41:37.364 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645297
+2026-12-30 15:41:37.374 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645297
+2026-12-30 15:41:37.402 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645297
+2026-12-30 15:41:37.415 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645298
+2026-12-30 15:41:37.468 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645298
+2026-12-30 15:41:37.521 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645298
+2026-12-30 15:41:37.568 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645298
+2026-12-30 15:41:38.269 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645298
+2026-12-30 15:41:38.278 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645298
+2026-12-30 15:41:38.312 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645298
+2026-12-30 15:41:38.322 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645298
+2026-12-30 15:41:38.329 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645298
+2026-12-30 15:41:38.361 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645298
+2026-12-30 15:41:38.368 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645298
+2026-12-30 15:41:38.373 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645298
+2026-12-30 15:41:38.391 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645298
+2026-12-30 15:41:38.398 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645298
+2026-12-30 15:41:38.414 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645298
+2026-12-30 15:41:38.418 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645298
+2026-12-30 15:41:38.426 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645299
+2026-12-30 15:41:38.442 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645299
+2026-12-30 15:41:38.447 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645299
+2026-12-30 15:41:38.458 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645299
+2026-12-30 15:41:38.462 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645299
+2026-12-30 15:41:38.491 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645299
+2026-12-30 15:41:38.537 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645299
+2026-12-30 15:41:38.593 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645299
+2026-12-30 15:41:38.643 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645299
+2026-12-30 15:41:38.675 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645299
+2026-12-30 15:41:38.706 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645299
+2026-12-30 15:41:38.754 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645299
+2026-12-30 15:41:38.793 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645299
+2026-12-30 15:41:38.821 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645299
+2026-12-30 15:41:38.833 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645299
+2026-12-30 15:41:38.864 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645299
+2026-12-30 15:41:38.888 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645299
+2026-12-30 15:41:38.909 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645299
+2026-12-30 15:41:38.922 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645299
+2026-12-30 15:41:38.954 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645299
+2026-12-30 15:41:38.966 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645299
+2026-12-30 15:41:39.000 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645299
+2026-12-30 15:41:39.019 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645299
+2026-12-30 15:41:39.042 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645299
+2026-12-30 15:41:39.149 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798645299
+2026-12-30 15:41:39.176 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798645299
+2026-12-30 15:41:39.197 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798645299
+2026-12-30 15:41:39.212 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextExam accessoryCircular at 1798645299
+2026-12-30 15:41:39.253 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798645299
+2026-12-30 15:41:39.340 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798645299
+2026-12-30 15:41:39.352 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798645299
+2026-12-30 15:41:39.365 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryRectangular at 1798645299
+2026-12-30 15:41:39.375 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798645299
+2026-12-30 15:41:39.388 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798645299
+2026-12-30 15:41:39.392 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798645299
+2026-12-30 15:41:39.401 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render timetable accessoryInline at 1798645299
+2026-12-30 15:41:39.413 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645300
+2026-12-30 15:41:39.417 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645300
+2026-12-30 15:41:39.429 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645300
+2026-12-30 15:41:39.441 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render tasks accessoryRectangular at 1798645300
+2026-12-30 15:41:39.468 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645300
+2026-12-30 15:41:39.519 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645300
+2026-12-30 15:41:39.672 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645300
+2026-12-30 15:41:39.753 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryCircular at 1798645300
+2026-12-30 15:41:39.779 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645300
+2026-12-30 15:41:39.788 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645300
+2026-12-30 15:41:39.800 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645300
+2026-12-30 15:41:39.814 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryInline at 1798645300
+2026-12-30 15:41:39.828 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:39.850 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:39.876 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:39.904 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render caloriesLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:39.917 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645300
+2026-12-30 15:41:39.937 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645300
+2026-12-30 15:41:39.960 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645300
+2026-12-30 15:41:39.981 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render nextSet accessoryRectangular at 1798645300
+2026-12-30 15:41:40.003 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645300
+2026-12-30 15:41:40.008 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645300
+2026-12-30 15:41:40.013 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645300
+2026-12-30 15:41:40.020 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render trainingStreak accessoryCircular at 1798645300
+2026-12-30 15:41:40.032 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645300
+2026-12-30 15:41:40.040 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645300
+2026-12-30 15:41:40.063 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645300
+2026-12-30 15:41:40.071 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryInline at 1798645300
+2026-12-30 15:41:40.085 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645300
+2026-12-30 15:41:40.100 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645300
+2026-12-30 15:41:40.107 E  chronod[2622:3d246] [com.apple.chrono:replication-verbose] Failed to request replication of icons: [com.apple.BarcodeScanner, com.apple.shortcuts, com.apple.PeopleViewService, com.apple.ScreenTimeWidgetApplication, com.apple.mobileslideshow, com.apple.reminders, com.apple.springboard, com.apple.AccessibilityUIServer, com.apple.Batteries, com.apple.Health.Sleep, com.apple.Passbook, com.apple.mobilecal, com.apple.Maps, com.apple.TVRemoteUIService, com.apple.Fitness, com.apple.Bridge, com.apple.mobilesafari, com.apple.Health, com.apple.AdaptiveMusicApp, com.apple.PassbookStub] - ChronoCore.ReplicationService.ReplicationServiceError.missingLocalIcon(com.apple.BarcodeScanner)
+2026-12-30 15:41:40.112 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645300
+2026-12-30 15:41:40.118 E  chronod[2622:3d246] [com.apple.chrono:replication-verbose] Failed to request replication of icons: [com.apple.BarcodeScanner, com.apple.shortcuts, com.apple.PeopleViewService, com.apple.ScreenTimeWidgetApplication, com.apple.mobileslideshow, com.apple.reminders, com.apple.springboard, com.apple.AccessibilityUIServer, com.apple.Batteries, com.apple.Health.Sleep, com.apple.Passbook, com.apple.mobilecal, com.apple.Maps, com.apple.TVRemoteUIService, com.apple.Fitness, com.apple.Bridge, com.apple.mobilesafari, com.apple.Health, com.apple.AdaptiveMusicApp, com.apple.PassbookStub] - ChronoCore.ReplicationService.ReplicationServiceError.missingLocalIcon(com.apple.BarcodeScanner)
+2026-12-30 15:41:40.123 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render savingsGoal accessoryCircular at 1798645300
+2026-12-30 15:41:40.132 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:40.143 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:40.159 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:40.170 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render budgetLeft accessoryRectangular at 1798645300
+2026-12-30 15:41:40.298 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.314 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.317 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.320 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.364 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.371 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.383 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.393 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render clock accessoryRectangular at 1798645300
+2026-12-30 15:41:40.422 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798645301
+2026-12-30 15:41:40.446 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798645301
+2026-12-30 15:41:40.464 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798645301
+2026-12-30 15:41:40.474 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryRectangular at 1798645301
+2026-12-30 15:41:40.510 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798645301
+2026-12-30 15:41:40.537 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798645301
+2026-12-30 15:41:40.543 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798645301
+2026-12-30 15:41:40.556 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueGoal accessoryCircular at 1798645301
+2026-12-30 15:41:40.592 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798645301
+2026-12-30 15:41:40.608 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798645301
+2026-12-30 15:41:40.612 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798645301
+2026-12-30 15:41:40.616 Df ArdaneWidgets[6553:3cd84] [com.dakrsnyk.tessera.widgets:timeline] render revenueToday accessoryInline at 1798645301
+2026-12-30 15:45:08.651 E  chronod[2622:40d31] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:45:08.658 E  chronod[2622:40d31] [com.apple.chrono:timeline.store] Task [33] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSDebugDescription=timelineReloadFailed, NSUnderlyingError=0x600000c4c150 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}}
+2026-12-30 15:45:08.734 E  chronod[2622:42434] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:45:08.738 E  chronod[2622:42434] [com.apple.chrono:timeline.store] Task [34] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; next attempt due at 2026-12-30T16:45:08Z: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c8b210 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:45:10.427 E  chronod[2622:42472] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:45:10.431 E  chronod[2622:4249e] [com.apple.chrono:timeline.store] Task [36] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c709c0 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:45:10.463 E  chronod[2622:40d31] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:45:10.466 E  chronod[2622:4249e] [com.apple.chrono:timeline.store] Task [37] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; next attempt due at 2026-12-30T16:45:10Z: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSDebugDescription=timelineReloadFailed, NSUnderlyingError=0x600000c4ed00 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}}
+2026-12-30 15:46:56.960 Df ArdaneWidgets[20009:44b45] [com.dakrsnyk.tessera.widgets:timeline] extension launched
+2026-12-30 15:46:57.131 Df ArdaneWidgets[20009:44b77] [com.apple.BoardServices:XPCErrors] [S:1] Alloc XPCServiceListener:20009:com.dakrsnyk.ardane.widgets:82F1C85D-C5BF-4FB5-A5F2-90D9453E3484
+2026-12-30 15:46:57.958 Df ArdaneWidgets[20009:44b77] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.frontboard.systemappservices
+2026-12-30 15:47:10.068 E  chronod[2622:44aed] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:10.076 E  chronod[2622:44aed] [com.apple.chrono:timeline.store] Task [39] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c88f60 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:47:10.160 E  chronod[2622:44b38] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:10.164 E  chronod[2622:44aed] [com.apple.chrono:timeline.store] Task [40] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; next attempt due at 2026-12-30T16:47:10Z: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c8b630 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:47:12.934 E  chronod[2622:449ff] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:12.939 E  chronod[2622:44aed] [com.apple.chrono:timeline.store] Task [42] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c51fe0 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:47:13.012 E  chronod[2622:44b38] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:13.017 E  chronod[2622:449ff] [com.apple.chrono:timeline.store] Task [43] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; next attempt due at 2026-12-30T16:47:13Z: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSDebugDescription=timelineReloadFailed, NSUnderlyingError=0x600000c89aa0 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}}
+2026-12-30 15:47:17.456 E  chronod[2622:44b38] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:17.459 E  chronod[2622:42b1f] [com.apple.chrono:timeline.store] Task [45] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSDebugDescription=timelineReloadFailed, NSUnderlyingError=0x600000c57000 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}}
+2026-12-30 15:47:17.513 E  chronod[2622:44edd] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:17.515 E  chronod[2622:449ff] [com.apple.chrono:timeline.store] Task [46] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; next attempt due at 2026-12-30T16:47:17Z: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c871b0 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:47:20.160 E  chronod[2622:44aed] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:20.163 E  chronod[2622:44b38] [com.apple.chrono:timeline.store] Task [48] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSDebugDescription=timelineReloadFailed, NSUnderlyingError=0x600000c838d0 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}}
+2026-12-30 15:47:20.223 E  chronod[2622:42b1f] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:20.225 E  chronod[2622:44aed] [com.apple.chrono:timeline.store] Task [49] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; next attempt due at 2026-12-30T16:47:20Z: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c84870 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:47:23.291 E  chronod[2622:44b38] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:23.295 E  chronod[2622:44a07] [com.apple.chrono:timeline.store] Task [51] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; 0 retries remaining: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c45c20 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:47:23.344 E  chronod[2622:44edd] [com.apple.chrono:timeline.store] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget:systemSmall::164.33/164.33/27.94:(null)~(null)] on local reload: failed with error Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.})
+2026-12-30 15:47:23.348 E  chronod[2622:42b1f] [com.apple.chrono:timeline.store] Task [52] [com.apple.mobilecal::com.apple.mobilecal.CalendarWidgetExtension:com.apple.CalendarWidget.CalendarUpNextWidget] Reload failed; next attempt due at 2026-12-30T16:47:23Z: CHSErrorDomain (1050) Error Domain=CHSErrorDomain Code=1050 "timelineReloadFailed" UserInfo={NSUnderlyingError=0x600000c85620 {Error Domain=CHSErrorDomain Code=1103 "Intent configuration is required but was not provided." UserInfo={NSDebugDescription=Intent configuration is required but was not provided.}}, NSDebugDescription=timelineReloadFailed}
+2026-12-30 15:48:52.967 E  ArdaneWidgets[20009:44b77] [com.apple.BoardServices:XPCErrors] [S:1] Error received: Connection invalidated.
+2026-12-30 15:48:52.975 Df ArdaneWidgets[20009:44b76] [com.apple.BoardServices:XPCErrors] [S:3] Alloc XPCServiceListener:20009:com.dakrsnyk.ardane.widgets:82F1C85D-C5BF-4FB5-A5F2-90D9453E3484

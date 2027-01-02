@@ -1,0 +1,21 @@
+run: 919
+commit: 2d33a9793d1a1186c911d255d623ff77f4d79d59
+static: cancelled
+simulator: skipped
+device: skipped
+tests: skipped
+ipa: none (the test IPA is no longer built or published)
+screenshots: skipped
+release: skipped
+testflight: skipped
+marketing: skipped
+videos: skipped
+adkit: skipped (images only: export, no shots, no screens)
+---- errors ----
+OK: 4616 memberwise calls checked, 100 widget kinds, 21 app icons, Release safety, internal Premium build and privacy manifest verified
+l10n sync: 7211 texts in the code, 0 not in the catalog, 0 untranslated, 0 unused in the catalog
+---- tests ----
+privacy manifest: not checked (no simulator build in this run)
+alternate app icons in the app: 0
+---- widget extension bundle ----
+---- last lines ----

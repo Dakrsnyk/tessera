@@ -1,0 +1,198 @@
+run: 875
+commit: 03ac9c0177e783eb60cfe14f8758dfb44b696a71
+static: success
+simulator: cancelled
+device: skipped
+tests: skipped
+ipa: none (the test IPA is no longer built or published)
+screenshots: skipped
+release: skipped
+testflight: skipped
+marketing: skipped
+videos: skipped
+adkit: skipped
+---- errors ----
+OK: 4598 memberwise calls checked, 100 widget kinds, 21 app icons, Release safety, internal Premium build and privacy manifest verified
+l10n sync: 7211 texts in the code, 0 not in the catalog, 0 untranslated, 0 unused in the catalog
+---- tests ----
+privacy manifest: app yes, widget yes
+alternate app icons in the app: 20
+---- widget extension bundle ----
+AbrilFatface-Regular.ttf
+AlexBrush-Regular.ttf
+Allura-Regular.ttf
+Almendra-Bold.ttf
+Almendra-Regular.ttf
+AmaticSC-Bold.ttf
+AmaticSC-Regular.ttf
+Anton-Regular.ttf
+ArchitectsDaughter-Regular.ttf
+ArchivoBlack-Regular.ttf
+ardane-ding.wav
+ArdaneWidgets
+Arizonia-Regular.ttf
+Audiowide-Regular.ttf
+Ballet-Variable.ttf
+Bangers-Regular.ttf
+BebasNeue-Regular.ttf
+BodoniModa-Variable.ttf
+BonheurRoyale-Regular.ttf
+Bungee-Regular.ttf
+Carattere-Regular.ttf
+Charm-Regular.ttf
+Chewy-Regular.ttf
+Cinzel-Variable.ttf
+CinzelDecorative-Black.ttf
+CinzelDecorative-Bold.ttf
+CinzelDecorative-Regular.ttf
+Comfortaa-Variable.ttf
+Cookie-Regular.ttf
+Corinthia-Regular.ttf
+Courgette-Regular.ttf
+CourierPrime-Bold.ttf
+CourierPrime-Regular.ttf
+CoveredByYourGrace.ttf
+DancingScript-Variable.ttf
+de.lproj
+DMSerifDisplay-Italic.ttf
+DMSerifDisplay-Regular.ttf
+en.lproj
+Engagement-Regular.ttf
+Ephesis-Regular.ttf
+es.lproj
+EuphoriaScript-Regular.ttf
+ExerciseCatalog.json
+Explora-Regular.ttf
+fr.lproj
+Fredoka-Variable.ttf
+Gloock-Regular.ttf
+GloriaHallelujah.ttf
+GrandHotel-Regular.ttf
+GreatVibes-Regular.ttf
+Gwendolyn-Regular.ttf
+Handlee-Regular.ttf
+HerrVonMuellerhoff-Regular.ttf
+HomemadeApple-Regular.ttf
+ImperialScript-Regular.ttf
+IndieFlower-Regular.ttf
+Info.plist
+Inspiration-Regular.ttf
+it.lproj
+Italiana-Regular.ttf
+Italianno-Regular.ttf
+ja.lproj
+JosefinSans-Variable.ttf
+JosefinSlab-Variable.ttf
+KaushanScript-Regular.ttf
+Kristi-Regular.ttf
+LaBelleAurore.ttf
+LeagueScript-Regular.ttf
+LibreBaskerville-Variable.ttf
+Licorice-Regular.ttf
+Limelight-Regular.ttf
+Lora-Variable.ttf
+LoveLight-Regular.ttf
+LoversQuarrel-Regular.ttf
+Marcellus-Regular.ttf
+MarckScript-Regular.ttf
+MeaCulpa-Regular.ttf
+Metadata.appintents
+Monoton-Regular.ttf
+MonsieurLaDoulaise-Regular.ttf
+MrDeHaviland-Regular.ttf
+MrsSaintDelafield-Regular.ttf
+MrsSheppards-Regular.ttf
+MsMadi-Regular.ttf
+Niconne-Regular.ttf
+Norican-Regular.ttf
+OleoScript-Regular.ttf
+OoohBaby-Regular.ttf
+Orbitron-Variable.ttf
+Oswald-Variable.ttf
+Ovo-Regular.ttf
+Pacifico-Regular.ttf
+Parisienne-Regular.ttf
+PassionsConflict-Regular.ttf
+PatrickHand-Regular.ttf
+PermanentMarker-Regular.ttf
+PetitFormalScript-Regular.ttf
+PinyonScript-Regular.ttf
+PirataOne-Regular.ttf
+Playball-Regular.ttf
+PlayfairDisplay-Variable.ttf
+PoiretOne-Regular.ttf
+Poppins-Bold.ttf
+Poppins-Regular.ttf
+PressStart2P-Regular.ttf
+PrivacyInfo.xcprivacy
+pt-BR.lproj
+Quicksand-Variable.ttf
+Qwigley-Regular.ttf
+QwitcherGrypen-Regular.ttf
+Raleway-Variable.ttf
+ReenieBeanie.ttf
+Righteous-Regular.ttf
+Rochester-Regular.ttf
+RockSalt-Regular.ttf
+RougeScript-Regular.ttf
+Sacramento-Regular.ttf
+Satisfy-Regular.ttf
+SeaweedScript-Regular.ttf
+SendFlowers-Regular.ttf
+Sevillana-Regular.ttf
+Shrikhand-Regular.ttf
+SpaceMono-Bold.ttf
+SpaceMono-Regular.ttf
+SpecialElite-Regular.ttf
+Tangerine-Bold.ttf
+Tangerine-Regular.ttf
+UnifrakturCook-Bold.ttf
+Updock-Regular.ttf
+Whisper-Regular.ttf
+WindSong-Medium.ttf
+WindSong-Regular.ttf
+Yellowtail-Regular.ttf
+extract.actionsdata
+version.json
+ExtractAppIntentsMetadata (in target 'ArdaneWidgets' from project 'Ardane')
+---- last lines ----
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PortfolioTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumClockTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumLapseTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+/Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift:125:17: warning: no 'async' operations occur within 'await' expression
+            try await session.refundTransaction(identifier: UInt(transaction.id))
+                ^
+/Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift:151:17: warning: no 'async' operations occur within 'await' expression
+            try await session.expireSubscription(productIdentifier: PremiumConfiguration.monthlyID)
+                ^
+/Users/runner/work/tessera/tessera/Tests/PremiumStoreKitTests.swift:199:21: warning: 'failTransactionsEnabled' was deprecated in iOS 17.0: No longer supported. Use simulatedError(forAPI:).
+            session.failTransactionsEnabled = true
+                    ^
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/PremiumTrialOfferTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/ProfileMatrixTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling ScheduleImportTests.swift, ScheduleParserLayoutsTests.swift, ScheduleParserMoreLayoutsTests.swift, ScheduleParserTests.swift, ScheduleRealOCRTests.swift, ScheduleRealWorldTests.swift, ScheduleReplaceTests.swift, ScheduleRoomTests.swift, ScheduleTests.swift, SculptMannequinTests.swift, SectionIndexTests.swift, SharedGoalTests.swift, SharedStoreConcurrencyTests.swift, SmartNotificationEngineTests.swift, SmartRemindersTests.swift, StockSearchTests.swift, StoreLooksTests.swift, StoreRecoveryTests.swift, StoreSeasonTests.swift, StudiesCoursesTests.swift, StudiesHybridTests.swift, StudiesMiniAppTests.swift, StudioColorTests.swift, StudioTests.swift (in target 'ArdaneTests' from project 'Ardane')
+
+SwiftCompile normal arm64 Compiling\ ProfileTests.swift,\ QuickTaskTests.swift,\ QuotidienAndLockScreenTests.swift,\ ReactivityTests.swift,\ RemovedWeatherTests.swift,\ RestChimeBalanceTests.swift,\ ReviewPromptSmartTests.swift,\ SafeImageTests.swift,\ ScanAccuracyTests.swift,\ ScanLearningTests.swift,\ ScanLightTests.swift,\ ScanMetricsTests.swift,\ ScannerConfidenceTests.swift,\ ScannerGeometryTests.swift,\ ScannerMassTests.swift,\ ScannerMealContextTests.swift,\ ScannerPersonalMemoryTests.swift,\ ScannerVolumeTests.swift,\ ScanPendingTests.swift,\ ScanRecapTests.swift,\ ScheduleAmbiguityTests.swift,\ ScheduleDocumentTypesTests.swift,\ ScheduleEvaluationTests.swift,\ ScheduleGlanceTests.swift,\ ScheduleImportKindsTests.swift /Users/runner/work/tessera/tessera/Tests/ProfileTests.swift /Users/runner/work/tessera/tessera/Tests/QuickTaskTests.swift /Users/runner/work/tessera/tessera/Tests/QuotidienAndLockScreenTests.swift /Users/runner/work/tessera/tessera/Tests/ReactivityTests.swift /Users/runner/work/tessera/tessera/Tests/RemovedWeatherTests.swift /Users/runner/work/tessera/tessera/Tests/RestChimeBalanceTests.swift /Users/runner/work/tessera/tessera/Tests/ReviewPromptSmartTests.swift /Users/runner/work/tessera/tessera/Tests/SafeImageTests.swift /Users/runner/work/tessera/tessera/Tests/ScanAccuracyTests.swift /Users/runner/work/tessera/tessera/Tests/ScanLearningTests.swift /Users/runner/work/tessera/tessera/Tests/ScanLightTests.swift /Users/runner/work/tessera/tessera/Tests/ScanMetricsTests.swift /Users/runner/work/tessera/tessera/Tests/ScannerConfidenceTests.swift /Users/runner/work/tessera/tessera/Tests/ScannerGeometryTests.swift /Users/runner/work/tessera/tessera/Tests/ScannerMassTests.swift /Users/runner/work/tessera/tessera/Tests/ScannerMealContextTests.swift /Users/runner/work/tessera/tessera/Tests/ScannerPersonalMemoryTests.swift /Users/runner/work/tessera/tessera/Tests/ScannerVolumeTests.swift /Users/runner/work/tessera/tessera/Tests/ScanPendingTests.swift /Users/runner/work/tessera/tessera/Tests/ScanRecapTests.swift /Users/runner/work/tessera/tessera/Tests/ScheduleAmbiguityTests.swift /Users/runner/work/tessera/tessera/Tests/ScheduleDocumentTypesTests.swift /Users/runner/work/tessera/tessera/Tests/ScheduleEvaluationTests.swift /Users/runner/work/tessera/tessera/Tests/ScheduleGlanceTests.swift /Users/runner/work/tessera/tessera/Tests/ScheduleImportKindsTests.swift (in target 'ArdaneTests' from project 'Ardane')
+SwiftCompile normal arm64 /Users/runner/work/tessera/tessera/Tests/ProfileTests.swift (in target 'ArdaneTests' from project 'Ardane')
+    cd /Users/runner/work/tessera/tessera
+    
