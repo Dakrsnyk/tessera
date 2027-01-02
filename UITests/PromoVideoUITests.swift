@@ -88,6 +88,14 @@ final class PromoVideoUITests: XCTestCase {
         pause(4)
     }
 
+    /// A real manipulation of the iPhone asked by the plan (« iphone-… », RealPhoneScenes): filmed alone, without the scene that
+    /// usually follows a capture.
+    private func playRealPhone(_ index: Int) -> Bool {
+        guard index < CapturePlan.items.count, CapturePlan.items[index].screen.hasPrefix("iphone-") else { return false }
+        RealPhoneScenes().play(CapturePlan.items[index].screen)
+        return true
+    }
+
     /// Taps an element once it is there and on screen (scrolling down a little if needed).
     @discardableResult
     private func tap(_ element: XCUIElement, timeout: TimeInterval = 6) -> Bool {
@@ -135,6 +143,7 @@ final class PromoVideoUITests: XCTestCase {
 
     /// Planning: the week as a table, a day picked, the next week and back.
     func testVideoPlanning() {
+        if playRealPhone(3) { return }
         playCapture(3)
         launch("app-planning")
         let table = app.otherElements["week-timetable"]
@@ -206,6 +215,7 @@ final class PromoVideoUITests: XCTestCase {
 
     /// The Studio: one widget, styles after styles, then palettes.
     func testVideoStudio() {
+        if playRealPhone(2) { return }
         playCapture(2)
         launch("studio-content")
         // The Studio opens on « Contenu »: the tools are in the row, « Contenu » last.
@@ -258,6 +268,7 @@ final class PromoVideoUITests: XCTestCase {
 
     /// « Icône de l'app »: the icons to choose from, read slowly.
     func testVideoIcons() {
+        if playRealPhone(1) { return }
         playCapture(1)
         launch("icons")
         pause(2.5)
@@ -269,6 +280,7 @@ final class PromoVideoUITests: XCTestCase {
 
     /// The Store: ready-made Home Screens and packs (after the first capture asked by the marketing HQ, if any).
     func testVideoStore() {
+        if playRealPhone(0) { return }
         playCapture(0)
         launch("store")
         pause(2.5)
