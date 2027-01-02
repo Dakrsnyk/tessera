@@ -12,6 +12,12 @@ final class RealPhoneScenes {
         switch name {
         case "iphone-wallpaper": wallpaper()
         case "iphone-icons": icons()
+        // « Ballet rose » (2027-01-02, the PDG's choice for the ad): its wallpaper and its icons, where the thumb of the new hand taps.
+        case "iphone-wallpaper-lace": wallpaper(first: "wallpaper-soft-1", card: "wallpaper-soft-18", at: 0.575, place: 0.38)
+        case "iphone-icons-rose": icons(category: "light", pack: "iconpack-satin-rose")
+        // The ready Home Screens of the Store, « Pink ballet » chosen (2027-01-02, the PDG's new path for the ad).
+        case "iphone-ready-home": readyHome("Pink ballet", filter: "#light")
+        case "iphone-ready-home-save": readyHome("Pink ballet", filter: "#light", saves: true)
         case "iphone-widget": widget()
         case "iphone-apple": photosSteps()
         case "iphone-shortcuts": shortcutSteps()
@@ -230,13 +236,18 @@ final class RealPhoneScenes {
 
     // MARK: Ardane
 
-    private func wallpaper() {
+    private func wallpaper(
+        first: String = "wallpaper-night-1",
+        card name: String = "wallpaper-night-19",
+        at height: CGFloat = 0.52,
+        place: CGFloat = 0.42
+    ) {
         seed()
         note("home screen")
         openFromHome()
         openStorePage("wallpapers")
-        // The row of « Night and storm », then sideways to « Night and storm 19 », under the thumb of the ad.
-        guard bring("wallpaper-night-1", to: 0.52) != nil, let card = bringSideways("wallpaper-night-19", to: 0.42, row: 0.52) else { return }
+        // The row of its mood, then sideways to the wallpaper (« Night and storm 19 » at first), under the thumb of the ad.
+        guard bring(first, to: height) != nil, let card = bringSideways(name, to: place, row: height) else { return }
         pause(1.5)
         note("tap the wallpaper")
         card.tap()
@@ -249,12 +260,12 @@ final class RealPhoneScenes {
         pause(2)
     }
 
-    private func icons() {
+    private func icons(category: String = "dark", pack name: String = "iconpack-satin-noir") {
         seed()
         openFromHome()
         openStorePage("icons")
-        tapInRow("iconpack-category-dark")
-        guard let pack = bring("iconpack-satin-noir", to: 0.47) else { return }
+        tapInRow("iconpack-category-\(category)")
+        guard let pack = bring(name, to: 0.47) else { return }
         pause(1)
         note("tap the pack")
         pack.tap()
@@ -274,6 +285,62 @@ final class RealPhoneScenes {
         allowPhotos()
         pause(3)
         note("saved")
+        XCUIDevice.shared.press(.home)
+        pause(2)
+    }
+
+    /// Store › Home Screens: the page from its top, one filter, then the card of a ready Home Screen and its sheet.
+    private func readyHome(_ name: String, filter: String, saves: Bool = false) {
+        seed()
+        note("home screen")
+        openFromHome()
+        openStorePage("screens")
+        pause(2)
+        note("the page of the ready Home Screens")
+        pause(1.5)
+        tapInRow(filter)
+        pause(1)
+        note("filtered")
+        pause(1.5)
+        // The card has no button: its name, just under the picture, tells where it is.
+        let title = app.staticTexts[name].firstMatch
+        var last: CGFloat?
+        for _ in 0..<36 {
+            let full = max(app.frame.height, 1)
+            var move: CGFloat = 0.3
+            if title.exists {
+                let middle = title.frame.midY
+                if let last, abs(middle - last) < 2 { break }
+                last = middle
+                move = middle / full - 0.79
+                if abs(move) < 0.012 { break }
+                move = min(max(move, -0.3), 0.3)
+                if abs(move) < 0.05 { move += move > 0 ? 0.012 : -0.012 }
+            }
+            let start: CGFloat = move > 0 ? 0.75 : 0.35
+            point(app, 0.985, start).press(forDuration: 0.05, thenDragTo: point(app, 0.985, start - move), withVelocity: .slow, thenHoldForDuration: 0.3)
+            pause(0.5)
+        }
+        guard title.exists else {
+            missing(name, in: app)
+            return
+        }
+        pause(2)
+        note("\(name) is at \(title.frame)")
+        // On the picture, left column, where the thumb of the ad lands.
+        note("tap the card")
+        point(app, 0.3, 0.575).tap()
+        pause(4)
+        note("the sheet")
+        pause(2)
+        if saves, let save = bring("Save to Photos", to: 0.585) {
+            pause(1.5)
+            note("tap Save to Photos")
+            save.tap()
+            allowPhotos()
+            pause(4)
+            note("saved")
+        }
         XCUIDevice.shared.press(.home)
         pause(2)
     }

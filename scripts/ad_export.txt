@@ -4582,3 +4582,9 @@ only t3c-z3-horloge t3c-z3-macros t3c-z3-vol t3c-z3-points t3c-z3-volume t3c-z3-
 # visage de créateur : emploi du temps de l'accueil violet à la date affichée par l'iPhone (samedi 2 janvier 2027)
 widget vc-semaine-l kind=timetable family=large scale=8 look=prime-carte-noire border=glow:B094D0:1:0.9 chart=B79DD6 scheme=dark date=2027-01-02 time=09:41 clock=12 courses=755399|A17EC2|352547|543A6E
 only vc-semaine-l
+# visage de créateur : accueil « Ballet rose » choisi par le PDG (2 janvier 2027)
+widget br-calendrier-l kind=calendar family=large scale=8 look=ballet-rose date=2027-01-02 time=09:41 clock=12 events=Pilates|Brunch%20with%20Mia|Nail%20appointment|Dinner%20with%20Sofia|Yoga|Movie%20night
+widget br-calories-s kind=caloriesLeft family=small scale=8 look=ballet-rose date=2027-01-02 time=09:41 clock=12
+widget br-epargne-m kind=savingsGoal family=medium scale=8 look=ballet-rose date=2027-01-02 time=09:41 clock=12
+widget br-habitude-s kind=habitStreak family=small scale=8 look=ballet-rose date=2027-01-02 time=09:41 clock=12
+only br-calendrier-l br-calories-s br-epargne-m br-habitude-s
