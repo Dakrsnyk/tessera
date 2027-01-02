@@ -112,6 +112,9 @@ struct ScanFoodControl: ControlWidget {
 
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: Self.kind) {
+            #if DEBUG && targetEnvironment(simulator)
+            let _ = ControlTrace.record()
+            #endif
             ControlWidgetButton(action: OpenFoodScannerIntent()) {
                 Label(tr("Scanner"), systemImage: "barcode.viewfinder")
             }
@@ -120,3 +123,21 @@ struct ScanFoodControl: ControlWidget {
         .description("Ouvre Ardane sur le scanner de code-barres.")
     }
 }
+
+#if DEBUG && targetEnvironment(simulator)
+/// Simulator only, while the control's crash of 2027-01-02 is studied (UITests/ControlGalleryScene): on which thread iOS
+/// builds the control. To remove with the scene.
+enum ControlTrace {
+    nonisolated static func record() {
+        let line = "\(ProcessInfo.processInfo.processIdentifier) main=\(Thread.isMainThread)\n"
+        let path = "/tmp/ardane-control.txt"
+        if let file = FileHandle(forWritingAtPath: path) {
+            file.seekToEndOfFile()
+            file.write(Data(line.utf8))
+            try? file.close()
+        } else {
+            try? line.write(toFile: path, atomically: false, encoding: .utf8)
+        }
+    }
+}
+#endif
