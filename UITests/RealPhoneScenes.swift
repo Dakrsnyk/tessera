@@ -15,6 +15,7 @@ final class RealPhoneScenes {
         case "iphone-widget": widget()
         case "iphone-apple": photosSteps()
         case "iphone-shortcuts": shortcutSteps()
+        case "iphone-controls", "iphone-crash-reports": ControlGalleryScene().play(name)
         default: note("unknown scene \(name)")
         }
     }
