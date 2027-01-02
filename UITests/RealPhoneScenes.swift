@@ -13,7 +13,8 @@ final class RealPhoneScenes {
         case "iphone-wallpaper": wallpaper()
         case "iphone-icons": icons()
         case "iphone-widget": widget()
-        case "iphone-apple": appleSteps()
+        case "iphone-apple": photosSteps()
+        case "iphone-shortcuts": shortcutSteps()
         default: note("unknown scene \(name)")
         }
     }
@@ -72,7 +73,15 @@ final class RealPhoneScenes {
             return false
         }
         note("tap \(labels.first ?? "") at \(element.frame)")
-        element.tap()
+        if element.isHittable {
+            element.tap()
+        } else if !element.frame.isEmpty, root.frame.contains(element.frame) {
+            element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        } else {
+            // Out of the screen: a tap would fail and stop the whole scene.
+            if !optional { missing(labels.first ?? "", in: root) }
+            return false
+        }
         return true
     }
 
@@ -85,6 +94,10 @@ final class RealPhoneScenes {
     /// The demo data in English and the dark appearance, kept by the app: it then opens from its icon like any person's.
     private func seed() {
         for screen in ["home-fresh", "home"] {
+            if app.state != .notRunning {
+                app.terminate()
+                pause(3)
+            }
             app.launchArguments = english + ["-screenshotScreen", screen, "-screenshotAppearance", "dark"]
             app.launch()
             pause(5)
@@ -267,7 +280,11 @@ final class RealPhoneScenes {
     // MARK: The Home Screen
 
     private func widget() {
-        seed()
+        // The demo data come from the scene before: launching Ardane again right after it could fail.
+        XCUIDevice.shared.press(.home)
+        pause(1.5)
+        XCUIDevice.shared.press(.home)
+        pause(2)
         note("press and hold the Home Screen")
         point(springboard, 0.5, 0.72).press(forDuration: 1.8)
         pause(2.5)
@@ -291,15 +308,16 @@ final class RealPhoneScenes {
         pause(3)
         note("the widget is on the Home Screen, still in edit mode")
         print(String(springboard.debugDescription.prefix(60_000)))
+        pause(6)
         // A new small widget lands at the top left: first to the left of the fifth and sixth rows, then to the right, as in the ad.
         note("drag down")
-        point(springboard, 0.27, 0.19).press(forDuration: 0.3, thenDragTo: point(springboard, 0.27, 0.64), withVelocity: .slow, thenHoldForDuration: 1)
+        point(springboard, 0.27, 0.19).press(forDuration: 0.9, thenDragTo: point(springboard, 0.27, 0.64), withVelocity: .slow, thenHoldForDuration: 1)
         pause(2.5)
         note("drag to the right")
-        point(springboard, 0.27, 0.64).press(forDuration: 0.3, thenDragTo: point(springboard, 0.73, 0.64), withVelocity: .slow, thenHoldForDuration: 1)
+        point(springboard, 0.27, 0.64).press(forDuration: 0.9, thenDragTo: point(springboard, 0.73, 0.64), withVelocity: .slow, thenHoldForDuration: 1)
         pause(2.5)
         note("drag back to the left")
-        point(springboard, 0.73, 0.64).press(forDuration: 0.3, thenDragTo: point(springboard, 0.27, 0.64), withVelocity: .slow, thenHoldForDuration: 1)
+        point(springboard, 0.73, 0.64).press(forDuration: 0.9, thenDragTo: point(springboard, 0.27, 0.64), withVelocity: .slow, thenHoldForDuration: 1)
         pause(2.5)
         note("done")
         if !tap(["Done"], in: springboard, types: [.button], timeout: 2) { point(springboard, 0.89, 0.055).tap() }
@@ -314,61 +332,99 @@ final class RealPhoneScenes {
 
     // MARK: Apple's own steps (Photos, Shortcuts)
 
-    private func appleSteps() {
+    /// The last photo (the wallpaper saved by the first scene) set as the wallpaper.
+    private func photosSteps() {
         let photos = XCUIApplication(bundleIdentifier: "com.apple.mobileslideshow")
         photos.launchArguments = english
         photos.launch()
-        pause(4)
-        for label in ["Continue", "Not Now"] { tap([label], in: photos, types: [.button], timeout: 2, optional: true) }
-        pause(2)
-        let pictures = photos.images.matching(NSPredicate(format: "label BEGINSWITH[c] 'Photo'")).allElementsBoundByIndex.filter { $0.isHittable }
-        if let last = pictures.last {
-            note("open the last photo, \(pictures.count) on screen")
-            last.tap()
-            pause(2.5)
-            tap(["Share"], in: photos, types: [.button])
-            pause(3)
-            point(photos, 0.5, 0.85).press(forDuration: 0.05, thenDragTo: point(photos, 0.5, 0.35), withVelocity: .default, thenHoldForDuration: 0.1)
-            pause(1.5)
-            if tap(["Use as Wallpaper"], in: photos) {
-                pause(5)
-                // The editor of the wallpaper may belong to Photos, to SpringBoard or to PosterBoard.
-                let poster = XCUIApplication(bundleIdentifier: "com.apple.PosterBoard")
-                for labels in [["Add", "Done"], ["Set as Wallpaper Pair"]] {
-                    if !tap(labels, in: photos, types: [.button], timeout: 3, optional: true),
-                       !tap(labels, in: springboard, types: [.button], timeout: 2, optional: true) {
-                        tap(labels, in: poster, types: [.button], timeout: 2)
-                    }
-                    pause(3)
-                }
-            }
-        } else {
+        // « What's New in Photos » comes up several seconds after the library.
+        pause(6)
+        tap(["Continue"], in: photos, types: [.button], timeout: 12, optional: true)
+        pause(2.5)
+        tap(["Not Now"], in: photos, types: [.button], timeout: 2, optional: true)
+        let pictures = photos.images.matching(NSPredicate(format: "identifier == 'PXGGridLayout-Info'"))
+        let count = pictures.count
+        guard count > 0 else {
             missing("a photo", in: photos)
+            return
+        }
+        let last = pictures.element(boundBy: count - 1)
+        note("open the last photo of \(count) at \(last.frame)")
+        last.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        pause(3)
+        tap(["Share"], in: photos, types: [.button])
+        pause(3)
+        note("share sheet")
+        point(photos, 0.5, 0.85).press(forDuration: 0.05, thenDragTo: point(photos, 0.5, 0.35), withVelocity: .default, thenHoldForDuration: 0.1)
+        pause(1.5)
+        if tap(["Use as Wallpaper"], in: photos) {
+            pause(5)
+            note("wallpaper editor")
+            // The editor of the wallpaper may belong to Photos, to SpringBoard or to PosterBoard.
+            let poster = XCUIApplication(bundleIdentifier: "com.apple.PosterBoard")
+            for labels in [["Add", "Done"], ["Set as Wallpaper Pair"]] {
+                if !tap(labels, in: photos, types: [.button], timeout: 3, optional: true),
+                   !tap(labels, in: springboard, types: [.button], timeout: 2, optional: true) {
+                    tap(labels, in: poster, types: [.button], timeout: 2)
+                }
+                pause(3)
+            }
         }
         XCUIDevice.shared.press(.home)
         pause(2)
         note("home screen after the wallpaper")
-        pause(1)
+        pause(2)
+    }
 
+    /// A tap in the middle of an element that is really on the screen; nothing otherwise, so that the scene goes on.
+    private func press(_ element: XCUIElement, _ name: String, in root: XCUIApplication) -> Bool {
+        guard element.waitForExistence(timeout: 5), root.frame.contains(element.frame), !element.frame.isEmpty else {
+            missing(name, in: root)
+            return false
+        }
+        note("tap \(name) at \(element.frame)")
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        return true
+    }
+
+    /// A shortcut that opens an app, then « Add to Home Screen ».
+    private func shortcutSteps() {
         let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
         shortcuts.launchArguments = english
         shortcuts.launch()
         pause(4)
-        tap(["Continue"], in: shortcuts, types: [.button], timeout: 2, optional: true)
-        pause(1.5)
+        tap(["Continue"], in: shortcuts, types: [.button], timeout: 8, optional: true)
+        pause(2)
         tap(["Create Shortcut", "New Shortcut", "Add"], in: shortcuts, types: [.button])
+        pause(4)
+        // iOS 27 opens on « describe a shortcut »: « Edit » shows the actions.
+        tap(["Edit"], in: shortcuts, types: [.button], timeout: 4, optional: true)
         pause(3)
-        let field = shortcuts.searchFields.firstMatch
-        if field.waitForExistence(timeout: 4) {
-            field.tap()
-            field.typeText("Open App")
-            pause(2)
+        note("the editor")
+        print(String(shortcuts.debugDescription.prefix(60_000)))
+        fflush(stdout)
+        let fields = shortcuts.searchFields.allElementsBoundByIndex.filter { shortcuts.frame.contains($0.frame) }
+        if let field = fields.last, press(field, "search actions", in: shortcuts),
+           shortcuts.keyboards.firstMatch.waitForExistence(timeout: 4) {
+            pause(1)
+            shortcuts.typeText("Open App")
+            pause(3)
         }
-        tap(["Open App"], in: shortcuts, types: [.cell, .button, .staticText])
-        pause(2.5)
+        tap(["Open App"], in: shortcuts, types: [.cell, .button, .staticText], optional: true)
+        pause(3)
         note("the shortcut")
         print(String(shortcuts.debugDescription.prefix(60_000)))
         fflush(stdout)
+        // The name at the top opens the menu with « Add to Home Screen ».
+        tap(["Open App", "New Shortcut"], in: shortcuts, types: [.button], optional: true)
+        pause(2)
+        if tap(["Add to Home Screen"], in: shortcuts, types: [.button, .menuItem, .cell, .staticText]) {
+            pause(4)
+            note("add to Home Screen")
+            print(String(shortcuts.debugDescription.prefix(60_000)))
+            fflush(stdout)
+            pause(3)
+        }
         XCUIDevice.shared.press(.home)
         pause(2)
     }

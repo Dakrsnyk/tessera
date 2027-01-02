@@ -9,9 +9,9 @@ enum CapturePlan {
     }
 
     static let items: [Item] = [
-        Item(screen: "iphone-icons", language: "en", steps: 0),
         Item(screen: "iphone-wallpaper", language: "en", steps: 0),
         Item(screen: "iphone-widget", language: "en", steps: 0),
         Item(screen: "iphone-apple", language: "en", steps: 0),
+        Item(screen: "iphone-shortcuts", language: "en", steps: 0),
     ]
 }
